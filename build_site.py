@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parent
 from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num, ET
 from book_extension import fetch_extended
+from archive_odds import collect_archive
 from nba_injuries import fetch_injury_report, injuries_for_game
 from player_history import collect as collect_history, for_game as player_game_history
 from slate_simulator import simulate_game
@@ -320,6 +321,25 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     stamp_stats["player_history"]=history_health
     stamp_stats["injuries"]={k:injury_r.get(k) for k in ("status","freshness","published_at")}
     published=read(ROOT/"site-model-data.json",{})
+    archive_file=state/"open_close_archive.json"
+    independent=read(archive_file,{"games":{},"checked_at":None,"source":None})
+    due=not independent.get("checked_at") or now-stamp(independent["checked_at"])>timedelta(hours=6)
+    if due and not fixture:
+        try:
+            archived,meta=collect_archive(today)
+            if archived:
+                independent={**meta,"games":{**independent.get("games",{}),**archived},"checked_at":now.isoformat()}
+                archive_file.parent.mkdir(parents=True,exist_ok=True)
+                archive_file.write_text(json.dumps(independent,separators=(",",":"))+"\n")
+        except Exception as e:stamp_stats["archived_draftkings"]=type(e).__name__
+    recorded=independent.get("games",{})
+    per_date=defaultdict(dict)
+    for k,rows in recorded.items():per_date[k.split(":",1)[0]][k]=rows
+    for d,rows in per_date.items():
+        p=webout/"open-close"/(d+".json")
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps({"source":independent.get("source"),"games":rows},separators=(",",":"))+"\n")
+    stamp_stats["draftkings_archive_games"]=len(recorded)
     prop_counts=archive_dk_props(state,webout,props,schedule,now,resight)
     simdir=state/"simulations";simdir.mkdir(parents=True,exist_ok=True)
     daily={}
@@ -345,6 +365,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
                 daily.setdefault(day,{})[key]=result
             except Exception as err:stamp_stats["sim:"+key]=type(err).__name__+": "+str(err)
         r["sim_ready"]=key in daily.get(day,{})
+        r["has_open_close"]=key in recorded
         verified={x["market"]:x for x in r["lines"] if x["book"]=="draftkings" and x["market"] in ("h2h","spreads","totals") and len(x["sides"])>=2}
         r["coverage"]={"dk_core":sorted(verified),"dk_latest":max((x["quote"] for x in verified.values()),key=stamp,default=None),
                        "dk_prop_count":len(r["props"]["rows"]) if r["props"] else 0,"dk_props_at":r["props"]["quote"] if r["props"] else None,

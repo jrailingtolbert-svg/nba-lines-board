@@ -134,7 +134,7 @@ function moveGame(g,p){
  table(result,["Quote time","Market","Observed sides"],h.map(x=>[ts(x.quote),prices[x.market],x.sides.map(z=>z.side+" "+(z.line===null?"":(gameCategory(x.market)?money(z.line):z.line)+" ")+money(z.american)).join(" / ")]));}
  sel.onchange=up;up();
 }
-const propHistoryCache=new Map(), simulationCache=new Map();
+const propHistoryCache=new Map(), simulationCache=new Map(), closeArchiveCache=new Map();
 const marketView={market_anchored:"Market-anchored",recent_game_history:"Recent box scores",market_only_reference:"Market reference only",
  out_no_projection:"Out / no projection",unpriced_unsupported:"Market not supported",unpriced_no_history_or_two_sided_quote:"Insufficient history / prices",
  unpriced:"Not priced",not_submitted:"Report not submitted",not_listed:"Team not listed",confirmed_clear:"No injuries on report",submitted:"Report submitted",
@@ -208,14 +208,36 @@ async function simulator(g,p){
   if(z.player_history?.through)text(shell,"Public box-score history through "+z.player_history.through+". Prop estimates are conditional on playing.");
  }catch{if(shell.isConnected){shell.replaceChildren();empty(shell,"Simulator snapshot could not load. Refresh and try again.");}}
 }
+async function archiveHistory(g,host){
+ const shelf=el("div");host.append(shelf);
+ text(shelf,"An independent completed-game DraftKings archive via ESPN and nba_data. 'Close / last' is the archived closing line or ESPN's last available line, not the time of your book's checkout.");
+ if(!g.has_open_close){empty(shelf,"No independent opening/closing record for this matchup.");return;}
+ try{
+  if(!closeArchiveCache.has(g.date)){
+   const f=await fetch("./open-close/"+encodeURIComponent(g.date)+".json");
+   if(!f.ok)throw Error("HTTP "+f.status);
+   closeArchiveCache.set(g.date,await f.json());
+  }
+  if(!shelf.isConnected)return;
+  const d=closeArchiveCache.get(g.date),rows=d.games[g.id]||[];
+  table(shelf,["Checkpoint","Market","Side","Line","DraftKings odds"],rows.flatMap(r=>r.sides.map(o=>[
+    r.stage==="open"?"Open":"Close / last",prices[r.market]||r.market,o.side,o.line==null?"—":gameCategory(r.market)?money(o.line):o.line,money(o.american)
+  ])));
+  if(d.source)shelf.append(link("Independent archive and source definitions",d.source));
+ }catch{
+  if(shelf.isConnected)empty(shelf,"The independent archive did not load. Try refreshing the page.");
+ }
+}
 function move(g,p){
  const sel=el("select");sel.setAttribute("aria-label","History type");
  const game=el("option","Game lines");game.value="game";sel.append(game);
  const props=el("option","DraftKings prop history"+(g.prop_history_count?" ("+g.prop_history_count+" snapshots)":""));props.value="props";sel.append(props);
+ const archived=el("option","DraftKings open / close archive");archived.value="archive";sel.append(archived);
  const bar=el("div",undefined,"toolbar");bar.append(el("label","History"),sel);p.append(bar);
  const result=el("div");p.append(result);
  async function paint(){
   result.replaceChildren();
+  if(sel.value==="archive"){await archiveHistory(g,result);return;}
   if(sel.value!=="props"){moveGame(g,result);return;}
   text(result,"Captured DraftKings prop snapshots. Quote time and capture time are separate. A mobile or sportsbook price may differ.");
   if(!g.prop_history_count){empty(result,"No pregame DraftKings prop snapshots were archived for this game.");return;}
