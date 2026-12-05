@@ -1,5 +1,5 @@
 """Build the private NBA website from timestamped feeds, no sportsbook credentials."""
-import argparse, csv, gzip, hashlib, json, re, sys
+import argparse, csv, gzip, hashlib, json, os, re, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -387,7 +387,26 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             write(simdir/(key+".json"),value)
             write(webout/"simulations"/(key+".json"),value)
     write(state/"injury_matchups.json",injury_views)
-    data=dict(generated=now.isoformat(),default_week=week(now.astimezone(CT).date().isoformat()),today=today.isoformat(),coverage=stamp_stats,
+    refresh={}
+    if public:
+        run=os.environ.get("GITHUB_RUN_ID","")
+        event=os.environ.get("GITHUB_EVENT_NAME","local")
+        if event=="push" and os.environ.get("NBA_HEAD_MESSAGE","").startswith("Request automatic NBA"):
+            event="fallback"
+        freshest={"draftkings_game":None,"draftkings_props":None}
+        for g in games.values():
+            if g["date"]!=today.isoformat():continue
+            for field,k in (("dk_latest","draftkings_game"),("dk_props_at","draftkings_props")):
+                t=g["coverage"].get(field)
+                if t and (not freshest[k] or stamp(t)>stamp(freshest[k])):freshest[k]=t
+        refresh={"built_at":now.isoformat(),"trigger":event if event in {"schedule","fallback","workflow_dispatch","push","local"} else "unknown",
+                 "run_id":run if run.isdigit() else None,"latest_source_times":freshest,
+                 "feed_status":{"draftkings_game":"unavailable" if stamp_stats.get("game_feed") else "checked",
+                                "draftkings_props":"unavailable" if stamp_stats.get("props_feed") else "checked",
+                                "supplemental_props":stamp_stats.get("drop_coverage",{}).get("status")}}
+        write(state/"refresh-health.json",refresh)
+        write(webout/"refresh-health.json",refresh)
+    data=dict(generated=now.isoformat(),refresh=refresh,default_week=week(now.astimezone(CT).date().isoformat()),today=today.isoformat(),coverage=stamp_stats,
               games=sorted((r for r in games.values() if r["week"]>0),key=lambda r:(r["date"],r["start"] or "",r["away"])))
     write(state/"dk_props.json",props);write(state/"underdog.json",archive_ud)
     write(state/"schedule.json",schedule)

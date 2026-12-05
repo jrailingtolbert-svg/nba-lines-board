@@ -320,7 +320,8 @@ function render(){
  renderWeeks();renderRail(g);
  const slate=DATA.games.filter(x=>x.week===state.week&&x.date===g.date);
  const cm=slate.filter(x=>x.coverage?.dk_core?.length===3).length,cp=slate.filter(x=>x.coverage?.dk_prop_count>0).length;
- $("coverage").textContent=dayof(g.date)+" DraftKings coverage: "+cm+"/"+slate.length+" games with moneyline, spread and total · "+cp+"/"+slate.length+" with at least one prop. Same refresh for every game; sportsbook coverage and timestamps vary.";
+ const times=g.coverage||{};
+ $("coverage").textContent=dayof(g.date)+" DraftKings coverage: "+cm+"/"+slate.length+" games with moneyline, spread and total · "+cp+"/"+slate.length+" with at least one prop. This game: main quotes "+ts(times.dk_latest)+" · primary prop snapshot "+ts(times.dk_props_at)+". A new build does not mean the quotes changed.";
  const h=$("header");h.replaceChildren();
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
@@ -328,6 +329,7 @@ function render(){
  const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Models & paper"],["sim","Simulator"],["injury","Injuries"]);
  $("tabs").replaceChildren();for(const [id,l] of opts)tab($("tabs"),l,state.pane===id,()=>{state.pane=id;render();});renderPane(g);sethash();
 }
-$("built").textContent="Snapshot built "+ts(DATA.generated);
+const buildKind={schedule:"scheduled",fallback:"automatic fallback",workflow_dispatch:"on demand",push:"repo update"};
+$("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refresh?.trigger]?" · "+buildKind[DATA.refresh.trigger]:"");
 render();
 </script></body></html>

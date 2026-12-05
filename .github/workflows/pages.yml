@@ -31,6 +31,7 @@ jobs:
       - run: node test_exact_match.js
       - run: python build_site.py --public --state state --site site_build
         env:
+          NBA_HEAD_MESSAGE: ${{ github.event.head_commit.message }}
           NBA_ODDS_API_KEY: ${{ secrets.NBA_ODDS_API_KEY }}
           NBA_ODDS_EVENT_CAP: ${{ vars.NBA_ODDS_EVENT_CAP || '4' }}
       - name: Append the public market archive
