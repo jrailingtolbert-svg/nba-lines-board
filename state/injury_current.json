@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_06_00PM.pdf",
-  "published_at": "2026-12-05T23:00:00+00:00",
-  "checked_at": "2026-12-05T23:05:32.296413+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_06_45PM.pdf",
+  "published_at": "2026-12-05T23:45:00+00:00",
+  "checked_at": "2026-12-05T23:48:59.835032+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -109,15 +109,26 @@
           {
             "player": "Hansen Yang",
             "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
+            "reason": "Injury/Illness - Left Ankle Sprain Return to Competition"
           }
         ]
       }
     },
     "2026-12-06:PHX@HOU": {
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dejounte Murray",
+            "status": "Questionable",
+            "reason": ""
+          },
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       },
       "HOU": {
         "status": "submitted",
@@ -147,8 +158,34 @@
     },
     "2026-12-06:MIL@UTA": {
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Kasparas Jakucionis",
+            "status": "Probable",
+            "reason": "Injury/Illness - Left Ankle Tenosynovitis"
+          },
+          {
+            "player": "Kam Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Bogoljub Markovic",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Cormac Ryan",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       },
       "UTA": {
         "status": "not_submitted",
@@ -395,8 +432,34 @@
     },
     "2026-12-06:SAC@DEN": {
       "SAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Alex Karaban",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Zach LaVine",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Patellofemoral Pain Syndrome"
+          },
+          {
+            "player": "Jonathan Mogbo",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Sean Pedulla",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Ben Simmons",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Repair / Surgery"
+          }
+        ]
       },
       "DEN": {
         "status": "not_submitted",
