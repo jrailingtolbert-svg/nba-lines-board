@@ -17,6 +17,7 @@ from archive_odds import collect_archive
 from nba_injuries import fetch_injury_report, injuries_for_game
 from player_history import collect as collect_history, for_game as player_game_history
 from slate_simulator import simulate_game
+from public_snapshots import capture_drop, supplemental_for_game, merge_props
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
 PACIFIC=ZoneInfo("America/Los_Angeles")
@@ -182,10 +183,14 @@ def archive_dk_props(state,webout,props,schedule,now,resight):
                 digest=digest,rows=item["rows"]))
     for day,data in changes.items():write(index/(day+".json"),data)
     counts={}
-    for file in index.glob("????-??-??.json"):
-        data=read(file,{})
+    supplement=state/"supplemental_props"
+    for filename in sorted({p.name for directory in (index,supplement) for p in directory.glob("????-??-??.json")}):
+        data=read(index/filename,{})
+        for game,items in read(supplement/filename,{}).items():
+            data.setdefault(game,[]).extend({**s,"rows":[r for r in s["rows"] if r["book"]=="draftkings"]}
+                for s in items if any(r["book"]=="draftkings" for r in s["rows"]))
         for key,items in data.items():counts[key]=len(items)
-        webpath=webout/"prop-history"/file.name
+        webpath=webout/"prop-history"/filename
         webpath.parent.mkdir(parents=True,exist_ok=True)
         webpath.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
     return counts
@@ -257,6 +262,9 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             yp=(today-timedelta(days=1)).strftime("%Y%m%d")
             schedule.update(game_state(json.loads(http(ESPN+"?dates="+yp))["events"]))
         except Exception as e:stamp_stats["results"]=str(e)
+    if public and not fixture:
+        try:stamp_stats["drop_coverage"]=capture_drop(schedule,now,state/"supplemental_props")
+        except Exception as err:stamp_stats["drop_coverage"]={"status":"unavailable","reason":type(err).__name__}
     for k,r in schedule.items():
         games[k]=dict(home=r["home"],away=r["away"],start=r["start"],hp=r["hp"] if r["final"] else None,ap=r["ap"] if r["final"] else None,
                       state="cancelled" if r["cancelled"] else r["state"])
@@ -348,8 +356,10 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         hs=histories.get(key,[])
         current={}
         for x in hs:current.setdefault((x["book"],x["market"]),x)
+        extra=supplemental_for_game(key,state/"supplemental_props")
+        dk,other_books=merge_props(props.get(key),extra)
         r.update(id=key,date=key.split(":")[0],week=week(key.split(":")[0]),lines=list(current.values()),history=hs,
-                 props=props.get(key),other_props=archive_ud.get(key,[]),prop_history_count=prop_counts.get(key,0))
+                 props=dk,alternate_book_props=other_books,other_props=archive_ud.get(key,[]),prop_history_count=prop_counts.get(key,0))
         day=r["date"]
         if r["state"]=="pre":
             r["injuries"]=injuries_for_game(injury_r,key,r["away"],r["home"])
@@ -386,7 +396,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
     (webout/".nojekyll").touch()
-    print(json.dumps(dict(games=len(data["games"]),weeks=len({r["week"] for r in data["games"]}),draftkings_props=sum(len(x["rows"]) for x in props.values()),covered_dk_games=len(props),sources=stamp_stats)))
+    print(json.dumps(dict(games=len(data["games"]),weeks=len({r["week"] for r in data["games"]}),draftkings_props=sum(r["coverage"]["dk_prop_count"] for r in data["games"]),covered_dk_games=sum(bool(r["props"]) for r in data["games"]),sources=stamp_stats)))
     return data
 
 if __name__=="__main__":

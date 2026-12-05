@@ -150,10 +150,11 @@ def _prop_sides(g):
     main = g.get("props") or {}
     quotes = []
     if isinstance(main, dict) and isinstance(main.get("rows"), list):
-        quotes.extend({**r, "book": r.get("book") or "draftkings", "quote": r.get("quote") or main.get("quote")}
+        quotes.extend({**r, "book": r.get("book") or "draftkings", "quote": r.get("quote", main.get("quote"))}
                       for r in main["rows"])
     elif isinstance(main, list):
         quotes.extend({**r, "book": r.get("book") or "draftkings"} for r in main)
+    quotes.extend(g.get("alternate_book_props") or ())
     quotes.extend({**r, "book": "underdog"} for r in (g.get("other_props") or ()))
     return quotes
 
@@ -254,7 +255,7 @@ def simulate_game(game, injuries=None, player_history=None, draws=8000):
         nk, kind, line = _norm(name), MARKETS.get(_norm(r.get("market", ""))), _num(r.get("line"))
         injury = status.get((team, nk))
         result = dict(book=r["book"], quote=r.get("quote"), player=name, team=team, market=r.get("market"), line=line,
-                      prices=r.get("prices"), injury_status=injury, status="unpriced_unsupported",
+                      prices=r.get("prices"), source=r.get("source"), seen=r.get("seen"), injury_status=injury, status="unpriced_unsupported",
                       p_over=None, p_under=None, p_push=None, projected=None, conditional_on_play=True)
         if str(injury).lower() in ("out", "inactive", "did not play", "dnp"):
             result["status"] = "out_no_projection"

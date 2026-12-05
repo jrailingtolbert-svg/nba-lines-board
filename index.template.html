@@ -97,14 +97,17 @@ function lines(g,p){
 }
 function props(g,p){
  const sel=el("select");sel.setAttribute("aria-label","Prop platform");
- for(const [id,name] of [["draftkings","DraftKings"],["underdog","Underdog (thresholds only)"]]){const opt=el("option",name);opt.value=id;sel.append(opt);}
+ const extra=(g.alternate_book_props||[]);
+ for(const [id,name] of [["draftkings","DraftKings"],...new Set(extra.map(r=>r.book))].map(x=>Array.isArray(x)?x:[x,label(x)]).concat([["underdog","Underdog (thresholds only)"]])){const opt=el("option",name);opt.value=id;sel.append(opt);}
  sel.value=state.propbook;sel.onchange=()=>{state.propbook=sel.value;state.filter="";state.kind="";renderPane(g)};
  const bar=el("div",undefined,"toolbar");bar.append(el("label","Platform"),sel);p.append(bar);
- const dk=state.propbook==="draftkings", rows=dk?(g.props?.rows||[]):g.other_props;
- if(!rows.length){empty(p,dk?"No DraftKings player props captured for this game. Other platforms are separate and never fill DraftKings rows.":"No Underdog thresholds captured for this game.");return;}
- if(dk){const q=el("p",undefined,"desc");q.append("DraftKings via ",link(g.props.source.includes("the-odds-api")?"The Odds API":"Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");p.append(q);
+ const dk=state.propbook==="draftkings", priced=state.propbook!=="underdog";
+ const rows=dk?(g.props?.rows||[]):priced?extra.filter(r=>r.book===state.propbook):g.other_props;
+ if(!rows.length){empty(p,dk?"No DraftKings player props captured for this game. Other platforms are separate and never fill DraftKings rows.":"No lines captured for this platform.");return;}
+ if(dk&&g.props.source){const q=el("p",undefined,"desc");q.append("DraftKings via ",link(g.props.source.includes("the-odds-api")?"The Odds API":"Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");p.append(q);
   if(Date.now()-Date.parse(g.props.quote)>1800000)note(p,"Archived or delayed quote. Confirm the price and line in the sportsbook.");}
- else note(p,"Underdog pick'em lines are not DraftKings prices and are not straight bet odds.");
+ if(rows.some(r=>r.seen&&r.source)){const q=el("p",undefined,"desc");q.append("Supplemental prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),". Observed time is not sportsbook quote time.");p.append(q);}
+ if(!priced)note(p,"Underdog pick'em lines are not DraftKings prices and are not straight bet odds.");
  const q=el("input");q.type="search";q.placeholder="Search player or team";q.setAttribute("aria-label","Search player or team");
  const kind=el("select");kind.setAttribute("aria-label","Prop market");
  for(const k of ["",...new Set(rows.map(e=>e.market).sort())]){const opt=el("option",k||"All prop markets");opt.value=k;kind.append(opt);}
@@ -115,10 +118,10 @@ function props(g,p){
   results.append(el("p",picked.length+" of "+rows.length+" lines","desc"));
   if(!picked.length){empty(results,"No props match this filter.");return;}
   if(g.model_report?.props?.length)text(results,"Prop Lab probabilities are conditional on playing. Standalone and game-context estimates are shown separately. Push probability, when applicable, is not counted as Over or Under.");
-  table(results,dk?["Player","Market","Line","Over","Under","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(x=>{
+  table(results,priced?["Player","Market","Line","Over","Under","Source / time","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(x=>{
    const fit=fitProp(g,state.propbook,x);
    const est=fit?"Standalone "+pct(fit.base_over)+" / "+pct(fit.base_under)+(Number.isFinite(fit.over)?" · Context "+pct(fit.over)+" / "+pct(fit.under):"")+((fit.push||fit.base_push)?" · Push "+pct(fit.push||fit.base_push):""):"Not priced at this line";
-   return dk?[x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":"")+(x.quote?" · "+ts(x.quote):""),x.line,money(x.prices.O),money(x.prices.U),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
+   return priced?[x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,money(x.prices.O),money(x.prices.U),x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
       [x.player+" · "+x.team,x.market,x.line,est,fit?ts(fit.asof):"—"];
   }));
  }
@@ -172,6 +175,7 @@ async function simulator(g,p){
   const labelLine=el("p",undefined,"desc");
   labelLine.append(el("strong","Slate Simulator")," · "+z.draws.toLocaleString()+" simulated draws · Run "+ts(z.calculated_at)+".");
   shell.append(labelLine);
+  if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");shell.append(cite);}
   note(shell,"Separate from Models & paper. Score draws are anchored to the market, so they aren’t independent evidence of a betting edge. Props use recent box scores when available, otherwise a two-sided DraftKings market reference where possible.");
   if(z.score){
    const row=el("div",undefined,"markets");
@@ -195,9 +199,9 @@ async function simulator(g,p){
    if(!rows.length){empty(grid,"No simulated "+(prop?"player props":"game lines")+" for this book and filter.");return;}
    text(grid,rows.length+" lines · "+rows.filter(x=>Number.isFinite(prop?x.p_over:x.p_win)).length+" priced.");
    if(prop){
-    table(grid,["Player","Market","Line","Quoted O / U","Sim O / U","Push","Projected","NBA status","Basis"],rows.map(x=>[
+    table(grid,["Player","Market","Line","Quoted O / U","Sim O / U","Push","Projected","NBA status","Basis","Source / time"],rows.map(x=>[
      x.player+(x.team?" · "+x.team:""),x.market,x.line??"—",x.prices?money(x.prices.O)+" / "+money(x.prices.U):"—",
-     pct(x.p_over)+" / "+pct(x.p_under),pct(x.p_push),Number.isFinite(x.projected)?x.projected.toFixed(1):"—",x.injury_status||"—",marketView[x.status]||x.status]));
+     pct(x.p_over)+" / "+pct(x.p_under),pct(x.p_push),Number.isFinite(x.projected)?x.projected.toFixed(1):"—",x.injury_status||"—",marketView[x.status]||x.status,x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]));
    }else{
     table(grid,["Market","Side","Line","Quoted odds","Sim win","Sim lose","Push","Quote time"],rows.map(x=>[
        prices[x.market]||x.market,x.side,x.line==null?"—":gameCategory(x.market)?money(x.line):x.line,money(x.american),pct(x.p_win),pct(x.p_loss),pct(x.p_push),ts(x.quote)]));
@@ -240,6 +244,7 @@ function move(g,p){
   if(sel.value==="archive"){await archiveHistory(g,result);return;}
   if(sel.value!=="props"){moveGame(g,result);return;}
   text(result,"Captured DraftKings prop snapshots. Quote time and capture time are separate. A mobile or sportsbook price may differ.");
+  const cr=el("p",undefined,"desc");cr.append("Supplemental snapshots: ",link("Drop Coverage","https://thedropcoverage.com/api"),".");result.append(cr);
   if(!g.prop_history_count){empty(result,"No pregame DraftKings prop snapshots were archived for this game.");return;}
   const shelf=el("div");result.append(shelf);empty(shelf,"Loading prop history…");
   try{
@@ -250,7 +255,7 @@ function move(g,p){
    }
    if(sel.value!=="props"||!shelf.isConnected)return;
    shelf.replaceChildren();
-   const rows=(propHistoryCache.get(g.date)[g.id]||[]).slice().sort((a,b)=>Date.parse(b.quote)-Date.parse(a.quote));
+   const rows=(propHistoryCache.get(g.date)[g.id]||[]).slice().sort((a,b)=>Date.parse(b.quote||b.seen)-Date.parse(a.quote||a.seen));
    const q=el("input");q.type="search";q.placeholder="Filter players or markets";q.setAttribute("aria-label","Search historical props");
    const toolbar=el("div",undefined,"toolbar");toolbar.append(q);shelf.append(toolbar);const data=el("div");shelf.append(data);
    const redraw=()=>{data.replaceChildren();const f=q.value.trim().toLowerCase();
