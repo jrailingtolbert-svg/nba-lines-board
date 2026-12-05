@@ -1,6 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import datetime,timezone
-from build_site import parse_props, week, paper_state
+from build_site import parse_props, week, paper_state, archive_dk_props
 class SiteTests(unittest.TestCase):
     def test_week(self):
         self.assertEqual(week("2026-12-05"),7)
@@ -26,4 +28,21 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(paper[0]["result"],"W")
         self.assertEqual(paper[0]["units"],0.917431)
         self.assertEqual(m["result"],"PENDING")
+    def test_archive_dedup_pregame_and_old_rows(self):
+        key="2026-12-05:BOS@DET";g={key:dict(start="2026-12-06T00:30:00Z",state="pre")}
+        q={key:dict(source="https://moonshotparlays.com/props/nba/celtics-vs-pistons/",
+                    quote="2026-12-05T19:00:00Z",seen="2026-12-05T20:00:00Z",
+                    rows=[dict(player="Jayson Tatum",team="BOS",market="Points",line=25.5,prices={"O":-110})])}
+        now=datetime.fromisoformat("2026-12-05T20:05:00+00:00")
+        late=datetime.fromisoformat("2026-12-06T00:45:00+00:00")
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def check(when):return archive_dk_props(root/"state",root/"out",q,g,when,{key}).get(key)
+            self.assertEqual(check(now),1)
+            self.assertEqual(check(now),1)
+            q[key]["rows"][0]["line"]=26.5
+            self.assertEqual(check(now),2)
+            q[key]["seen"]="2026-12-06T00:35:00Z";q[key]["rows"][0]["line"]=27.5
+            self.assertEqual(check(late),2)
+            self.assertTrue((root/"out/prop-history/2026-12-05.json").exists())
 if __name__=="__main__":unittest.main()

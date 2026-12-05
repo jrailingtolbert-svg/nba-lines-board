@@ -1,5 +1,5 @@
 """Build the private NBA website from timestamped feeds, no sportsbook credentials."""
-import argparse, csv, gzip, json, re, sys
+import argparse, csv, gzip, hashlib, json, re, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -11,7 +11,11 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parent
-from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num
+from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num, ET
+from book_extension import fetch_extended
+from nba_injuries import fetch_injury_report, injuries_for_game
+from player_history import collect as collect_history, for_game as player_game_history
+from slate_simulator import simulate_game
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
 PACIFIC=ZoneInfo("America/Los_Angeles")
@@ -153,6 +157,38 @@ def add_public_lines(state,schedule,now):
         history[key]=sorted(rows,key=lambda x:stamp(x["quote"]),reverse=True)
     write(state/"market_history.json",history)
 
+def archive_dk_props(state,webout,props,schedule,now,resight):
+    """Keep the exact relayed pregame snapshots; don't pass off a late import as a quote capture."""
+    index=state/"dk_prop_history"
+    index.mkdir(parents=True,exist_ok=True)
+    changes={}
+    for key,item in props.items():
+        g=schedule.get(key)
+        if not g or not g.get("start") or g.get("cancelled"):continue
+        quote,tip=stamp(item["quote"]),stamp(g["start"])
+        if not quote<tip or quote>now:continue
+        seen=item.get("seen")
+        if seen and (stamp(seen)>=tip or stamp(seen)>now):continue
+        if not seen and (now>=tip or g.get("state")!="pre"):continue
+        if not (item["source"].startswith(MOON+"/props/nba/") or item["source"]=="https://the-odds-api.com/sports/nba-odds.html"):continue
+        digest=hashlib.sha256(json.dumps(item["rows"],sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        day=key.split(":",1)[0]
+        if day not in changes:changes[day]=read(index/(day+".json"),{})
+        known=changes[day].setdefault(key,[])
+        if not any(r["quote"]==item["quote"] and r["digest"]==digest for r in known):
+            known.append(dict(book="draftkings",quote=item["quote"],seen=seen or now.isoformat(),
+                source=item["source"],record_type="PREGAME_CAPTURE" if key in resight or seen else "RETAINED_PREGAME_TABLE",
+                digest=digest,rows=item["rows"]))
+    for day,data in changes.items():write(index/(day+".json"),data)
+    counts={}
+    for file in index.glob("????-??-??.json"):
+        data=read(file,{})
+        for key,items in data.items():counts[key]=len(items)
+        webpath=webout/"prop-history"/file.name
+        webpath.parent.mkdir(parents=True,exist_ok=True)
+        webpath.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
+    return counts
+
 def paper_state(report,game):
     """Settle only already-published hypothetical entries from the final game score."""
     cleaned=[]
@@ -177,9 +213,9 @@ def paper_state(report,game):
     return {**report,"paper":cleaned}
 
 def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
-    today=now.astimezone(CT).date()
+    today=now.astimezone(ET).date()
     props=read(state/"dk_props.json",{})
-    stamp_stats={}
+    stamp_stats={};resight=set()
     def web_fetch(url):
         if source_fixture:
             name="moonshot-home.html" if url.endswith("/nba/") else url.rstrip("/").split("/")[-1]+".html"
@@ -187,14 +223,20 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         return http(url)
     try:
         html=web_fetch(MOON+"/nba/")
-        links=sorted(set(re.findall(r'href="(/props/nba/[a-z0-9-]+/)"',html)))[:16]
+        links=sorted(set(re.findall(r'href="(/props/nba/[a-z0-9-]+/)"',html)))
         stamp_stats["discover"]=len(links)
         with ThreadPoolExecutor(max_workers=4) as p:
             pages={path:p.submit(web_fetch,urljoin(MOON,path)) for path in links}
             for path,f in pages.items():
                 try:
                     key,s=parse_props(f.result(),urljoin(MOON,path),now)
-                    if key not in props or stamp(s["quote"])>=stamp(props[key]["quote"]):props[key]=s
+                    if key not in props or stamp(s["quote"])>=stamp(props[key]["quote"]):
+                        old=props.get(key,{})
+                        if s["quote"]==old.get("quote") and s["rows"]==old.get("rows") and old.get("seen"):
+                            s["seen"]=old["seen"]
+                        else:s["seen"]=now.isoformat()
+                        props[key]=s
+                        resight.add(key)
                 except Exception as err:stamp_stats[path]=str(err)
     except Exception as err:stamp_stats["props_feed"]=str(err)
     games={}
@@ -223,6 +265,10 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             add_public_lines(state,schedule,now)
         except Exception as err:stamp_stats["game_feed"]=str(err)
     public_history=read(state/"market_history.json",{})
+    if public and not fixture:
+        extended=fetch_extended(schedule,now,props,public_history)
+        stamp_stats["extended_draftkings"]=extended
+        if extended.get("games"):write(state/"market_history.json",public_history)
     if public:histories=public_history
     else:
         for k,qs in public_history.items():histories.setdefault(k,qs)
@@ -256,16 +302,61 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         u[k].append(dict(player=r["player"],team=r["team"],market=r["market"],line=r["line"],quote=r["source_quote_utc"]))
     archive_ud=read(state/"underdog.json",{})
     archive_ud.update(u)
+    injury_r=read(state/"injury_current.json",{}) if fixture else fetch_injury_report(now)
+    injury_views=read(state/"injury_matchups.json",{})
+    if injury_r.get("status")=="available":
+        write(state/"injury_current.json",injury_r)
+    elif not fixture:
+        prior=read(state/"injury_current.json",{})
+        published=prior.get("published_at")
+        if published and stamp(published).astimezone(ET).date()==today and prior.get("status")=="available":
+            injury_r={**prior,"freshness":"stale","unavailable_reason":"New report check failed; showing the last verified report."}
+    # Public feed is also consumed by the private tracking workflow; not used as a private model feature.
+    write(webout/"injuries"/"current.json",injury_r)
+    player_hist={};history_health={}
+    if not fixture:
+        try:player_hist,history_health=collect_history(today)
+        except Exception as err:history_health={"status":"unavailable","reason":type(err).__name__}
+    stamp_stats["player_history"]=history_health
+    stamp_stats["injuries"]={k:injury_r.get(k) for k in ("status","freshness","published_at")}
     published=read(ROOT/"site-model-data.json",{})
+    prop_counts=archive_dk_props(state,webout,props,schedule,now,resight)
+    simdir=state/"simulations";simdir.mkdir(parents=True,exist_ok=True)
+    daily={}
+    for path in simdir.glob("????-??-??.json"):daily[path.stem]=read(path,{})
     for key,r in games.items():
         hs=histories.get(key,[])
         current={}
         for x in hs:current.setdefault((x["book"],x["market"]),x)
         r.update(id=key,date=key.split(":")[0],week=week(key.split(":")[0]),lines=list(current.values()),history=hs,
-                 props=props.get(key),other_props=archive_ud.get(key,[]))
+                 props=props.get(key),other_props=archive_ud.get(key,[]),prop_history_count=prop_counts.get(key,0))
+        day=r["date"]
+        if r["state"]=="pre":
+            r["injuries"]=injuries_for_game(injury_r,key,r["away"],r["home"])
+            if key in injury_r.get("games",{}) and injury_r.get("status")=="available":injury_views[key]=r["injuries"]
+        else:
+            r["injuries"]=injury_views.get(key)
+        if r.get("start") and r["state"]=="pre" and now<stamp(r["start"])<=now+timedelta(hours=30) and (r["lines"] or r["props"] or r["other_props"]):
+            try:
+                result=simulate_game(r,injuries=r.get("injuries"),player_history=player_game_history(player_hist,date.fromisoformat(day),{r["away"],r["home"]}),draws=8000)
+                result["calculated_at"]=now.isoformat()
+                result["player_history"]=history_health
+                if result.get("injuries"):result["injuries"]["freshness"]=(r.get("injuries") or {}).get("freshness")
+                daily.setdefault(day,{})[key]=result
+            except Exception as err:stamp_stats["sim:"+key]=type(err).__name__+": "+str(err)
+        r["sim_ready"]=key in daily.get(day,{})
+        verified={x["market"]:x for x in r["lines"] if x["book"]=="draftkings" and x["market"] in ("h2h","spreads","totals") and len(x["sides"])>=2}
+        r["coverage"]={"dk_core":sorted(verified),"dk_latest":max((x["quote"] for x in verified.values()),key=stamp,default=None),
+                       "dk_prop_count":len(r["props"]["rows"]) if r["props"] else 0,"dk_props_at":r["props"]["quote"] if r["props"] else None,
+                       "book_count":len({x["book"] for x in r["lines"]})}
         if key in ft:r["model"]=ft[key]
         if key in published:r["model_report"]=paper_state(published[key],r)
-    data=dict(generated=now.isoformat(),default_week=week(today.isoformat()),coverage=stamp_stats,
+    for key,value in daily.items():
+        if value:
+            write(simdir/(key+".json"),value)
+            write(webout/"simulations"/(key+".json"),value)
+    write(state/"injury_matchups.json",injury_views)
+    data=dict(generated=now.isoformat(),default_week=week(now.astimezone(CT).date().isoformat()),today=today.isoformat(),coverage=stamp_stats,
               games=sorted((r for r in games.values() if r["week"]>0),key=lambda r:(r["date"],r["start"] or "",r["away"])))
     write(state/"dk_props.json",props);write(state/"underdog.json",archive_ud)
     write(state/"schedule.json",schedule)
@@ -282,7 +373,7 @@ if __name__=="__main__":
     ap.add_argument("--out",type=Path,default=Path("out"));ap.add_argument("--db",type=Path,default=Path("tracking"))
     ap.add_argument("--site",type=Path,default=Path("site_build"));ap.add_argument("--state",type=Path,default=Path("tracking/web_state"))
     ap.add_argument("--fixtures",type=Path);ap.add_argument("--source-fixtures",type=Path);ap.add_argument("--at")
-    ap.add_argument("--public",action="store_true",help="Exclude model projections. Does not publish or change visibility.")
+    ap.add_argument("--public",action="store_true",help="Use public feeds and previously approved model outputs. Does not publish or change visibility.")
     a=ap.parse_args()
     if a.at and not (a.fixtures and a.source_fixtures):ap.error("--at requires both fixture inputs")
     run(a.out,a.db,a.site,a.state,stamp(a.at) if a.at else datetime.now(timezone.utc),a.fixtures,a.public,a.source_fixtures)
