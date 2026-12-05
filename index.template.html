@@ -52,9 +52,19 @@ function showPaperAt(g,book,m,z){
  return (g.model_report?.paper||[]).filter(x=>x.real_wager===false&&x.book===book&&x.market===m&&x.side===z.side&&matchLine(x.line,z.line))
   .map(x=>x.result+" @ "+money(x.price)).join(" · ")||"—";
 }
+function rankPropRows(rows,getFit,mode){
+ const valid=new Set(["over","under","base_over","base_under"]);
+ const field=valid.has(mode)?mode:null;
+ return rows.map(row=>{
+  const fit=getFit(row);
+  const p=field?fit?.[field]:null;
+  return {row,fit,rank:Number.isFinite(p)&&p>=0&&p<=1?p:-1};
+ }).sort((a,b)=>b.rank-a.rank||a.row.player.localeCompare(b.row.player)||
+  a.row.market.localeCompare(b.row.market)||a.row.line-b.row.line);
+}
 const weeks=[...new Set(DATA.games.map(x=>x.week))].sort((a,b)=>a-b);
 const hash=()=>new URLSearchParams(location.hash.slice(1));
-const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"lines",book:"draftkings",propbook:"draftkings",filter:"",kind:"",serial:0};
+const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"lines",book:"draftkings",propbook:"draftkings",filter:"",kind:"",propSort:"player",serial:0};
 function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});history.replaceState(null,"","#"+p.toString());}
 function quote(x){return x.book==="draftkings"?"DraftKings":"Other books";}
 function useGame(){
@@ -111,21 +121,30 @@ function props(g,p){
  const q=el("input");q.type="search";q.placeholder="Search player or team";q.setAttribute("aria-label","Search player or team");
  const kind=el("select");kind.setAttribute("aria-label","Prop market");
  for(const k of ["",...new Set(rows.map(e=>e.market).sort())]){const opt=el("option",k||"All prop markets");opt.value=k;kind.append(opt);}
- q.value=state.filter;kind.value=state.kind;const controls=el("div",undefined,"toolbar");controls.append(q,kind);p.append(controls);
+ const sort=el("select");sort.setAttribute("aria-label","Sort by model probability");
+ for(const [id,name] of [["player","Player A–Z"],["over","Highest model Over (context)"],
+  ["under","Highest model Under (context)"],["base_over","Highest model Over (standalone)"],["base_under","Highest model Under (standalone)"]]){
+  const option=el("option",name);option.value=id;sort.append(option);
+ }
+ q.value=state.filter;kind.value=state.kind;sort.value=state.propSort;const controls=el("div",undefined,"toolbar");controls.append(q,kind,sort);p.append(controls);
  const results=el("div");p.append(results);
- function filter(){state.filter=q.value;state.kind=kind.value;results.replaceChildren();
-  const f=state.filter.trim().toLowerCase();const picked=rows.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f))).sort((a,b)=>a.player.localeCompare(b.player)||a.market.localeCompare(b.market)||a.line-b.line);
+ function filter(){state.filter=q.value;state.kind=kind.value;state.propSort=sort.value;results.replaceChildren();
+  const f=state.filter.trim().toLowerCase();const filtered=rows.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f)));
+  const picked=rankPropRows(filtered,x=>fitProp(g,state.propbook,x),state.propSort);
   results.append(el("p",picked.length+" of "+rows.length+" lines","desc"));
   if(!picked.length){empty(results,"No props match this filter.");return;}
+  if(state.propSort!=="player"){
+   const ranked=picked.filter(x=>x.rank>=0).length;
+   text(results,ranked?ranked+" ranked by the selected model probability. Lines without that forecast appear last.":"No exact forecasts for this model and side in the current filter.");
+  }
   if(g.model_report?.props?.length)text(results,"Prop Lab probabilities are conditional on playing. Standalone and game-context estimates are shown separately. Push probability, when applicable, is not counted as Over or Under.");
-  table(results,priced?["Player","Market","Line","Over","Under","Source / time","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(x=>{
-   const fit=fitProp(g,state.propbook,x);
+  table(results,priced?["Player","Market","Line","Over","Under","Source / time","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(({row:x,fit})=>{
    const est=fit?"Standalone "+pct(fit.base_over)+" / "+pct(fit.base_under)+(Number.isFinite(fit.over)?" · Context "+pct(fit.over)+" / "+pct(fit.under):"")+((fit.push||fit.base_push)?" · Push "+pct(fit.push||fit.base_push):""):"Not priced at this line";
    return priced?[x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,money(x.prices.O),money(x.prices.U),x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
       [x.player+" · "+x.team,x.market,x.line,est,fit?ts(fit.asof):"—"];
   }));
  }
- q.oninput=filter;kind.onchange=filter;filter();
+ q.oninput=filter;kind.onchange=filter;sort.onchange=filter;filter();
 }
 function moveGame(g,p){
  text(p,"Timestamped game-market history. These are observed pregame quotes only; the last observed quote is not necessarily the official close.");
