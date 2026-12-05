@@ -33,7 +33,7 @@ class PublicSnapshotsTest(unittest.TestCase):
            "team":"BOS","player":"Jayson Tatum","market":"Points","line":29.5,"prices":{"O":-110,"U":-110}}
         game={"id":"2026-12-05:BOS@DET","date":"2026-12-05","away":"BOS","home":"DET","lines":[],
               "props":{"quote":"2026-12-05T19:00:00Z","rows":[r]},"alternate_book_props":[{**r,"book":"fanduel","line":30.5}]}
-        results=simulate_game(game,draws=250)["player_props"]
+        results=simulate_game(game,draws=300)["player_props"]
         self.assertEqual([(x["book"],x["line"],x["quote"]) for x in results],
                          [("draftkings",29.5,None),("fanduel",30.5,None)])
         self.assertIsNotNone(results[0]["p_over"])
