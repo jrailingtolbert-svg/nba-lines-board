@@ -153,6 +153,29 @@ def add_public_lines(state,schedule,now):
         history[key]=sorted(rows,key=lambda x:stamp(x["quote"]),reverse=True)
     write(state/"market_history.json",history)
 
+def paper_state(report,game):
+    """Settle only already-published hypothetical entries from the final game score."""
+    cleaned=[]
+    for p in report.get("paper",[]):
+        if p.get("real_wager") is not False:continue
+        v=dict(p)
+        # The private ledger wins if it has already posted a result.
+        if v.get("result")=="PENDING" and game.get("state")=="post" and v.get("market") in {"h2h","spreads","totals"}:
+            h,a=game.get("hp"),game.get("ap")
+            if h is not None and a is not None and h!=a and v.get("stake")==1 and abs(v["price"])>=100:
+                if v["market"]=="totals" and v["side"] in ("over","under"):
+                    edge=(h+a-v["line"])*(1 if v["side"]=="over" else -1)
+                elif v["side"] in (game["home"],game["away"]):
+                    edge=(h-a)*(1 if v["side"]==game["home"] else -1)+(v["line"] or 0)
+                else:edge=None
+                if edge is not None:
+                    v["result"]="W" if edge>0 else "L" if edge<0 else "PUSH"
+                    v["units"]=round(v["price"]/100 if v["price"]>0 else -100/v["price"],6) if edge>0 else -1 if edge<0 else 0
+        if v.get("result")=="PENDING" and game.get("state")=="cancelled":
+            v.update(result="VOID",units=0)
+        cleaned.append(v)
+    return {**report,"paper":cleaned}
+
 def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     today=now.astimezone(CT).date()
     props=read(state/"dk_props.json",{})
@@ -233,6 +256,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         u[k].append(dict(player=r["player"],team=r["team"],market=r["market"],line=r["line"],quote=r["source_quote_utc"]))
     archive_ud=read(state/"underdog.json",{})
     archive_ud.update(u)
+    published=read(ROOT/"site-model-data.json",{})
     for key,r in games.items():
         hs=histories.get(key,[])
         current={}
@@ -240,6 +264,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         r.update(id=key,date=key.split(":")[0],week=week(key.split(":")[0]),lines=list(current.values()),history=hs,
                  props=props.get(key),other_props=archive_ud.get(key,[]))
         if key in ft:r["model"]=ft[key]
+        if key in published:r["model_report"]=paper_state(published[key],r)
     data=dict(generated=now.isoformat(),default_week=week(today.isoformat()),coverage=stamp_stats,
               games=sorted((r for r in games.values() if r["week"]>0),key=lambda r:(r["date"],r["start"] or "",r["away"])))
     write(state/"dk_props.json",props);write(state/"underdog.json",archive_ud)

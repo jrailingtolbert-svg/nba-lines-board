@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timezone
-from build_site import parse_props, week
+from build_site import parse_props, week, paper_state
 class SiteTests(unittest.TestCase):
     def test_week(self):
         self.assertEqual(week("2026-12-05"),7)
@@ -18,4 +18,12 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(d["rows"][0]["prices"],{"O":-123,"U":-104})
         self.assertEqual(d["rows"][1]["prices"],{"O":-135})
         self.assertRaises(ValueError,parse_props,h.replace("DraftKings","Underdog"),"https://unit.test",now)
+    def test_frozen_paper_settlement(self):
+        m=dict(side="DET",line=5.5,price=-109,market="spreads",stake=1,real_wager=False,result="PENDING")
+        g=dict(home="DET",away="BOS",hp=103,ap=108,state="post")
+        paper=paper_state({"paper":[m,{**m,"real_wager":True}]},g)["paper"]
+        self.assertEqual(len(paper),1)
+        self.assertEqual(paper[0]["result"],"W")
+        self.assertEqual(paper[0]["units"],0.917431)
+        self.assertEqual(m["result"],"PENDING")
 if __name__=="__main__":unittest.main()

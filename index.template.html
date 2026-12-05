@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NBA Lines Board</title>
 <style>
-:root{color-scheme:dark;--bg:#101512;--panel:#18211b;--card:#202a23;--border:#34463a;--muted:#a9b8ac;--bright:#e9f2eb;--mint:#c6f685;--ink:#152307;--amber:#ffd29f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bright);font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(125deg,#1c2c20 0,#101512 70%)}.frame{max-width:1200px;margin:auto;padding:20px clamp(16px,4vw,46px)}.mast{display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:10px}.mark{background:var(--mint);color:var(--ink);border-radius:8px;padding:2px 7px;font-size:19px}.eyebrow{color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.hero{padding-top:20px;padding-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,61px);letter-spacing:-.055em;line-height:1.02;margin:5px 0 12px}h2{font-size:clamp(22px,4vw,34px);line-height:1.12;letter-spacing:-.03em}h3{font-size:17px}.muted{color:var(--muted)}small{font-size:12px}.weeks,.tabs{display:flex;gap:8px;overflow:auto;padding:3px 2px 12px;scrollbar-width:thin}button,select,input{font:inherit;color:inherit;border:1px solid var(--border);background:#202a23;border-radius:8px;padding:8px 11px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-selected=true]{color:var(--ink);background:var(--mint);border-color:var(--mint);font-weight:820}.unselected{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:20px;margin-top:12px}.rail,.detail{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px;min-width:0}.detail{padding:clamp(14px,3vw,24px)}#games{display:grid;gap:6px;max-height:69vh;overflow:auto;margin-top:10px;padding:2px}.game{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.game small{display:block;opacity:.82}.game .score{font-variant-numeric:tabular-nums;font-weight:820;white-space:nowrap}.sub{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:start;margin-bottom:13px}.pill{font-size:11px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);padding:4px 7px;border-radius:99px;font-weight:800;color:var(--mint)}.pill.warn{color:var(--amber)}.markets{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-bottom:16px}.tile{background:var(--card);padding:10px;border-radius:9px;border:1px solid var(--border)}.tile b,.tile small{display:block}.tile strong{font-size:19px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:75ch;margin:7px 0 12px;color:var(--muted)}.note{border-left:2px solid var(--mint);padding:7px 11px;margin:9px 0;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.toolbar input{min-width:145px;flex:1}.toolbar select{max-width:100%}.tablewrap{overflow:auto;max-height:65vh;border:1px solid var(--border);border-radius:10px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #344139}th{background:#253326;position:sticky;top:0;font-size:12px;color:#e3ece3;white-space:nowrap}tr:last-child td{border-bottom:0}.empty{border:1px dashed var(--border);padding:17px;border-radius:9px;color:var(--muted)}a{color:var(--mint)}footer{color:var(--muted);font-size:12px;padding:30px 0 22px}label{font-size:13px;font-weight:700}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}#games{display:flex;max-height:none;overflow-x:auto}.game{min-width:145px;display:block}.game .score{display:block}.markets{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:8px}.tile strong{font-size:15px}.detail{min-height:330px}.tablewrap{max-height:58vh}.frame{padding-top:14px}}@media(max-width:380px){th,td{padding:7px 6px}.mast small{display:none}}
+:root{color-scheme:dark;--bg:#101512;--panel:#18211b;--card:#202a23;--border:#34463a;--muted:#a9b8ac;--bright:#e9f2eb;--mint:#c6f685;--ink:#152307;--amber:#ffd29f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bright);font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(125deg,#1c2c20 0,#101512 70%)}.frame{max-width:1200px;margin:auto;padding:20px clamp(16px,4vw,46px)}.mast{display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:10px}.mark{background:var(--mint);color:var(--ink);border-radius:8px;padding:2px 7px;font-size:19px}.eyebrow{color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.hero{padding-top:20px;padding-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,61px);letter-spacing:-.055em;line-height:1.02;margin:5px 0 12px}h2{font-size:clamp(22px,4vw,34px);line-height:1.12;letter-spacing:-.03em}h3{font-size:17px}.muted{color:var(--muted)}small{font-size:12px}.weeks,.tabs{display:flex;gap:8px;overflow:auto;padding:3px 2px 12px;scrollbar-width:thin}button,select,input{font:inherit;color:inherit;border:1px solid var(--border);background:#202a23;border-radius:8px;padding:8px 11px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-selected=true]{color:var(--ink);background:var(--mint);border-color:var(--mint);font-weight:820}.unselected{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:20px;margin-top:12px}.rail,.detail{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px;min-width:0}.detail{padding:clamp(14px,3vw,24px)}#games{display:grid;gap:6px;max-height:69vh;overflow:auto;margin-top:10px;padding:2px}.game{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.game small{display:block;opacity:.82}.game .score{font-variant-numeric:tabular-nums;font-weight:820;white-space:nowrap}.sub{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:start;margin-bottom:13px}.pill{font-size:11px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);padding:4px 7px;border-radius:99px;font-weight:800;color:var(--mint)}.pill.warn{color:var(--amber)}.markets{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-bottom:16px}.tile{background:var(--card);padding:10px;border-radius:9px;border:1px solid var(--border)}.tile b,.tile small{display:block}.tile strong{font-size:19px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:75ch;margin:7px 0 12px;color:var(--muted)}.note{border-left:2px solid var(--mint);padding:7px 11px;margin:9px 0;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.toolbar input{min-width:145px;flex:1}.toolbar select{max-width:100%}.forecast-note{min-width:155px;font-size:12px}.models-group{margin-top:17px}.tablewrap{overflow:auto;max-height:65vh;border:1px solid var(--border);border-radius:10px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #344139}th{background:#253326;position:sticky;top:0;font-size:12px;color:#e3ece3;white-space:nowrap}tr:last-child td{border-bottom:0}.empty{border:1px dashed var(--border);padding:17px;border-radius:9px;color:var(--muted)}a{color:var(--mint)}footer{color:var(--muted);font-size:12px;padding:30px 0 22px}label{font-size:13px;font-weight:700}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}#games{display:flex;max-height:none;overflow-x:auto}.game{min-width:145px;display:block}.game .score{display:block}.markets{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:8px}.tile strong{font-size:15px}.detail{min-height:330px}.tablewrap{max-height:58vh}.frame{padding-top:14px}}@media(max-width:380px){th,td{padding:7px 6px}.mast small{display:none}}
 </style></head><body>
 <header><div class="frame"><div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><small id="built" class="muted"></small></div><div class="hero"><div class="eyebrow">Game markets · Player props · Line history</div><h1>NBA Lines Board</h1><p class="muted">DraftKings first. Browse the season by week, then open any matchup.</p></div></div></header>
 <main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div>
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
-<footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
+<footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Model projections are experimental. Paper wagers are simulated. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
 <script>
 "use strict";
 const DATA=/*__NBA_DATA__*/;
@@ -24,7 +24,34 @@ function empty(dst,s){dst.append(el("div",s,"empty"));}
 function link(s,url){const a=el("a",s);try{const u=new URL(url);if(u.protocol==="https:"){a.href=u.toString();a.rel="noopener";a.target="_blank";}}catch{}return a;}
 function table(dst,headers,rows){const wrap=el("div",undefined,"tablewrap"),t=el("table"),h=el("thead"),b=el("tbody"),r=el("tr");headers.forEach(x=>{const th=el("th",x);th.scope="col";r.append(th);});h.append(r);rows.forEach(items=>{const tr=el("tr");items.forEach(x=>tr.append(el("td",x)));b.append(tr);});t.append(h,b);wrap.append(t);dst.append(wrap);}
 function tab(dst,l,active,fn){const b=el("button",l);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(active));b.addEventListener("click",fn);dst.append(b);return b;}
-const propKinds=(g)=>[...new Set((g.props?.rows||[]).map(x=>x.market))].sort();
+const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+"%":"—";
+const norm=s=>(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
+const mkAliases={points:"pts",rebounds:"reb",assists:"ast",threes:"3pm","3pointersmade":"3pm",
+ ptsrebsasts:"pra",ptsrebast:"pra",pointsreboundsassists:"pra",ptsreb:"pr",pointsrebounds:"pr",
+ ptsast:"pa",pointsassists:"pa",rebast:"ra",reboundsassists:"ra"};
+const marketKey=s=>mkAliases[norm(s)]||norm(s);
+const bookShort=s=>s==="draftkings"?"DK":s;
+const matchLine=(x,y)=>x==null?y==null:y!=null&&Number(x)===Number(y);
+function fitGame(g,m,side,line){
+ const yes=new Map();
+ for(const model of (g.model_report?.games||[]).slice().sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))){
+  if(yes.has(model.model))continue;
+  const v=model.lines.find(x=>x.market===m&&x.side===side&&matchLine(x.line,line));
+  if(v&&Number.isFinite(v.p))yes.set(model.model,{...v,model:model.model,asof:model.asof});
+ }
+ return [...yes.values()];
+}
+function fitProp(g,book,r){
+ return (g.model_report?.props||[]).filter(x=>x.book===book&&x.team===r.team&&norm(x.player)===norm(r.player)&&
+          marketKey(x.market)===marketKey(r.market)&&matchLine(x.line,r.line)).sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))[0];
+}
+function showGameModels(g,m,z){
+ const x=fitGame(g,m,z.side,z.line);return x.length?x.map(v=>v.model+" "+pct(v.p)+(v.push?" ("+pct(v.push)+" push)":"")).join(" · "):"Not priced at this line";
+}
+function showPaperAt(g,book,m,z){
+ return (g.model_report?.paper||[]).filter(x=>x.real_wager===false&&x.book===book&&x.market===m&&x.side===z.side&&matchLine(x.line,z.line))
+  .map(x=>x.result+" @ "+money(x.price)).join(" · ")||"—";
+}
 const weeks=[...new Set(DATA.games.map(x=>x.week))].sort((a,b)=>a-b);
 const hash=()=>new URLSearchParams(location.hash.slice(1));
 const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"lines",book:"draftkings",propbook:"draftkings",filter:"",kind:"",serial:0};
@@ -63,7 +90,9 @@ function lines(g,p){
  for(const key of ["h2h","spreads","totals"]){const x=rows.find(q=>q.market===key),t=el("div",undefined,"tile");t.append(el("b",prices[key]));
  if(x){for(const z of x.sides)t.append(el("small",(z.side==="over"?"Over":z.side==="under"?"Under":z.side)+(z.line===null?"":" "+(key==="spreads"?money(z.line):z.line))+" · "+money(z.american),"number"));}else t.append(el("small","Not available","muted"));box.append(t);}
  p.append(box);
- table(p,["Market","Side","Line","Odds","Quote time"],rows.flatMap(x=>x.sides.map(z=>[prices[x.market],z.side,z.line===null?"—":x.market==="spreads"?money(z.line):z.line,money(z.american),ts(x.quote)])));
+ note(p,"Model estimates match the exact side and line. The odds column is the book quote, not the model probability; paper entries keep their original price.");
+ table(p,["Market","Side","Line","Odds","Quote time","Model chance","Paper"],rows.flatMap(x=>x.sides.map(z=>
+  [prices[x.market],z.side,z.line===null?"—":x.market==="spreads"?money(z.line):z.line,money(z.american),ts(x.quote),showGameModels(g,x.market,z),showPaperAt(g,state.book,x.market,z)])));
  p.append(link("Game odds source: Odds Fetcher","https://github.com/kevbowl/odds-fetcher/blob/main/odds/nba.json"));
 }
 function props(g,p){
@@ -85,7 +114,13 @@ function props(g,p){
   const f=state.filter.trim().toLowerCase();const picked=rows.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f))).sort((a,b)=>a.player.localeCompare(b.player)||a.market.localeCompare(b.market)||a.line-b.line);
   results.append(el("p",picked.length+" of "+rows.length+" lines","desc"));
   if(!picked.length){empty(results,"No props match this filter.");return;}
-  table(results,dk?["Player","Market","Line","Over","Under"]:["Player","Market","Threshold"],picked.map(x=>dk?[x.player+" · "+x.team,x.market,x.line,money(x.prices.O),money(x.prices.U)]:[x.player+" · "+x.team,x.market,x.line]));
+  if(g.model_report?.props?.length)text(results,"Prop Lab probabilities are conditional on playing. Standalone and game-context estimates are shown separately. Push probability, when applicable, is not counted as Over or Under.");
+  table(results,dk?["Player","Market","Line","Over","Under","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(x=>{
+   const fit=fitProp(g,state.propbook,x);
+   const est=fit?"Standalone "+pct(fit.base_over)+" / "+pct(fit.base_under)+(Number.isFinite(fit.over)?" · Context "+pct(fit.over)+" / "+pct(fit.under):"")+((fit.push||fit.base_push)?" · Push "+pct(fit.push||fit.base_push):""):"Not priced at this line";
+   return dk?[x.player+" · "+x.team,x.market,x.line,money(x.prices.O),money(x.prices.U),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
+      [x.player+" · "+x.team,x.market,x.line,est,fit?ts(fit.asof):"—"];
+  }));
  }
  q.oninput=filter;kind.onchange=filter;filter();
 }
@@ -99,18 +134,37 @@ function move(g,p){
  table(result,["Quote time","Market","Observed sides"],h.map(x=>[ts(x.quote),prices[x.market],x.sides.map(z=>z.side+" "+(z.line===null?"":(x.market==="spreads"?money(z.line):z.line)+" ")+money(z.american)).join(" / ")]));}
  sel.onchange=up;up();
 }
-function model(g,p){if(!g.model){empty(p,"No private projection for this game.");return;}
- const x=g.model,box=el("div",undefined,"markets");for(const [n,v] of [[g.away+" projected",x.away_pts.toFixed(1)],[g.home+" projected",x.home_pts.toFixed(1)],[g.home+" win",x.home_win==null?"—":(x.home_win*100).toFixed(1)+"%"]]){const t=el("div",undefined,"tile");t.append(el("b",n),el("strong",v));box.append(t);}p.append(box);text(p,"Challenger v0.1 · completed-game features through "+x.features_through+". Projections are not verified market edges.");}
+function model(g,p){
+ const model=g.model_report,gameModels=model?.games||[],paper=(model?.paper||[]).filter(x=>x.real_wager===false);
+ if(!gameModels.length&&!paper.length){empty(p,"No published model run or paper selection for this matchup.");return;}
+ if(gameModels.length){
+  p.append(el("h3","Model runs"));
+  text(p,"Published pregame forecasts. A model only appears beside an offer it priced at that exact line. Older model runs and alternate totals are kept here.");
+  table(p,["Model","Snapshot","Expected away–home","Priced sides"],gameModels.map(x=>[
+    x.model,(x.asof_kind?x.asof_kind+": ":"")+ts(x.asof),
+    x.away==null||x.home==null?"Winner only":x.away.toFixed(1)+"–"+x.home.toFixed(1),
+    x.lines.map(v=>prices[v.market]+" "+v.side+(v.line==null?"":" "+(v.market==="spreads"?money(v.line):v.line))+": "+pct(v.p)).join(" · ")
+  ]));
+ }
+ const h=el("h3","Paper ledger","models-group");p.append(h);
+ if(paper.length){
+   text(p,"Hypothetical one-unit entries, not real bets. Original lines and odds never change.");
+   table(p,["Book","Market","Locked side","Locked odds","Recorded","Model chance","Result","Net units","Observed close"],paper.map(x=>[
+     label(x.book),prices[x.market],x.side+(x.line==null?"":" "+(x.market==="spreads"?money(x.line):x.line)),
+     money(x.price),ts(x.asof),pct(x.p),x.result,x.units==null?"—":money(x.units),
+     x.closing_line==null?"—":money(x.closing_line)+" @ "+money(x.closing_price)]));
+ }else empty(p,"No paper entry recorded for this game.");
+}
 function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else lines(g,p);}
 function render(){
  if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
- if(!["lines","props","history",...(g.model?["model"]:[])].includes(state.pane))state.pane="lines";
+ if(!["lines","props","history","model"].includes(state.pane))state.pane="lines";
  renderWeeks();renderRail(g);const h=$("header");h.replaceChildren();
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
- const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];if(g.model)opts.push(["model","Model"]);
+ const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Models & paper"]);
  $("tabs").replaceChildren();for(const [id,l] of opts)tab($("tabs"),l,state.pane===id,()=>{state.pane=id;render();});renderPane(g);sethash();
 }
 $("built").textContent="Snapshot built "+ts(DATA.generated);
