@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parent
@@ -125,7 +126,26 @@ def latest_history(db):
     return {k:sorted(v.values(),key=lambda x:stamp(x["quote"]),reverse=True) for k,v in grouped.items()}
 def github_json(repository,path):
     import base64, hashlib
-    meta=json.loads(http(f"https://api.github.com/repos/{repository}/contents/{path}"))
+    try:
+        meta=json.loads(http(f"https://api.github.com/repos/{repository}/contents/{path}"))
+    except HTTPError as err:
+        # Known public relays only. A GitHub API quota error should not strand the board.
+        allowed={("kevbowl/odds-fetcher","odds/nba.json"),("macassvic-cmd/arc-lab","data/board_latest.json")}
+        if (repository,path) not in allowed or err.code not in (403,429,500,502,503,504):raise
+        url=f"https://raw.githubusercontent.com/{repository}/main/{path}"
+        req=Request(url,headers={"User-Agent":"NBA Research Board/1.0","Accept":"application/json"})
+        with urlopen(req,timeout=12) as resp:
+            if resp.geturl()!=url:raise ValueError("Unexpected raw feed redirect")
+            raw=resp.read(4*1024*1024+1)
+        if len(raw)>4*1024*1024:raise ValueError("Raw feed too large")
+        data=json.loads(raw)
+        if repository=="kevbowl/odds-fetcher":
+            if not isinstance(data,list) or any(not isinstance(x,dict) or x.get("sport_key")!="basketball_nba"
+                                               or not isinstance(x.get("bookmakers"),list) for x in data):
+                raise ValueError("Raw NBA odds schema mismatch")
+        elif not isinstance(data,dict) or data.get("platform")!="underdog" or data.get("league")!="NBA" or not isinstance(data.get("entries"),list):
+            raise ValueError("Raw Underdog schema mismatch")
+        return data
     raw=base64.b64decode(meta["content"])
     if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=meta.get("sha"):
         raise ValueError("Feed blob mismatch")
