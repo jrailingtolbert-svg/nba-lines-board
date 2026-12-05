@@ -1,2 +1,6 @@
-# nba-lines-board
-DraftKings-first NBA market snapshots and player props by week and matchup.
+# NBA Lines Board
+A public, read-only NBA market research site on GitHub Pages. Choose the calendar week, then the game. DraftKings is the default for available game lines and player props. Underdog thresholds are separate. Game-market history starts with recorded snapshots and is not a guarantee of the official closing price.
+ 
+This repository does not contain model code, private forecasts, paper bets, account credentials, or wager automation. Game line sources: [Odds Fetcher](https://github.com/kevbowl/odds-fetcher/blob/main/odds/nba.json). Game schedule and scores: [ESPN NBA](https://www.espn.com/nba/scoreboard) with an initial NBA results archive. DraftKings prop coverage is limited to the full public matchup tables published by [Moonshot Parlays](https://moonshotparlays.com/nba/); the original published age is shown. [Arc Lab](https://github.com/macassvic-cmd/arc-lab) supplies the optional Underdog line watch. No checkout prices are guaranteed. No third-party analysis, picks or hit rates are republished.
+ 
+The Refresh NBA Lines website workflow runs at :17 and :47 from 16:00 to 05:59 UTC, and can be triggered manually. Older schedule entries without recorded quotes are kept and clearly marked. Published schedule extends as far as the score and slate feeds supply games. Files in state are assembled only from public market/schedule sources. Run locally with Python 3.12: `python -m unittest -q` then `python build_site.py --public --state state --site site_build`.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NBA Lines Board</title>
+<style>
+:root{color-scheme:dark;--bg:#101512;--panel:#18211b;--card:#202a23;--border:#34463a;--muted:#a9b8ac;--bright:#e9f2eb;--mint:#c6f685;--ink:#152307;--amber:#ffd29f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bright);font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(125deg,#1c2c20 0,#101512 70%)}.frame{max-width:1200px;margin:auto;padding:20px clamp(16px,4vw,46px)}.mast{display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:10px}.mark{background:var(--mint);color:var(--ink);border-radius:8px;padding:2px 7px;font-size:19px}.eyebrow{color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.hero{padding-top:20px;padding-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,61px);letter-spacing:-.055em;line-height:1.02;margin:5px 0 12px}h2{font-size:clamp(22px,4vw,34px);line-height:1.12;letter-spacing:-.03em}h3{font-size:17px}.muted{color:var(--muted)}small{font-size:12px}.weeks,.tabs{display:flex;gap:8px;overflow:auto;padding:3px 2px 12px;scrollbar-width:thin}button,select,input{font:inherit;color:inherit;border:1px solid var(--border);background:#202a23;border-radius:8px;padding:8px 11px}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-selected=true]{color:var(--ink);background:var(--mint);border-color:var(--mint);font-weight:820}.unselected{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:20px;margin-top:12px}.rail,.detail{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px;min-width:0}.detail{padding:clamp(14px,3vw,24px)}#games{display:grid;gap:6px;max-height:69vh;overflow:auto;margin-top:10px;padding:2px}.game{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.game small{display:block;opacity:.82}.game .score{font-variant-numeric:tabular-nums;font-weight:820;white-space:nowrap}.sub{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:start;margin-bottom:13px}.pill{font-size:11px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);padding:4px 7px;border-radius:99px;font-weight:800;color:var(--mint)}.pill.warn{color:var(--amber)}.markets{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-bottom:16px}.tile{background:var(--card);padding:10px;border-radius:9px;border:1px solid var(--border)}.tile b,.tile small{display:block}.tile strong{font-size:19px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:75ch;margin:7px 0 12px;color:var(--muted)}.note{border-left:2px solid var(--mint);padding:7px 11px;margin:9px 0;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.toolbar input{min-width:145px;flex:1}.toolbar select{max-width:100%}.tablewrap{overflow:auto;max-height:65vh;border:1px solid var(--border);border-radius:10px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #344139}th{background:#253326;position:sticky;top:0;font-size:12px;color:#e3ece3;white-space:nowrap}tr:last-child td{border-bottom:0}.empty{border:1px dashed var(--border);padding:17px;border-radius:9px;color:var(--muted)}a{color:var(--mint)}footer{color:var(--muted);font-size:12px;padding:30px 0 22px}label{font-size:13px;font-weight:700}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}#games{display:flex;max-height:none;overflow-x:auto}.game{min-width:145px;display:block}.game .score{display:block}.markets{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:8px}.tile strong{font-size:15px}.detail{min-height:330px}.tablewrap{max-height:58vh}.frame{padding-top:14px}}@media(max-width:380px){th,td{padding:7px 6px}.mast small{display:none}}
+</style></head><body>
+<header><div class="frame"><div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><small id="built" class="muted"></small></div><div class="hero"><div class="eyebrow">Game markets · Player props · Line history</div><h1>NBA Lines Board</h1><p class="muted">DraftKings first. Browse the season by week, then open any matchup.</p></div></div></header>
+<main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div>
+<div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><div id="games" role="tablist" aria-label="Matchups"></div></aside>
+<section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
+<footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
+<script>
+"use strict";
+const DATA=/*__NBA_DATA__*/;
+const $=id=>document.getElementById(id), prices={h2h:"Moneyline",spreads:"Spread",totals:"Total"};
+const names={ATL:"Hawks",BOS:"Celtics",BKN:"Nets",CHA:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHX:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
+const ct=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}), md=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"}), dayof=s=>s?md.format(new Date(s+"T00:00:00Z")):"";
+const ts=s=>s?ct.format(new Date(s))+" CT":"Not available";
+const money=n=>n===null||n===undefined?"—":n>0?"+"+n:String(n).replace("-","−");
+const label=s=>s==="draftkings"?"DraftKings":s==="underdog"?"Underdog":s.replace(/_/g," ");
+function el(tag,text,klass){const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);if(klass)x.className=klass;return x;}
+function text(dst,s){dst.append(el("p",s,"desc"));}
+function note(dst,s){dst.append(el("p",s,"note"));}
+function empty(dst,s){dst.append(el("div",s,"empty"));}
+function link(s,url){const a=el("a",s);try{const u=new URL(url);if(u.protocol==="https:"){a.href=u.toString();a.rel="noopener";a.target="_blank";}}catch{}return a;}
+function table(dst,headers,rows){const wrap=el("div",undefined,"tablewrap"),t=el("table"),h=el("thead"),b=el("tbody"),r=el("tr");headers.forEach(x=>{const th=el("th",x);th.scope="col";r.append(th);});h.append(r);rows.forEach(items=>{const tr=el("tr");items.forEach(x=>tr.append(el("td",x)));b.append(tr);});t.append(h,b);wrap.append(t);dst.append(wrap);}
+function tab(dst,l,active,fn){const b=el("button",l);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(active));b.addEventListener("click",fn);dst.append(b);return b;}
+const propKinds=(g)=>[...new Set((g.props?.rows||[]).map(x=>x.market))].sort();
+const weeks=[...new Set(DATA.games.map(x=>x.week))].sort((a,b)=>a-b);
+const hash=()=>new URLSearchParams(location.hash.slice(1));
+const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"lines",book:"draftkings",propbook:"draftkings",filter:"",kind:"",serial:0};
+function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});history.replaceState(null,"","#"+p.toString());}
+function quote(x){return x.book==="draftkings"?"DraftKings":"Other books";}
+function useGame(){
+ const g=DATA.games.find(x=>x.id===state.game&&x.week===state.week);
+ return g||DATA.games.find(x=>x.week===state.week&&x.state==="pre"&&x.lines.length)||DATA.games.find(x=>x.week===state.week&&x.lines.length)||DATA.games.find(x=>x.week===state.week);
+}
+function renderWeeks(){
+ $("weeks").replaceChildren();
+ for(const w of weeks)tab($("weeks"),"Week "+w,w===state.week,()=>{state.week=w;state.game="";state.pane="lines";state.filter="";state.kind="";render()});
+ const anchor=new Date(Date.UTC(2026,9,19+(state.week-1)*7)),end=new Date(anchor.getTime()+6*86400000);
+ $("weekrange").textContent=" / "+md.format(anchor)+"–"+md.format(end);
+}
+function renderRail(g){
+ $("games").replaceChildren();
+ const list=DATA.games.filter(x=>x.week===state.week);
+ $("slate").textContent=list.length+" "+(list.length===1?"game":"games");
+ for(const x of list){
+  const b=tab($("games"),"",x.id===g.id,()=>{state.game=x.id;state.pane="lines";state.book="draftkings";state.propbook="draftkings";state.kind="";state.filter="";render();if(matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start",behavior:"smooth"});});
+  b.className="game"; const l=el("span");l.append(el("strong",x.away+" @ "+x.home),el("small",dayof(x.date)+(x.start?" · "+ts(x.start).split(", ")[1]:"")));b.append(l);
+  if(x.state==="post"&&x.ap!==null)b.append(el("span",x.ap+"–"+x.hp,"score"));
+  else if(x.state==="in")b.append(el("span","In progress","score"));
+ }
+}
+function status(g){return g.state==="post"?"Final":g.state==="in"?"In progress":g.state==="cancelled"?"Cancelled":g.state==="archived"?"Archive":"Pregame";}
+function lines(g,p){
+ const bs=[...new Set(g.lines.map(m=>m.book))].sort((a,b)=>a==="draftkings"?-1:b==="draftkings"?1:a.localeCompare(b));
+ if(!g.lines.length){empty(p,"No game prices captured for this matchup. The schedule entry is kept so missing data stays visible.");return;}
+ const choose=el("select");choose.setAttribute("aria-label","Sportsbook");["draftkings",...bs.filter(x=>x!=="draftkings")].forEach(x=>{const opt=el("option",label(x));opt.value=x;choose.append(opt);});choose.value=state.book;choose.onchange=()=>{state.book=choose.value;renderPane(g)};
+ const bar=el("div",undefined,"toolbar");bar.append(el("label","Sportsbook"),choose);p.append(bar);
+ const rows=g.lines.filter(x=>x.book===state.book);
+ if(!rows.length){empty(p,"No DraftKings quotes captured for this game. Choose another available sportsbook to compare.");return;}
+ const box=el("div",undefined,"markets");
+ for(const key of ["h2h","spreads","totals"]){const x=rows.find(q=>q.market===key),t=el("div",undefined,"tile");t.append(el("b",prices[key]));
+ if(x){for(const z of x.sides)t.append(el("small",(z.side==="over"?"Over":z.side==="under"?"Under":z.side)+(z.line===null?"":" "+(key==="spreads"?money(z.line):z.line))+" · "+money(z.american),"number"));}else t.append(el("small","Not available","muted"));box.append(t);}
+ p.append(box);
+ table(p,["Market","Side","Line","Odds","Quote time"],rows.flatMap(x=>x.sides.map(z=>[prices[x.market],z.side,z.line===null?"—":x.market==="spreads"?money(z.line):z.line,money(z.american),ts(x.quote)])));
+ p.append(link("Game odds source: Odds Fetcher","https://github.com/kevbowl/odds-fetcher/blob/main/odds/nba.json"));
+}
+function props(g,p){
+ const sel=el("select");sel.setAttribute("aria-label","Prop platform");
+ for(const [id,name] of [["draftkings","DraftKings"],["underdog","Underdog (thresholds only)"]]){const opt=el("option",name);opt.value=id;sel.append(opt);}
+ sel.value=state.propbook;sel.onchange=()=>{state.propbook=sel.value;state.filter="";state.kind="";renderPane(g)};
+ const bar=el("div",undefined,"toolbar");bar.append(el("label","Platform"),sel);p.append(bar);
+ const dk=state.propbook==="draftkings", rows=dk?(g.props?.rows||[]):g.other_props;
+ if(!rows.length){empty(p,dk?"No DraftKings player props captured for this game. Other platforms are separate and never fill DraftKings rows.":"No Underdog thresholds captured for this game.");return;}
+ if(dk){const q=el("p",undefined,"desc");q.append("DraftKings via ",link("Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");p.append(q);
+  if(Date.now()-Date.parse(g.props.quote)>1800000)note(p,"Archived or delayed quote. Confirm the price and line in the sportsbook.");}
+ else note(p,"Underdog pick'em lines are not DraftKings prices and are not straight bet odds.");
+ const q=el("input");q.type="search";q.placeholder="Search player or team";q.setAttribute("aria-label","Search player or team");
+ const kind=el("select");kind.setAttribute("aria-label","Prop market");
+ for(const k of ["",...new Set(rows.map(e=>e.market).sort())]){const opt=el("option",k||"All prop markets");opt.value=k;kind.append(opt);}
+ q.value=state.filter;kind.value=state.kind;const controls=el("div",undefined,"toolbar");controls.append(q,kind);p.append(controls);
+ const results=el("div");p.append(results);
+ function filter(){state.filter=q.value;state.kind=kind.value;results.replaceChildren();
+  const f=state.filter.trim().toLowerCase();const picked=rows.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f))).sort((a,b)=>a.player.localeCompare(b.player)||a.market.localeCompare(b.market)||a.line-b.line);
+  results.append(el("p",picked.length+" of "+rows.length+" lines","desc"));
+  if(!picked.length){empty(results,"No props match this filter.");return;}
+  table(results,dk?["Player","Market","Line","Over","Under"]:["Player","Market","Threshold"],picked.map(x=>dk?[x.player+" · "+x.team,x.market,x.line,money(x.prices.O),money(x.prices.U)]:[x.player+" · "+x.team,x.market,x.line]));
+ }
+ q.oninput=filter;kind.onchange=filter;filter();
+}
+function move(g,p){
+ text(p,"Timestamped game-market history. These are observed pregame quotes only; the last observed quote is not necessarily the official close.");
+ const options=[...new Set(g.history.map(x=>x.book))].sort(),sel=el("select");sel.setAttribute("aria-label","History sportsbook");
+ for(const x of ["draftkings",...options.filter(x=>x!=="draftkings")]){const o=el("option",label(x));o.value=x;sel.append(o);}
+ const b=el("div",undefined,"toolbar");b.append(el("label","Sportsbook"),sel);p.append(b);
+ const result=el("div");p.append(result);
+ function up(){result.replaceChildren();const h=g.history.filter(x=>x.book===sel.value);if(!h.length){empty(result,"No recorded line changes for this sportsbook.");return;}
+ table(result,["Quote time","Market","Observed sides"],h.map(x=>[ts(x.quote),prices[x.market],x.sides.map(z=>z.side+" "+(z.line===null?"":(x.market==="spreads"?money(z.line):z.line)+" ")+money(z.american)).join(" / ")]));}
+ sel.onchange=up;up();
+}
+function model(g,p){if(!g.model){empty(p,"No private projection for this game.");return;}
+ const x=g.model,box=el("div",undefined,"markets");for(const [n,v] of [[g.away+" projected",x.away_pts.toFixed(1)],[g.home+" projected",x.home_pts.toFixed(1)],[g.home+" win",x.home_win==null?"—":(x.home_win*100).toFixed(1)+"%"]]){const t=el("div",undefined,"tile");t.append(el("b",n),el("strong",v));box.append(t);}p.append(box);text(p,"Challenger v0.1 · completed-game features through "+x.features_through+". Projections are not verified market edges.");}
+function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else lines(g,p);}
+function render(){
+ if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
+ if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
+ if(!["lines","props","history",...(g.model?["model"]:[])].includes(state.pane))state.pane="lines";
+ renderWeeks();renderRail(g);const h=$("header");h.replaceChildren();
+ const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
+ left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
+ sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
+ const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];if(g.model)opts.push(["model","Model"]);
+ $("tabs").replaceChildren();for(const [id,l] of opts)tab($("tabs"),l,state.pane===id,()=>{state.pane=id;render();});renderPane(g);sethash();
+}
+$("built").textContent="Snapshot built "+ts(DATA.generated);
+render();
+</script></body></html>

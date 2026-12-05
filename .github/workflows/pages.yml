@@ -1,0 +1,51 @@
+name: Refresh NBA Lines website
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'state/**'
+  schedule:
+    - cron: '17,47 16-23,0-5 * * *'
+  workflow_dispatch:
+concurrency:
+  group: nba-market-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -q
+      - run: python build_site.py --public --state state --site site_build
+      - name: Append the public market archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh public NBA market archive'
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site_build
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
