@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NBA Lines Board</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULSE | NBA Lines Board</title>
 <style>
 /* Sunset palette: pink through peach for navigation, teal and rose for outcomes. */
 :root{color-scheme:dark;--bg:#100b1b;--panel:#1b122a;--card:#251832;--control:#2e1e40;--border:#644a75;--muted:#c5b4d5;--bright:#fff1fa;--accent:#ff91cb;--ink:#27102d;--amber:#ffcd9d;--sunset:linear-gradient(112deg,#ff83c6 6%,#ffb081 100%)}
@@ -89,8 +89,90 @@
 @media(min-width:761px){.pulse .pulse-markets{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:start}.pulse .prop-group{grid-column:1/-1}.pulse .pulse-filters{max-width:450px}}
 @media(forced-colors:active){.pulse-view h1{background:none;color:CanvasText}.pulse .pulse-filters button[aria-pressed=true]{border:2px solid Highlight}}
 @media(prefers-reduced-motion:reduce){.pulse *{animation:none!important;transition:none!important}}
+/* PULSE sunset masthead. Scenery is decorative and its motion is independent of live updates. */
+.pulse-masthead{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#261533 0%,#351940 63%,#29162f 100%);border-bottom-color:#9b597e}
+.pulse-masthead .frame{position:relative;padding-block:10px 12px!important}
+.sunset-scene{position:absolute;inset:0 0 0 auto;width:clamp(320px,70vw,760px);height:100%;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 92% 72%,#bf547775 0%,#753b5e50 35%,transparent 69%)}
+.sunset-scene svg{display:block;position:absolute;right:0;width:auto;height:100%;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.sunset-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 95% 0%,#190d28c4,transparent 63%)}
+.pulse-brand-row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:4px}
+.pulse-masthead h1#board-title{margin:0;font-size:clamp(35px,7vw,56px);letter-spacing:-.045em;line-height:.96;font-weight:950;color:#ffb294}
+@supports (background-clip:text){
+ .pulse-masthead h1#board-title{background-image:linear-gradient(112deg,#ff86c8 6%,#ffbf91 100%);background-clip:text;color:transparent}
+}
+.pulse-masthead button.scenery-motion{min-height:36px;width:38px;padding:3px 0;font-size:16px;line-height:1;font-weight:850;background:#261630d9;border-color:#b27a9c;color:#fff0f7}
+.scenery-motion svg{display:block;margin:auto}.scenery-play-icon,.pulse-masthead[data-scenery-paused=true] .scenery-pause-icon{display:none}.pulse-masthead[data-scenery-paused=true] .scenery-play-icon{display:initial}
+.pulse-masthead .mast small{color:#f2d9ef}
+.sunset-fronds{transform-origin:0px 0px;animation:sunset-sway 7.5s ease-in-out infinite alternate}
+.sunset-fronds-far{animation-duration:9.5s;animation-delay:-3.8s}
+.sunset-glow{animation:sunset-heat 8.5s ease-in-out infinite alternate}
+.sunset-reflection{animation:sunset-ripple 7s ease-in-out infinite alternate}
+@keyframes sunset-sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes sunset-heat{from{opacity:.66}to{opacity:1}}
+@keyframes sunset-ripple{from{opacity:.56;transform:translateX(-5px)}to{opacity:.92;transform:translateX(6px)}}
+.pulse-masthead[data-scenery-paused=true] .sunset-scene svg *{animation-play-state:paused}
+@media(max-width:760px){
+ .sunset-scene{width:min(100%,430px)}
+ .pulse-masthead .frame{padding-block:9px 10px!important}
+ .pulse-masthead button.scenery-motion{min-height:44px;width:44px}
+ .pulse-brand-row{margin-top:1px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .sunset-fronds,.sunset-glow,.sunset-reflection{animation:none!important}
+ .pulse-masthead .scenery-motion{display:none}
+}
+@media(forced-colors:active){.sunset-scene{display:none}.pulse-masthead h1#board-title{background:none;color:CanvasText}}
 </style></head><body>
-<header><div class="frame"><div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><small id="built" class="muted"></small></div><div class="hero"><div class="eyebrow">Game markets · Player props · Line history</div><h1 id="board-title">NBA Lines Board</h1><p class="muted">DraftKings first. Browse the season by week, then open any matchup.</p></div></div></header>
+<header id="pulse-masthead" class="pulse-masthead">
+ <div class="sunset-scene" aria-hidden="true">
+  <svg viewBox="0 0 670 210" preserveAspectRatio="xMaxYMid meet" focusable="false">
+   <defs>
+    <linearGradient id="pulse-sky" x1="0" y1="0" x2="0" y2="1">
+     <stop stop-color="#311343"/><stop offset=".56" stop-color="#a64271"/><stop offset="1" stop-color="#ea806c"/>
+    </linearGradient>
+    <radialGradient id="pulse-halo">
+     <stop stop-color="#ffc082" stop-opacity=".48"/><stop offset="1" stop-color="#ff7eae" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pulse-sun" x1="0" y1="0" x2="0" y2="1">
+     <stop stop-color="#ffe0a6"/><stop offset=".56" stop-color="#ffad86"/><stop offset="1" stop-color="#f672ac"/>
+    </linearGradient>
+    <linearGradient id="pulse-water" x1="0" y1="0" x2="0" y2="1">
+     <stop stop-color="#613156"/><stop offset="1" stop-color="#29162f"/>
+    </linearGradient>
+    <mask id="pulse-sun-mask">
+     <rect width="670" height="210" fill="white"/>
+     <path d="M365 124h210v3H365zm0 10h210v4H365zm0 11h210v5H365zm0 11h210v6H365z" fill="black"/>
+    </mask>
+    <g id="pulse-palm-crown">
+     <path d="M0 4C-15-13-49-16-83 5C-55-29-15-30 0-8C-14-27-35-42-66-47C-36-52-8-40 3-14C1-37 11-52 32-63C20-49 14-30 15-13C30-36 61-40 88-23C60-29 37-20 16-4C43-17 79-9 104 14C69-2 48-4 16 4C44 5 63 23 75 50C55 29 34 13 13 12C28 24 33 45 31 63C20 37 11 24 4 17C-8 28-25 35-45 38C-29 26-16 15-12 9C-35 16-55 24-70 40C-58 15-29 1 0 4Z"/>
+     <path d="M9-8C-2-31-21-46-40-55C-12-53 8-37 13-16Z"/>
+    </g>
+   </defs>
+   <rect width="670" height="210" fill="url(#pulse-sky)"/>
+   <g class="sunset-glow"><ellipse cx="470" cy="86" rx="185" ry="133" fill="url(#pulse-halo)"/></g>
+   <circle cx="470" cy="98" r="70" fill="url(#pulse-sun)" mask="url(#pulse-sun-mask)"/>
+   <path d="M68 86q96-11 204-4m-118 25q84-6 151-1m239-49q57-5 126-2m-88 58q45-6 88-3" fill="none" stroke="#ffc1aa" stroke-linecap="round" opacity=".29" stroke-width="2"/>
+   <path d="M0 169q186-3 298-6t372 1v46H0Z" fill="url(#pulse-water)"/>
+   <g class="sunset-reflection" fill="none" stroke-linecap="round">
+    <path d="M410 174h120m-89 10h82m-114 5h67m4 7h60m-141 5h90" stroke="#ffae9a" stroke-width="2" opacity=".55"/>
+    <path d="M343 182h78m105 1h62m-265 11h60m-45 8h51m152-10h71" stroke="#e879ac" opacity=".52"/>
+   </g>
+   <path d="M0 207q114-13 221-6t187 2q149-19 262-12v19H0Z" fill="#170f25"/>
+   <g fill="#1b1129" transform="translate(351 101) scale(.67)">
+    <path d="M-4 0C-5 54 5 104 27 151H44C15 93 7 44 5 0Z"/>
+    <g class="sunset-fronds sunset-fronds-far"><use href="#pulse-palm-crown"/></g>
+   </g>
+   <g fill="#170e22" transform="translate(594 50) scale(1.04)">
+    <path d="M-5 1C-1 48-14 106-42 154L-26 154C-1 110 13 49 5-1Z"/>
+    <g class="sunset-fronds"><use href="#pulse-palm-crown"/></g>
+   </g>
+  </svg>
+ </div>
+ <div class="frame">
+  <div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><small id="built" class="muted"></small></div>
+  <div class="pulse-brand-row"><h1 id="board-title">PULSE</h1><button id="scenery-motion" class="scenery-motion" type="button" aria-label="Pause scenery" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path class="scenery-pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="scenery-play-icon" d="M5 3v14l12-7z"/></svg></button></div>
+ </div>
+</header>
 <main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div><details class="coverage-disclosure"><summary>Data coverage &amp; quote times</summary><p id="coverage" class="note"></p></details>
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><select id="phone-games" class="phone-games" aria-label="Select matchup"></select><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
@@ -626,7 +708,6 @@ function render(){
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
  if(!["lines","props","history","live","model","sim","injury"].includes(state.pane))state.pane="lines";
  document.body.classList.toggle("pulse-view",state.pane==="live");
- $("board-title").textContent=state.pane==="live"?"Market Pulse":"NBA Lines Board";
  renderWeeks();renderRail(g);
  const slate=DATA.games.filter(x=>x.week===state.week&&x.date===g.date);
  const cm=slate.filter(x=>x.coverage?.dk_core?.length===3).length,cp=slate.filter(x=>x.coverage?.dk_prop_count>0).length;
@@ -641,5 +722,12 @@ function render(){
 }
 const buildKind={schedule:"scheduled",fallback:"automatic fallback",workflow_dispatch:"on demand",push:"repo update"};
 $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refresh?.trigger]?" · "+buildKind[DATA.refresh.trigger]:"");
+{
+ const mast=$("pulse-masthead"),motion=$("scenery-motion"),key="pulse-scenery-paused";
+ let paused=false;try{paused=localStorage.getItem(key)==="1";}catch{}
+ function update(){mast.dataset.sceneryPaused=String(paused);motion.title=paused?"Play scenery":"Pause scenery";motion.setAttribute("aria-label",motion.title);}
+ motion.onclick=()=>{paused=!paused;try{localStorage.setItem(key,paused?"1":"0");}catch{}update();};
+ update();motion.hidden=false;
+}
 render();
 </script></body></html>
