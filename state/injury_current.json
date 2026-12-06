@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_02_00PM.pdf",
-  "published_at": "2026-12-06T19:00:00+00:00",
-  "checked_at": "2026-12-06T19:14:41.014667+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_02_45PM.pdf",
+  "published_at": "2026-12-06T19:45:00+00:00",
+  "checked_at": "2026-12-06T19:47:01.945759+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -11,8 +11,18 @@
         "players": [
           {
             "player": "Dejounte Murray",
-            "status": "Questionable",
+            "status": "Out",
             "reason": ""
+          },
+          {
+            "player": "Pat Spencer",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Drew Timme",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Mark Williams",
