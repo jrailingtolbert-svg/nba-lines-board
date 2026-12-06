@@ -8,6 +8,7 @@
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
 <footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Model projections are experimental. Paper wagers are simulated. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
+<script src="./nba-live.js"></script>
 <script>
 "use strict";
 const DATA=/*__NBA_DATA__*/;
@@ -312,7 +313,84 @@ function model(g,p){
      x.closing_line==null?"—":money(x.closing_line)+" @ "+money(x.closing_price)]));
  }else empty(p,"No paper entry recorded for this game.");
 }
-function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else lines(g,p);}
+
+function liveTracker(g,p){
+ const L=globalThis.NBALive;if(!L){empty(p,"Live tracker did not load. Refresh and try again.");return;}
+ const source=el("p",undefined,"desc");
+ source.append("Scores, recent plays and box scores via ",g.espn_id?link("ESPN play-by-play","https://www.espn.com/nba/playbyplay/_/gameId/"+g.espn_id):"ESPN",".");
+ p.append(source);note(p,"Both sides of every captured sportsbook market, including alternate thresholds. During games these are the last observed pregame prices, not live odds or guaranteed official closes. The independent ESPN DraftKings close or last line is shown when available. Live standings can change; final results are informational and not sportsbook settlements.");
+ const status=el("p",undefined,"note"),controls=el("div",undefined,"toolbar"),book=el("select"),market=el("select"),q=el("input");
+ book.setAttribute("aria-label","Closing line sportsbook");market.setAttribute("aria-label","Closing line market filter");
+ q.type="search";q.placeholder="Search player or market";q.setAttribute("aria-label","Search closing lines");
+ for(const [val,txt] of [["all","All markets"],["game","Game lines"],["player","Player props"]]){const o=el("option",txt);o.value=val;market.append(o);}
+ controls.append(book,market,q);const result=el("div"),plays=el("div");p.append(status,controls,result,plays);
+ let summary=null,activeGame=g,history=[],closes=[],oddsAt=0,lastResult=0,timer,busy=false,priceErr=false,oddsOK=false;
+ function display(){
+  const rows=L.snapshotRows(summary?.state==="in"||summary?.final?{...activeGame,state:summary.state}:activeGame,history,closes,Date.now());
+  const books=[...new Set(rows.map(r=>r.book))].sort();
+  const selected=book.value||(books.includes("draftkings")?"draftkings":books[0]);
+  if([...book.options].map(x=>x.value).join("|")!==books.join("|")){
+   book.replaceChildren();for(const x of books){const o=el("option",label(x));o.value=x;book.append(o);}book.value=books.includes(selected)?selected:books[0]||"";
+  }
+  const s=q.value.trim().toLowerCase();
+  const filtered=rows.filter(r=>r.book===book.value&&(market.value==="all"||(market.value==="player")===!!r.player)&&
+     (!s||[r.market,r.player,r.team,r.side].join(" ").toLowerCase().includes(s)));
+  const x=summary||(activeGame.state==="post"&&Number.isFinite(activeGame.hp)&&Number.isFinite(activeGame.ap)?
+    {home:activeGame.hp,away:activeGame.ap,final:true,state:"post",stats:new Map()}:null);
+  result.replaceChildren();
+  const pp=activeGame.published_paper||g.model_report?.paper||[];
+  if(filtered.length){
+   text(result,filtered.length+" captured sides. A model pick is tagged only when its published side and line match.");
+   table(result,["Market","Player / side","Line","Price","Line source / time","Published pick","Actual now","Against line"],filtered.map(r=>{
+    const a=L.grade(activeGame,r,x);
+    return [prices[r.market]||r.market,(r.player?r.player+" · ":"")+r.side,r.line==null?"—":r.market==="spreads"?money(r.line):r.line,
+     money(r.american),r.origin+(r.quote?" · "+ts(r.quote):r.seen?" · Observed "+ts(r.seen):""),L.marked(pp,r)?"Paper pick":"No published pick",a.actual??"—",a.result];
+   }));
+  }else empty(result,"No captured closing sides match this filter. Missing or unavailable books and markets are not estimated.");
+  const locked=pp.filter(z=>z.real_wager===false&&z.book===book.value&&!rows.some(r=>L.marked([z],r)));
+  if(locked.length&&market.value!=="player"&&!s){
+   result.append(el("h3","Published paper picks at different lines"));
+   table(result,["Market","Side","Locked line","Locked price","Against locked line"],locked.map(z=>[prices[z.market]||z.market,z.side,z.line??"—",money(z.price),L.grade(activeGame,z,x).result]));
+  }
+  status.textContent=(x&&x.home!=null&&x.away!=null?g.away+" "+x.away+" · "+g.home+" "+x.home+" · ":"")+
+   (summary?.detail|| (x?.final?"Final (stored score)":"Waiting for ESPN"))+
+   (lastResult?" · ESPN checked "+ts(new Date(lastResult).toISOString()):"")+(priceErr?" · Closing-line archive unavailable":"");
+  plays.replaceChildren();
+  if(summary?.plays?.length){plays.append(el("h3","Latest plays"));table(plays,["Period","Clock","Action","Score"],summary.plays.map(x=>[
+   x.period||"—",x.clock||"—",x.action+(x.player?" · "+x.player:""),x.away==null||x.home==null?"—":x.away+"–"+x.home
+  ]));}
+ }
+ async function json(url,missingOK=false){
+  const res=await fetch(url,{cache:"no-cache",credentials:"omit",signal:AbortSignal.timeout(8000)});
+  if(missingOK&&res.status===404)return null;
+  if(!res.ok)throw Error("HTTP "+res.status);return res.json();
+ }
+ async function check(){
+  if(!status.isConnected){clearInterval(timer);return;}if(document.hidden||busy)return;
+  busy=true;
+  try{
+   const now=Date.now();
+   const oddsDue=now-oddsAt>=60_000;
+   const endpoint=/^\d{6,12}$/.test(String(activeGame.espn_id||""))?"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+activeGame.espn_id:null;
+   const vs=[];
+   if(endpoint&&(!summary?.final))vs.push(json(endpoint).then(x=>{summary=L.readGame(x,activeGame);lastResult=Date.now();}).catch(()=>{}));
+   if(oddsDue){
+    oddsAt=now;
+    vs.push(Promise.all([
+     json("./live-lines/"+g.date+".json",true),
+     json("./prop-history/"+g.date+".json",true),
+     json("./open-close/"+g.date+".json",true)
+    ]).then(([a,b,c])=>{activeGame=a?.[g.id]||activeGame;history=b?.[g.id]||history;closes=c?.games?.[g.id]||closes;priceErr=false;oddsOK=true;})
+    .catch(()=>{priceErr=true;}));
+   }
+   await Promise.all(vs);
+   if(summary?.final&&oddsOK&&closes.length)clearInterval(timer);
+   if(status.isConnected)display();
+  }finally{busy=false;}
+ }
+ book.onchange=market.onchange=q.oninput=display;display();timer=setInterval(check,20_000);check();
+}
+function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="live")liveTracker(g,p);else if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else lines(g,p);}
 function render(){
  if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
@@ -326,7 +404,7 @@ function render(){
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
- const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Models & paper"],["sim","Simulator"],["injury","Injuries"]);
+ const opts=[["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["live","Live tracker"],["model","Models & paper"],["sim","Simulator"],["injury","Injuries"]);
  $("tabs").replaceChildren();for(const [id,l] of opts)tab($("tabs"),l,state.pane===id,()=>{state.pane=id;render();});renderPane(g);sethash();
 }
 const buildKind={schedule:"scheduled",fallback:"automatic fallback",workflow_dispatch:"on demand",push:"repo update"};

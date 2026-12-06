@@ -287,7 +287,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         except Exception as err:stamp_stats["drop_coverage"]={"status":"unavailable","reason":type(err).__name__}
     for k,r in schedule.items():
         games[k]=dict(home=r["home"],away=r["away"],start=r["start"],hp=r["hp"] if r["final"] else None,ap=r["ap"] if r["final"] else None,
-                      state="cancelled" if r["cancelled"] else r["state"])
+                      state="cancelled" if r["cancelled"] else r["state"],espn_id=r.get("id"))
     histories=latest_history(db)
     if public and not fixture:
         try:
@@ -434,6 +434,17 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     template=(ROOT/"index.template.html").read_text()
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
+    (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())
+    live_days={}
+    for g in data["games"]:
+        if abs((today-date.fromisoformat(g["date"])).days)>7:continue
+        keys=("id","espn_id","home","away","start","state","hp","ap","date","lines","props","alternate_book_props","has_open_close")
+        live={k:g[k] for k in keys if k in g}
+        live["published_paper"]=(g.get("model_report") or {}).get("paper") or []
+        live_days.setdefault(g["date"],{})[g["id"]]=live
+    for day,m in live_days.items():
+        q=webout/"live-lines"/(day+".json");q.parent.mkdir(parents=True,exist_ok=True)
+        q.write_text(json.dumps(m,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
     (webout/".nojekyll").touch()
     print(json.dumps(dict(games=len(data["games"]),weeks=len({r["week"] for r in data["games"]}),draftkings_props=sum(r["coverage"]["dk_prop_count"] for r in data["games"]),covered_dk_games=sum(bool(r["props"]) for r in data["games"]),sources=stamp_stats)))
     return data
