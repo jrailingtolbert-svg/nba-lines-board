@@ -40,12 +40,8 @@ def collect(today,reader=read_table):
     return dict(bins),dict(source="https://github.com/llimllib/nba_data",through=last.isoformat() if last else None,eligible=len(known))
 def for_game(history,day,clubs):
     result={}
-    lineups=defaultdict(lambda: defaultdict(dict))
     for (t,player),v in history.items():
         if t in clubs:
             x=[p for d,p in sorted(v,key=lambda w:w[0],reverse=True) if d<day]
             if x:result.setdefault(t,{})[player]=list(reversed(x[:16]))
-            for d, row in v:
-                if d<day:lineups[t][d.isoformat()][player]=row
-    result["_lineup_games"]={team:dict(games) for team,games in lineups.items()}
     return result
