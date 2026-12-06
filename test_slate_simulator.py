@@ -55,6 +55,36 @@ class SimulatorTests(unittest.TestCase):
         self.assertIsNone(r["score"])
         self.assertEqual(r["game_lines"],[])
 
-if __name__=="__main__":
-    unittest.main()
 
+
+class LineupScenarios(unittest.TestCase):
+    def test_matching_lineups_and_stale_guard(self):
+        from slate_simulator import _lineup_scenarios
+        game = {"id":"2026-12-13:A@B","date":"2026-12-13","away":"A","home":"B"}
+        report = dict(status="available",freshness="fresh",teams={
+            "A":{"status":"submitted","players":[{"player":"Alpha Player","status":"Questionable"},
+                                                 {"player":"Beta Player","status":"Out"}]},
+            "B":{"status":"confirmed_clear","players":[]}})
+        roster = {str(i):{"PTS":10,"MIN":30} for i in range(8)}
+        def rows(alpha=False,beta=False):
+            r = dict(roster)
+            for key, name, points in [("0","alphaplayer",30),("1","betaplayer",50)]:
+                if (alpha if key=="0" else beta):
+                    r.pop(key);r[name]={"PTS":points,"MIN":30}
+            return r
+        history = {"_lineup_games":{"A":{f"2026-12-{i:02}": rows(i<=5,i==11) for i in range(1,14)},
+                                    "B":{f"2026-12-{i:02}":rows() for i in range(1,13)}}}
+        out = _lineup_scenarios(game, report, history, 40)
+        play,sit=out["scenarios"]
+        self.assertEqual((play["teams"][0]["games"],sit["teams"][0]["games"]),(0,1))
+        self.assertIsNone(play["score"])
+        # Add an earlier verified game played by Beta; keep it out of the scenarios.
+        history["_lineup_games"]["A"]["2026-11-30"]=rows(beta=True)
+        play,sit=_lineup_scenarios(game,report,history,40)["scenarios"]
+        self.assertEqual(play["teams"][0]["points"],100)
+        self.assertEqual(sit["teams"][0]["games"],6)
+        self.assertEqual(sit["score"]["total_mean"],160)
+        self.assertEqual(_lineup_scenarios(game,{**report,"freshness":"stale"},history,40)["status"],"report_not_fresh")
+
+if __name__ == "__main__":
+    unittest.main()
