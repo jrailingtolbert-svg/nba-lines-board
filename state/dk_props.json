@@ -1823,17 +1823,17 @@
   },
   "2026-12-06:MIL@UTA": {
     "source": "https://moonshotparlays.com/props/nba/bucks-vs-jazz/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T14:00:00-08:00",
     "rows": [
       {
         "player": "Brayden Burries",
         "team": "MIL",
-        "market": "Reb + Ast",
-        "line": 7.5,
+        "market": "Pts + Ast",
+        "line": 13.5,
         "prices": {
-          "O": 101,
-          "U": -134
+          "O": -130,
+          "U": -102
         }
       },
       {
@@ -1842,28 +1842,18 @@
         "market": "Pts + Reb + Ast",
         "line": 18.5,
         "prices": {
-          "O": -119,
-          "U": -110
+          "O": -126,
+          "U": -105
         }
       },
       {
         "player": "Brayden Burries",
         "team": "MIL",
-        "market": "Threes",
-        "line": 0.5,
+        "market": "Pts + Reb",
+        "line": 16.5,
         "prices": {
-          "O": -241,
-          "U": 180
-        }
-      },
-      {
-        "player": "Brayden Burries",
-        "team": "MIL",
-        "market": "Points",
-        "line": 11.5,
-        "prices": {
-          "O": -104,
-          "U": -123
+          "O": -110,
+          "U": -120
         }
       },
       {
@@ -1879,11 +1869,11 @@
       {
         "player": "Brayden Burries",
         "team": "MIL",
-        "market": "Pts + Reb",
-        "line": 16.5,
+        "market": "Reb + Ast",
+        "line": 7.5,
         "prices": {
-          "O": -106,
-          "U": -124
+          "O": 101,
+          "U": -134
         }
       },
       {
@@ -1899,11 +1889,30 @@
       {
         "player": "Brayden Burries",
         "team": "MIL",
-        "market": "Pts + Ast",
-        "line": 13.5,
+        "market": "Threes",
+        "line": 0.5,
         "prices": {
-          "O": -123,
-          "U": -107
+          "O": -255
+        }
+      },
+      {
+        "player": "Jaime Jaquez Jr.",
+        "team": "MIL",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        }
+      },
+      {
+        "player": "Jaime Jaquez Jr.",
+        "team": "MIL",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 151,
+          "U": -200
         }
       },
       {
@@ -1919,41 +1928,11 @@
       {
         "player": "Jaime Jaquez Jr.",
         "team": "MIL",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": 156,
-          "U": -207
-        }
-      },
-      {
-        "player": "Jaime Jaquez Jr.",
-        "team": "MIL",
-        "market": "Pts + Ast",
-        "line": 15.5,
-        "prices": {
-          "O": -120,
-          "U": -110
-        }
-      },
-      {
-        "player": "Jaime Jaquez Jr.",
-        "team": "MIL",
-        "market": "Pts + Reb + Ast",
-        "line": 19.5,
-        "prices": {
-          "O": -126,
-          "U": -105
-        }
-      },
-      {
-        "player": "Jaime Jaquez Jr.",
-        "team": "MIL",
         "market": "Pts + Reb",
         "line": 16.5,
         "prices": {
-          "O": -118,
-          "U": -112
+          "O": -123,
+          "U": -107
         }
       },
       {
@@ -1972,18 +1951,26 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": -168,
-          "U": 127
+          "O": -174,
+          "U": 132
         }
       },
       {
         "player": "Jaime Jaquez Jr.",
         "team": "MIL",
         "market": "Rebounds",
-        "line": 3.5,
+        "line": 4.5,
         "prices": {
-          "O": -152,
-          "U": 115
+          "O": 126
+        }
+      },
+      {
+        "player": "Jaime Jaquez Jr.",
+        "team": "MIL",
+        "market": "Pts + Reb + Ast",
+        "line": 19.5,
+        "prices": {
+          "O": -130
         }
       },
       {
@@ -1999,21 +1986,21 @@
       {
         "player": "Kel'el Ware",
         "team": "MIL",
-        "market": "Rebounds",
-        "line": 10.5,
+        "market": "Points",
+        "line": 13.5,
         "prices": {
-          "O": -105,
-          "U": -126
+          "O": 100,
+          "U": -127
         }
       },
       {
         "player": "Kel'el Ware",
         "team": "MIL",
-        "market": "Points",
-        "line": 12.5,
+        "market": "Rebounds",
+        "line": 10.5,
         "prices": {
-          "O": -127,
-          "U": -101
+          "O": -101,
+          "U": -130
         }
       },
       {
@@ -2023,7 +2010,7 @@
         "line": 23.5,
         "prices": {
           "O": -115,
-          "U": -115
+          "U": -114
         }
       },
       {
@@ -2049,11 +2036,11 @@
       {
         "player": "Kyle Kuzma",
         "team": "MIL",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
         "prices": {
-          "O": 107,
-          "U": -141
+          "O": -104,
+          "U": -126
         }
       },
       {
@@ -2069,10 +2056,20 @@
       {
         "player": "Kyle Kuzma",
         "team": "MIL",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 107,
+          "U": -141
+        }
+      },
+      {
+        "player": "Kyle Kuzma",
+        "team": "MIL",
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -140,
+          "O": -139,
           "U": 106
         }
       },
@@ -2092,8 +2089,8 @@
         "market": "Points",
         "line": 6.5,
         "prices": {
-          "O": -125,
-          "U": -102
+          "O": -121,
+          "U": -105
         }
       },
       {
@@ -2103,7 +2100,7 @@
         "line": 2.5,
         "prices": {
           "O": -134,
-          "U": 102
+          "U": 101
         }
       },
       {
@@ -2112,8 +2109,18 @@
         "market": "Threes",
         "line": 0.5,
         "prices": {
-          "O": -237,
-          "U": 177
+          "O": -236,
+          "U": 176
+        }
+      },
+      {
+        "player": "Ousmane Dieng",
+        "team": "MIL",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": 109,
+          "U": -144
         }
       },
       {
@@ -2123,17 +2130,7 @@
         "line": 3.5,
         "prices": {
           "O": 114,
-          "U": -150
-        }
-      },
-      {
-        "player": "Ousmane Dieng",
-        "team": "MIL",
-        "market": "Pts + Reb",
-        "line": 10.5,
-        "prices": {
-          "O": -104,
-          "U": -126
+          "U": -151
         }
       },
       {
@@ -2147,43 +2144,13 @@
         }
       },
       {
-        "player": "Ryan Rollins",
-        "team": "MIL",
-        "market": "Points",
-        "line": 15.5,
-        "prices": {
-          "O": -104,
-          "U": -123
-        }
-      },
-      {
-        "player": "Ryan Rollins",
-        "team": "MIL",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": 114,
-          "U": -150
-        }
-      },
-      {
-        "player": "Ryan Rollins",
+        "player": "Ousmane Dieng",
         "team": "MIL",
         "market": "Pts + Reb",
-        "line": 19.5,
+        "line": 10.5,
         "prices": {
-          "O": -114,
-          "U": -115
-        }
-      },
-      {
-        "player": "Ryan Rollins",
-        "team": "MIL",
-        "market": "Pts + Reb + Ast",
-        "line": 25.5,
-        "prices": {
-          "O": -106,
-          "U": -125
+          "O": -103,
+          "U": -128
         }
       },
       {
@@ -2199,6 +2166,16 @@
       {
         "player": "Ryan Rollins",
         "team": "MIL",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        }
+      },
+      {
+        "player": "Ryan Rollins",
+        "team": "MIL",
         "market": "Pts + Ast",
         "line": 20.5,
         "prices": {
@@ -2209,11 +2186,21 @@
       {
         "player": "Ryan Rollins",
         "team": "MIL",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": 114,
+          "U": -150
+        }
+      },
+      {
+        "player": "Ryan Rollins",
+        "team": "MIL",
         "market": "Assists",
         "line": 5.5,
         "prices": {
-          "O": 100,
-          "U": -132
+          "O": 104,
+          "U": -137
         }
       },
       {
@@ -2222,8 +2209,26 @@
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
-          "O": -120,
-          "U": -110
+          "O": -116,
+          "U": -114
+        }
+      },
+      {
+        "player": "Ryan Rollins",
+        "team": "MIL",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -132
+        }
+      },
+      {
+        "player": "Ryan Rollins",
+        "team": "MIL",
+        "market": "Pts + Reb + Ast",
+        "line": 24.5,
+        "prices": {
+          "O": -128
         }
       },
       {
@@ -2232,8 +2237,8 @@
         "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": -131,
-          "U": -101
+          "O": -136,
+          "U": 103
         }
       },
       {
@@ -2249,11 +2254,31 @@
       {
         "player": "Tyler Herro",
         "team": "MIL",
+        "market": "Pts + Reb + Ast",
+        "line": 32.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        }
+      },
+      {
+        "player": "Tyler Herro",
+        "team": "MIL",
+        "market": "Pts + Ast",
+        "line": 27.5,
+        "prices": {
+          "O": -125,
+          "U": -105
+        }
+      },
+      {
+        "player": "Tyler Herro",
+        "team": "MIL",
         "market": "Assists",
         "line": 5.5,
         "prices": {
-          "O": 123,
-          "U": -162
+          "O": 121,
+          "U": -160
         }
       },
       {
@@ -2262,8 +2287,18 @@
         "market": "Points",
         "line": 22.5,
         "prices": {
-          "O": -113,
-          "U": -113
+          "O": -117,
+          "U": -109
+        }
+      },
+      {
+        "player": "Tyler Herro",
+        "team": "MIL",
+        "market": "Pts + Reb",
+        "line": 26.5,
+        "prices": {
+          "O": -120,
+          "U": -110
         }
       },
       {
@@ -2272,8 +2307,18 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -155,
-          "U": 118
+          "O": -156,
+          "U": 119
+        }
+      },
+      {
+        "player": "Ace Bailey",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 112,
+          "U": -147
         }
       },
       {
@@ -2284,26 +2329,6 @@
         "prices": {
           "O": -115,
           "U": -114
-        }
-      },
-      {
-        "player": "Ace Bailey",
-        "team": "UTA",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 118,
-          "U": -155
-        }
-      },
-      {
-        "player": "Ace Bailey",
-        "team": "UTA",
-        "market": "Points",
-        "line": 15.5,
-        "prices": {
-          "O": -109,
-          "U": -117
         }
       },
       {
@@ -2327,23 +2352,22 @@
         }
       },
       {
-        "player": "Brice Sensabaugh",
+        "player": "Ace Bailey",
         "team": "UTA",
         "market": "Points",
-        "line": 15.5,
+        "line": 14.5,
         "prices": {
-          "O": -124,
-          "U": -103
+          "O": -145
         }
       },
       {
         "player": "Brice Sensabaugh",
         "team": "UTA",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Pts + Reb + Ast",
+        "line": 22.5,
         "prices": {
-          "O": 122,
-          "U": -160
+          "O": -117,
+          "U": -113
         }
       },
       {
@@ -2352,8 +2376,18 @@
         "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": -118,
-          "U": -112
+          "O": -119,
+          "U": -110
+        }
+      },
+      {
+        "player": "Brice Sensabaugh",
+        "team": "UTA",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -124,
+          "U": -106
         }
       },
       {
@@ -2362,8 +2396,8 @@
         "market": "Reb + Ast",
         "line": 6.5,
         "prices": {
-          "O": -117,
-          "U": -112
+          "O": -107,
+          "U": -123
         }
       },
       {
@@ -2374,6 +2408,24 @@
         "prices": {
           "O": 106,
           "U": -140
+        }
+      },
+      {
+        "player": "Brice Sensabaugh",
+        "team": "UTA",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": 132
+        }
+      },
+      {
+        "player": "Brice Sensabaugh",
+        "team": "UTA",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -157
         }
       },
       {
@@ -2389,6 +2441,16 @@
       {
         "player": "Darryn Peterson",
         "team": "UTA",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": -129,
+          "U": -102
+        }
+      },
+      {
+        "player": "Darryn Peterson",
+        "team": "UTA",
         "market": "Threes",
         "line": 2.5,
         "prices": {
@@ -2399,11 +2461,11 @@
       {
         "player": "Darryn Peterson",
         "team": "UTA",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Pts + Reb + Ast",
+        "line": 26.5,
         "prices": {
-          "O": -134,
-          "U": 102
+          "O": -125,
+          "U": -105
         }
       },
       {
@@ -2429,26 +2491,6 @@
       {
         "player": "Darryn Peterson",
         "team": "UTA",
-        "market": "Pts + Reb",
-        "line": 22.5,
-        "prices": {
-          "O": -126,
-          "U": -104
-        }
-      },
-      {
-        "player": "Darryn Peterson",
-        "team": "UTA",
-        "market": "Pts + Reb + Ast",
-        "line": 26.5,
-        "prices": {
-          "O": -125,
-          "U": -105
-        }
-      },
-      {
-        "player": "Darryn Peterson",
-        "team": "UTA",
         "market": "Pts + Ast",
         "line": 22.5,
         "prices": {
@@ -2462,18 +2504,8 @@
         "market": "Points",
         "line": 8.5,
         "prices": {
-          "O": -120,
-          "U": -106
-        }
-      },
-      {
-        "player": "Jaxson Hayes",
-        "team": "UTA",
-        "market": "Rebounds",
-        "line": 6.5,
-        "prices": {
-          "O": 101,
-          "U": -132
+          "O": -126,
+          "U": -101
         }
       },
       {
@@ -2482,28 +2514,28 @@
         "market": "Pts + Reb",
         "line": 15.5,
         "prices": {
-          "O": -106,
-          "U": -124
+          "O": -110,
+          "U": -119
+        }
+      },
+      {
+        "player": "Jaxson Hayes",
+        "team": "UTA",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -103,
+          "U": -128
         }
       },
       {
         "player": "Josh Okogie",
         "team": "UTA",
-        "market": "Threes",
-        "line": 0.5,
+        "market": "Rebounds",
+        "line": 2.5,
         "prices": {
-          "O": -143,
-          "U": 109
-        }
-      },
-      {
-        "player": "Josh Okogie",
-        "team": "UTA",
-        "market": "Points",
-        "line": 4.5,
-        "prices": {
-          "O": -116,
-          "U": -110
+          "O": -155,
+          "U": 118
         }
       },
       {
@@ -2512,8 +2544,28 @@
         "market": "Pts + Reb",
         "line": 7.5,
         "prices": {
-          "O": -122,
-          "U": -108
+          "O": -116,
+          "U": -113
+        }
+      },
+      {
+        "player": "Josh Okogie",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -142,
+          "U": 108
+        }
+      },
+      {
+        "player": "Josh Okogie",
+        "team": "UTA",
+        "market": "Points",
+        "line": 4.5,
+        "prices": {
+          "O": -115,
+          "U": -111
         }
       },
       {
@@ -2539,21 +2591,11 @@
       {
         "player": "Jusuf Nurkic",
         "team": "UTA",
-        "market": "Rebounds",
-        "line": 8.5,
+        "market": "Pts + Reb + Ast",
+        "line": 23.5,
         "prices": {
-          "O": 103,
-          "U": -136
-        }
-      },
-      {
-        "player": "Jusuf Nurkic",
-        "team": "UTA",
-        "market": "Assists",
-        "line": 6.5,
-        "prices": {
-          "O": 109,
-          "U": -144
+          "O": -111,
+          "U": -119
         }
       },
       {
@@ -2569,11 +2611,11 @@
       {
         "player": "Jusuf Nurkic",
         "team": "UTA",
-        "market": "Pts + Reb + Ast",
-        "line": 23.5,
+        "market": "Rebounds",
+        "line": 8.5,
         "prices": {
-          "O": -107,
-          "U": -123
+          "O": 103,
+          "U": -136
         }
       },
       {
@@ -2582,8 +2624,8 @@
         "market": "Reb + Ast",
         "line": 14.5,
         "prices": {
-          "O": -108,
-          "U": -122
+          "O": -111,
+          "U": -118
         }
       },
       {
@@ -2592,18 +2634,27 @@
         "market": "Pts + Reb",
         "line": 16.5,
         "prices": {
-          "O": -125,
+          "O": -124,
           "U": -106
+        }
+      },
+      {
+        "player": "Jusuf Nurkic",
+        "team": "UTA",
+        "market": "Assists",
+        "line": 6.5,
+        "prices": {
+          "O": 114
         }
       },
       {
         "player": "Keyonte George",
         "team": "UTA",
-        "market": "Points",
-        "line": 21.5,
+        "market": "Pts + Reb",
+        "line": 25.5,
         "prices": {
-          "O": -121,
-          "U": -105
+          "O": -124,
+          "U": -106
         }
       },
       {
@@ -2612,28 +2663,8 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -130,
-          "U": -101
-        }
-      },
-      {
-        "player": "Keyonte George",
-        "team": "UTA",
-        "market": "Reb + Ast",
-        "line": 9.5,
-        "prices": {
-          "O": -116,
-          "U": -113
-        }
-      },
-      {
-        "player": "Keyonte George",
-        "team": "UTA",
-        "market": "Assists",
-        "line": 5.5,
-        "prices": {
-          "O": -134,
-          "U": 102
+          "O": -126,
+          "U": -105
         }
       },
       {
@@ -2645,13 +2676,33 @@
           "O": -123,
           "U": -107
         }
+      },
+      {
+        "player": "Keyonte George",
+        "team": "UTA",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
+      },
+      {
+        "player": "Keyonte George",
+        "team": "UTA",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": -131,
+          "U": 100
+        }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:LAC@MIN": {
     "source": "https://moonshotparlays.com/props/nba/clippers-vs-timberwolves/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T16:00:00-08:00",
     "rows": [
       {
@@ -2660,18 +2711,18 @@
         "market": "Rebounds",
         "line": 5.5,
         "prices": {
-          "O": -116,
-          "U": -113
+          "O": -120,
+          "U": -110
         }
       },
       {
         "player": "Brandon Ingram",
         "team": "LAC",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Reb + Ast",
+        "line": 9.5,
         "prices": {
-          "O": -107,
-          "U": -123
+          "O": 100,
+          "U": -132
         }
       },
       {
@@ -2680,8 +2731,28 @@
         "market": "Points",
         "line": 17.5,
         "prices": {
-          "O": -123,
-          "U": -104
+          "O": -118,
+          "U": -108
+        }
+      },
+      {
+        "player": "Brandon Ingram",
+        "team": "LAC",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": -103,
+          "U": -128
+        }
+      },
+      {
+        "player": "Brandon Ingram",
+        "team": "LAC",
+        "market": "Pts + Reb",
+        "line": 23.5,
+        "prices": {
+          "O": -115,
+          "U": -114
         }
       },
       {
@@ -2690,7 +2761,7 @@
         "market": "Pts + Reb + Ast",
         "line": 27.5,
         "prices": {
-          "O": -109,
+          "O": -108,
           "U": -121
         }
       },
@@ -2705,13 +2776,23 @@
         }
       },
       {
+        "player": "Brandon Ingram",
+        "team": "LAC",
+        "market": "Pts + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -109,
+          "U": -121
+        }
+      },
+      {
         "player": "Brook Lopez",
         "team": "LAC",
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -147,
-          "U": 112
+          "O": -152,
+          "U": 115
         }
       },
       {
@@ -2720,8 +2801,18 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 111,
-          "U": -146
+          "O": 115,
+          "U": -151
+        }
+      },
+      {
+        "player": "Brook Lopez",
+        "team": "LAC",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -122,
+          "U": -108
         }
       },
       {
@@ -2732,6 +2823,16 @@
         "prices": {
           "O": -107,
           "U": -119
+        }
+      },
+      {
+        "player": "Brook Lopez",
+        "team": "LAC",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -103,
+          "U": -128
         }
       },
       {
@@ -2750,18 +2851,18 @@
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": -113,
-          "U": -117
+          "O": -108,
+          "U": -122
         }
       },
       {
-        "player": "Darius Garland",
+        "player": "Brook Lopez",
         "team": "LAC",
-        "market": "Threes",
-        "line": 2.5,
+        "market": "Pts + Reb",
+        "line": 16.5,
         "prices": {
-          "O": 115,
-          "U": -152
+          "O": -117,
+          "U": -113
         }
       },
       {
@@ -2770,8 +2871,68 @@
         "market": "Assists",
         "line": 6.5,
         "prices": {
-          "O": -112,
-          "U": -117
+          "O": -125,
+          "U": -106
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Pts + Reb + Ast",
+        "line": 27.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -110,
+          "U": -116
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Pts + Reb",
+        "line": 20.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": 101,
+          "U": -133
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Pts + Ast",
+        "line": 25.5,
+        "prices": {
+          "O": -109,
+          "U": -121
+        }
+      },
+      {
+        "player": "Darius Garland",
+        "team": "LAC",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 112,
+          "U": -147
         }
       },
       {
@@ -2780,8 +2941,8 @@
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
-          "O": -113,
-          "U": -117
+          "O": -105,
+          "U": -126
         }
       },
       {
@@ -2810,17 +2971,7 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -172
-        }
-      },
-      {
-        "player": "Keaton Wagler",
-        "team": "LAC",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": -163,
-          "U": 124
+          "O": -182
         }
       },
       {
@@ -2829,7 +2980,27 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": 151
+          "O": 157
+        }
+      },
+      {
+        "player": "Keaton Wagler",
+        "team": "LAC",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -150,
+          "U": 114
+        }
+      },
+      {
+        "player": "Keaton Wagler",
+        "team": "LAC",
+        "market": "Reb + Ast",
+        "line": 4.5,
+        "prices": {
+          "O": -146,
+          "U": 111
         }
       },
       {
@@ -2838,7 +3009,26 @@
         "market": "Points",
         "line": 8.5,
         "prices": {
-          "O": -117,
+          "O": -114,
+          "U": -112
+        }
+      },
+      {
+        "player": "Keaton Wagler",
+        "team": "LAC",
+        "market": "Pts + Reb + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": 105
+        }
+      },
+      {
+        "player": "Keaton Wagler",
+        "team": "LAC",
+        "market": "Pts + Reb",
+        "line": 11.5,
+        "prices": {
+          "O": -121,
           "U": -109
         }
       },
@@ -2848,18 +3038,27 @@
         "market": "Assists",
         "line": 3.5,
         "prices": {
-          "O": 129,
-          "U": -170
+          "O": 132
         }
       },
       {
         "player": "Kris Dunn",
         "team": "LAC",
-        "market": "Threes",
-        "line": 0.5,
+        "market": "Pts + Reb",
+        "line": 8.5,
         "prices": {
-          "O": -112,
-          "U": -117
+          "O": -114,
+          "U": -116
+        }
+      },
+      {
+        "player": "Kris Dunn",
+        "team": "LAC",
+        "market": "Pts + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -2868,8 +3067,18 @@
         "market": "Points",
         "line": 5.5,
         "prices": {
-          "O": 103,
-          "U": -132
+          "O": 102,
+          "U": -130
+        }
+      },
+      {
+        "player": "Kris Dunn",
+        "team": "LAC",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -102,
+          "U": -129
         }
       },
       {
@@ -2878,18 +3087,18 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": 125,
-          "U": -166
+          "O": 122,
+          "U": -161
         }
       },
       {
-        "player": "Max Strus",
+        "player": "Kris Dunn",
         "team": "LAC",
-        "market": "Points",
-        "line": 8.5,
+        "market": "Threes",
+        "line": 0.5,
         "prices": {
-          "O": -120,
-          "U": -106
+          "O": -113,
+          "U": -116
         }
       },
       {
@@ -2898,8 +3107,18 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": -135,
-          "U": 103
+          "O": -129,
+          "U": -102
+        }
+      },
+      {
+        "player": "Max Strus",
+        "team": "LAC",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": -114,
+          "U": -112
         }
       },
       {
@@ -2908,8 +3127,18 @@
         "market": "Rebounds",
         "line": 5.5,
         "prices": {
-          "O": -118,
-          "U": -112
+          "O": -120,
+          "U": -109
+        }
+      },
+      {
+        "player": "Rui Hachimura",
+        "team": "LAC",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -108,
+          "U": -122
         }
       },
       {
@@ -2918,8 +3147,8 @@
         "market": "Points",
         "line": 13.5,
         "prices": {
-          "O": -126,
-          "U": -101
+          "O": -122,
+          "U": -105
         }
       },
       {
@@ -2928,8 +3157,8 @@
         "market": "Pts + Reb + Ast",
         "line": 21.5,
         "prices": {
-          "O": -117,
-          "U": -113
+          "O": -112,
+          "U": -118
         }
       },
       {
@@ -2945,11 +3174,31 @@
       {
         "player": "Rui Hachimura",
         "team": "LAC",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Rui Hachimura",
+        "team": "LAC",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Rui Hachimura",
+        "team": "LAC",
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": -140,
-          "U": 107
+          "O": -134,
+          "U": 102
         }
       },
       {
@@ -2958,18 +3207,8 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -107,
-          "U": -123
-        }
-      },
-      {
-        "player": "Ayo Dosunmu",
-        "team": "MIN",
-        "market": "Assists",
-        "line": 4.5,
-        "prices": {
-          "O": 116,
-          "U": -153
+          "O": -104,
+          "U": -126
         }
       },
       {
@@ -2978,8 +3217,8 @@
         "market": "Points",
         "line": 19.5,
         "prices": {
-          "O": -106,
-          "U": -120
+          "O": -103,
+          "U": -124
         }
       },
       {
@@ -2993,13 +3232,53 @@
         }
       },
       {
-        "player": "Bones Hyland",
+        "player": "Ayo Dosunmu",
         "team": "MIN",
-        "market": "Points",
-        "line": 14.5,
+        "market": "Reb + Ast",
+        "line": 8.5,
         "prices": {
           "O": -118,
-          "U": -108
+          "U": -111
+        }
+      },
+      {
+        "player": "Ayo Dosunmu",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 23.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Ayo Dosunmu",
+        "team": "MIN",
+        "market": "Pts + Reb + Ast",
+        "line": 27.5,
+        "prices": {
+          "O": -126,
+          "U": -104
+        }
+      },
+      {
+        "player": "Ayo Dosunmu",
+        "team": "MIN",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": 124,
+          "U": -163
+        }
+      },
+      {
+        "player": "Ayo Dosunmu",
+        "team": "MIN",
+        "market": "Pts + Ast",
+        "line": 23.5,
+        "prices": {
+          "O": -111,
+          "U": -119
         }
       },
       {
@@ -3008,8 +3287,38 @@
         "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": -103,
-          "U": -127
+          "O": 103,
+          "U": -136
+        }
+      },
+      {
+        "player": "Bones Hyland",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 17.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        }
+      },
+      {
+        "player": "Bones Hyland",
+        "team": "MIN",
+        "market": "Pts + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Bones Hyland",
+        "team": "MIN",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -127,
+          "U": -104
         }
       },
       {
@@ -3018,8 +3327,27 @@
         "market": "Assists",
         "line": 4.5,
         "prices": {
-          "O": 115,
-          "U": -152
+          "O": 126
+        }
+      },
+      {
+        "player": "Bones Hyland",
+        "team": "MIN",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -107,
+          "U": -119
+        }
+      },
+      {
+        "player": "Bones Hyland",
+        "team": "MIN",
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -111,
+          "U": -119
         }
       },
       {
@@ -3028,18 +3356,38 @@
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
-          "O": -125,
-          "U": -106
+          "O": -121,
+          "U": -109
         }
       },
       {
         "player": "Jaden McDaniels",
         "team": "MIN",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Points",
+        "line": 18.5,
         "prices": {
-          "O": 111,
-          "U": -147
+          "O": -112,
+          "U": -114
+        }
+      },
+      {
+        "player": "Jaden McDaniels",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 24.5,
+        "prices": {
+          "O": -126,
+          "U": -104
+        }
+      },
+      {
+        "player": "Jaden McDaniels",
+        "team": "MIN",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": 101,
+          "U": -133
         }
       },
       {
@@ -3055,8 +3403,8 @@
       {
         "player": "Jaden McDaniels",
         "team": "MIN",
-        "market": "Rebounds",
-        "line": 6.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
           "O": 103,
           "U": -136
@@ -3065,11 +3413,31 @@
       {
         "player": "Jaden McDaniels",
         "team": "MIN",
-        "market": "Points",
-        "line": 18.5,
+        "market": "Reb + Ast",
+        "line": 9.5,
         "prices": {
-          "O": -103,
-          "U": -124
+          "O": -128,
+          "U": -103
+        }
+      },
+      {
+        "player": "Joan Beringer",
+        "team": "MIN",
+        "market": "Points",
+        "line": 4.5,
+        "prices": {
+          "O": -109,
+          "U": -117
+        }
+      },
+      {
+        "player": "Joan Beringer",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 9.5,
+        "prices": {
+          "O": -120,
+          "U": -109
         }
       },
       {
@@ -3078,18 +3446,8 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -144,
-          "U": 110
-        }
-      },
-      {
-        "player": "Joan Beringer",
-        "team": "MIN",
-        "market": "Points",
-        "line": 4.5,
-        "prices": {
-          "O": -120,
-          "U": -106
+          "O": -136,
+          "U": 103
         }
       },
       {
@@ -3098,28 +3456,18 @@
         "market": "Rebounds",
         "line": 6.5,
         "prices": {
-          "O": 109,
-          "U": -143
+          "O": 111,
+          "U": -146
         }
       },
       {
         "player": "Jonathan Kuminga",
         "team": "MIN",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Ast",
+        "line": 18.5,
         "prices": {
-          "O": -108,
-          "U": -122
-        }
-      },
-      {
-        "player": "Jonathan Kuminga",
-        "team": "MIN",
-        "market": "Points",
-        "line": 16.5,
-        "prices": {
-          "O": 100,
-          "U": -128
+          "O": -110,
+          "U": -119
         }
       },
       {
@@ -3128,8 +3476,58 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": -114,
-          "U": -115
+          "O": -104,
+          "U": -127
+        }
+      },
+      {
+        "player": "Jonathan Kuminga",
+        "team": "MIN",
+        "market": "Reb + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        }
+      },
+      {
+        "player": "Jonathan Kuminga",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
+          "O": -104,
+          "U": -127
+        }
+      },
+      {
+        "player": "Jonathan Kuminga",
+        "team": "MIN",
+        "market": "Pts + Reb + Ast",
+        "line": 24.5,
+        "prices": {
+          "O": -119,
+          "U": -111
+        }
+      },
+      {
+        "player": "Jonathan Kuminga",
+        "team": "MIN",
+        "market": "Points",
+        "line": 15.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        }
+      },
+      {
+        "player": "Jonathan Kuminga",
+        "team": "MIN",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 101,
+          "U": -133
         }
       },
       {
@@ -3138,18 +3536,8 @@
         "market": "Rebounds",
         "line": 10.5,
         "prices": {
-          "O": 100,
-          "U": -132
-        }
-      },
-      {
-        "player": "Rudy Gobert",
-        "team": "MIN",
-        "market": "Pts + Reb + Ast",
-        "line": 21.5,
-        "prices": {
-          "O": -128,
-          "U": -103
+          "O": -108,
+          "U": -122
         }
       },
       {
@@ -3158,8 +3546,18 @@
         "market": "Points",
         "line": 9.5,
         "prices": {
-          "O": -121,
-          "U": -105
+          "O": -132,
+          "U": 104
+        }
+      },
+      {
+        "player": "Rudy Gobert",
+        "team": "MIN",
+        "market": "Pts + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -129,
+          "U": -102
         }
       },
       {
@@ -3168,28 +3566,17 @@
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": -146,
-          "U": 110
+          "O": -153,
+          "U": 116
         }
       },
       {
-        "player": "Terrence Shannon Jr.",
+        "player": "Rudy Gobert",
         "team": "MIN",
-        "market": "Rebounds",
-        "line": 3.5,
+        "market": "Pts + Reb",
+        "line": 19.5,
         "prices": {
-          "O": -137,
-          "U": 104
-        }
-      },
-      {
-        "player": "Terrence Shannon Jr.",
-        "team": "MIN",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -123,
-          "U": -107
+          "O": -149
         }
       },
       {
@@ -3198,48 +3585,48 @@
         "market": "Assists",
         "line": 3.5,
         "prices": {
-          "O": 117,
-          "U": -154
+          "O": 103,
+          "U": -135
         }
       },
       {
         "player": "Terrence Shannon Jr.",
-        "team": "MIN",
-        "market": "Pts + Reb + Ast",
-        "line": 23.5,
-        "prices": {
-          "O": -111,
-          "U": -118
-        }
-      },
-      {
-        "player": "Terrence Shannon Jr.",
-        "team": "MIN",
-        "market": "Points",
-        "line": 16.5,
-        "prices": {
-          "O": -101,
-          "U": -126
-        }
-      },
-      {
-        "player": "Trey Lyles",
-        "team": "MIN",
-        "market": "Points",
-        "line": 6.5,
-        "prices": {
-          "O": -131,
-          "U": 103
-        }
-      },
-      {
-        "player": "Trey Lyles",
         "team": "MIN",
         "market": "Rebounds",
-        "line": 4.5,
+        "line": 3.5,
         "prices": {
-          "O": -115,
-          "U": -114
+          "O": -154,
+          "U": 117
+        }
+      },
+      {
+        "player": "Terrence Shannon Jr.",
+        "team": "MIN",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -132,
+          "U": 100
+        }
+      },
+      {
+        "player": "Terrence Shannon Jr.",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 20.5,
+        "prices": {
+          "O": -114,
+          "U": -116
+        }
+      },
+      {
+        "player": "Terrence Shannon Jr.",
+        "team": "MIN",
+        "market": "Pts + Ast",
+        "line": 19.5,
+        "prices": {
+          "O": -127,
+          "U": -104
         }
       },
       {
@@ -3248,28 +3635,48 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 149,
-          "U": -198
+          "O": 166,
+          "U": -221
+        }
+      },
+      {
+        "player": "Trey Lyles",
+        "team": "MIN",
+        "market": "Pts + Reb",
+        "line": 11.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        }
+      },
+      {
+        "player": "Trey Lyles",
+        "team": "MIN",
+        "market": "Points",
+        "line": 6.5,
+        "prices": {
+          "O": -115,
+          "U": -111
+        }
+      },
+      {
+        "player": "Trey Lyles",
+        "team": "MIN",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -110,
+          "U": -120
         }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:SAC@DEN": {
     "source": "https://moonshotparlays.com/props/nba/kings-vs-nuggets/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T18:00:00-08:00",
     "rows": [
-      {
-        "player": "Aaron Gordon",
-        "team": "DEN",
-        "market": "Points",
-        "line": 11.5,
-        "prices": {
-          "O": -126,
-          "U": -101
-        }
-      },
       {
         "player": "Aaron Gordon",
         "team": "DEN",
@@ -3283,11 +3690,21 @@
       {
         "player": "Aaron Gordon",
         "team": "DEN",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Points",
+        "line": 11.5,
         "prices": {
-          "O": 145,
-          "U": -192
+          "O": -126,
+          "U": -101
+        }
+      },
+      {
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -105,
+          "U": -126
         }
       },
       {
@@ -3298,6 +3715,45 @@
         "prices": {
           "O": -151,
           "U": 115
+        }
+      },
+      {
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": 109,
+          "U": -144
+        }
+      },
+      {
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -187,
+          "U": 141
+        }
+      },
+      {
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -252
+        }
+      },
+      {
+        "player": "Cameron Johnson",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": -133,
+          "U": 101
         }
       },
       {
@@ -3343,10 +3799,40 @@
       {
         "player": "Cameron Johnson",
         "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Cameron Johnson",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -128,
+          "U": -103
+        }
+      },
+      {
+        "player": "Cameron Johnson",
+        "team": "DEN",
         "market": "Threes",
         "line": 1.5,
         "prices": {
           "O": -205
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -112,
+          "U": -118
         }
       },
       {
@@ -3382,11 +3868,41 @@
       {
         "player": "Christian Braun",
         "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -110,
+          "U": -119
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Pts + Reb + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
           "O": 102,
           "U": -134
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -129,
+          "U": -102
         }
       },
       {
@@ -3412,16 +3928,6 @@
       {
         "player": "Jamal Murray",
         "team": "DEN",
-        "market": "Assists",
-        "line": 5.5,
-        "prices": {
-          "O": -105,
-          "U": -126
-        }
-      },
-      {
-        "player": "Jamal Murray",
-        "team": "DEN",
         "market": "Points",
         "line": 23.5,
         "prices": {
@@ -3432,11 +3938,61 @@
       {
         "player": "Jamal Murray",
         "team": "DEN",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": -105,
+          "U": -126
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -133,
+          "U": 101
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Reb + Ast",
+        "line": 33.5,
+        "prices": {
+          "O": -121,
+          "U": -109
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 28.5,
+        "prices": {
+          "O": -111,
+          "U": -118
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
         "market": "Threes",
         "line": 2.5,
         "prices": {
           "O": -119,
           "U": -111
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 29.5,
+        "prices": {
+          "O": -111,
+          "U": -118
         }
       },
       {
@@ -3482,10 +4038,29 @@
       {
         "player": "Nikola Jokic",
         "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 35.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Pts + Reb + Ast",
+        "line": 44.5,
+        "prices": {
+          "O": -135
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
         "market": "Assists",
         "line": 8.5,
         "prices": {
-          "O": -170
+          "O": -174
         }
       },
       {
@@ -3520,11 +4095,41 @@
       {
         "player": "Darius Acuff Jr.",
         "team": "SAC",
+        "market": "Reb + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": 103,
+          "U": -135
+        }
+      },
+      {
+        "player": "Darius Acuff Jr.",
+        "team": "SAC",
         "market": "Points",
         "line": 25.5,
         "prices": {
           "O": -119,
           "U": -107
+        }
+      },
+      {
+        "player": "Darius Acuff Jr.",
+        "team": "SAC",
+        "market": "Pts + Ast",
+        "line": 33.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        }
+      },
+      {
+        "player": "Darius Acuff Jr.",
+        "team": "SAC",
+        "market": "Pts + Reb",
+        "line": 29.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -3558,13 +4163,23 @@
         }
       },
       {
-        "player": "Domantas Sabonis",
+        "player": "De'Andre Hunter",
         "team": "SAC",
-        "market": "Rebounds",
-        "line": 11.5,
+        "market": "Pts + Reb",
+        "line": 19.5,
         "prices": {
           "O": -112,
-          "U": -117
+          "U": -118
+        }
+      },
+      {
+        "player": "Domantas Sabonis",
+        "team": "SAC",
+        "market": "Reb + Ast",
+        "line": 16.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -3580,11 +4195,41 @@
       {
         "player": "Domantas Sabonis",
         "team": "SAC",
+        "market": "Rebounds",
+        "line": 11.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
+      },
+      {
+        "player": "Domantas Sabonis",
+        "team": "SAC",
+        "market": "Pts + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -125,
+          "U": -105
+        }
+      },
+      {
+        "player": "Domantas Sabonis",
+        "team": "SAC",
         "market": "Points",
         "line": 13.5,
         "prices": {
           "O": -118,
           "U": -108
+        }
+      },
+      {
+        "player": "Domantas Sabonis",
+        "team": "SAC",
+        "market": "Pts + Reb",
+        "line": 25.5,
+        "prices": {
+          "O": -111,
+          "U": -118
         }
       },
       {
@@ -3610,6 +4255,16 @@
       {
         "player": "Keegan Murray",
         "team": "SAC",
+        "market": "Pts + Reb",
+        "line": 17.5,
+        "prices": {
+          "O": -109,
+          "U": -121
+        }
+      },
+      {
+        "player": "Keegan Murray",
+        "team": "SAC",
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
@@ -3618,11 +4273,11 @@
         }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:LAL@OKC": {
     "source": "https://moonshotparlays.com/props/nba/lakers-vs-thunder/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T16:00:00-08:00",
     "rows": [
       {
@@ -3638,6 +4293,36 @@
       {
         "player": "Austin Reaves",
         "team": "LAL",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -163,
+          "U": 123
+        }
+      },
+      {
+        "player": "Austin Reaves",
+        "team": "LAL",
+        "market": "Points",
+        "line": 21.5,
+        "prices": {
+          "O": -112,
+          "U": -114
+        }
+      },
+      {
+        "player": "Austin Reaves",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 25.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        }
+      },
+      {
+        "player": "Austin Reaves",
+        "team": "LAL",
         "market": "Pts + Reb + Ast",
         "line": 30.5,
         "prices": {
@@ -3648,11 +4333,21 @@
       {
         "player": "Austin Reaves",
         "team": "LAL",
-        "market": "Points",
-        "line": 21.5,
+        "market": "Pts + Ast",
+        "line": 26.5,
         "prices": {
           "O": -108,
-          "U": -118
+          "U": -122
+        }
+      },
+      {
+        "player": "Austin Reaves",
+        "team": "LAL",
+        "market": "Reb + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": -123,
+          "U": -107
         }
       },
       {
@@ -3678,11 +4373,31 @@
       {
         "player": "Jake LaRavia",
         "team": "LAL",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": -128,
+          "U": -102
+        }
+      },
+      {
+        "player": "Jake LaRavia",
+        "team": "LAL",
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": 111,
-          "U": -146
+          "O": 107,
+          "U": -141
+        }
+      },
+      {
+        "player": "Jake LaRavia",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 10.5,
+        "prices": {
+          "O": -125,
+          "U": -105
         }
       },
       {
@@ -3691,8 +4406,8 @@
         "market": "Threes",
         "line": 0.5,
         "prices": {
-          "O": -216,
-          "U": 162
+          "O": -224,
+          "U": 168
         }
       },
       {
@@ -3718,16 +4433,6 @@
       {
         "player": "Luka Doncic",
         "team": "LAL",
-        "market": "Threes",
-        "line": 4.5,
-        "prices": {
-          "O": -101,
-          "U": -130
-        }
-      },
-      {
-        "player": "Luka Doncic",
-        "team": "LAL",
         "market": "Rebounds",
         "line": 6.5,
         "prices": {
@@ -3738,11 +4443,11 @@
       {
         "player": "Luka Doncic",
         "team": "LAL",
-        "market": "Points",
-        "line": 32.5,
+        "market": "Threes",
+        "line": 4.5,
         "prices": {
-          "O": -121,
-          "U": -105
+          "O": -101,
+          "U": -130
         }
       },
       {
@@ -3751,8 +4456,18 @@
         "market": "Assists",
         "line": 7.5,
         "prices": {
-          "O": -103,
-          "U": -128
+          "O": -106,
+          "U": -124
+        }
+      },
+      {
+        "player": "Luka Doncic",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 39.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -3763,6 +4478,26 @@
         "prices": {
           "O": -107,
           "U": -122
+        }
+      },
+      {
+        "player": "Luka Doncic",
+        "team": "LAL",
+        "market": "Points",
+        "line": 32.5,
+        "prices": {
+          "O": -122,
+          "U": -105
+        }
+      },
+      {
+        "player": "Luka Doncic",
+        "team": "LAL",
+        "market": "Pts + Ast",
+        "line": 40.5,
+        "prices": {
+          "O": -117,
+          "U": -112
         }
       },
       {
@@ -3778,16 +4513,6 @@
       {
         "player": "Matisse Thybulle",
         "team": "LAL",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": 127,
-          "U": -168
-        }
-      },
-      {
-        "player": "Matisse Thybulle",
-        "team": "LAL",
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
@@ -3796,13 +4521,23 @@
         }
       },
       {
-        "player": "Quentin Grimes",
+        "player": "Matisse Thybulle",
         "team": "LAL",
-        "market": "Rebounds",
-        "line": 2.5,
+        "market": "Threes",
+        "line": 1.5,
         "prices": {
-          "O": -128,
-          "U": -103
+          "O": 123,
+          "U": -163
+        }
+      },
+      {
+        "player": "Matisse Thybulle",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 8.5,
+        "prices": {
+          "O": -104,
+          "U": -126
         }
       },
       {
@@ -3811,8 +4546,18 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": 132,
-          "U": -175
+          "O": 129,
+          "U": -170
+        }
+      },
+      {
+        "player": "Quentin Grimes",
+        "team": "LAL",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -125,
+          "U": -105
         }
       },
       {
@@ -3821,8 +4566,38 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": -131,
-          "U": 100
+          "O": -133,
+          "U": 101
+        }
+      },
+      {
+        "player": "Quentin Grimes",
+        "team": "LAL",
+        "market": "Reb + Ast",
+        "line": 4.5,
+        "prices": {
+          "O": -147,
+          "U": 112
+        }
+      },
+      {
+        "player": "Quentin Grimes",
+        "team": "LAL",
+        "market": "Pts + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -111,
+          "U": -119
+        }
+      },
+      {
+        "player": "Quentin Grimes",
+        "team": "LAL",
+        "market": "Pts + Reb + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -108,
+          "U": -121
         }
       },
       {
@@ -3831,18 +4606,8 @@
         "market": "Points",
         "line": 9.5,
         "prices": {
-          "O": 102,
-          "U": -130
-        }
-      },
-      {
-        "player": "Sandro Mamukelashvili",
-        "team": "LAL",
-        "market": "Points",
-        "line": 7.5,
-        "prices": {
-          "O": -114,
-          "U": -112
+          "O": 100,
+          "U": -128
         }
       },
       {
@@ -3851,8 +4616,48 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 167,
-          "U": -223
+          "O": 161,
+          "U": -214
+        }
+      },
+      {
+        "player": "Sandro Mamukelashvili",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 11.5,
+        "prices": {
+          "O": -120,
+          "U": -109
+        }
+      },
+      {
+        "player": "Sandro Mamukelashvili",
+        "team": "LAL",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -147,
+          "U": 111
+        }
+      },
+      {
+        "player": "Sandro Mamukelashvili",
+        "team": "LAL",
+        "market": "Points",
+        "line": 7.5,
+        "prices": {
+          "O": -116,
+          "U": -110
+        }
+      },
+      {
+        "player": "Walker Kessler",
+        "team": "LAL",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -108,
+          "U": -122
         }
       },
       {
@@ -3863,6 +4668,36 @@
         "prices": {
           "O": -114,
           "U": -112
+        }
+      },
+      {
+        "player": "Walker Kessler",
+        "team": "LAL",
+        "market": "Pts + Reb",
+        "line": 23.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        }
+      },
+      {
+        "player": "Walker Kessler",
+        "team": "LAL",
+        "market": "Pts + Reb + Ast",
+        "line": 24.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        }
+      },
+      {
+        "player": "Walker Kessler",
+        "team": "LAL",
+        "market": "Rebounds",
+        "line": 11.5,
+        "prices": {
+          "O": -108,
+          "U": -122
         }
       },
       {
@@ -3878,21 +4713,21 @@
       {
         "player": "Walker Kessler",
         "team": "LAL",
-        "market": "Rebounds",
-        "line": 11.5,
+        "market": "Reb + Ast",
+        "line": 13.5,
         "prices": {
-          "O": -113,
-          "U": -117
+          "O": -102,
+          "U": -129
         }
       },
       {
         "player": "Aday Mara",
         "team": "OKC",
-        "market": "Points",
-        "line": 8.5,
+        "market": "Pts + Reb",
+        "line": 15.5,
         "prices": {
-          "O": -124,
-          "U": -103
+          "O": -120,
+          "U": -110
         }
       },
       {
@@ -3901,8 +4736,18 @@
         "market": "Rebounds",
         "line": 6.5,
         "prices": {
-          "O": -114,
-          "U": -115
+          "O": -113,
+          "U": -116
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 148,
+          "U": -197
         }
       },
       {
@@ -3918,21 +4763,51 @@
       {
         "player": "Ajay Mitchell",
         "team": "OKC",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Pts + Ast",
+        "line": 21.5,
         "prices": {
-          "O": -127,
-          "U": -104
+          "O": -107,
+          "U": -123
         }
       },
       {
         "player": "Ajay Mitchell",
         "team": "OKC",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
-          "O": 153,
-          "U": -204
+          "O": -132,
+          "U": 100
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Pts + Reb",
+        "line": 21.5,
+        "prices": {
+          "O": -109,
+          "U": -121
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Pts + Reb + Ast",
+        "line": 25.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -3941,28 +4816,8 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -125,
-          "U": -105
-        }
-      },
-      {
-        "player": "Bennett Stirtz",
-        "team": "OKC",
-        "market": "Points",
-        "line": 8.5,
-        "prices": {
-          "O": -113,
-          "U": -112
-        }
-      },
-      {
-        "player": "Bennett Stirtz",
-        "team": "OKC",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -136,
-          "U": 103
+          "O": -129,
+          "U": -102
         }
       },
       {
@@ -3978,6 +4833,26 @@
       {
         "player": "Bennett Stirtz",
         "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 3.5,
+        "prices": {
+          "O": -155,
+          "U": 117
+        }
+      },
+      {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": -113,
+          "U": -112
+        }
+      },
+      {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
         "market": "Pts + Reb + Ast",
         "line": 12.5,
         "prices": {
@@ -3986,13 +4861,62 @@
         }
       },
       {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
+        "market": "Pts + Ast",
+        "line": 10.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        }
+      },
+      {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -136,
+          "U": 103
+        }
+      },
+      {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
+        "market": "Pts + Reb",
+        "line": 10.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Bennett Stirtz",
+        "team": "OKC",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": 145
+        }
+      },
+      {
         "player": "Isaiah Hartenstein",
         "team": "OKC",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Pts + Ast",
+        "line": 11.5,
         "prices": {
-          "O": -107,
-          "U": -123
+          "O": 100,
+          "U": -132
+        }
+      },
+      {
+        "player": "Isaiah Hartenstein",
+        "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -122,
+          "U": -107
         }
       },
       {
@@ -4008,11 +4932,11 @@
       {
         "player": "Isaiah Hartenstein",
         "team": "OKC",
-        "market": "Rebounds",
-        "line": 10.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
-          "O": 101,
-          "U": -133
+          "O": -107,
+          "U": -123
         }
       },
       {
@@ -4026,23 +4950,23 @@
         }
       },
       {
-        "player": "Jared McCain",
+        "player": "Isaiah Hartenstein",
         "team": "OKC",
-        "market": "Threes",
-        "line": 2.5,
+        "market": "Pts + Reb",
+        "line": 17.5,
         "prices": {
-          "O": 118,
-          "U": -156
+          "O": -125,
+          "U": -105
         }
       },
       {
-        "player": "Jared McCain",
+        "player": "Isaiah Hartenstein",
         "team": "OKC",
-        "market": "Assists",
-        "line": 1.5,
+        "market": "Rebounds",
+        "line": 10.5,
         "prices": {
-          "O": 127,
-          "U": -167
+          "O": 101,
+          "U": -133
         }
       },
       {
@@ -4058,6 +4982,66 @@
       {
         "player": "Jared McCain",
         "team": "OKC",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": 127,
+          "U": -167
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 118,
+          "U": -156
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
+        "market": "Pts + Reb + Ast",
+        "line": 17.5,
+        "prices": {
+          "O": -128,
+          "U": -103
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 4.5,
+        "prices": {
+          "O": 108,
+          "U": -143
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -125,
+          "U": -105
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -113,
+          "U": -117
+        }
+      },
+      {
+        "player": "Jared McCain",
+        "team": "OKC",
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
@@ -4068,20 +5052,41 @@
       {
         "player": "Kenrich Williams",
         "team": "OKC",
-        "market": "Points",
-        "line": 9.5,
+        "market": "Pts + Ast",
+        "line": 10.5,
         "prices": {
-          "O": -103,
-          "U": -123
+          "O": -131,
+          "U": 100
         }
       },
       {
         "player": "Kenrich Williams",
         "team": "OKC",
         "market": "Rebounds",
-        "line": 4.5,
+        "line": 3.5,
         "prices": {
-          "O": 138
+          "O": -146,
+          "U": 111
+        }
+      },
+      {
+        "player": "Kenrich Williams",
+        "team": "OKC",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -129,
+          "U": -102
+        }
+      },
+      {
+        "player": "Kenrich Williams",
+        "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": -123,
+          "U": -107
         }
       },
       {
@@ -4097,11 +5102,21 @@
       {
         "player": "Kenrich Williams",
         "team": "OKC",
-        "market": "Assists",
-        "line": 1.5,
+        "market": "Pts + Reb + Ast",
+        "line": 15.5,
         "prices": {
-          "O": -129,
-          "U": -102
+          "O": -104,
+          "U": -126
+        }
+      },
+      {
+        "player": "Kenrich Williams",
+        "team": "OKC",
+        "market": "Pts + Reb",
+        "line": 13.5,
+        "prices": {
+          "O": -107,
+          "U": -123
         }
       },
       {
@@ -4117,11 +5132,11 @@
       {
         "player": "Shai Gilgeous-Alexander",
         "team": "OKC",
-        "market": "Pts + Reb + Ast",
-        "line": 41.5,
+        "market": "Reb + Ast",
+        "line": 10.5,
         "prices": {
-          "O": -112,
-          "U": -117
+          "O": -116,
+          "U": -113
         }
       },
       {
@@ -4147,21 +5162,61 @@
       {
         "player": "Shai Gilgeous-Alexander",
         "team": "OKC",
+        "market": "Pts + Ast",
+        "line": 36.5,
+        "prices": {
+          "O": -125,
+          "U": -106
+        }
+      },
+      {
+        "player": "Shai Gilgeous-Alexander",
+        "team": "OKC",
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
           "O": 118,
           "U": -156
         }
+      },
+      {
+        "player": "Shai Gilgeous-Alexander",
+        "team": "OKC",
+        "market": "Pts + Reb + Ast",
+        "line": 41.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:ORL@CLE": {
     "source": "https://moonshotparlays.com/props/nba/magic-vs-cavaliers/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T15:00:00-08:00",
     "rows": [
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        }
+      },
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 29.5,
+        "prices": {
+          "O": -114,
+          "U": -116
+        }
+      },
       {
         "player": "Donovan Mitchell",
         "team": "CLE",
@@ -4175,21 +5230,11 @@
       {
         "player": "Donovan Mitchell",
         "team": "CLE",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Pts + Ast",
+        "line": 29.5,
         "prices": {
-          "O": -119,
-          "U": -111
-        }
-      },
-      {
-        "player": "Donovan Mitchell",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 34.5,
-        "prices": {
-          "O": -123,
-          "U": -107
+          "O": -126,
+          "U": -105
         }
       },
       {
@@ -4200,6 +5245,26 @@
         "prices": {
           "O": -148,
           "U": 112
+        }
+      },
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        }
+      },
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 34.5,
+        "prices": {
+          "O": -117,
+          "U": -113
         }
       },
       {
@@ -4218,18 +5283,18 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -114,
-          "U": -116
+          "O": -109,
+          "U": -121
         }
       },
       {
         "player": "James Harden",
         "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 28.5,
+        "market": "Reb + Ast",
+        "line": 10.5,
         "prices": {
-          "O": -115,
-          "U": -114
+          "O": -127,
+          "U": -104
         }
       },
       {
@@ -4248,17 +5313,86 @@
         "market": "Points",
         "line": 17.5,
         "prices": {
-          "O": -106,
-          "U": -120
+          "O": -110,
+          "U": -115
+        }
+      },
+      {
+        "player": "James Harden",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 28.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "James Harden",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
+          "O": -103,
+          "U": -127
+        }
+      },
+      {
+        "player": "James Harden",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 24.5,
+        "prices": {
+          "O": 103
         }
       },
       {
         "player": "Jarrett Allen",
         "team": "CLE",
-        "market": "Rebounds",
-        "line": 9.5,
+        "market": "Pts + Reb + Ast",
+        "line": 24.5,
         "prices": {
-          "O": -104,
+          "O": -119,
+          "U": -111
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
+          "O": -118,
+          "U": -112
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": 100,
           "U": -127
         }
       },
@@ -4268,8 +5402,48 @@
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": -174,
-          "U": 131
+          "O": -179,
+          "U": 135
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 9.5,
+        "prices": {
+          "O": 101,
+          "U": -133
+        }
+      },
+      {
+        "player": "Jaylon Tyson",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        }
+      },
+      {
+        "player": "Jaylon Tyson",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 14.5,
+        "prices": {
+          "O": -110,
+          "U": -120
+        }
+      },
+      {
+        "player": "Jaylon Tyson",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 16.5,
+        "prices": {
+          "O": -121,
+          "U": -109
         }
       },
       {
@@ -4285,16 +5459,6 @@
       {
         "player": "Jaylon Tyson",
         "team": "CLE",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -113,
-          "U": -117
-        }
-      },
-      {
-        "player": "Jaylon Tyson",
-        "team": "CLE",
         "market": "Points",
         "line": 9.5,
         "prices": {
@@ -4305,31 +5469,31 @@
       {
         "player": "Jaylon Tyson",
         "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 12.5,
+        "prices": {
+          "O": 100,
+          "U": -132
+        }
+      },
+      {
+        "player": "Jaylon Tyson",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -134,
+          "U": 102
+        }
+      },
+      {
+        "player": "Jaylon Tyson",
+        "team": "CLE",
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": -153,
-          "U": 116
-        }
-      },
-      {
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": 127,
-          "U": -168
-        }
-      },
-      {
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -120,
-          "U": -109
+          "O": -159,
+          "U": 121
         }
       },
       {
@@ -4345,11 +5509,41 @@
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Reb + Ast",
+        "line": 6.5,
         "prices": {
-          "O": 147,
-          "U": -195
+          "O": -137,
+          "U": 104
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -106,
+          "U": -124
         }
       },
       {
@@ -4360,6 +5554,46 @@
         "prices": {
           "O": -109,
           "U": -117
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 147,
+          "U": -195
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -122,
+          "U": -107
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 10.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 12.5,
+        "prices": {
+          "O": -104,
+          "U": -126
         }
       },
       {
@@ -4378,18 +5612,8 @@
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
-          "O": 115,
-          "U": -151
-        }
-      },
-      {
-        "player": "Sam Merrill",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 12.5,
-        "prices": {
-          "O": -103,
-          "U": -128
+          "O": 116,
+          "U": -153
         }
       },
       {
@@ -4398,8 +5622,18 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": -145,
-          "U": 110
+          "O": -146,
+          "U": 111
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 3.5,
+        "prices": {
+          "O": -149,
+          "U": 113
         }
       },
       {
@@ -4408,17 +5642,17 @@
         "market": "Points",
         "line": 7.5,
         "prices": {
-          "O": -135
+          "O": -138
         }
       },
       {
         "player": "Anthony Black",
         "team": "ORL",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
-          "O": 152,
-          "U": -202
+          "O": -119,
+          "U": -111
         }
       },
       {
@@ -4434,6 +5668,56 @@
       {
         "player": "Anthony Black",
         "team": "ORL",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -120,
+          "U": -109
+        }
+      },
+      {
+        "player": "Anthony Black",
+        "team": "ORL",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 146,
+          "U": -194
+        }
+      },
+      {
+        "player": "Anthony Black",
+        "team": "ORL",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -107,
+          "U": -122
+        }
+      },
+      {
+        "player": "Anthony Black",
+        "team": "ORL",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
+      },
+      {
+        "player": "Anthony Black",
+        "team": "ORL",
+        "market": "Pts + Reb",
+        "line": 15.5,
+        "prices": {
+          "O": -110,
+          "U": -120
+        }
+      },
+      {
+        "player": "Anthony Black",
+        "team": "ORL",
         "market": "Pts + Reb + Ast",
         "line": 19.5,
         "prices": {
@@ -4442,33 +5726,13 @@
         }
       },
       {
-        "player": "Anthony Black",
-        "team": "ORL",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": -124,
-          "U": -106
-        }
-      },
-      {
-        "player": "Anthony Black",
-        "team": "ORL",
-        "market": "Assists",
-        "line": 3.5,
-        "prices": {
-          "O": -119,
-          "U": -111
-        }
-      },
-      {
         "player": "Desmond Bane",
         "team": "ORL",
         "market": "Threes",
         "line": 3.5,
         "prices": {
-          "O": 109,
-          "U": -143
+          "O": 105,
+          "U": -138
         }
       },
       {
@@ -4484,11 +5748,51 @@
       {
         "player": "Desmond Bane",
         "team": "ORL",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": 112,
+          "U": -147
+        }
+      },
+      {
+        "player": "Desmond Bane",
+        "team": "ORL",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -102,
+          "U": -126
+        }
+      },
+      {
+        "player": "Desmond Bane",
+        "team": "ORL",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
+          "O": -104,
+          "U": -127
+        }
+      },
+      {
+        "player": "Desmond Bane",
+        "team": "ORL",
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
           "O": -142,
           "U": 108
+        }
+      },
+      {
+        "player": "Desmond Bane",
+        "team": "ORL",
+        "market": "Pts + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -113,
+          "U": -116
         }
       },
       {
@@ -4504,19 +5808,30 @@
       {
         "player": "Franz Wagner",
         "team": "ORL",
-        "market": "Points",
-        "line": 24.5,
+        "market": "Rebounds",
+        "line": 6.5,
         "prices": {
-          "O": 105
+          "O": 119
         }
       },
       {
         "player": "Franz Wagner",
         "team": "ORL",
-        "market": "Rebounds",
-        "line": 6.5,
+        "market": "Pts + Reb",
+        "line": 30.5,
         "prices": {
-          "O": 119
+          "O": -106,
+          "U": -125
+        }
+      },
+      {
+        "player": "Franz Wagner",
+        "team": "ORL",
+        "market": "Points",
+        "line": 23.5,
+        "prices": {
+          "O": -116,
+          "U": -110
         }
       },
       {
@@ -4532,11 +5847,50 @@
       {
         "player": "Franz Wagner",
         "team": "ORL",
+        "market": "Reb + Ast",
+        "line": 12.5,
+        "prices": {
+          "O": -137,
+          "U": 104
+        }
+      },
+      {
+        "player": "Franz Wagner",
+        "team": "ORL",
+        "market": "Pts + Reb + Ast",
+        "line": 37.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        }
+      },
+      {
+        "player": "Franz Wagner",
+        "team": "ORL",
         "market": "Threes",
         "line": 1.5,
         "prices": {
           "O": 135,
-          "U": -178
+          "U": -179
+        }
+      },
+      {
+        "player": "Franz Wagner",
+        "team": "ORL",
+        "market": "Pts + Ast",
+        "line": 30.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        }
+      },
+      {
+        "player": "Goga Bitadze",
+        "team": "ORL",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": 117
         }
       },
       {
@@ -4547,6 +5901,16 @@
         "prices": {
           "O": -105,
           "U": -122
+        }
+      },
+      {
+        "player": "Goga Bitadze",
+        "team": "ORL",
+        "market": "Pts + Reb",
+        "line": 12.5,
+        "prices": {
+          "O": -122,
+          "U": -107
         }
       },
       {
@@ -4562,11 +5926,41 @@
       {
         "player": "Jalen Suggs",
         "team": "ORL",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Points",
+        "line": 10.5,
         "prices": {
-          "O": -143,
-          "U": 109
+          "O": -129,
+          "U": 101
+        }
+      },
+      {
+        "player": "Jalen Suggs",
+        "team": "ORL",
+        "market": "Reb + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": -134,
+          "U": 102
+        }
+      },
+      {
+        "player": "Jalen Suggs",
+        "team": "ORL",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -127,
+          "U": -103
+        }
+      },
+      {
+        "player": "Jalen Suggs",
+        "team": "ORL",
+        "market": "Pts + Reb",
+        "line": 15.5,
+        "prices": {
+          "O": -107,
+          "U": -123
         }
       },
       {
@@ -4575,7 +5969,28 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -167
+          "O": -163,
+          "U": 123
+        }
+      },
+      {
+        "player": "Jalen Suggs",
+        "team": "ORL",
+        "market": "Pts + Reb + Ast",
+        "line": 20.5,
+        "prices": {
+          "O": -104,
+          "U": -127
+        }
+      },
+      {
+        "player": "Jalen Suggs",
+        "team": "ORL",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -141,
+          "U": 107
         }
       },
       {
@@ -4584,8 +5999,18 @@
         "market": "Points",
         "line": 12.5,
         "prices": {
-          "O": -103,
-          "U": -124
+          "O": -107,
+          "U": -119
+        }
+      },
+      {
+        "player": "Tristan da Silva",
+        "team": "ORL",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -130,
+          "U": -101
         }
       },
       {
@@ -4599,13 +6024,13 @@
         }
       },
       {
-        "player": "Tristan da Silva",
+        "player": "Wendell Carter Jr.",
         "team": "ORL",
         "market": "Rebounds",
-        "line": 3.5,
+        "line": 7.5,
         "prices": {
-          "O": -126,
-          "U": -105
+          "O": -132,
+          "U": 101
         }
       },
       {
@@ -4621,11 +6046,21 @@
       {
         "player": "Wendell Carter Jr.",
         "team": "ORL",
-        "market": "Pts + Reb + Ast",
-        "line": 21.5,
+        "market": "Reb + Ast",
+        "line": 9.5,
         "prices": {
-          "O": -119,
-          "U": -110
+          "O": -127,
+          "U": -103
+        }
+      },
+      {
+        "player": "Wendell Carter Jr.",
+        "team": "ORL",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -155,
+          "U": 117
         }
       },
       {
@@ -4641,19 +6076,39 @@
       {
         "player": "Wendell Carter Jr.",
         "team": "ORL",
-        "market": "Assists",
-        "line": 1.5,
+        "market": "Pts + Ast",
+        "line": 13.5,
         "prices": {
-          "O": -155,
-          "U": 117
+          "O": -116,
+          "U": -114
+        }
+      },
+      {
+        "player": "Wendell Carter Jr.",
+        "team": "ORL",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        }
+      },
+      {
+        "player": "Wendell Carter Jr.",
+        "team": "ORL",
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -119,
+          "U": -110
         }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:PHX@HOU": {
     "source": "https://moonshotparlays.com/props/nba/suns-vs-rockets/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T12:30:00-08:00",
     "rows": [
       {
@@ -4669,26 +6124,6 @@
       {
         "player": "Alperen Sengun",
         "team": "HOU",
-        "market": "Pts + Ast",
-        "line": 26.5,
-        "prices": {
-          "O": -117,
-          "U": -113
-        }
-      },
-      {
-        "player": "Alperen Sengun",
-        "team": "HOU",
-        "market": "Assists",
-        "line": 6.5,
-        "prices": {
-          "O": -118,
-          "U": -111
-        }
-      },
-      {
-        "player": "Alperen Sengun",
-        "team": "HOU",
         "market": "Rebounds",
         "line": 8.5,
         "prices": {
@@ -4699,31 +6134,51 @@
       {
         "player": "Alperen Sengun",
         "team": "HOU",
-        "market": "Reb + Ast",
-        "line": 15.5,
+        "market": "Pts + Reb + Ast",
+        "line": 35.5,
         "prices": {
-          "O": -122,
-          "U": -107
+          "O": -117,
+          "U": -112
         }
       },
       {
         "player": "Alperen Sengun",
         "team": "HOU",
-        "market": "Pts + Reb + Ast",
-        "line": 35.5,
+        "market": "Assists",
+        "line": 6.5,
         "prices": {
-          "O": -123,
-          "U": -107
+          "O": -115,
+          "U": -114
         }
       },
       {
-        "player": "Amen Thompson",
+        "player": "Alperen Sengun",
         "team": "HOU",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Pts + Reb",
+        "line": 28.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        }
+      },
+      {
+        "player": "Alperen Sengun",
+        "team": "HOU",
+        "market": "Pts + Ast",
+        "line": 26.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Alperen Sengun",
+        "team": "HOU",
+        "market": "Reb + Ast",
+        "line": 15.5,
         "prices": {
           "O": -122,
-          "U": -108
+          "U": -107
         }
       },
       {
@@ -4739,11 +6194,11 @@
       {
         "player": "Amen Thompson",
         "team": "HOU",
-        "market": "Rebounds",
-        "line": 6.5,
+        "market": "Pts + Ast",
+        "line": 20.5,
         "prices": {
           "O": -124,
-          "U": -106
+          "U": -107
         }
       },
       {
@@ -4759,11 +6214,11 @@
       {
         "player": "Amen Thompson",
         "team": "HOU",
-        "market": "Pts + Reb",
-        "line": 24.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
-          "O": -105,
-          "U": -126
+          "O": -115,
+          "U": -114
         }
       },
       {
@@ -4779,8 +6234,18 @@
       {
         "player": "Amen Thompson",
         "team": "HOU",
-        "market": "Pts + Ast",
-        "line": 20.5,
+        "market": "Pts + Reb",
+        "line": 24.5,
+        "prices": {
+          "O": -105,
+          "U": -126
+        }
+      },
+      {
+        "player": "Amen Thompson",
+        "team": "HOU",
+        "market": "Rebounds",
+        "line": 6.5,
         "prices": {
           "O": -128,
           "U": -103
@@ -4792,8 +6257,8 @@
         "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": -111,
-          "U": -118
+          "O": -107,
+          "U": -123
         }
       },
       {
@@ -4804,26 +6269,6 @@
         "prices": {
           "O": 115,
           "U": -151
-        }
-      },
-      {
-        "player": "Fred VanVleet",
-        "team": "HOU",
-        "market": "Points",
-        "line": 12.5,
-        "prices": {
-          "O": -116,
-          "U": -110
-        }
-      },
-      {
-        "player": "Fred VanVleet",
-        "team": "HOU",
-        "market": "Pts + Reb",
-        "line": 15.5,
-        "prices": {
-          "O": -107,
-          "U": -123
         }
       },
       {
@@ -4839,11 +6284,41 @@
       {
         "player": "Fred VanVleet",
         "team": "HOU",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -112,
+          "U": -113
+        }
+      },
+      {
+        "player": "Fred VanVleet",
+        "team": "HOU",
+        "market": "Pts + Reb",
+        "line": 15.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        }
+      },
+      {
+        "player": "Fred VanVleet",
+        "team": "HOU",
         "market": "Pts + Ast",
         "line": 17.5,
         "prices": {
-          "O": -128,
+          "O": -127,
           "U": -103
+        }
+      },
+      {
+        "player": "Fred VanVleet",
+        "team": "HOU",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -117,
+          "U": -113
         }
       },
       {
@@ -4854,16 +6329,6 @@
         "prices": {
           "O": -132,
           "U": 100
-        }
-      },
-      {
-        "player": "Fred VanVleet",
-        "team": "HOU",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": -113,
-          "U": -117
         }
       },
       {
@@ -4879,6 +6344,16 @@
       {
         "player": "Jabari Smith Jr.",
         "team": "HOU",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -128,
+          "U": -103
+        }
+      },
+      {
+        "player": "Jabari Smith Jr.",
+        "team": "HOU",
         "market": "Pts + Reb + Ast",
         "line": 21.5,
         "prices": {
@@ -4889,11 +6364,11 @@
       {
         "player": "Jabari Smith Jr.",
         "team": "HOU",
-        "market": "Pts + Reb",
-        "line": 19.5,
+        "market": "Pts + Ast",
+        "line": 15.5,
         "prices": {
-          "O": -123,
-          "U": -107
+          "O": -112,
+          "U": -117
         }
       },
       {
@@ -4902,8 +6377,18 @@
         "market": "Rebounds",
         "line": 6.5,
         "prices": {
-          "O": 115,
-          "U": -151
+          "O": 111,
+          "U": -146
+        }
+      },
+      {
+        "player": "Jabari Smith Jr.",
+        "team": "HOU",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -128,
+          "U": -103
         }
       },
       {
@@ -4917,13 +6402,33 @@
         }
       },
       {
+        "player": "Jabari Smith Jr.",
+        "team": "HOU",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -136,
+          "U": 103
+        }
+      },
+      {
         "player": "Kevin Durant",
         "team": "HOU",
         "market": "Rebounds",
         "line": 5.5,
         "prices": {
-          "O": 117,
-          "U": -155
+          "O": 112,
+          "U": -148
+        }
+      },
+      {
+        "player": "Kevin Durant",
+        "team": "HOU",
+        "market": "Pts + Ast",
+        "line": 24.5,
+        "prices": {
+          "O": -127,
+          "U": -104
         }
       },
       {
@@ -4939,16 +6444,6 @@
       {
         "player": "Kevin Durant",
         "team": "HOU",
-        "market": "Assists",
-        "line": 3.5,
-        "prices": {
-          "O": -115,
-          "U": -115
-        }
-      },
-      {
-        "player": "Kevin Durant",
-        "team": "HOU",
         "market": "Threes",
         "line": 1.5,
         "prices": {
@@ -4959,20 +6454,20 @@
       {
         "player": "Kevin Durant",
         "team": "HOU",
-        "market": "Pts + Reb + Ast",
-        "line": 29.5,
+        "market": "Assists",
+        "line": 3.5,
         "prices": {
-          "O": -136
+          "O": -115,
+          "U": -115
         }
       },
       {
-        "player": "Marcus Smart",
+        "player": "Kevin Durant",
         "team": "HOU",
-        "market": "Points",
-        "line": 5.5,
+        "market": "Pts + Reb + Ast",
+        "line": 29.5,
         "prices": {
-          "O": -110,
-          "U": -116
+          "O": -134
         }
       },
       {
@@ -4986,23 +6481,33 @@
         }
       },
       {
-        "player": "Tari Eason",
+        "player": "Marcus Smart",
         "team": "HOU",
         "market": "Points",
-        "line": 8.5,
+        "line": 5.5,
         "prices": {
-          "O": -102,
-          "U": -125
+          "O": -109,
+          "U": -117
         }
       },
       {
         "player": "Tari Eason",
         "team": "HOU",
-        "market": "Pts + Reb",
-        "line": 12.5,
+        "market": "Threes",
+        "line": 0.5,
         "prices": {
-          "O": -123,
-          "U": -107
+          "O": -229,
+          "U": 171
+        }
+      },
+      {
+        "player": "Tari Eason",
+        "team": "HOU",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": 102,
+          "U": -130
         }
       },
       {
@@ -5011,28 +6516,18 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": 101,
-          "U": -132
+          "O": -101,
+          "U": -131
         }
       },
       {
-        "player": "Collin Gillespie",
-        "team": "PHX",
-        "market": "Threes",
-        "line": 2.5,
+        "player": "Tari Eason",
+        "team": "HOU",
+        "market": "Pts + Reb",
+        "line": 12.5,
         "prices": {
-          "O": 121,
-          "U": -160
-        }
-      },
-      {
-        "player": "Collin Gillespie",
-        "team": "PHX",
-        "market": "Pts + Ast",
-        "line": 14.5,
-        "prices": {
-          "O": -103,
-          "U": -127
+          "O": -118,
+          "U": -111
         }
       },
       {
@@ -5041,8 +6536,36 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": 101,
-          "U": -132
+          "O": -105,
+          "U": -126
+        }
+      },
+      {
+        "player": "Collin Gillespie",
+        "team": "PHX",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -101
+        }
+      },
+      {
+        "player": "Collin Gillespie",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 122,
+          "U": -160
+        }
+      },
+      {
+        "player": "Collin Gillespie",
+        "team": "PHX",
+        "market": "Pts + Reb",
+        "line": 14.5,
+        "prices": {
+          "O": 106
         }
       },
       {
@@ -5053,16 +6576,6 @@
         "prices": {
           "O": -107,
           "U": -119
-        }
-      },
-      {
-        "player": "Collin Gillespie",
-        "team": "PHX",
-        "market": "Reb + Ast",
-        "line": 7.5,
-        "prices": {
-          "O": 107,
-          "U": -141
         }
       },
       {
@@ -5081,18 +6594,18 @@
         "market": "Pts + Reb + Ast",
         "line": 17.5,
         "prices": {
-          "O": -120,
-          "U": -110
+          "O": -116,
+          "U": -114
         }
       },
       {
-        "player": "Dejounte Murray",
+        "player": "Collin Gillespie",
         "team": "PHX",
-        "market": "Assists",
-        "line": 4.5,
+        "market": "Reb + Ast",
+        "line": 7.5,
         "prices": {
-          "O": 103,
-          "U": -135
+          "O": 107,
+          "U": -141
         }
       },
       {
@@ -5101,8 +6614,28 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -116,
-          "U": -113
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Reb + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": 109,
+          "U": -143
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": 106,
+          "U": -139
         }
       },
       {
@@ -5111,8 +6644,38 @@
         "market": "Points",
         "line": 10.5,
         "prices": {
-          "O": -112,
-          "U": -114
+          "O": -108,
+          "U": -118
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -127,
+          "U": -104
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Pts + Reb",
+        "line": 14.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Pts + Reb + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -119,
+          "U": -111
         }
       },
       {
@@ -5121,8 +6684,18 @@
         "market": "Threes",
         "line": 0.5,
         "prices": {
-          "O": -180,
-          "U": 136
+          "O": -175,
+          "U": 132
+        }
+      },
+      {
+        "player": "Devin Booker",
+        "team": "PHX",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -161,
+          "U": 122
         }
       },
       {
@@ -5138,16 +6711,6 @@
       {
         "player": "Devin Booker",
         "team": "PHX",
-        "market": "Assists",
-        "line": 4.5,
-        "prices": {
-          "O": -160,
-          "U": 121
-        }
-      },
-      {
-        "player": "Devin Booker",
-        "team": "PHX",
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
@@ -5158,21 +6721,31 @@
       {
         "player": "Devin Booker",
         "team": "PHX",
-        "market": "Pts + Ast",
-        "line": 30.5,
-        "prices": {
-          "O": -123,
-          "U": -107
-        }
-      },
-      {
-        "player": "Devin Booker",
-        "team": "PHX",
         "market": "Pts + Reb + Ast",
         "line": 34.5,
         "prices": {
           "O": -109,
           "U": -121
+        }
+      },
+      {
+        "player": "Devin Booker",
+        "team": "PHX",
+        "market": "Pts + Reb",
+        "line": 28.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        }
+      },
+      {
+        "player": "Devin Booker",
+        "team": "PHX",
+        "market": "Pts + Ast",
+        "line": 30.5,
+        "prices": {
+          "O": -119,
+          "U": -111
         }
       },
       {
@@ -5190,8 +6763,28 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": -170,
-          "U": 129
+          "O": -168,
+          "U": 127
+        }
+      },
+      {
+        "player": "Dillon Brooks",
+        "team": "PHX",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -101,
+          "U": -130
+        }
+      },
+      {
+        "player": "Dillon Brooks",
+        "team": "PHX",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 138,
+          "U": -183
         }
       },
       {
@@ -5202,6 +6795,16 @@
         "prices": {
           "O": -113,
           "U": -117
+        }
+      },
+      {
+        "player": "Dillon Brooks",
+        "team": "PHX",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -125,
+          "U": -102
         }
       },
       {
@@ -5220,28 +6823,18 @@
         "market": "Reb + Ast",
         "line": 5.5,
         "prices": {
-          "O": -119,
-          "U": -110
+          "O": -114,
+          "U": -115
         }
       },
       {
-        "player": "Dillon Brooks",
+        "player": "Khaman Maluach",
         "team": "PHX",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Pts + Reb",
+        "line": 13.5,
         "prices": {
-          "O": 138,
-          "U": -183
-        }
-      },
-      {
-        "player": "Dillon Brooks",
-        "team": "PHX",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": 102,
-          "U": -134
+          "O": -132,
+          "U": 100
         }
       },
       {
@@ -5267,41 +6860,21 @@
       {
         "player": "Miles Bridges",
         "team": "PHX",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -131,
-          "U": 100
-        }
-      },
-      {
-        "player": "Miles Bridges",
-        "team": "PHX",
-        "market": "Pts + Reb + Ast",
-        "line": 23.5,
-        "prices": {
-          "O": -112,
-          "U": -118
-        }
-      },
-      {
-        "player": "Miles Bridges",
-        "team": "PHX",
         "market": "Points",
         "line": 13.5,
         "prices": {
-          "O": -121,
-          "U": -105
+          "O": -116,
+          "U": -110
         }
       },
       {
         "player": "Miles Bridges",
         "team": "PHX",
-        "market": "Pts + Ast",
-        "line": 16.5,
+        "market": "Rebounds",
+        "line": 6.5,
         "prices": {
-          "O": -120,
-          "U": -110
+          "O": -105,
+          "U": -126
         }
       },
       {
@@ -5317,6 +6890,26 @@
       {
         "player": "Miles Bridges",
         "team": "PHX",
+        "market": "Pts + Ast",
+        "line": 16.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        }
+      },
+      {
+        "player": "Miles Bridges",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -127,
+          "U": -104
+        }
+      },
+      {
+        "player": "Miles Bridges",
+        "team": "PHX",
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
@@ -5327,21 +6920,21 @@
       {
         "player": "Miles Bridges",
         "team": "PHX",
-        "market": "Rebounds",
-        "line": 6.5,
+        "market": "Pts + Reb",
+        "line": 20.5,
         "prices": {
-          "O": 100,
-          "U": -132
+          "O": -109,
+          "U": -120
         }
       },
       {
         "player": "Miles Bridges",
         "team": "PHX",
-        "market": "Pts + Reb",
-        "line": 20.5,
+        "market": "Pts + Reb + Ast",
+        "line": 23.5,
         "prices": {
-          "O": -110,
-          "U": -120
+          "O": -106,
+          "U": -124
         }
       },
       {
@@ -5350,18 +6943,18 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": 108,
+          "O": 109,
           "U": -143
         }
       },
       {
         "player": "Oso Ighodaro",
         "team": "PHX",
-        "market": "Pts + Reb + Ast",
-        "line": 13.5,
+        "market": "Pts + Ast",
+        "line": 8.5,
         "prices": {
-          "O": -112,
-          "U": -117
+          "O": -109,
+          "U": -121
         }
       },
       {
@@ -5370,8 +6963,18 @@
         "market": "Reb + Ast",
         "line": 7.5,
         "prices": {
-          "O": 101,
-          "U": -133
+          "O": 102,
+          "U": -135
+        }
+      },
+      {
+        "player": "Oso Ighodaro",
+        "team": "PHX",
+        "market": "Pts + Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -111,
+          "U": -119
         }
       },
       {
@@ -5380,37 +6983,18 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -132,
-          "U": 100
+          "O": -129,
+          "U": -102
         }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   },
   "2026-12-06:WAS@NYK": {
     "source": "https://moonshotparlays.com/props/nba/wizards-vs-knicks/",
-    "quote": "2026-12-06T01:28:00-08:00",
+    "quote": "2026-12-06T03:38:00-08:00",
     "tip": "2026-12-06T15:00:00-08:00",
     "rows": [
-      {
-        "player": "Jalen Brunson",
-        "team": "NYK",
-        "market": "Points",
-        "line": 26.5,
-        "prices": {
-          "O": -113,
-          "U": -112
-        }
-      },
-      {
-        "player": "Jalen Brunson",
-        "team": "NYK",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": 138
-        }
-      },
       {
         "player": "Jalen Brunson",
         "team": "NYK",
@@ -5424,11 +7008,51 @@
       {
         "player": "Jalen Brunson",
         "team": "NYK",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -173,
+          "U": 131
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Points",
+        "line": 26.5,
+        "prices": {
+          "O": -109,
+          "U": -116
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 29.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
         "market": "Pts + Reb + Ast",
         "line": 36.5,
         "prices": {
-          "O": -119,
-          "U": -110
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 33.5,
+        "prices": {
+          "O": -112,
+          "U": -117
         }
       },
       {
@@ -5464,11 +7088,21 @@
       {
         "player": "Josh Hart",
         "team": "NYK",
-        "market": "Pts + Reb + Ast",
-        "line": 22.5,
+        "market": "Pts + Reb",
+        "line": 17.5,
         "prices": {
-          "O": -118,
-          "U": -112
+          "O": -111,
+          "U": -118
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": -114,
+          "U": -115
         }
       },
       {
@@ -5484,6 +7118,26 @@
       {
         "player": "Josh Hart",
         "team": "NYK",
+        "market": "Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": 104,
+          "U": -136
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Pts + Reb + Ast",
+        "line": 22.5,
+        "prices": {
+          "O": -118,
+          "U": -112
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
         "market": "Assists",
         "line": 5.5,
         "prices": {
@@ -5493,11 +7147,11 @@
       {
         "player": "Karl-Anthony Towns",
         "team": "NYK",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Reb + Ast",
+        "line": 38.5,
         "prices": {
-          "O": -134,
-          "U": 102
+          "O": -119,
+          "U": -110
         }
       },
       {
@@ -5513,11 +7167,31 @@
       {
         "player": "Karl-Anthony Towns",
         "team": "NYK",
-        "market": "Pts + Reb + Ast",
-        "line": 38.5,
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -134,
+          "U": 102
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 25.5,
         "prices": {
           "O": -115,
           "U": -114
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Reb + Ast",
+        "line": 17.5,
+        "prices": {
+          "O": -103,
+          "U": -128
         }
       },
       {
@@ -5543,11 +7217,11 @@
       {
         "player": "Mikal Bridges",
         "team": "NYK",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Ast",
+        "line": 14.5,
         "prices": {
-          "O": 115,
-          "U": -151
+          "O": -111,
+          "U": -118
         }
       },
       {
@@ -5556,8 +7230,48 @@
         "market": "Points",
         "line": 11.5,
         "prices": {
-          "O": -113,
-          "U": -113
+          "O": -108,
+          "U": -118
+        }
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 111,
+          "U": -146
+        }
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -138,
+          "U": 104
+        }
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 15.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Pts + Reb + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -116,
+          "U": -114
         }
       },
       {
@@ -5576,18 +7290,18 @@
         "market": "Points",
         "line": 16.5,
         "prices": {
-          "O": -118,
-          "U": -108
+          "O": -119,
+          "U": -107
         }
       },
       {
         "player": "OG Anunoby",
         "team": "NYK",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Ast",
+        "line": 18.5,
         "prices": {
-          "O": -170,
-          "U": 129
+          "O": -121,
+          "U": -109
         }
       },
       {
@@ -5596,8 +7310,38 @@
         "market": "Pts + Reb + Ast",
         "line": 24.5,
         "prices": {
+          "O": -113,
+          "U": -116
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
           "O": -112,
           "U": -117
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -171,
+          "U": 129
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -111,
+          "U": -119
         }
       },
       {
@@ -5616,8 +7360,8 @@
         "market": "Rebounds",
         "line": 5.5,
         "prices": {
-          "O": -110,
-          "U": -119
+          "O": -109,
+          "U": -121
         }
       },
       {
@@ -5626,8 +7370,18 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 132,
-          "U": -175
+          "O": 128,
+          "U": -169
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Pts + Reb",
+        "line": 24.5,
+        "prices": {
+          "O": -117,
+          "U": -112
         }
       },
       {
@@ -5651,6 +7405,26 @@
         }
       },
       {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Pts + Ast",
+        "line": 20.5,
+        "prices": {
+          "O": -119,
+          "U": -111
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Reb + Ast",
+        "line": 10.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        }
+      },
+      {
         "player": "Alex Sarr",
         "team": "WAS",
         "market": "Points",
@@ -5663,11 +7437,11 @@
       {
         "player": "Alex Sarr",
         "team": "WAS",
-        "market": "Rebounds",
-        "line": 5.5,
+        "market": "Pts + Reb + Ast",
+        "line": 15.5,
         "prices": {
-          "O": -113,
-          "U": -116
+          "O": -130,
+          "U": -102
         }
       },
       {
@@ -5691,6 +7465,45 @@
         }
       },
       {
+        "player": "Alex Sarr",
+        "team": "WAS",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": 106,
+          "U": -140
+        }
+      },
+      {
+        "player": "Alex Sarr",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": -117,
+          "U": -113
+        }
+      },
+      {
+        "player": "Alex Sarr",
+        "team": "WAS",
+        "market": "Pts + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -143
+        }
+      },
+      {
+        "player": "Anthony Davis",
+        "team": "WAS",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 137,
+          "U": -181
+        }
+      },
+      {
         "player": "Anthony Davis",
         "team": "WAS",
         "market": "Rebounds",
@@ -5703,11 +7516,11 @@
       {
         "player": "Anthony Davis",
         "team": "WAS",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Reb + Ast",
+        "line": 11.5,
         "prices": {
-          "O": 137,
-          "U": -181
+          "O": -131,
+          "U": 100
         }
       },
       {
@@ -5732,21 +7545,31 @@
       {
         "player": "Bilal Coulibaly",
         "team": "WAS",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -183,
-          "U": 138
-        }
-      },
-      {
-        "player": "Bilal Coulibaly",
-        "team": "WAS",
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
           "O": 128,
           "U": -169
+        }
+      },
+      {
+        "player": "Bilal Coulibaly",
+        "team": "WAS",
+        "market": "Pts + Reb",
+        "line": 9.5,
+        "prices": {
+          "O": -120,
+          "U": -109
+        }
+      },
+      {
+        "player": "Bilal Coulibaly",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -184,
+          "U": 139
         }
       },
       {
@@ -5762,21 +7585,21 @@
       {
         "player": "Kyshawn George",
         "team": "WAS",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Pts + Reb + Ast",
+        "line": 24.5,
         "prices": {
-          "O": -109,
-          "U": -121
+          "O": -123,
+          "U": -107
         }
       },
       {
         "player": "Kyshawn George",
         "team": "WAS",
-        "market": "Pts + Reb + Ast",
-        "line": 24.5,
+        "market": "Rebounds",
+        "line": 4.5,
         "prices": {
-          "O": -118,
-          "U": -111
+          "O": -109,
+          "U": -121
         }
       },
       {
@@ -5792,11 +7615,39 @@
       {
         "player": "Kyshawn George",
         "team": "WAS",
+        "market": "Reb + Ast",
+        "line": 8.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
         "market": "Assists",
         "line": 3.5,
         "prices": {
-          "O": -141,
-          "U": 107
+          "O": -146,
+          "U": 110
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Pts + Reb",
+        "line": 19.5,
+        "prices": {
+          "O": -144
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Pts + Ast",
+        "line": 19.5,
+        "prices": {
+          "O": -130
         }
       },
       {
@@ -5812,16 +7663,6 @@
       {
         "player": "Trae Young",
         "team": "WAS",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 132,
-          "U": -174
-        }
-      },
-      {
-        "player": "Trae Young",
-        "team": "WAS",
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
@@ -5832,11 +7673,29 @@
       {
         "player": "Trae Young",
         "team": "WAS",
+        "market": "Reb + Ast",
+        "line": 10.5,
+        "prices": {
+          "O": -101,
+          "U": -130
+        }
+      },
+      {
+        "player": "Trae Young",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -213
+        }
+      },
+      {
+        "player": "Trae Young",
+        "team": "WAS",
         "market": "Assists",
         "line": 7.5,
         "prices": {
-          "O": -144,
-          "U": 109
+          "O": -147
         }
       },
       {
@@ -5845,8 +7704,8 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 128,
-          "U": -169
+          "O": 127,
+          "U": -168
         }
       },
       {
@@ -5860,6 +7719,6 @@
         }
       }
     ],
-    "seen": "2026-12-06T09:50:59.769258+00:00"
+    "seen": "2026-12-06T11:49:56.221767+00:00"
   }
 }
