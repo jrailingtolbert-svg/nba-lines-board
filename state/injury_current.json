@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_05_45PM.pdf",
-  "published_at": "2026-12-06T22:45:00+00:00",
-  "checked_at": "2026-12-06T22:51:12.446056+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_06_15PM.pdf",
+  "published_at": "2026-12-06T23:15:00+00:00",
+  "checked_at": "2026-12-06T23:18:36.720763+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -336,7 +336,7 @@
         "players": [
           {
             "player": "Brooks Barnhizer",
-            "status": "Probable",
+            "status": "Available",
             "reason": "G League - Two-Way"
           },
           {
@@ -346,7 +346,7 @@
           },
           {
             "player": "Josh Dix",
-            "status": "Probable",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -617,8 +617,34 @@
     },
     "2026-12-07:GSW@NOP": {
       "GSW": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jimmy Butler III",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Stephen Curry",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Oblique Tear"
+          },
+          {
+            "player": "Moses Moody",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
+          },
+          {
+            "player": "Gary Payton II",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Effusion / Swelling"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "Out",
+            "reason": "Not With Team"
+          }
+        ]
       },
       "NOP": {
         "status": "submitted",

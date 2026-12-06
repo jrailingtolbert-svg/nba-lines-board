@@ -3296,13 +3296,13 @@
   "2026-12-06:PHX@HOU": {
     "id": "401937096",
     "start": "2026-12-06T20:30Z",
-    "state": "in",
+    "state": "post",
     "home": "HOU",
     "away": "PHX",
     "hp": 121.0,
-    "ap": 106.0,
+    "ap": 110.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:MIL@UTA": {
     "id": "401937097",
@@ -3310,30 +3310,30 @@
     "state": "in",
     "home": "UTA",
     "away": "MIL",
-    "hp": 41.0,
-    "ap": 45.0,
+    "hp": 62.0,
+    "ap": 59.0,
     "cancelled": false,
     "final": false
   },
   "2026-12-06:ORL@CLE": {
     "id": "401937098",
     "start": "2026-12-06T23:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CLE",
     "away": "ORL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 13.0,
+    "ap": 10.0,
     "cancelled": false,
     "final": false
   },
   "2026-12-06:WAS@NYK": {
     "id": "401937099",
     "start": "2026-12-06T23:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "NYK",
     "away": "WAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 7.0,
+    "ap": 6.0,
     "cancelled": false,
     "final": false
   },
