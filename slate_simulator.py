@@ -217,6 +217,81 @@ def _prop_groups(props):
                 out[k] = candidate
     return out
 
+def _lineup_scenarios(game, report, history, draws):
+    """Empirical lineup shells, not adjustments to the sportsbook score anchor."""
+    if not isinstance(report, dict) or report.get("status") != "available" or report.get("freshness") != "fresh":
+        return dict(status="report_not_fresh", scenarios=[])
+    game_date = str(game.get("date") or game.get("id", ""))[:10]
+    teams = [game.get("away"), game.get("home")]
+    by_team = report.get("teams") or {}
+    complete = (history or {}).get("_lineup_games", {})
+    unavailable = {"out", "inactive", "dnp", "did not play"}
+    uncertain = {"questionable", "doubtful", "probable", "game time decision"}
+    plans = {}
+    prop_names = {(_norm(p.get("player", "")), p.get("team")):p.get("player") for p in _prop_sides(game)}
+    for club in teams:
+        bulletin = by_team.get(club) or {}
+        if bulletin.get("status") not in ("submitted", "confirmed_clear"):
+            return dict(status="coverage_incomplete", scenarios=[])
+        items = [(r.get("player") or r.get("name"), str(r.get("status", "")).lower()) for r in bulletin.get("players", ())]
+        opts = {name: st for name, st in items if name and st in unavailable | uncertain}
+        good = []
+        for day, rows in sorted(complete.get(club, {}).items()):
+            if day >= game_date or len(rows) < 7:
+                continue
+            mins = [_num(r.get("MIN")) for r in rows.values()]
+            pts = [_num(r.get("PTS")) for r in rows.values()]
+            if None not in mins and None not in pts and 238 <= sum(mins) <= 295:
+                good.append((day,rows,sum(pts)))
+        # Avoid labeling pre-arrival games as player absences.
+        first = {n: next((d for d,r,_ in good if _norm(n) in r), None) for n in opts}
+        if opts:
+            good = [g for g in good if all(d and g[0] >= d for d in first.values())]
+        plans[club] = (opts, good)
+
+    if not any(opts for opts, _ in plans.values()):
+        return dict(status="no_listed_scenarios", scenarios=[])
+    has_unknown = any(st in uncertain for opts,_ in plans.values() for st in opts.values())
+    modes = ("uncertain_play","uncertain_sit") if has_unknown else ("confirmed_out",)
+    cases = []
+    for mode in modes:
+        eligible = {}
+        team_rows = []
+        for club in teams:
+            opts, games = plans[club]
+            absent = [n for n, st in opts.items() if st in unavailable or mode == "uncertain_sit"]
+            active = [n for n in opts if n not in absent]
+            aa, pp = set(map(_norm,absent)), set(map(_norm,active))
+            games = [(rows, pts) for _,rows,pts in games if not aa.intersection(rows) and pp.issubset(rows)]
+            eligible[club] = [p for _,p in games] if len(games) >= 5 else []
+            players = []
+            if eligible[club]:
+                for name in set().union(*(r.keys() for r,_ in games)):
+                    rows = [r[name] for r,_ in games if name in r]
+                    v = [(_num(r.get("MIN")),_num(r.get("PTS"))) for r in rows]
+                    v = [x for x in v if None not in x]
+                    if len(v) < 3: continue
+                    label = prop_names.get((name,club)) or next((n for n in active if _norm(n)==name),None)
+                    if not label: continue
+                    players.append(dict(player=label,games=len(v),minutes=round(sum(x[0] for x in v)/len(v),1),
+                                        points=round(sum(x[1] for x in v)/len(v),1)))
+            team_rows.append(dict(team=club,active=active,out=absent,games=len(games),
+                                  points=round(sum(eligible[club])/len(games),1) if eligible[club] else None,
+                                  teammates=sorted(players,key=lambda p:(-p["minutes"],p["player"]))[:8]))
+        score = None
+        if all(eligible.values()):
+            rng = _rng(game.get("id"), eligible, mode, "injury_history_v1")
+            away, home = teams
+            samples = list(zip(rng.choices(eligible[away],k=draws),rng.choices(eligible[home],k=draws)))
+            totals = sorted(a+h for a,h in samples)
+            margins = sorted(h-a for a,h in samples)
+            band = lambda v: [v[int(.1*(len(v)-1))],v[int(.9*(len(v)-1))]]
+            score = dict(total_range=band(totals),home_margin_range=band(margins),
+                         total_mean=round((sum(totals)/len(totals)),1),
+                         home_win=round(sum((1 if h>a else .5 if h==a else 0) for a,h in samples)/len(samples),6))
+        cases.append(dict(mode=mode,teams=team_rows,score=score))
+    return dict(status="available", scenarios=cases)
+
 def simulate_game(game, injuries=None, player_history=None, draws=8000):
     """Return exact-line score and prop simulations, keeping market-only and history labels separate."""
     if not isinstance(draws, int) or not (256 <= draws <= 50000):
@@ -294,6 +369,7 @@ def simulate_game(game, injuries=None, player_history=None, draws=8000):
                     result["anchor_line"], result["anchor_quote"] = anchor[1], anchor[3]
         props.append(result)
     return dict(version=VERSION, draws=draws, score=model, game_lines=outcomes, player_props=props,
+                lineup_scenarios=_lineup_scenarios(game, report, player_history, draws),
                 injuries=dict(status=report.get("status"), published_at=report.get("published_at"), source=report.get("source"))
                           if isinstance(report, dict) else None,
                 notes=["Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
