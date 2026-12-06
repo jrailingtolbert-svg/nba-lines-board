@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_06_45PM.pdf",
-  "published_at": "2026-12-05T23:45:00+00:00",
-  "checked_at": "2026-12-05T23:48:59.835032+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_15PM.pdf",
+  "published_at": "2026-12-06T00:15:00+00:00",
+  "checked_at": "2026-12-06T00:22:51.899628+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -188,8 +188,44 @@
         ]
       },
       "UTA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jonas Aidoo",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kobe Bufkin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Josh Green",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Harrison Ingram",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jaren Jackson Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Tear"
+          },
+          {
+            "player": "Lauri Markkanen",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hand Fracture"
+          },
+          {
+            "player": "Svi Mykhailiuk",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          }
+        ]
       }
     },
     "2026-12-06:ORL@CLE": {
@@ -462,8 +498,29 @@
         ]
       },
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "DaRon Holmes II",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Bryce Hopkins",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Spencer Jones",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Thumb Sprain"
+          },
+          {
+            "player": "Cam Whitmore",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     }
   }
