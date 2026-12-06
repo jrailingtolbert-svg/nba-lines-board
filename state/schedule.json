@@ -3288,8 +3288,8 @@
     "state": "in",
     "home": "POR",
     "away": "MEM",
-    "hp": 9.0,
-    "ap": 6.0,
+    "hp": 28.0,
+    "ap": 29.0,
     "cancelled": false,
     "final": false
   },
@@ -3629,6 +3629,17 @@
     "state": "pre",
     "home": "ATL",
     "away": "BOS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-10:DET@PHI": {
+    "id": "401938680",
+    "start": "2026-12-11T00:00Z",
+    "state": "pre",
+    "home": "PHI",
+    "away": "DET",
     "hp": 0.0,
     "ap": 0.0,
     "cancelled": false,
