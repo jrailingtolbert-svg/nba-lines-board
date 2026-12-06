@@ -484,7 +484,7 @@ function injury(g,p){
   if(x?.players?.length)table(p,["Player","NBA status","Report reason"],x.players.map(y=>[y.player,y.status,y.reason||"—"]));
   else text(p,x?.status==="confirmed_clear"?"The bulletin explicitly reported no injuries.":"A missing or unsubmitted list does not mean the roster is healthy.");
  }
- note(p,"On this site, the score simulator remains market-anchored. Its prop view skips reported Out players and flags other statuses. Challenger v0.1 does not use injuries. The separately run Injury Shadow and Pace + Injury models, and Prop Lab when a verified report was supplied, incorporate injury information.");
+ note(p,"The simulator shows a market baseline and separate, experimental historical lineup scenarios. Its standard prop view skips reported Out players and flags other statuses. Challenger v0.1 does not use injuries. The separately run Injury Shadow and Pace + Injury models, and Prop Lab when a verified report was supplied, incorporate injury information.");
 }
 async function simulator(g,p){
  const shell=el("div");p.append(shell);
@@ -508,6 +508,24 @@ async function simulator(g,p){
   if(z.score){
    table(shell,["Projection","Points"],[[g.away,z.score.away],[g.home,z.score.home],["Game total",z.score.total_mean]]
      .map(([team,v])=>[team,Number.isFinite(v)?v.toFixed(1):"—"]));
+  }
+  const lineup=z.lineup_scenarios;
+  if(lineup){
+   const section=el("details"); section.append(el("summary","Injury scenarios · experimental")); shell.append(section);
+   note(section,"Separate from the market projection above. This compares games with matching availability; it does not add a second injury adjustment to the market. Opponents, pace and rotations can differ. No player availability probabilities are assumed.");
+   const states={report_not_fresh:"No fresh official report for this run.",coverage_incomplete:"At least one team has not submitted a usable report.",no_listed_scenarios:"No listed absences or uncertain players to compare."};
+   if(!lineup.scenarios.length)text(section,states[lineup.status]||"No scenarios for this snapshot.");
+   for(const caseRow of lineup.scenarios){
+    const title={confirmed_out:"Confirmed outs stay out",uncertain_play:"If all uncertain players play",uncertain_sit:"If all uncertain players sit"};
+    section.append(el("h3",title[caseRow.mode]||"Lineup scenario"));
+    table(section,["Team","Out","Available in this scenario","Comparable games","Historical points"],caseRow.teams.map(t=>[t.team,t.out.join(", ")||"—",t.active.join(", ")||"—",t.games,t.points??"Not enough comparable games"]));
+    if(caseRow.score)text(section,"Historical scenario score: total "+caseRow.score.total_mean+" · middle 80%: "+caseRow.score.total_range.join("–")+" · home margin range: "+caseRow.score.home_margin_range.join(" to ")+".");
+    else text(section,"A score range needs at least five comparable games for both teams.");
+    for(const t of caseRow.teams)if(t.teammates.length){
+     section.append(el("h4",t.team+" teammate minutes and points when playing"));
+     table(section,["Player","Games","Minutes","Points"],t.teammates.map(x=>[x.player,x.games,x.minutes,x.points]));
+    }
+   }
   }
   const bar=el("div",undefined,"toolbar"),view=el("select"),bk=el("select"),query=el("input");
   view.setAttribute("aria-label","Simulator market type");for(const k of ["Game lines","Player props"]){const o=el("option",k);o.value=k;view.append(o);}
