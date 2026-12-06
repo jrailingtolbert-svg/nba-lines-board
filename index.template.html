@@ -37,7 +37,7 @@
 @media(prefers-reduced-motion:reduce){.score-pop,.play-arrive,.line-shift{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important}}
 /* Market Pulse: the phone scoreboard is the main view, not a rearranged table. */
 .pulse-view header{border-bottom-color:#a96285}.pulse-view button,.pulse-view select,.pulse-view input{background:var(--control)}.pulse-view button[aria-selected=true]{background:var(--sunset);color:var(--ink)}
-.pulse-view .hero{padding:7px 0 0}.pulse-view .hero .eyebrow,.pulse-view .hero p,.pulse-view #header{display:none}.pulse-view h1{font-size:clamp(24px,4vw,39px);margin:0;color:var(--accent)}
+.pulse-view .hero{padding:7px 0 0}.pulse-view .hero .eyebrow,.pulse-view .hero p,.pulse-view .scoreboard-selected #header{display:none}.pulse-view h1{font-size:clamp(24px,4vw,39px);margin:0;color:var(--accent)}
 @supports (background-clip:text){.pulse-view h1{width:fit-content;background-image:var(--sunset);background-clip:text;color:transparent}}.pulse-view .frame{padding-block:10px}.pulse-view .coverage-disclosure{margin:0}.pulse-view .grid{margin-top:7px}
 .coverage-disclosure summary{color:var(--muted);font-size:12px;cursor:pointer;padding:7px 0}
 .pulse{--positive:#72f2d8;--negative:#ff9aaa;--info:#c7b7ff;font-variant-numeric:tabular-nums;min-width:0}
@@ -122,6 +122,28 @@
  .pulse-masthead .scenery-motion{display:none}
 }
 @media(forced-colors:active){.sunset-scene{display:none}.pulse-masthead h1#board-title{background:none;color:CanvasText}}
+/* Reuse the Scoreboard's market card, headings and details on every tab. */
+.pulse .shared-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+.pulse .shared-card .market-heading{font-size:13px;overflow-wrap:anywhere}
+.pulse .shared-card .market-heading small{white-space:nowrap}
+.pulse .shared-grid.cols-three{grid-template-columns:minmax(0,1.12fr) minmax(0,.93fr) minmax(0,.95fr)}
+.pulse .shared-grid.cols-two{grid-template-columns:minmax(0,1.12fr) minmax(0,1.45fr)}
+.pulse .shared-grid:not(.market-columns){padding-block:7px;min-height:35px}
+.pulse .shared-grid>div,.pulse .shared-grid>span{min-width:0;overflow-wrap:anywhere}
+.pulse .shared-grid>:last-child{text-align:right}
+.shared-primary{display:block;font-weight:750;line-height:1.25}
+.shared-cell.shared-plus{color:var(--positive)}.shared-cell.shared-minus{color:var(--negative)}
+.pulse .shared-grid small{display:block;color:var(--muted);font-size:10px;line-height:1.25;margin-top:2px}
+.pulse .shared-meta dl{display:grid;grid-template-columns:minmax(67px,.72fr) minmax(0,1.6fr);align-items:baseline;gap:3px 9px;margin:0;padding:6px 0;font-size:11px}
+.pulse .shared-meta dl+dl{border-top:1px solid var(--border)}
+.pulse .shared-meta dt{font-weight:750;color:var(--muted);overflow-wrap:anywhere}.pulse .shared-meta dd{margin:0;overflow-wrap:anywhere}
+.deck-control{display:flex;justify-content:flex-end;margin:5px 0 4px}
+.deck-toggle{font-size:12px;padding:5px 10px}.load-cards{grid-column:1/-1;justify-self:center}
+.data-deck .tablewrap{max-height:min(65vh,620px)}
+@media(max-width:760px){
+ .pulse .shared-cards{grid-template-columns:minmax(0,1fr)}
+ .deck-toggle{min-height:44px}
+}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -193,16 +215,113 @@ function note(dst,s){dst.append(el("p",s,"note"));}
 function empty(dst,s){dst.append(el("div",s,"empty"));}
 function link(s,url){const a=el("a",s);try{const u=new URL(url);if(u.protocol==="https:"){a.href=u.toString();a.rel="noopener";a.target="_blank";}}catch{}return a;}
 let wideTables=false;try{wideTables=localStorage.getItem("nba-mobile-table")==="wide";}catch{}
-function table(dst,headers,rows,changed){
- const wrap=el("div",undefined,"tablewrap"+(wideTables?" wide-view":"")),t=el("table"),head=el("thead"),b=el("tbody"),r=el("tr");
- t.setAttribute("role","table");head.setAttribute("role","rowgroup");b.setAttribute("role","rowgroup");r.setAttribute("role","row");
- const toggle=el("button",wideTables?"Use phone cards":"Use scrollable table","layout-toggle");toggle.type="button";toggle.setAttribute("aria-pressed",String(wideTables));
- toggle.onclick=()=>{wideTables=!wideTables;try{localStorage.setItem("nba-mobile-table",wideTables?"wide":"cards");}catch{}
-  for(const w of document.querySelectorAll(".tablewrap"))w.classList.toggle("wide-view",wideTables);
-  for(const b of document.querySelectorAll(".layout-toggle")){b.textContent=wideTables?"Use phone cards":"Use scrollable table";b.setAttribute("aria-pressed",String(wideTables));}};
- headers.forEach(x=>{const th=el("th",x);th.scope="col";th.setAttribute("role","columnheader");r.append(th);});head.append(r);
- rows.forEach((items,i)=>{const tr=el("tr",undefined,changed?.has(i)?"line-shift":undefined);tr.setAttribute("role","row");items.forEach((x,j)=>{const td=el("td",x);td.dataset.label=headers[j];td.setAttribute("role","cell");tr.append(td);});b.append(tr);});
- t.append(head,b);wrap.append(t);dst.append(toggle,wrap);
+const caps=s=>s==="over"?"Over":s==="under"?"Under":s;
+const together=(...values)=>values.filter(x=>x!=null&&x!=="").join(" · ");
+const cardCell=(primary,secondary="",tone="")=>({primary,secondary,tone});
+const statusTone=s=>/^(W|win|won|available|probable)$/i.test(String(s))?"plus":/^(L|loss|lost|out|doubtful)$/i.test(String(s))?"minus":"";
+function cardPlan(headers,options){
+ const first=headers[0],has=x=>headers.includes(x);
+ if(first==="Market"&&has("Quoted odds"))return {
+  title:r=>r[0],cols:["Side","Captured line","Sim win"],cells:r=>[caps(r[1]),cardCell(r[2]==="—"?r[3]:r[2],r[2]==="—"?"Odds":"Odds "+r[3]),r[4]]};
+ if(first==="Market")return {
+  title:r=>r[0],cols:["Side","Captured line","Odds"],cells:r=>[caps(r[1]),r[2],r[3]],
+  labels:r=>r[0]==="Moneyline"?["Side","Market","Odds"]:null,
+  variants:r=>r[0]==="Moneyline"?[caps(r[1]),"To win",r[3]]:null};
+ if(first==="Player"&&has("NBA status")&&has("Report reason"))return {
+  title:()=> "Injury report",cols:["Player","NBA status"],cells:r=>[r[0],cardCell(r[1],"",statusTone(r[1]))]};
+ if(first==="Player"&&has("Sim O / U"))return {
+  title:r=>r[0],cols:["Prop / line","Quoted O / U","Sim O / U"],cells:r=>[cardCell(r[2],r[1]),r[3],r[4]]};
+ if(first==="Player"&&has("Over"))return {
+  title:r=>r[0],cols:["Prop / line","Odds O / U",options.forecastTitle||"Model O / U"],cells:(r,i)=>[cardCell(r[2],r[1]),r[3]+" / "+r[4],options.forecasts?.[i]??"—"]};
+ if(first==="Player")return {
+  title:r=>r[0],cols:["Prop / line",options.forecastTitle||"Model higher / lower"],cells:(r,i)=>[cardCell(r[2],r[1]),options.forecasts?.[i]??"—"]};
+ if(first==="Quote time"&&has("Observed sides"))return {
+  title:r=>r[1]||"Game market",cols:["Quote time","Captured sides"],cells:r=>[r[0],r[2]]};
+ if(first==="Quote time")return {
+  title:r=>r[0]==="Not available"?"Observed "+r[1]:r[0],cols:["Player","Prop / line","Odds O / U"],
+  cells:r=>[r[2],cardCell(r[4],r[3]),r[5]+" / "+r[6]]};
+ if(first==="Checkpoint")return {
+  title:r=>together(r[0],r[1]),cols:["Side","Captured line","Odds"],cells:r=>[caps(r[2]),r[3],r[4]]};
+ if(first==="Model")return {
+  title:r=>r[0],cols:["Snapshot","Projected score"],cells:r=>[r[1],r[2]]};
+ if(first==="Book"&&has("Locked odds"))return {
+  title:r=>together(r[0],r[1]),cols:["Locked side","Locked odds","Paper result"],cells:r=>[
+   r[2],r[3],cardCell(({W:"Win",L:"Loss",PENDING:"Pending",PUSH:"Push",VOID:"Void"})[r[6]]||r[6],r[7]==="—"?"":r[7]+" units",statusTone(r[6]))]};
+ if(first==="Projection")return {title:()=> "Projected score",cols:["Team or total","Points"],cells:r=>r};
+ return {title:()=>headers[0],cols:headers.slice(0,3),cells:r=>r.slice(0,3)};
+}
+function table(dst,headers,rows,options={}){
+ if(!rows.length){empty(dst,"No rows available in this snapshot.");return;}
+ const plan=cardPlan(headers,options),deck=el("div",undefined,"pulse data-deck"),cards=el("div",undefined,"pulse-markets shared-cards"),wrap=el("div",undefined,"tablewrap wide-view");
+ const control=el("div",undefined,"deck-control"),toggle=el("button",undefined,"deck-toggle");toggle.type="button";
+ toggle.onclick=()=>{
+  wideTables=!wideTables;try{localStorage.setItem("nba-mobile-table",wideTables?"wide":"cards");}catch{}
+  for(const x of document.querySelectorAll(".data-deck"))x.syncLayout();
+ };
+ control.append(toggle);deck.append(control,cards,wrap);dst.append(deck);
+ const groups=[];
+ // Split only adjacent rows to preserve rank, chronology, and original order.
+ rows.forEach((r,i)=>{
+  const title=plan.title(r),last=groups.at(-1);
+  if(last?.title===title&&last.items.length<6)last.items.push([r,i]);
+  else groups.push({title,items:[[r,i]]});
+ });
+ let builtTable=false,loaded=0;
+ function fillTable(){
+  if(builtTable)return;builtTable=true;
+  const t=el("table"),head=el("thead"),b=el("tbody"),r=el("tr");
+  for(const x of headers){const th=el("th",x);th.scope="col";r.append(th);}head.append(r);
+  for(const items of rows){const tr=el("tr");for(const x of items)tr.append(el("td",x));b.append(tr);}
+  t.append(head,b);wrap.append(t);
+ }
+ function buildCard({title,items}){
+  const card=el("section",undefined,"market-group shared-card");
+  const heading=el("h3",title,"market-heading");heading.append(el("small",items.length+" "+(items.length===1?"row":"rows")));card.append(heading);
+  const labels=plan.labels?.(items[0][0])||plan.cols;
+  const cols=labels.length===2?" cols-two":" cols-three";
+  const header=el("div",undefined,"market-grid market-columns shared-grid"+cols);
+  header.append(...labels.map(x=>el("span",x)));card.append(header);
+  for(const [r,i] of items){
+   const line=el("div",undefined,"market-grid shared-grid"+cols);
+   for(const [j,value] of (plan.variants?.(r)||plan.cells(r,i)).entries()){
+    const {primary,secondary,tone}=value&&typeof value==="object"?value:cardCell(value);
+    const node=el("div",undefined,"shared-cell"+(j===0?" shared-lead":"")+(tone?" shared-"+tone:""));
+    node.append(el("span",primary??"—","shared-primary"));
+    if(secondary)node.append(el("small",secondary));line.append(node);
+   }
+   card.append(line);
+  }
+  const details=el("details",undefined,"market-details");
+  const summary=el("summary",options.detailsTitle||"Details"),meta=el("div",undefined,"market-meta shared-meta");
+  details.append(summary,meta);card.append(details);
+  details.addEventListener("toggle",()=>{
+   if(!details.open||meta.children.length)return;
+   for(const [r] of items){
+    const info=el("dl");
+    for(const [i,label] of headers.entries())info.append(el("dt",label),el("dd",r[i]??"—"));
+    meta.append(info);
+   }
+  });
+  return card;
+ }
+ const more=el("button",undefined,"deck-toggle load-cards");more.type="button";
+ function load(){
+  more.remove();
+  for(const group of groups.slice(loaded,loaded+36))cards.append(buildCard(group));
+  loaded=Math.min(loaded+36,groups.length);
+  more.textContent="Show more cards ("+(groups.length-loaded)+")";
+  if(loaded<groups.length)cards.append(more);
+ }
+ more.onclick=()=>{
+  const first=loaded;load();
+  cards.children[first]?.querySelector("summary")?.focus({preventScroll:true});
+ };
+ deck.syncLayout=()=>{
+  cards.hidden=wideTables;wrap.hidden=!wideTables;
+  toggle.textContent=wideTables?"Card view":"Table view";toggle.setAttribute("aria-pressed",String(wideTables));
+  if(wideTables)fillTable();else if(!loaded)load();
+ };
+ deck.syncLayout();
 }
 function tab(dst,l,active,fn){const b=el("button",l);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(active));b.addEventListener("click",fn);dst.append(b);return b;}
 const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+"%":"—";
@@ -284,10 +403,6 @@ function lines(g,p){
  const bar=el("div",undefined,"toolbar");bar.append(el("label","Sportsbook"),choose);p.append(bar);
  const rows=g.lines.filter(x=>x.book===state.book);
  if(!rows.length){empty(p,"No DraftKings quotes captured for this game. Choose another available sportsbook to compare.");return;}
- const box=el("div",undefined,"markets");
- for(const key of ["h2h","spreads","totals"]){const x=rows.find(q=>q.market===key),t=el("div",undefined,"tile");t.append(el("b",prices[key]));
- if(x){for(const z of x.sides)t.append(el("small",(z.side==="over"?"Over":z.side==="under"?"Under":z.side)+(z.line===null?"":" "+(key==="spreads"?money(z.line):z.line))+" · "+money(z.american),"number"));}else t.append(el("small","Not available","muted"));box.append(t);}
- p.append(box);
  note(p,"Model estimates match the exact side and line. The odds column is the book quote, not the model probability; paper entries keep their original price.");
  table(p,["Market","Side","Line","Odds","Quote time","Model chance","Paper"],rows.flatMap(x=>x.sides.map(z=>
   [prices[x.market]||x.market,z.side,z.line===null?"—":gameCategory(x.market)?money(z.line):z.line,money(z.american),ts(x.quote),showGameModels(g,x.market,z),showPaperAt(g,state.book,x.market,z)])));
@@ -330,7 +445,13 @@ function props(g,p){
    const est=fit?"Standalone "+pct(fit.base_over)+" / "+pct(fit.base_under)+(Number.isFinite(fit.over)?" · Context "+pct(fit.over)+" / "+pct(fit.under):"")+((fit.push||fit.base_push)?" · Push "+pct(fit.push||fit.base_push):""):"Not priced at this line";
    return priced?[x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,money(x.prices.O),money(x.prices.U),x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
       [x.player+" · "+x.team,x.market,x.line,est,fit?ts(fit.asof):"—"];
-  }));
+  }),{
+   forecastTitle:state.propSort==="player"?(priced?"Model O / U":"Model higher / lower"):
+    (state.propSort.includes("under")?(priced?"Model Under":"Model Lower"):(priced?"Model Over":"Model Higher")),
+   forecasts:picked.map(({fit,rank})=>state.propSort==="player"?
+    (fit?(Number.isFinite(fit.over)?cardCell(pct(fit.over)+" / "+pct(fit.under),"Game context"):cardCell(pct(fit.base_over)+" / "+pct(fit.base_under),"Standalone")):"—"):
+    (rank>=0?cardCell(pct(rank),state.propSort.startsWith("base_")?"Standalone":"Game context"):"—"))
+  });
  }
  q.oninput=filter;kind.onchange=filter;sort.onchange=filter;filter();
 }
@@ -385,10 +506,8 @@ async function simulator(g,p){
   if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");shell.append(cite);}
   note(shell,"Separate from Models & paper. Score draws are anchored to the market, so they aren’t independent evidence of a betting edge. Props use recent box scores when available, otherwise a two-sided DraftKings market reference where possible.");
   if(z.score){
-   const row=el("div",undefined,"markets");
-   for(const [key,value] of [[g.away+" projected score",z.score.away],[g.home+" projected score",z.score.home],["Projected total",z.score.total_mean]]){
-    const tile=el("div",undefined,"tile");tile.append(el("b",key),el("strong",Number.isFinite(value)?value.toFixed(1):"—"));row.append(tile);
-   }shell.append(row);
+   table(shell,["Projection","Points"],[[g.away,z.score.away],[g.home,z.score.home],["Game total",z.score.total_mean]]
+     .map(([team,v])=>[team,Number.isFinite(v)?v.toFixed(1):"—"]));
   }
   const bar=el("div",undefined,"toolbar"),view=el("select"),bk=el("select"),query=el("input");
   view.setAttribute("aria-label","Simulator market type");for(const k of ["Game lines","Player props"]){const o=el("option",k);o.value=k;view.append(o);}
@@ -707,7 +826,8 @@ function render(){
  if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
  if(!["lines","props","history","live","model","sim","injury"].includes(state.pane))state.pane="lines";
- document.body.classList.toggle("pulse-view",state.pane==="live");
+ document.body.classList.add("pulse-view");
+ $("detail").classList.toggle("scoreboard-selected",state.pane==="live");
  renderWeeks();renderRail(g);
  const slate=DATA.games.filter(x=>x.week===state.week&&x.date===g.date);
  const cm=slate.filter(x=>x.coverage?.dk_core?.length===3).length,cp=slate.filter(x=>x.coverage?.dk_prop_count>0).length;
@@ -718,7 +838,18 @@ function render(){
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
  const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Models & paper"],["sim","Simulator"],["injury","Injuries"]);
- $("tabs").replaceChildren();for(const [id,l] of opts)tab($("tabs"),l,state.pane===id,()=>{state.pane=id;render();});renderPane(g);sethash();
+ const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
+ let active;
+ for(const [id,l] of opts){
+  const b=tab(tabs,l,state.pane===id,()=>{state.pane=id;render();});if(id===state.pane)active=b;
+ }
+ tabs.scrollLeft=previousScroll;
+ if(active&&tabs.scrollWidth>tabs.clientWidth){
+  const view=tabs.getBoundingClientRect(),target=active.getBoundingClientRect();
+  if(target.left<view.left)tabs.scrollLeft+=target.left-view.left-3;
+  else if(target.right>view.right)tabs.scrollLeft+=target.right-view.right+3;
+ }
+ renderPane(g);sethash();
 }
 const buildKind={schedule:"scheduled",fallback:"automatic fallback",workflow_dispatch:"on demand",push:"repo update"};
 $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refresh?.trigger]?" · "+buildKind[DATA.refresh.trigger]:"");
