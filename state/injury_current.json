@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_04_45PM.pdf",
-  "published_at": "2026-12-06T21:45:00+00:00",
-  "checked_at": "2026-12-06T21:51:20.937535+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_05_15PM.pdf",
+  "published_at": "2026-12-06T22:15:00+00:00",
+  "checked_at": "2026-12-06T22:21:33.849770+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -170,7 +170,7 @@
         "players": [
           {
             "player": "Jarrett Allen",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Oblique Strain"
           },
           {
@@ -185,7 +185,7 @@
           },
           {
             "player": "Meleek Thomas",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -461,19 +461,71 @@
           {
             "player": "Pelle Larsson",
             "status": "Questionable",
-            "reason": "Injury/Illness - Right Ankle Sprain"
+            "reason": "Injury/Illness - Right Ankle Sprain Return to Competition"
           }
         ]
       },
       "IND": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Johnny Furphy",
+            "status": "Out",
+            "reason": ""
+          },
+          {
+            "player": "Quenton Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+          },
+          {
+            "player": "Ben Sheppard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Meniscus Surgery"
+          }
+        ]
       }
     },
     "2026-12-07:CHA@TOR": {
       "CHA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Michael Ajayi",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kylan Boswell",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "PJ Hall",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kon Knueppel",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Strain"
+          },
+          {
+            "player": "Liam McNeeley",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Hannes Steinbach",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Coby White",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Low Back Soreness Return to Competition"
+          }
+        ]
       },
       "TOR": {
         "status": "submitted",
