@@ -96,7 +96,7 @@ function grade(g,r,x){
   else if(r.market==="h2h"||r.market==="spreads"){
    if(r.side!==g.away&&r.side!==g.home)return {result:"Not graded",actual:null,margin:null};
    a=(x.home-x.away)*(r.side===g.home?1:-1);
-   if(r.market==="h2h"||N(r.line)!==null)margin=a+(r.line||0);
+   if(r.market==="h2h"||N(r.line)!==null)margin=a+(r.market==="h2h"?0:N(r.line));
   }
  }else{
   const k=scopes[norm(r.market)];
@@ -112,7 +112,42 @@ function grade(g,r,x){
  if(!Number.isFinite(margin))return {result:"Stats unavailable",actual:a,margin:null};
  return {actual:a,margin,result:x.final?(margin>1e-8?"Win":margin< -1e-8?"Loss":"Push"):(margin>1e-8?"Ahead now":margin< -1e-8?"Behind now":"At line now")};
 }
+function describe(r,a){
+ const actual=a.actual, margin=a.margin;
+ if(!Number.isFinite(margin)){
+  const labels={
+   "Pregame":["Not started","No live result yet"],
+   "No game / postponed":["No game","Cancelled or postponed"],
+   "No playing stats yet":["Waiting for stats","No playing stats yet"],
+   "DNP (check book rules)":["Did not play","Check book rules"],
+   "No matched player stats":["Stats unavailable","No matching box score"],
+   "Not graded (market)":["Not tracked","This market isn’t graded"],
+   "Not graded":["Not tracked","No grade for this side"],
+   "Stats unavailable":["Stats unavailable","No verified result yet"],
+   "Score unavailable":["Score unavailable","No verified score yet"]
+  };
+  const [label,detail]=labels[a.result]||["Not tracked",""];
+  return {label,detail,tone:"neutral"};
+ }
+ const ml=!r.player&&r.market==="h2h",spread=!r.player&&["spreads","alternate_spreads"].includes(r.market);
+ const unit=r.player?"":" pts",dist=Math.abs(margin);
+ const final=["Win","Loss","Push"].includes(a.result);
+ const tone=margin>0?"plus":margin<0?"minus":"even";
+ let lead,context;
+ if(ml){
+  lead=margin>0?"Leading":margin<0?"Trailing":"Tied";
+  context=margin===0?"Level score":dist+" pts "+(margin>0?"ahead":"back");
+ }else if(spread){
+  lead=margin>0?"Covering":margin<0?"Not covering":"On the spread";
+  context=margin===0?"Exactly on the spread":dist+" pts "+(margin>0?"clear of spread":"short of cover");
+ }else{
+  const above=margin*(r.side==="under"?-1:1)>0;
+  lead=margin===0?"On the line":r.side==="under"?(above?"Under behind":"Under holding"):(above?"Over reached":"Over short");
+  context=Number.isFinite(actual)?actual+unit+(final?" final":" now")+(margin===0?" · on line":" · "+dist+" "+(above?"above":"below")):"";
+ }
+ return {label:final?"Final: "+a.result.toLowerCase():lead,detail:context,tone};
+}
 function marked(papers,r){return !r.player&&(papers||[]).some(p=>p.real_wager===false&&p.book===r.book&&p.market===r.market&&p.side===r.side&&p.line===r.line);}
-const api={readGame,snapshotRows,grade,marked};
+const api={readGame,snapshotRows,grade,describe,marked};
 if(typeof module!=="undefined")module.exports=api;else root.NBALive=api;
 })(globalThis);

@@ -55,6 +55,18 @@
 .pulse .pulse-markets{display:grid;gap:7px;min-width:0;margin:6px 0}.pulse .market-group{background:var(--card);border:1px solid var(--border);border-radius:11px;min-width:0;overflow:hidden}
 .pulse .market-heading,.pulse .prop-group>summary{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;gap:7px;font-weight:825;font-size:13px}
 .pulse .market-heading small,.pulse .group-count{color:var(--muted);font-size:10px;font-weight:650;text-align:right}.pulse .market-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.88fr) minmax(0,1.1fr);align-items:center;gap:4px;padding:5px 9px;border-top:1px solid #523959;font-size:13px;min-height:32px}
+/* Keep the posted threshold, bookmaker price, and changing game result distinct. */
+.pulse .market-grid{grid-template-columns:minmax(39px,.65fr) minmax(66px,.89fr) minmax(0,1.7fr);gap:6px}
+.pulse .market-columns{padding-block:3px;min-height:0;background:#21172e;font-size:10px;font-weight:750;color:var(--muted)}
+.pulse .market-columns span:last-child{text-align:right}
+.pulse .market-grid .price .threshold{display:inline-block}
+.pulse .margin-cell .status-label{display:inline-block;font-size:12px;line-height:1.2;font-weight:850;padding:2px 5px;border-radius:5px;background:#35263f}
+.pulse .margin-cell.margin-plus .status-label{background:#1e393b}
+.pulse .margin-cell.margin-minus .status-label{background:#402637}
+.pulse .market-grid .margin-cell small{margin-top:3px;font-size:11px;line-height:1.2}
+.pulse .live-center .pill.true-live{color:var(--positive);background:#1e393b;border-color:#518c80}
+.pulse .live-center .pill.true-final{color:var(--info);background:#332748}
+.pulse .live-scoreboard .live-center .pill{font-size:12px}
 .pulse .market-grid b:first-child{overflow-wrap:anywhere}.pulse .price{font-size:17px;line-height:1.1;white-space:nowrap;font-weight:850}.pulse .price small,.pulse .margin-cell small{display:block;font-size:10px;color:var(--muted);white-space:normal;font-weight:650}
 .pulse .margin-cell{text-align:right;line-height:1.13}.pulse .margin-cell b{font-size:15px}.pulse .margin-plus{color:var(--positive)}.pulse .margin-minus{color:var(--negative)}.pulse .margin-even,.pulse .price-delta{color:var(--info)}.pulse .price-delta{font-size:10px;margin-left:3px}
 .pulse details>summary{list-style:none}.pulse details>summary::-webkit-details-marker{display:none}.pulse details>summary::after{content:"▾";color:var(--info);margin-left:6px}.pulse details[open]>summary::after{content:"▴"}
@@ -83,7 +95,7 @@
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><select id="phone-games" class="phone-games" aria-label="Select matchup"></select><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
 <footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Model projections are experimental. Paper wagers are simulated. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
-<script src="./nba-live.js"></script>
+<script src="./nba-live.js?v=status-v2"></script>
 <script>
 "use strict";
 const DATA=/*__NBA_DATA__*/;
@@ -437,15 +449,21 @@ function liveTracker(g,p){
  let summary=null,activeGame=g,history=[],closes=[],oddsAt=0,lastResult=0,timer,busy=false,priceErr=false,oddsOK=false;
  let lastPlay=null,previous=new Map(),priorSignature="",preferredBook="draftkings";
  const opened=new Map();
+ let viewPhase="Pregame";
  function animate(node,klass){node.classList.remove(klass);void node.offsetWidth;node.classList.add(klass);}
  function change(node,value,klass){if(node.textContent!==value){const had=node.textContent!==""&&node.textContent!=="—";node.textContent=value;if(had&&klass)animate(node,klass);}}
  function updateLiveHeader(x){
   const playing=x?.state==="in"&&!x.cancelled,final=x?.final===true;
   const scored=(playing||final)&&Number.isFinite(x?.away)&&Number.isFinite(x?.home);
   change(awayScore,scored?String(x.away):"—","score-pop");change(homeScore,scored?String(x.home):"—","score-pop");
-  phase.textContent=x?.cancelled?"No game":final?"Final":playing?"● Live":g.state==="archived"?"Archive":"Pregame";
-  phase.classList.toggle("warn",playing);
-  clock.textContent=summary?.detail||(final?"Game complete":g.start?ts(g.start):"");
+  const gameState=x?.state||activeGame.state;
+  const delayed=gameState==="in"&&(!lastResult||Date.now()-lastResult>60_000);
+  const noGame=x?.cancelled||gameState==="cancelled";
+  viewPhase=noGame?"No game":final?"Final":gameState==="post"?"Awaiting final":delayed?"Score delayed":playing?"Live":gameState==="archived"?"Archive":"Pregame";
+  phase.textContent=viewPhase==="Live"?"● LIVE":viewPhase;
+  phase.classList.toggle("warn",delayed);
+  phase.classList.toggle("true-live",viewPhase==="Live");phase.classList.toggle("true-final",final);
+  clock.textContent=summary?.detail||(final?"Game complete":delayed?"Awaiting ESPN score":g.start?ts(g.start):"");
   const diff=scored?x.home-x.away:null;
   change(aDiff,diff==null?"":money(-diff),"margin-pop");change(hDiff,diff==null?"":money(diff),"margin-pop");
   const leader=diff>0?"home":diff<0?"away":"";
@@ -481,17 +499,21 @@ function liveTracker(g,p){
  function makeGroup(group,pp){
   const {entries,id,title}=group,card=el("section",undefined,"market-group"),heading=el("h3",title,"market-heading");
   heading.append(el("small",entries.some(({r})=>r.origin==="ESPN archive close / last")?"ARCHIVED CLOSE / LAST":"PREGAME CAPTURE"));card.append(heading);
+  const headings=el("div",undefined,"market-grid market-columns");
+  const when=viewPhase==="Live"?"Live status":viewPhase==="Final"?"Final result":viewPhase==="Score delayed"?"Last known status":"Status";
+  headings.append(el("span","Side"),el("span",entries[0].r.market==="h2h"?"Captured odds":"Captured line"),el("span",when));card.append(headings);
   const pickCount=entries.filter(({r})=>L.marked(pp,r)).length;
   const d=disclosure(id,"Market details"+(pickCount?" · "+pickCount+" paper "+(pickCount===1?"pick":"picks"):""),"market-details"),info=el("div",undefined,"market-meta");
   for(const {r,a,dir,marginChanged,before} of entries){
    const row=el("div",undefined,"market-grid"),sp=el("b",sideName(r)),num=el("div",undefined,"price"+(dir>0?" odds-rise":dir<0?" odds-fall":""));
    if(r.market==="h2h"||r.line==null)num.append(el("span",money(r.american)));
-   else num.append(el("span",lineName(r)),el("small",money(r.american)+" odds"));
+   else num.append(el("span",lineName(r),"threshold"),el("small","Odds "+money(r.american)));
    if(dir){const arrow=el("span",dir>0?"▲":"▼","price-delta");arrow.setAttribute("aria-hidden","true");num.firstChild.append(arrow);}
-   const m=el("div",undefined,"margin-cell"+(a.margin>0?" margin-plus":a.margin<0?" margin-minus":a.margin===0?" margin-even":"")+(marginChanged?" margin-pop":""));
-   if(Number.isFinite(a.margin))m.append(el("b",(a.result==="Win"?"✓ ":a.result==="Loss"?"× ":"")+money(a.margin)));
-   const outcome=!r.player&&category(r.market)==="spreads"?(a.result==="Ahead now"?"Covering now":a.result==="Behind now"?"Off cover":a.result):a.result;
-   m.append(el("small",outcome));row.append(sp,num,m);card.append(row);
+   const display=a.result==="Pregame"&&viewPhase!=="Pregame"?{label:viewPhase,detail:"No verified result yet",tone:"neutral"}:L.describe(r,a);
+   const m=el("div",undefined,"margin-cell margin-"+display.tone+(marginChanged?" margin-pop":""));
+   m.append(el("span",display.label,"status-label"));
+   if(display.detail)m.append(el("small",display.detail));
+   row.append(sp,num,m);card.append(row);
    const detail=el("p");detail.append(el("b",sideName(r)+(lineName(r)?" "+lineName(r):"")+": "),closeOrigin(r),
     r.quote?" · "+ts(r.quote):r.seen?" · Observed "+ts(r.seen):" · Timestamp unavailable",
     a.actual==null?"":" · Actual "+a.actual, L.marked(pp,r)?" · Published paper pick":" · No published pick");
@@ -517,7 +539,7 @@ function liveTracker(g,p){
   book.disabled=!books.length;
   updateLiveHeader(x);
   meta.textContent=(lastResult?"ESPN checked "+ts(new Date(lastResult).toISOString())+" · ":"")+
-    (priceErr?"Archive check failed · ":"")+"Pregame or closing prices only. Margins update with the score; live results are provisional.";
+    (priceErr?"Archive check failed · ":"")+"The line and odds are captured before tip. Live status compares the current score or stat with that line, not a prediction.";
   const s=q.value.trim().toLowerCase(),pp=activeGame.published_paper||g.model_report?.paper||[];
   const next=new Map(),entries=[];
   for(const r of rows){
@@ -532,7 +554,7 @@ function liveTracker(g,p){
   previous=next;
   const locked=pp.filter(z=>z.real_wager===false&&z.book===book.value&&!rows.some(r=>L.marked([z],r))&&!s&&
     (filter==="all"||filter===category(z.market))).map(z=>({r:{...z,american:z.price,quote:z.asof||z.quote,origin:"Locked paper"},a:L.grade(activeGame,z,x),dir:0}));
-  const sig=JSON.stringify([book.value,filter,s,entries.map(({r,a})=>[r,a,L.marked(pp,r)]),locked]);
+  const sig=JSON.stringify([viewPhase,book.value,filter,s,entries.map(({r,a})=>[r,a,L.marked(pp,r)]),locked]);
   if(sig===priorSignature)return;priorSignature=sig;
   const oldFocus=document.activeElement?.closest?.("[data-disclosure]")?.dataset.disclosure;
   result.replaceChildren();
