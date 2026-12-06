@@ -1,119 +1,10 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_11_30PM.pdf",
-  "published_at": "2026-12-06T04:30:00+00:00",
-  "checked_at": "2026-12-06T04:45:18.170591+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_04_45AM.pdf",
+  "published_at": "2026-12-06T09:45:00+00:00",
+  "checked_at": "2026-12-06T09:50:59.769258+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2026-12-05:BOS@DET": {
-      "DET": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Cade Cunningham",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Tendinopathy"
-          },
-          {
-            "player": "Jalen Duren",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain"
-          },
-          {
-            "player": "Isaac Jones",
-            "status": "Out",
-            "reason": "Coach's Decision"
-          },
-          {
-            "player": "Ebuka Okorie",
-            "status": "Available",
-            "reason": "Injury/Illness - Left Oblique Strain"
-          },
-          {
-            "player": "Ugonna Onyenso",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Taurean Prince",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Arthroscopy"
-          }
-        ]
-      }
-    },
-    "2026-12-05:MEM@POR": {
-      "MEM": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Cameron Boozer",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Medial Ankle Sprain"
-          },
-          {
-            "player": "Jerami Grant",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Calf Strain"
-          },
-          {
-            "player": "GG Jackson",
-            "status": "Out",
-            "reason": "Injury/Illness - Left 5th Metatarsal Fracture"
-          },
-          {
-            "player": "Karim Lopez",
-            "status": "Out",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Scotty Pippen Jr.",
-            "status": "Out",
-            "reason": "Injury/Illness - Lumbar Disc Herniation"
-          },
-          {
-            "player": "Richie Saunders",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          }
-        ]
-      },
-      "POR": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Jrue Holiday",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Shoulder Inflammation / Soreness"
-          },
-          {
-            "player": "Vit Krejci",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Fracture"
-          },
-          {
-            "player": "Damian Lillard",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Calf Injury Management"
-          },
-          {
-            "player": "Shaedon Sharpe",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Meniscus Surgery"
-          },
-          {
-            "player": "Robert Williams III",
-            "status": "Available",
-            "reason": "Injury/Illness - Gastrointestinal Illness"
-          },
-          {
-            "player": "Hansen Yang",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain Return to Competition"
-          }
-        ]
-      }
-    },
     "2026-12-06:PHX@HOU": {
       "PHX": {
         "status": "submitted",
@@ -521,6 +412,46 @@
             "reason": "G League - Two-Way"
           }
         ]
+      }
+    },
+    "2026-12-07:MIA@IND": {
+      "MIA": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "IND": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-07:CHA@TOR": {
+      "CHA": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "TOR": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-07:BKN@CHI": {
+      "BKN": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "CHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-07:GSW@NOP": {
+      "GSW": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "NOP": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }

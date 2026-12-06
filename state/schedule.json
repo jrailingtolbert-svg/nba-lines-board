@@ -3285,13 +3285,13 @@
   "2026-12-05:MEM@POR": {
     "id": "401909453",
     "start": "2026-12-06T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "POR",
     "away": "MEM",
-    "hp": 58.0,
-    "ap": 68.0,
+    "hp": 88.0,
+    "ap": 102.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:PHX@HOU": {
     "id": "401937096",
@@ -3625,7 +3625,7 @@
   },
   "2026-12-08:BOS@ATL": {
     "id": "401937079",
-    "start": "2026-12-08T05:00Z",
+    "start": "2026-12-09T00:00Z",
     "state": "pre",
     "home": "ATL",
     "away": "BOS",
@@ -3640,6 +3640,94 @@
     "state": "pre",
     "home": "PHI",
     "away": "DET",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-08:SAS@MEM": {
+    "id": "401937080",
+    "start": "2026-12-09T02:30Z",
+    "state": "pre",
+    "home": "MEM",
+    "away": "SAS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-10:POR@DAL": {
+    "id": "401938765",
+    "start": "2026-12-11T01:00Z",
+    "state": "pre",
+    "home": "DAL",
+    "away": "POR",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:BOS@BKN": {
+    "id": "401910098",
+    "start": "2026-12-13T20:00Z",
+    "state": "pre",
+    "home": "BKN",
+    "away": "BOS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:TOR@OKC": {
+    "id": "401910099",
+    "start": "2026-12-13T20:30Z",
+    "state": "pre",
+    "home": "OKC",
+    "away": "TOR",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:DET@IND": {
+    "id": "401910100",
+    "start": "2026-12-13T22:00Z",
+    "state": "pre",
+    "home": "IND",
+    "away": "DET",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:HOU@CHI": {
+    "id": "401910101",
+    "start": "2026-12-13T23:00Z",
+    "state": "pre",
+    "home": "CHI",
+    "away": "HOU",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:LAC@SAS": {
+    "id": "401910102",
+    "start": "2026-12-14T00:00Z",
+    "state": "pre",
+    "home": "SAS",
+    "away": "LAC",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-13:NOP@SAC": {
+    "id": "401910103",
+    "start": "2026-12-14T02:00Z",
+    "state": "pre",
+    "home": "SAC",
+    "away": "NOP",
     "hp": 0.0,
     "ap": 0.0,
     "cancelled": false,
