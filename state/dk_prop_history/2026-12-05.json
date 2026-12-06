@@ -5141,6 +5141,914 @@
           }
         }
       ]
+    },
+    {
+      "book": "draftkings",
+      "quote": "2026-12-05T18:17:00-08:00",
+      "seen": "2026-12-06T02:37:39.618428+00:00",
+      "source": "https://moonshotparlays.com/props/nba/grizzlies-vs-trail-blazers/",
+      "record_type": "PREGAME_CAPTURE",
+      "digest": "c08b86ce74faa62fa97d2005e2f541698ec34fd136853f2601fb6391e1c8735b",
+      "rows": [
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -156,
+            "U": 118
+          }
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -124,
+            "U": -103
+          }
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 120,
+            "U": -159
+          }
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 21.5,
+          "prices": {
+            "O": -114,
+            "U": -116
+          }
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 4.5,
+          "prices": {
+            "O": -149,
+            "U": 113
+          }
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": 100,
+            "U": -132
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": 137,
+            "U": -182
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 28.5,
+          "prices": {
+            "O": -116,
+            "U": -113
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 20.5,
+          "prices": {
+            "O": -126,
+            "U": -104
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 24.5,
+          "prices": {
+            "O": -123,
+            "U": -107
+          }
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Points",
+          "line": 17.5,
+          "prices": {
+            "O": -106,
+            "U": -120
+          }
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 103,
+            "U": -135
+          }
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -130,
+            "U": 102
+          }
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 13.5,
+          "prices": {
+            "O": -115,
+            "U": -115
+          }
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -185
+          }
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -135,
+            "U": 102
+          }
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Points",
+          "line": 9.5,
+          "prices": {
+            "O": -111,
+            "U": -115
+          }
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 126,
+            "U": -167
+          }
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -122,
+            "U": -108
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 106,
+            "U": -139
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": 113,
+            "U": -149
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -176
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 11.5,
+          "prices": {
+            "O": -104,
+            "U": -127
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 12.5,
+          "prices": {
+            "O": -132,
+            "U": 100
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Points",
+          "line": 6.5,
+          "prices": {
+            "O": -123,
+            "U": -104
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          }
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -132,
+            "U": 100
+          }
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 169,
+            "U": -225
+          }
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Points",
+          "line": 7.5,
+          "prices": {
+            "O": -129,
+            "U": 101
+          }
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 119,
+            "U": -158
+          }
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -108,
+            "U": -122
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": 110,
+            "U": -145
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Points",
+          "line": 20.5,
+          "prices": {
+            "O": -108,
+            "U": -118
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 23.5,
+          "prices": {
+            "O": -113,
+            "U": -117
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 24.5,
+          "prices": {
+            "O": -120,
+            "U": -110
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 4.5,
+          "prices": {
+            "O": 110,
+            "U": -145
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 7.5,
+          "prices": {
+            "O": -101,
+            "U": -130
+          }
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 2.5,
+          "prices": {
+            "O": -160,
+            "U": 121
+          }
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 6.5,
+          "prices": {
+            "O": -138,
+            "U": 105
+          }
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -107,
+            "U": -119
+          }
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 15.5,
+          "prices": {
+            "O": -117,
+            "U": -112
+          }
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -108,
+            "U": -121
+          }
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 40.5,
+          "prices": {
+            "O": -121,
+            "U": -109
+          }
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Assists",
+          "line": 6.5,
+          "prices": {
+            "O": -112,
+            "U": -117
+          }
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -154,
+            "U": 117
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 27.5,
+          "prices": {
+            "O": -126,
+            "U": -105
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -129,
+            "U": 101
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 25.5,
+          "prices": {
+            "O": -119,
+            "U": -111
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 15.5,
+          "prices": {
+            "O": -109,
+            "U": -121
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -202,
+            "U": 151
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 12.5,
+          "prices": {
+            "O": -103,
+            "U": -128
+          }
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Assists",
+          "line": 2.5,
+          "prices": {
+            "O": 133,
+            "U": -176
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 29.5,
+          "prices": {
+            "O": -116,
+            "U": -113
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 109,
+            "U": -143
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Points",
+          "line": 19.5,
+          "prices": {
+            "O": -105,
+            "U": -121
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 136,
+            "U": -180
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Assists",
+          "line": 6.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 22.5,
+          "prices": {
+            "O": -119,
+            "U": -111
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 9.5,
+          "prices": {
+            "O": -140,
+            "U": 106
+          }
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 25.5,
+          "prices": {
+            "O": -127,
+            "U": -104
+          }
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 5.5,
+          "prices": {
+            "O": -103,
+            "U": -127
+          }
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 10.5,
+          "prices": {
+            "O": -117,
+            "U": -112
+          }
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Points",
+          "line": 4.5,
+          "prices": {
+            "O": -120,
+            "U": -106
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -151,
+            "U": 114
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": 123,
+            "U": -163
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 124,
+            "U": -164
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Points",
+          "line": 15.5,
+          "prices": {
+            "O": -114,
+            "U": -112
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 22.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 18.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          }
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 18.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 10.5,
+          "prices": {
+            "O": -107,
+            "U": -123
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -101,
+            "U": -127
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -111,
+            "U": -118
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -111,
+            "U": -119
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 123,
+            "U": -162
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -171,
+            "U": 129
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 5.5,
+          "prices": {
+            "O": -146,
+            "U": 111
+          }
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": -150,
+            "U": 114
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -113,
+            "U": -116
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": -101,
+            "U": -130
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": -148,
+            "U": 113
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": -121,
+            "U": -108
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -123,
+            "U": -107
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Points",
+          "line": 13.5,
+          "prices": {
+            "O": -103,
+            "U": -124
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 18.5,
+          "prices": {
+            "O": -111,
+            "U": -119
+          }
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 20.5,
+          "prices": {
+            "O": -103,
+            "U": -127
+          }
+        }
+      ]
     }
   ]
 }
