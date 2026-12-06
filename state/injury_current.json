@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_30PM.pdf",
-  "published_at": "2026-12-06T20:30:00+00:00",
-  "checked_at": "2026-12-06T20:46:57.999017+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_04_00PM.pdf",
+  "published_at": "2026-12-06T21:00:00+00:00",
+  "checked_at": "2026-12-06T21:13:25.437413+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -63,7 +63,7 @@
         "players": [
           {
             "player": "Kasparas Jakucionis",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Ankle Tenosynovitis"
           },
           {
@@ -441,8 +441,29 @@
     },
     "2026-12-07:MIA@IND": {
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Giannis Antetokounmpo",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Toe Soreness"
+          },
+          {
+            "player": "Tre Donaldson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Keshad Johnson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Pelle Larsson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          }
+        ]
       },
       "IND": {
         "status": "not_submitted",
