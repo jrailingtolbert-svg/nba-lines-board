@@ -484,7 +484,7 @@ function injury(g,p){
   if(x?.players?.length)table(p,["Player","NBA status","Report reason"],x.players.map(y=>[y.player,y.status,y.reason||"—"]));
   else text(p,x?.status==="confirmed_clear"?"The bulletin explicitly reported no injuries.":"A missing or unsubmitted list does not mean the roster is healthy.");
  }
- note(p,"The simulator shows a market baseline and separate, experimental historical lineup scenarios. Its standard prop view skips reported Out players and flags other statuses. Challenger v0.1 does not use injuries. The separately run Injury Shadow and Pace + Injury models, and Prop Lab when a verified report was supplied, incorporate injury information.");
+ note(p,"The simulator shows a market baseline and separate, experimental Minutes & Roles scenarios. Its standard prop view skips reported Out players and flags other statuses. Challenger v0.1 does not use injuries. The separately run Injury Shadow and Pace + Injury models, and Prop Lab when a verified report was supplied, incorporate injury information.");
 }
 async function simulator(g,p){
  const shell=el("div");p.append(shell);
@@ -504,26 +504,56 @@ async function simulator(g,p){
   labelLine.append(el("strong","Slate Simulator")," · "+z.draws.toLocaleString()+" simulated draws · Run "+ts(z.calculated_at)+".");
   shell.append(labelLine);
   if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");shell.append(cite);}
-  note(shell,"Separate from Models & paper. Score draws are anchored to the market, so they aren’t independent evidence of a betting edge. Props use recent box scores when available, otherwise a two-sided DraftKings market reference where possible.");
+  note(shell,"Separate from Models & paper. Score draws are anchored to the market, so they aren’t independent evidence of a betting edge. The market baseline uses recent box scores for props when available. Minutes & Roles is an independent experiment with separate scores and prop distributions.");
   if(z.score){
    table(shell,["Projection","Points"],[[g.away,z.score.away],[g.home,z.score.home],["Game total",z.score.total_mean]]
      .map(([team,v])=>[team,Number.isFinite(v)?v.toFixed(1):"—"]));
   }
-  const lineup=z.lineup_scenarios;
-  if(lineup){
-   const section=el("details"); section.append(el("summary","Injury scenarios · experimental")); shell.append(section);
-   note(section,"Separate from the market projection above. This compares games with matching availability; it does not add a second injury adjustment to the market. Opponents, pace and rotations can differ. No player availability probabilities are assumed.");
-   const states={report_not_fresh:"No fresh official report for this run.",coverage_incomplete:"At least one team has not submitted a usable report.",no_listed_scenarios:"No listed absences or uncertain players to compare."};
-   if(!lineup.scenarios.length)text(section,states[lineup.status]||"No scenarios for this snapshot.");
-   for(const caseRow of lineup.scenarios){
-    const title={confirmed_out:"Confirmed outs stay out",uncertain_play:"If all uncertain players play",uncertain_sit:"If all uncertain players sit"};
-    section.append(el("h3",title[caseRow.mode]||"Lineup scenario"));
-    table(section,["Team","Out","Available in this scenario","Comparable games","Historical points"],caseRow.teams.map(t=>[t.team,t.out.join(", ")||"—",t.active.join(", ")||"—",t.games,t.points??"Not enough comparable games"]));
-    if(caseRow.score)text(section,"Historical scenario score: total "+caseRow.score.total_mean+" · middle 80%: "+caseRow.score.total_range.join("–")+" · home margin range: "+caseRow.score.home_margin_range.join(" to ")+".");
-    else text(section,"A score range needs at least five comparable games for both teams.");
-    for(const t of caseRow.teams)if(t.teammates.length){
-     section.append(el("h4",t.team+" teammate minutes and points when playing"));
-     table(section,["Player","Games","Minutes","Points"],t.teammates.map(x=>[x.player,x.games,x.minutes,x.points]));
+  const role=z.role_scenarios;
+  const section=el("details");section.open=true;section.append(el("summary","Minutes & Roles · experimental"));shell.append(section);
+  if(!role?.cases?.length){text(section,"No new-model output in this snapshot. Archived market projections remain unchanged.");}
+  else{
+   note(section,"No comparable-lineup matching. Projects 240 regulation minutes per team, then applies player efficiency and opponent shot-zone data. The injury scenarios make no assumptions about the odds of a player sitting.");
+   const fmt=v=>Number.isFinite(v)?v.toFixed(2):"—";
+   const stage={group:"Cup group play",quarterfinal:"Cup quarterfinal",semifinal:"Cup semifinal",championship:"Cup championship"};
+   text(section,"Schedule: "+(stage[role.cup_stage]||"No verified Cup stage")+" · Cup effects require historical evidence, not an automatic boost.");
+   table(section,["Team","Points scored / 100 poss.","Points allowed / 100 poss.","Possessions / game"],
+    [g.away,g.home].map(t=>[t,fmt(role.team_ratings?.[t]?.off_rating?.[0]),fmt(role.team_ratings?.[t]?.def_rating?.[0]),fmt(role.team_ratings?.[t]?.possessions?.[0])]));
+   for(const club of [g.away,g.home]){
+    const pc=role.play_context?.[club];if(!pc)continue;
+    const details=el("details");details.append(el("summary",club+" shot profile & foul trends"));section.append(details);
+    table(details,["Zone","Scored / attempt","Allowed / attempt","Team attempts","Opponent attempts"],
+     ["paint","outside"].map(k=>[k,fmt(pc.offense?.[k]?.points_per_attempt),fmt(pc.defense?.[k]?.points_per_attempt),
+       pc.offense?.[k]?.attempts??"—",pc.defense?.[k]?.attempts??"—"]));
+    const counts={ftm:"FT made",fta:"FT attempts",four_point_plays:"Made four-point plays",offensive_fouls:"Offensive fouls",
+                  defensive_fouls:"Defensive fouls",unclassified_fouls:"Unclassified fouls"};
+    table(details,["Stat","Per team game","Verified games"],Object.entries(counts).map(([k,v])=>[v,fmt(pc.averages?.[k]?.per_game),pc.averages?.[k]?.games??"—"]));
+    details.append(link("Team and player averages + game logs (JSON)","team-efficiency/"+club+".json"));
+   }
+   for(const c of role.cases){
+    const titles={confirmed_statuses:"Confirmed statuses",uncertain_play:"If uncertain players play",uncertain_sit:"If uncertain players sit"};
+    const panel=el("details");panel.open=true;panel.append(el("summary",titles[c.mode]||"Scenario"));section.append(panel);
+    table(panel,["Team","Projected points","Rest","Bench minutes","Bench points","Injury coverage"],[g.away,g.home].map(t=>{
+     const v=c.teams[t]||{};return [t,fmt(c.expected_points[t]),v.back_to_back?"Back-to-back":v.rest_days==null?"Unknown":v.rest_days+" days",
+      fmt(v.bench_minutes),fmt(v.bench_points),v.injury_status==="available"?"Verified":"Not verified"];}));
+    if(c.score)text(panel,"Middle 80%: total "+c.score.total_range.join(" to ")+" · home margin "+c.score.home_margin_range.join(" to ")+".");
+    for(const t of [g.away,g.home]){
+     const club=el("details");club.append(el("summary",t+" rotation and player rates"));panel.append(club);
+     const v=c.teams[t]||{};
+     if(v.out?.length)text(club,"Out: "+v.out.join(", ")+".");
+     if(!v.players?.length){text(club,"Not enough reliable rotation data.");continue;}
+     text(club,"Roster: "+(v.roster_status==="timestamped_espn_roster"?"current, timestamped":"inferred from recent games")+".");
+     table(club,["Player","Role","Minutes","Pts / used play","PTS","REB","AST","FTM / FTA","Four-point plays","Off. / def. fouls"],
+      v.players.map(p=>[p.name,p.role,fmt(p.minutes),fmt(p.points_per_used_play),fmt(p.projected.PTS),fmt(p.projected.REB),fmt(p.projected.AST),
+       fmt(p.projected.FTM)+" / "+fmt(p.projected.FTA),fmt(p.projected.FOUR_POINT_PLAYS),fmt(p.projected.OFFENSIVE_FOULS)+" / "+fmt(p.projected.DEFENSIVE_FOULS)]));
+    }
+    if(c.score?.exact_lines?.length){
+     const d=el("details");d.append(el("summary","DraftKings game lines"));panel.append(d);
+     table(d,["Market","Side","Line","Win","Push"],c.score.exact_lines.map(x=>[prices[x.market]||x.market,x.side,x.line??"—",pct(x.p_win),pct(x.p_push)]));
+    }
+    if(c.role_props?.length){
+     const d=el("details");d.append(el("summary","DraftKings player props"));panel.append(d);
+     table(d,["Player","Market","Line","Projected","Over","Under","Push"],c.role_props.map(x=>[x.player,x.market,x.line,fmt(x.projected),pct(x.p_over),pct(x.p_under),pct(x.p_push)]));
     }
    }
   }
@@ -880,3 +910,4 @@ $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refre
 }
 render();
 </script></body></html>
+

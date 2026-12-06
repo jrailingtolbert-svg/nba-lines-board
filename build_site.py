@@ -16,6 +16,7 @@ from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num, E
 from book_extension import fetch_extended
 from archive_odds import collect_archive
 from nba_injuries import fetch_injury_report, injuries_for_game
+import role_inputs, role_play_data
 from player_history import collect as collect_history, for_game as player_game_history
 from slate_simulator import simulate_game
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
@@ -347,6 +348,31 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         try:player_hist,history_health=collect_history(today)
         except Exception as err:history_health={"status":"unavailable","reason":type(err).__name__}
     stamp_stats["player_history"]=history_health
+    rotation_history=None
+    play_rows=[]
+    play_health={}
+    role_rosters={}
+    if not fixture:
+        try:rotation_history=role_inputs.collect(today)
+        except Exception as error:stamp_stats["role_history_error"]=type(error).__name__
+        try:role_rosters=role_inputs.collect_rosters({x for g in schedule.values() if g.get("state")=="pre" for x in (g.get("home"),g.get("away")) if x})
+        except Exception as error:stamp_stats["role_roster_error"]=type(error).__name__
+        try:play_rows,play_health=role_play_data.collect(today)
+        except Exception as error:play_health={"status":"unavailable","reason":type(error).__name__}
+    play_by_day={}
+    stamp_stats["role_play_history"]=play_health
+    if play_rows:
+        for club, context in role_play_data.for_game(play_rows,today).items():
+            keep=("game_id","date","team","opponent","ftm","fta","four_point_plays","offensive_fouls",
+                  "defensive_fouls","unclassified_fouls","offense","defense")
+            def concise(row):
+                return {k:row.get(k) for k in keep}
+            per_game=[{**concise(row),"players":{pid:{**concise(p),"name":p.get("name"),
+               "minutes":p.get("minutes")} for pid,p in row["players"].items()}} for row in context["per_game"]]
+            pack={**context,"per_game":per_game,"cutoff":today.isoformat(),"source":role_play_data.SOURCE}
+            path=webout/"team-efficiency"/(club+".json")
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(json.dumps(pack,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n")
     stamp_stats["injuries"]={k:injury_r.get(k) for k in ("status","freshness","published_at")}
     published=read(ROOT/"site-model-data.json",{})
     archive_file=state/"open_close_archive.json"
@@ -388,7 +414,11 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             r["injuries"]=injury_views.get(key)
         if r.get("start") and r["state"]=="pre" and now<stamp(r["start"])<=now+timedelta(hours=30) and (r["lines"] or r["props"] or r["other_props"]):
             try:
-                result=simulate_game(r,injuries=r.get("injuries"),player_history=player_game_history(player_hist,date.fromisoformat(day),{r["away"],r["home"]}),draws=8000)
+                target_day=date.fromisoformat(day)
+                if day not in play_by_day:play_by_day[day]=role_play_data.for_game(play_rows,target_day)
+                role_data=role_inputs.for_game(rotation_history,target_day,{r["away"],r["home"]},home=r["home"],away=r["away"],roster_snapshots=role_rosters,as_of=datetime.now(timezone.utc)) if rotation_history else None
+                result=simulate_game(r,injuries=r.get("injuries"),player_history=player_game_history(player_hist,target_day,{r["away"],r["home"]}),
+                                     draws=8000,role_context=role_data,play_context=play_by_day[day])
                 result["calculated_at"]=now.isoformat()
                 result["player_history"]=history_health
                 if result.get("injuries"):result["injuries"]["freshness"]=(r.get("injuries") or {}).get("freshness")
@@ -458,3 +488,4 @@ if __name__=="__main__":
     a=ap.parse_args()
     if a.at and not (a.fixtures and a.source_fixtures):ap.error("--at requires both fixture inputs")
     run(a.out,a.db,a.site,a.state,stamp(a.at) if a.at else datetime.now(timezone.utc),a.fixtures,a.public,a.source_fixtures)
+
