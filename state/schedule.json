@@ -3274,22 +3274,22 @@
   "2026-12-05:BOS@DET": {
     "id": "401909452",
     "start": "2026-12-06T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "DET",
     "away": "BOS",
-    "hp": 88.0,
-    "ap": 102.0,
+    "hp": 103.0,
+    "ap": 117.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-05:MEM@POR": {
     "id": "401909453",
     "start": "2026-12-06T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "POR",
     "away": "MEM",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 9.0,
+    "ap": 6.0,
     "cancelled": false,
     "final": false
   },
@@ -3618,6 +3618,17 @@
     "state": "pre",
     "home": "POR",
     "away": "ATL",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "final": false
+  },
+  "2026-12-08:BOS@ATL": {
+    "id": "401937079",
+    "start": "2026-12-08T05:00Z",
+    "state": "pre",
+    "home": "ATL",
+    "away": "BOS",
     "hp": 0.0,
     "ap": 0.0,
     "cancelled": false,
