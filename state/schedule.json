@@ -3340,24 +3340,24 @@
   "2026-12-06:LAC@MIN": {
     "id": "401937100",
     "start": "2026-12-07T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIN",
     "away": "LAC",
-    "hp": 93.0,
-    "ap": 95.0,
+    "hp": 105.0,
+    "ap": 104.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:LAL@OKC": {
     "id": "401937101",
     "start": "2026-12-07T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "OKC",
     "away": "LAL",
-    "hp": 111.0,
-    "ap": 113.0,
+    "hp": 113.0,
+    "ap": 117.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:SAC@DEN": {
     "id": "401937102",
@@ -3365,8 +3365,8 @@
     "state": "in",
     "home": "DEN",
     "away": "SAC",
-    "hp": 9.0,
-    "ap": 5.0,
+    "hp": 44.0,
+    "ap": 30.0,
     "cancelled": false,
     "final": false
   },
