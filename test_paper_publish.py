@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from paper_publish import publish_paper_context
+from paper_publish import publish_paper_context, _model_refs, _rest
 
 class PaperPublishTests(TestCase):
     def test_public_packet_covers_picks_and_archives_after_tip(self):
@@ -31,3 +31,16 @@ class PaperPublishTests(TestCase):
             later=datetime.fromisoformat("2026-12-08T05:00:00+00:00")
             self.assertEqual(publish_paper_context(root,state,web,now=later,**inp)["refreshed"],0)
             self.assertEqual(archive.read_text(),old)
+
+
+    def test_reference_and_rest_do_not_infer_unverified_values(self):
+        forecast={"model":"Challenger v0.1","asof":"2026-12-07T03:00:00Z","away":118.2,"home":115.2,
+                  "lines":[{"market":"spreads","side":"MIA","line":1.5,"p":.63,"irrelevant_private_field":1},
+                           {"market":"spreads","side":"LAL","line":1.5,"p":.63}]}
+        game={"away":"MIA","home":"IND","start":"2026-12-08T00:00:00Z","model_report":
+              {"games":[forecast,{**forecast,"asof":"2026-12-08T01:00:00Z"}]}}
+        self.assertEqual(len(_model_refs(game)),1)
+        self.assertEqual(_model_refs(game)[0]["lines"],[{"market":"spreads","side":"MIA","line":1.5,"p":.63}])
+        history={"a":{"date":"2026-12-03","home":"MIA","away":"IND"}}
+        self.assertEqual(_rest("2026-12-06","2026-12-07",["MIA"],history)["MIA"],{"last_date":"2026-12-03"})
+        self.assertEqual(_rest("2026-12-07","2026-12-07",["MIA"],history)["MIA"]["days_off"],3)

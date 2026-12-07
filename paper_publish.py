@@ -1,6 +1,7 @@
 """Build public, display-only paper evidence snapshots; no forecast input."""
 from datetime import date, datetime, timedelta
 import json
+from math import isfinite
 import re
 from pathlib import Path
 
@@ -103,19 +104,49 @@ def _capture_reports(state, root, schedule, injury_views, events, now):
 
 
 def _rest(before_date, event_day, codes, verified):
-    if before_date != event_day:
-        return {}  # Don't infer upcoming rest from a partial day before the game.
     target = _date(event_day)
-    if target is None:
+    cut = _date(before_date)
+    if target is None or cut is None:
         return {}
     out = {}
     for code in codes:
         dates = sorted({d for v in verified.values()
-            if code in (v.get("home"),v.get("away")) and (d:=_date(v.get("date"))) and d<target})
+            if code in (v.get("home"),v.get("away")) and (d:=_date(v.get("date"))) and d<cut})
         if dates:
-            out[code]={"last_date":dates[-1].isoformat(),"days_off":(target-dates[-1]).days-1,
-                       "games_in_4_nights":1+sum((target-x).days<=3 for x in dates)}
+            out[code]={"last_date":dates[-1].isoformat()}
+            if cut==target:
+                out[code].update(days_off=(target-dates[-1]).days-1,
+                                 games_in_4_nights=1+sum((target-x).days<=3 for x in dates))
     return out
+
+
+def _model_refs(game):
+    """Separate exact-line Challenger reference, never passed to a picker."""
+    tip = _instant(game.get("start"))
+    if tip is None:
+        return []
+    def number(x, lo, hi):
+        return type(x) in (int,float) and isfinite(x) and lo<=x<=hi
+    rows=[]
+    for m in (game.get("model_report") or {}).get("games",()):
+        when=_instant(m.get("asof"))
+        if (m.get("model")!="Challenger v0.1" or when is None or when>=tip or
+                not all(number(m.get(t),0,250) for t in ("away","home"))):
+            continue
+        lines=[]
+        for v in m.get("lines",()):
+            k,side,line,p=(v.get(f) for f in ("market","side","line","p"))
+            if not number(p,0,1):
+                continue
+            if k in ("h2h","spreads") and side in (game.get("away"),game.get("home")):
+                valid=(line is None) if k=="h2h" else number(line,-100,100)
+            else:
+                valid=k=="totals" and side in ("over","under") and number(line,0,500)
+            if valid:
+                lines.append(dict(market=k,side=side,line=line,p=p))
+        if lines:
+            rows.append(dict(model=m["model"],asof=m["asof"],away=m["away"],home=m["home"],lines=lines))
+    return sorted(rows,key=lambda m:_instant(m["asof"]))[-160:]
 
 
 def publish_paper_context(root, state, webout, *, games, schedule, injuries, player_history, now):
@@ -165,7 +196,12 @@ def publish_paper_context(root, state, webout, *, games, schedule, injuries, pla
                         v["versus"].pop("games",None)
         packet = packets.setdefault(day,{"date":day,"games":{},"sources":{
               "scores":"https://www.espn.com/nba/schedule","player_history":SOURCE,"glossary":GLOSSARY}})
+        context["model_refs"] = _model_refs(targets[event])
         packet["games"][event] = context
+    for e,g in targets.items():
+        rec=packets.get(e.split(":",1)[0],{}).get("games",{}).get(e)
+        if rec and not rec.get("model_refs") and (refs:=_model_refs(g)):
+            rec["model_refs"]=refs
     for day,packet in packets.items():
         if packet["games"]:
             disk = directory / (day+".json")

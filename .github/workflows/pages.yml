@@ -30,6 +30,7 @@ jobs:
       - run: python -m unittest -q
       - run: node test_exact_match.js
       - run: node test_nba_live.js
+      - run: node test_paper_explanation.js
       - run: python build_site.py --public --state state --site site_build
         env:
           NBA_HEAD_MESSAGE: ${{ github.event.head_commit.message }}

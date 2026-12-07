@@ -17,6 +17,21 @@ class ShotProfileTests(unittest.TestCase):
         self.assertEqual(stats["allowed"]["efg"],49.4)
         self.assertEqual(stats["through"],dates[3])
 
+    def test_pace_and_rebound_rates_require_matched_boxes_and_normalize_overtime(self):
+        a={"PTS":110,"MIN":265,"FGA":98,"FTA":20,"TO":14,"OREB":12,"DREB":30,"FGM":40,"3PM":10,"3PA":37}
+        b={**a,"PTS":108,"OREB":10,"DREB":34}
+        dates=[f"2026-12-0{i}" for i in (1,2,3)]
+        games=[{"date":d,"home":"MIA","away":"IND","hp":110,"ap":108} for d in dates]
+        boxes={(d,t):dict(v) for d in dates for t,v in (("MIA",a),("IND",b))}
+        v=style_before("2026-12-04",["MIA"],games,boxes)["MIA"]
+        self.assertEqual(v["own"]["pace"],99.4)
+        self.assertEqual(v["own"]["oreb_rate"],26.1)
+        self.assertEqual(v["allowed"]["oreb_rate"],25)
+        del boxes[(dates[0],"IND")]["OREB"]
+        v=style_before("2026-12-04",["MIA"],games,boxes)["MIA"]
+        self.assertNotIn("pace",v["own"])
+        self.assertIn("oreb_rate",v["own"])
+
     def test_full_box_and_duplicate_player(self):
         d = date(2026,12,5)
         row = {"MIN":48,"PTS":20,"FGM":7,"FGA":17,"3PM":2,"3PA":5,"FTA":4,"TO":2}

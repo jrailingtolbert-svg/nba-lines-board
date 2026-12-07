@@ -6,7 +6,7 @@ from urllib.request import Request,urlopen
 import re,unicodedata
 from sources import canon
 ORIGIN="https://basketball-data.billmill.org/nba/stats"
-STAT={"min":"MIN","pts":"PTS","reb":"REB","ast":"AST","fg3m":"3PM","fg3a":"3PA","stl":"STL","blk":"BLK","tov":"TO","fgm":"FGM","fga":"FGA","pf":"PF","ftm":"FTM","fta":"FTA","dd2":"DD","td3":"TD"}
+STAT={"min":"MIN","pts":"PTS","reb":"REB","ast":"AST","fg3m":"3PM","fg3a":"3PA","stl":"STL","blk":"BLK","tov":"TO","fgm":"FGM","fga":"FGA","pf":"PF","ftm":"FTM","fta":"FTA","dd2":"DD","td3":"TD","oreb":"OREB","dreb":"DREB"}
 
 def norm(s):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower())
 def read_table(dataset,season,cols):
@@ -35,7 +35,7 @@ def collect(today,reader=read_table):
         identity=(r["game_id"],r["player_id"])
         if not t or not n or identity in known:continue
         known.add(identity)
-        bins[t,norm(n)].append((d,{"date":d.isoformat(),"player_name":n,**{k:r[f] for f,k in STAT.items() if r[f] is not None}}))
+        bins[t,norm(n)].append((d,{"date":d.isoformat(),"player_name":n,**{k:r[f] for f,k in STAT.items() if r.get(f) is not None}}))
         last=max(last,d) if last else d
     return dict(bins),dict(source="https://github.com/llimllib/nba_data",through=last.isoformat() if last else None,eligible=len(known))
 def for_game(history,day,clubs):

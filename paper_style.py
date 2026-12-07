@@ -32,6 +32,9 @@ def complete_boxes(player_history):
         if not (235 <= nums["MIN"] <= 320 and 0 < nums["FGA"] and nums["FGM"] <= nums["FGA"]
                 and nums["3PM"] <= min(nums["3PA"], nums["FGM"]) and nums["3PA"] <= nums["FGA"]):
             continue
+        for k in ("OREB", "DREB"):
+            if all(_valid(r.get(k)) for r in rows):
+                nums[k] = sum(r[k] for r in rows)
         out[key] = nums
     return out
 
@@ -47,6 +50,29 @@ def _roll(rows):
             "ft_rate": round(100 * sum(x["FTA"] for x in rows) / fga, 1),
             "tov": round(sum(x["TO"] for x in rows) / games, 1),
             "fg_misses": round(sum(x["FGA"]-x["FGM"] for x in rows) / games, 1)}
+
+
+def _extra(rows, own):
+    """Rebound rate and possession proxy from the same verified, paired boxes."""
+    rates, paces = [], []
+    for _, a, b in rows:
+        if not own:
+            a,b = b,a
+        if all(_valid(x.get(k)) for x,k in ((a,"OREB"),(b,"DREB"))):
+            rates.append((a["OREB"], b["DREB"]))
+        if all(_valid(x.get("OREB")) and _valid(x.get("MIN")) and x["MIN"]>0
+               and x["OREB"]<=x["FGA"]-x["FGM"]+x["FTA"] for x in (a,b)):
+            m=(a["MIN"]+b["MIN"])/10
+            if 47 <= m <= 64 and abs(a["MIN"]-b["MIN"])<=3:
+                g=sum(x["FGA"]+.44*x["FTA"]-x["OREB"]+x["TO"] for x in (a,b))/2
+                if 65 <= g*48/m <= 145:
+                    paces.append(g*48/m)
+    out={}
+    if len(rates)>=3 and (total:=sum(a+b for a,b in rates))>0:
+        out.update(oreb_rate=round(100*sum(a for a,_ in rates)/total,1),oreb_games=len(rates))
+    if own and len(paces)>=3:
+        out.update(pace=round(sum(paces)/len(paces),1),pace_games=len(paces))
+    return out
 
 
 def style_before(before_date, clubs, verified_games, boxes):
@@ -72,5 +98,5 @@ def style_before(before_date, clubs, verified_games, boxes):
                 break
         own, allowed = _roll([b for _, b, _ in paired]), _roll([b for _, _, b in paired])
         if own is not None:
-            out[club] = {"own": own, "allowed": allowed, "through": paired[0][0]}
+            out[club] = {"own": {**own,**_extra(paired,True)}, "allowed": {**allowed,**_extra(paired,False)}, "through": paired[0][0]}
     return out

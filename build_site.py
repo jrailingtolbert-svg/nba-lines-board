@@ -514,7 +514,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
     (webout/"team.html").write_bytes((ROOT/"team.template.html").read_bytes())
     write(webout/"team-stats.json",team_data)
-    for media_file in ("espn-media.js","espn-media.css"):
+    for media_file in ("espn-media.js","espn-media.css","paper-explanation.js","paper-explanation.css"):
         (webout/media_file).write_bytes((ROOT/media_file).read_bytes())
     (webout/"espn-portraits.json").write_text(json.dumps(media,ensure_ascii=False,separators=(",",":"))+"\n")
     (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())

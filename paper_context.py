@@ -91,7 +91,7 @@ def head_to_head(rows, home, away, before_date, limit=6):
     n = len(games)
     return dict(n=n, home_w=sum(m > 0 for m in margins), away_w=sum(m < 0 for m in margins),
                 home_avg_margin=round(sum(margins) / n, 1) if n else None,
-                games=[{k: g[k] for k in ("date", "home", "away", "hp", "ap")} for g in reversed(games)])
+                games=[{k: g[k] for k in ("date", "home", "away", "hp", "ap", "neutral")} for g in reversed(games)])
 
 
 def _orient(game, code):
