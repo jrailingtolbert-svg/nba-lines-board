@@ -3318,24 +3318,24 @@
   "2026-12-06:ORL@CLE": {
     "id": "401937098",
     "start": "2026-12-06T23:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CLE",
     "away": "ORL",
-    "hp": 104.0,
+    "hp": 105.0,
     "ap": 118.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:WAS@NYK": {
     "id": "401937099",
     "start": "2026-12-06T23:00Z",
-    "state": "in",
+    "state": "post",
     "home": "NYK",
     "away": "WAS",
-    "hp": 101.0,
-    "ap": 107.0,
+    "hp": 112.0,
+    "ap": 115.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-06:LAC@MIN": {
     "id": "401937100",
@@ -3343,8 +3343,8 @@
     "state": "in",
     "home": "MIN",
     "away": "LAC",
-    "hp": 52.0,
-    "ap": 48.0,
+    "hp": 93.0,
+    "ap": 95.0,
     "cancelled": false,
     "final": false
   },
@@ -3354,19 +3354,19 @@
     "state": "in",
     "home": "OKC",
     "away": "LAL",
-    "hp": 73.0,
-    "ap": 67.0,
+    "hp": 111.0,
+    "ap": 113.0,
     "cancelled": false,
     "final": false
   },
   "2026-12-06:SAC@DEN": {
     "id": "401937102",
     "start": "2026-12-07T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DEN",
     "away": "SAC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 9.0,
+    "ap": 5.0,
     "cancelled": false,
     "final": false
   },
