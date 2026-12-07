@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULSE | AI Paper</title><style>
+:root{color-scheme:dark;--bg:#191221;--panel:#291b37;--line:#57375c;--accent:#ffadba;--text:#fff1fa;--muted:#d4bdd6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{background:linear-gradient(126deg,#392045,#72374f);border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:18px}h1{font-size:38px;margin:.2em 0}p{margin:.45em 0}a{color:var(--accent)}.muted,small{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}select{margin-left:5px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit;padding:5px}article{margin:8px 0;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.row{display:flex;justify-content:space-between;align-items:start;gap:10px}.result{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:2px 8px}.W{color:#a9eec1}.L{color:#ffc1bf}summary{cursor:pointer;color:var(--accent);font-size:14px}
+</style></head><body><header><div class="wrap"><a href="./">← PULSE board</a><h1>AI Paper</h1><p>DraftKings game markets and player props. Simulated picks only.</p></div></header><main class="wrap"><p id="summary" role="status">Loading the paper ledger…</p><div class="controls"><label>Slate <select id="day"></select></label><label>Market <select id="kind"><option value="">All markets</option><option value="game">Game lines</option><option value="prop">Player props</option></select></label></div><section id="list" aria-label="Paper picks"></section><p class="muted"><small>Prices are locked at paper selection time. Missing information is reported; it doesn't stop a selection. No real wagers are placed.</small></p></main><script>
+const el=(tag,text,css)=>{const x=document.createElement(tag);x.textContent=text;if(css)x.className=css;return x};
+const by=id=>document.getElementById(id);
+const market=k=>({h2h:"Moneyline",totals:"Total",spreads:"Spread"})[k]||(k.startsWith("PROP:")?k.slice(5):k);
+const odds=n=>n>0?"+"+n:String(n);
+const pdate=x=>new Intl.DateTimeFormat(undefined,{dateStyle:"short",timeStyle:"short"}).format(new Date(x));
+const name=k=>({model:"model forecast",simulation:"simulation",history:"historical results",quote:"DraftKings quote",game_history:"game history",prop_history:"prop history"})[k]||k;
+async function load(){
+ const ed=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York", year:"numeric",month:"2-digit",day:"2-digit"});
+ const today=ed.format(new Date());
+ const dates=Array.from({length:14},(_,i)=>ed.format(new Date(Date.now()-i*86400000)));
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(today))throw Error("Date format unavailable");
+ by("day").replaceChildren(...dates.map(x=>el("option",x)));
+ let rows=[], seq=0;
+ async function refresh(){
+  const id=++seq, d=by("day").value;
+  by("summary").textContent="Loading the paper ledger…";
+  let response=null;try{response=await fetch("ai-paper/"+encodeURIComponent(d)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)}catch{}
+  if(id!==seq)return;
+  rows=Array.isArray(response?.picks)?response.picks:[];
+  render();
+ }
+ function render(){
+  const slate=by("day").value,k=by("kind").value,visible=rows.filter(x=>(!slate||x.event.startsWith(slate))&&(!k||(k==="prop")===x.market.startsWith("PROP:")));
+  const count=s=>visible.filter(x=>x.result===s).length;
+  by("summary").textContent=visible.length?count("W")+" wins · "+count("L")+" losses · "+count("PENDING")+" pending · "+(count("PUSH")+count("VOID"))+" pushes/voids":"No paper entries in this view yet.";
+  by("list").replaceChildren(...visible.map(x=>{
+    const box=el("article",""),row=el("div","","row"),result=x.result;
+    const title=(x.player?x.player+" · ":"")+market(x.market)+" · "+(x.side==="over"?"Over":x.side==="under"?"Under":x.side)+(x.line===null?"":" "+x.line)+" ("+odds(x.price)+")";
+    row.append(el("strong",title),el("span",result,"result "+result));box.append(row,el("small",x.event.slice(11).replace("@"," at ")));
+    const d=el("details","");d.append(el("summary","Pick details"),el("p","Locked "+pdate(x.asof)+". Estimate: "+(x.p*100).toFixed(1)+"% on a non-push outcome."));
+    if(x.inputs?.length)d.append(el("p","Used: "+x.inputs.map(name).join(", ")+"."));
+    if(x.coverage_gaps?.length)d.append(el("p","Unavailable: "+x.coverage_gaps.map(name).join(", ")+".","muted"));
+    if(x.actual!==null&&x.actual!==undefined)d.append(el("p","Recorded outcome: "+x.actual+"."));
+    box.append(d);return box;
+  }));
+ }
+ by("day").addEventListener("change",refresh);by("kind").addEventListener("change",render);await refresh();
+}
+load().catch(()=>{by("summary").textContent="No AI paper ledger is published yet.";});
+</script></body></html>

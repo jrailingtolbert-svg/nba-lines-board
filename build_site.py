@@ -465,6 +465,10 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
     (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())
+    (webout/"ai-paper.html").write_bytes((ROOT/"ai-paper.html").read_bytes())
+    for paper in sorted((ROOT/"ai-paper").glob("????-??-??.json")):
+        (webout/"ai-paper").mkdir(exist_ok=True)
+        (webout/"ai-paper"/paper.name).write_bytes(paper.read_bytes())
     live_days={}
     for g in data["games"]:
         if abs((today-date.fromisoformat(g["date"])).days)>7:continue
