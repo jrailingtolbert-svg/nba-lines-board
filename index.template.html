@@ -145,6 +145,18 @@
  .deck-toggle{min-height:44px}
 }
 .prop-sidedness{display:inline-flex;align-items:center;gap:.4rem;min-height:40px}.prop-sidedness input[type=checkbox]{width:auto;min-height:0;accent-color:#fb923c}
+
+.challenger-score{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:clamp(10px,2vw,16px);margin:0 0 12px}
+.challenger-score h4{font-size:16px;margin:0 0 7px}
+.challenger-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.challenger-team{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:clamp(8px,2.3vw,13px);min-width:0}
+.challenger-team b,.challenger-team small,.challenger-team strong{display:block}
+.challenger-team b{font-size:clamp(13px,2.8vw,17px);overflow-wrap:anywhere}
+.challenger-team small{color:var(--muted)}
+.challenger-team strong{font-size:clamp(25px,6vw,38px);font-variant-numeric:tabular-nums;line-height:1.2}
+.challenger-score-result{margin:8px 0 0;font-weight:750}
+.challenger-score-final{margin:3px 0 0;color:var(--muted)}
+.challenger-snapshots{margin-bottom:12px}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -594,15 +606,52 @@ function move(g,p){
  }
  sel.onchange=paint;paint();
 }
+function challengerScoreData(g,models){
+ const eligible=models.filter(x=>x.model===ORIGINAL_MODEL&&Number.isFinite(x.away)&&Number.isFinite(x.home)&&Number.isFinite(Date.parse(x.asof)));
+ const forecast=eligible.sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))[0];
+ const label=t=>names[t]||t;
+ const team=(code,site,score,actual)=>({code,site,name:label(code),score:Number.isFinite(score)?score.toFixed(1):null,actual});
+ const final=g.state==="post"&&Number.isInteger(g.ap)&&Number.isInteger(g.hp)&&g.ap>=0&&g.hp>=0&&g.ap!==g.hp;
+ const teams=[team(g.away,"Away",forecast?.away,final?g.ap:null),team(g.home,"Home",forecast?.home,final?g.hp:null)];
+ const winner=(a,h)=>a>h?label(g.away):label(g.home);
+ let projected=null;
+ if(forecast){
+  const a=Number(teams[0].score),h=Number(teams[1].score),margin=Math.abs(a-h);
+  projected=margin>0?winner(a,h)+" by "+margin.toFixed(1)+(margin===1?" point":" points"):"Even at the displayed precision";
+ }
+ const finalMargin=final?Math.abs(g.ap-g.hp):null;
+ const actual=final?winner(g.ap,g.hp)+" won by "+finalMargin+(finalMargin===1?" point":" points"):null;
+ return {teams,projected,actual,asof:forecast?.asof||null};
+}
+function challengerScore(g,p,models){
+ const data=challengerScoreData(g,models);
+ if(!data.asof&&!data.actual)return;
+ const shell=el("section",undefined,"challenger-score"),heading=el("h4","Challenger projected score");
+ heading.id="challenger-projected-score";shell.setAttribute("aria-labelledby",heading.id);
+ const grid=el("div",undefined,"challenger-score-grid");
+ for(const t of data.teams){
+  const box=el("div",undefined,"challenger-team");
+  box.append(el("small",t.site+" · "+t.code),el("b",t.name),el("strong",t.score??"—"),el("small","Projected points"));
+  if(t.actual!==null)box.append(el("small","Final: "+t.actual));
+  grid.append(box);
+ }
+ shell.append(heading,grid);
+ if(data.projected)shell.append(el("p","Projected result: "+data.projected,"challenger-score-result"));
+ if(data.actual)shell.append(el("p","Final result: "+data.actual,"challenger-score-final"));
+ if(data.asof)text(shell,"Latest pregame score projection · "+ts(data.asof));
+ p.append(shell);
+}
 function model(g,p){
  const model=g.model_report,gameModels=(model?.games||[]).filter(x=>x.model===ORIGINAL_MODEL),paper=(model?.paper||[]).filter(originalPick);
  if(!gameModels.length&&!paper.length){empty(p,"No published model run or paper selection for this matchup.");return;}
  if(gameModels.length){
   p.append(el("h3","Original Dot’Tavious Challenger"));
   text(p,"Original Challenger v0.1 pregame forecasts. An estimate appears beside an offer only at the exact line and side it priced.");
-  table(p,["Model","Snapshot","Expected away–home","Priced sides"],gameModels.map(x=>[
+  challengerScore(g,p,gameModels);
+  const history=el("details",undefined,"market-details challenger-snapshots");history.append(el("summary","Forecast snapshots and priced lines"));p.append(history);
+  table(history,["Model","Snapshot","Projected team scores","Priced sides"],gameModels.map(x=>[
     x.model,(x.asof_kind?x.asof_kind+": ":"")+ts(x.asof),
-    x.away==null||x.home==null?"Winner only":x.away.toFixed(1)+"–"+x.home.toFixed(1),
+    Number.isFinite(x.away)&&Number.isFinite(x.home)?g.away+" "+x.away.toFixed(1)+" · "+g.home+" "+x.home.toFixed(1):"Winner only",
     x.lines.map(v=>prices[v.market]+" "+v.side+(v.line==null?"":" "+(v.market==="spreads"?money(v.line):v.line))+": "+pct(v.p)).join(" · ")
   ]));
  }

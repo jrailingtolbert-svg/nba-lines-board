@@ -95,3 +95,26 @@ assert.equal(ctx.quoteUi.propPriceText(one,"U"),"—");
 assert.equal(ctx.quoteUi.visiblePropQuotes([paired,one],true,false).length,1);
 assert.equal(ctx.quoteUi.visiblePropQuotes([paired,one],true,true).length,2);
 console.log("Verified no-vig pairs, one-way raw display and the default filter.");
+
+const scoreSource=target.slice(target.indexOf("function challengerScoreData"),target.indexOf("function challengerScore(g,"));
+const scoreContext=vm.createContext({names:{BOS:"Celtics",DET:"Pistons"},ORIGINAL_MODEL:"Challenger v0.1"});
+vm.runInContext(scoreSource+";this.score=challengerScoreData",scoreContext);
+const sample=[
+ {model:"Challenger v0.1",asof:"2026-12-05T20:00Z",away:116.1,home:103.9},
+ {model:"Different model",asof:"2026-12-05T20:45Z",away:101,home:120},
+ {model:"Challenger v0.1",asof:"2026-12-05T21:00Z",away:122,home:108.4}
+];
+const final=scoreContext.score({away:"BOS",home:"DET",state:"post",ap:110,hp:114},sample);
+assert.equal(final.teams[0].name,"Celtics");
+assert.equal(final.teams[0].score,"122.0");
+assert.equal(final.teams[1].score,"108.4");
+assert.equal(final.teams[1].actual,114);
+assert.equal(final.projected,"Celtics by 13.6 points");
+assert.equal(final.actual,"Pistons won by 4 points");
+const pre=scoreContext.score({away:"BOS",home:"DET",state:"pre",ap:0,hp:0},sample);
+assert.equal(pre.actual,null);
+assert.equal(pre.teams[0].actual,null);
+assert.equal(scoreContext.score({away:"BOS",home:"DET",state:"in",ap:32,hp:30},sample).actual,null);
+const tie=scoreContext.score({away:"BOS",home:"DET",state:"pre"},[{...sample[0],away:100.02,home:100.04}]);
+assert.equal(tie.projected,"Even at the displayed precision");
+console.log("Verified Challenger team labels, latest original projection, margin and separate final result.");
