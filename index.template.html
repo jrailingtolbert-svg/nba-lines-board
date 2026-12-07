@@ -948,6 +948,7 @@ function liveTracker(g,p){
    for(const {r,a} of locked){
     const line=[r.model,prices[r.market]||r.market,r.side,lineName(r),money(r.american)].filter(Boolean).join(" · ");
     d.append(el("p",line+" · "+a.result+(a.margin==null?"":" "+money(a.margin)),"quote-meta"));
+    d.append(paperExplanation(r,false,g));
    }
    result.append(d);
   }
