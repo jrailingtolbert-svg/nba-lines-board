@@ -21,6 +21,7 @@ from slate_simulator import simulate_game
 from original_only import challenger_report, slate
 from alternate_display import public_day
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
+from prop_quote import annotate, quote_identity
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
 PACIFIC=ZoneInfo("America/Los_Angeles")
@@ -63,7 +64,8 @@ class PropTable(HTMLParser):
                 d=re.fullmatch(r"(.+?)\s+(\d+(?:\.\d+)?)",desc)
                 odds=re.findall(r"\b([OU])\s*([+-]\d{3,6})\b",prices.replace("−","-"))
                 if d and odds:
-                    self.results.append(dict(player=self.player,team=self.club,market=d[1],line=float(d[2]),prices={k:int(v) for k,v in odds}))
+                    offer=annotate(dict(player=self.player,team=self.club,market=d[1],line=float(d[2]),prices=dict(odds)))
+                    if offer["prices"]:self.results.append(offer)
             self.row=None
 
 def pacific_fields(x,anchor):
@@ -222,8 +224,8 @@ def archive_dk_props(state,webout,props,schedule,now,resight):
                 "is_main_line": None if row_relay else row.get("is_main_line"),
                 "line_type_source": "unverified" if row_relay else row.get("line_type_source","unverified"),
             })
-        valid_rows=normalized
-        digest_rows=[{k:v for k,v in row.items() if k!="observed_at_utc"} for row in valid_rows]
+        valid_rows=[annotate(row) for row in normalized]
+        digest_rows=[{k:v for k,v in quote_identity(row).items() if k!="observed_at_utc"} for row in valid_rows]
         digest=hashlib.sha256(json.dumps(digest_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         day=key.split(":",1)[0]
         if day not in changes:changes[day]=read(index/(day+".json"),{})
@@ -241,7 +243,9 @@ def archive_dk_props(state,webout,props,schedule,now,resight):
         for game,items in read(supplement/filename,{}).items():
             data.setdefault(game,[]).extend({**s,"rows":[r for r in s["rows"] if r["book"]=="draftkings"]}
                 for s in items if any(r["book"]=="draftkings" for r in s["rows"]))
-        for key,items in data.items():counts[key]=len(items)
+        for key,items in data.items():
+            counts[key]=len(items)
+            data[key]=[{**s,"rows":[annotate(r) for r in s["rows"]]} for s in items]
         webpath=webout/"prop-history"/filename
         webpath.parent.mkdir(parents=True,exist_ok=True)
         webpath.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
@@ -292,7 +296,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
                     key,s=parse_props(page,urljoin(MOON,path),seen_at)
                     if key not in props or stamp(s["quote"])>=stamp(props[key]["quote"]):
                         old=props.get(key,{})
-                        if s["quote"]==old.get("quote") and s["rows"]==old.get("rows") and old.get("seen"):
+                        if s["quote"]==old.get("quote") and [quote_identity(r) for r in s["rows"]]==[quote_identity(r) for r in old.get("rows",[])] and old.get("seen"):
                             s["seen"]=old["seen"]
                         else:s["seen"]=seen_at.isoformat()
                         props[key]=s

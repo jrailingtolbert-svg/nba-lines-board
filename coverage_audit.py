@@ -8,6 +8,7 @@ from collections import defaultdict,Counter
 from math import isfinite
 import argparse,json,re,unicodedata
 from pregame_guard import guarded,phase_ok,dt
+from prop_quote import prop_quote
 ROOT="https://raw.githubusercontent.com/jrailingtolbert-svg/nba-lines-board/main/state/"
 MARKETS={"Points","Rebounds","Assists","Threes","3-Pointers Made","Steals","Blocks","Turnovers",
          "Pts + Reb","Pts + Ast","Reb + Ast","Pts + Reb + Ast","PRA",
@@ -57,7 +58,11 @@ def main():
     for q in snap['rows']:
      if not phase_ok(q):continue
      k=q.get('market','').casefold();line=q.get('line');p=q.get('prices',{})
-     if k not in OK or type(line) not in (int,float) or not isfinite(line) or not (am(p.get('O')) and am(p.get('U'))):continue
+     if k not in OK or type(line) not in (int,float) or not isfinite(line):continue
+     pair=prop_quote(p)
+     if not pair["is_two_way"] or q.get("is_two_way") is False:
+      diagnostics["excluded_one_way_prop_rows" if pair["prices"] else "excluded_unpriced_prop_rows"]+=1
+      continue
      if not guarded(q.get('quote') or snap.get('quote'),snap.get('seen'),snap.get('seen'),tip,trusted_pregame=True):
       diagnostics["missing_or_late_evidence_rows"]+=1;continue
      id=(e,q['team'],norm(q['player']),k,float(line))

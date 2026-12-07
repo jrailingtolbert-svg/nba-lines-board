@@ -22,6 +22,7 @@ def call(route,params):
     with urlopen(req,timeout=15) as f:return json.loads(f.read(8*1024*1024))
 from pregame_guard import guarded, phase_ok
 from dk_capture import timestamps, prop_tags, record_total
+from prop_quote import annotate, parse_american
 
 def parse_event(event,start,now,teams=None):
     lines=[];out={}
@@ -35,7 +36,7 @@ def parse_event(event,start,now,teams=None):
             sides=[]
             for item in m.get("outcomes",[]):
                 n=item.get("name","").casefold()
-                line=num(item.get("point"));price=num(item.get("price"))
+                line=num(item.get("point"));price=parse_american(item.get("price"))
                 if price is None or abs(price)<100:continue
                 if key in GAME_KEYS:
                     ident=n if n in ("over","under") else team(item.get("name",""))
@@ -49,13 +50,13 @@ def parse_event(event,start,now,teams=None):
                 norm=lambda x:re.sub(r"[^a-z0-9]","",x.lower())
                 ident=norm(player)
                 tcode=(teams or {}).get(ident,"")
-                p=out.setdefault((ident,label,line,key),dict(player=player,team=tcode,market=label,line=line,
+                p=out.setdefault((ident,label,line,key,t),dict(player=player,team=tcode,market=label,line=line,
                     prices={},quote=t,variant="alternate" if key.endswith("_alternate") else "standard",source="The Odds API",source_market_key=key,**timing))
                 p["prices"]["O" if n in ("over","yes") else "U"]=int(price)
             if sides:
                 lines.append(dict(book="draftkings",market=key,quote=t,sides=sides,source="THE_ODDS_API",observed_at=now.isoformat(),phase="prematch",start=cutoff.isoformat(),is_main_line=not key.startswith("alternate_"),**timing))
     prop_tags(out.values())
-    return lines,list(out.values())
+    return lines,[annotate(r) for r in out.values()]
 
 def fetch_extended(schedule,now,props,history,request=call,key=None,cap=None,totals_capture=None,clock=None):
     k=key or os.getenv("NBA_ODDS_API_KEY")

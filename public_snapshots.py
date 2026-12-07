@@ -60,6 +60,7 @@ def fetch_json(url,limit=4_000_000):
     return json.loads(raw)
 
 from pregame_guard import phase_ok, BUFFER
+from prop_quote import annotate, quote_identity
 from dk_capture import timestamps
 
 def normalize_drop(payload,schedule,now):
@@ -97,7 +98,7 @@ def normalize_drop(payload,schedule,now):
             items=results.setdefault(matches[0],{})
             k=market_key(x)
             old=items.get(k)
-            if old is None or len(x["prices"])>len(old["prices"]):items[k]=x
+            if old is None or len(x["prices"])>len(old["prices"]):items[k]=annotate(x)
     return {k:[v[q] for q in sorted(v)] for k,v in sorted(results.items())}
 
 def capture_drop(schedule,now,state):
@@ -112,7 +113,7 @@ def capture_drop(schedule,now,state):
     changed=0
     for game,items in rows.items():
         snapshots=stored.setdefault(game,[])
-        digest_rows=[{k:v for k,v in row.items() if k!="observed_at_utc"} for row in items]
+        digest_rows=[{k:v for k,v in quote_identity(row).items() if k!="observed_at_utc"} for row in items]
         digest=hashlib.sha256(json.dumps(digest_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         if snapshots and snapshots[-1]["digest"]==digest:continue
         snapshots.append(dict(source=CREDIT,seen=now.isoformat(),quote=None,rows=items,digest=digest,
@@ -147,5 +148,5 @@ def merge_props(primary,extra):
         if key in keys:continue
         keys.add(key)
         (dk if x["book"]=="draftkings" else others).append(x)
-    return ({"quote":None,**primary,"rows":dk} if dk else None),others
+    return ({"quote":None,**primary,"rows":[annotate(r) for r in dk]} if dk else None),[annotate(r) for r in others]
 

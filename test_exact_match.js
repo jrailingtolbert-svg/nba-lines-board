@@ -85,3 +85,13 @@ async function verifyAlternates(){
  console.log("Verified unverified warning, generated threshold, sorting, filter, and empty match.");
 }
 verifyAlternates().catch(err=>{console.error(err);process.exitCode=1;});
+
+vm.runInContext("this.quoteUi={propPriceText,visiblePropQuotes}",ctx);
+const paired={prices:{O:-120,U:110},is_two_way:true,no_vig:{O:.5339,U:.4661}};
+const one={prices:{O:180},is_two_way:false,no_vig:null,raw_implied:{O:1/2.8}};
+assert.match(ctx.quoteUi.propPriceText(paired,"O"),/^53.4%/);
+assert.match(ctx.quoteUi.propPriceText(one,"O"),/^35.7% \(raw\)/);
+assert.equal(ctx.quoteUi.propPriceText(one,"U"),"—");
+assert.equal(ctx.quoteUi.visiblePropQuotes([paired,one],true,false).length,1);
+assert.equal(ctx.quoteUi.visiblePropQuotes([paired,one],true,true).length,2);
+console.log("Verified no-vig pairs, one-way raw display and the default filter.");
