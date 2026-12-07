@@ -2732,6 +2732,1476 @@
           }
         }
       ]
+    },
+    {
+      "book": "draftkings",
+      "quote": "2026-12-05T16:01:00-08:00",
+      "seen": "2026-12-06T00:22:51.899628+00:00",
+      "phase": "prematch",
+      "start": "2026-12-06T00:30Z",
+      "source": "https://moonshotparlays.com/props/nba/celtics-vs-pistons/",
+      "quote_time_utc": null,
+      "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+      "quote_time_kind": null,
+      "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+      "record_type": "PREGAME_CAPTURE",
+      "digest": "fc9d3d025baf7a2e7dd7acf3dfafb571fd01f67f49472434df2c900b1a998435",
+      "rows": [
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Pts + Ast",
+          "line": 16.5,
+          "prices": {
+            "O": -113,
+            "U": -117
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Reb + Ast",
+          "line": 7.5,
+          "prices": {
+            "O": 100,
+            "U": -131
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 15.5,
+          "prices": {
+            "O": -107,
+            "U": -123
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 133,
+            "U": -175
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Pts + Reb + Ast",
+          "line": 19.5,
+          "prices": {
+            "O": -118,
+            "U": -111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": -178
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -171,
+            "U": 129
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Derrick White",
+          "team": "BOS",
+          "market": "Points",
+          "line": 11.5,
+          "prices": {
+            "O": -130
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": -145,
+            "U": 110
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Pts + Reb + Ast",
+          "line": 40.5,
+          "prices": {
+            "O": -112,
+            "U": -118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Points",
+          "line": 25.5,
+          "prices": {
+            "O": -111,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Pts + Ast",
+          "line": 32.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Assists",
+          "line": 6.5,
+          "prices": {
+            "O": -127,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 33.5,
+          "prices": {
+            "O": -112,
+            "U": -118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -118,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -128,
+            "U": -103
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Mitchell Robinson",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 5.5,
+          "prices": {
+            "O": -136,
+            "U": 103
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Mitchell Robinson",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 10.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Mitchell Robinson",
+          "team": "BOS",
+          "market": "Points",
+          "line": 4.5,
+          "prices": {
+            "O": 106,
+            "U": -136
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Points",
+          "line": 9.5,
+          "prices": {
+            "O": 100,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Pts + Ast",
+          "line": 11.5,
+          "prices": {
+            "O": 101,
+            "U": -133
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": 102,
+            "U": -134
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -148,
+            "U": 112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 16.5,
+          "prices": {
+            "O": -117,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Neemias Queta",
+          "team": "BOS",
+          "market": "Pts + Reb + Ast",
+          "line": 18.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": -112,
+            "U": -118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": -151,
+            "U": 114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": -136,
+            "U": 104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Reb + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": -118,
+            "U": -111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Pts + Ast",
+          "line": 21.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Pts + Reb + Ast",
+          "line": 26.5,
+          "prices": {
+            "O": -116,
+            "U": -113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 22.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul George",
+          "team": "BOS",
+          "market": "Points",
+          "line": 17.5,
+          "prices": {
+            "O": -119,
+            "U": -107
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": -120,
+            "U": -109
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": -123,
+            "U": -107
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Pts + Reb + Ast",
+          "line": 19.5,
+          "prices": {
+            "O": -104,
+            "U": -126
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": 122,
+            "U": -161
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -101,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 2.5,
+          "prices": {
+            "O": -161,
+            "U": 122
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 15.5,
+          "prices": {
+            "O": -107,
+            "U": -123
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Payton Pritchard",
+          "team": "BOS",
+          "market": "Pts + Ast",
+          "line": 15.5,
+          "prices": {
+            "O": -125,
+            "U": -105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sam Hauser",
+          "team": "BOS",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -150,
+            "U": 113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sam Hauser",
+          "team": "BOS",
+          "market": "Points",
+          "line": 6.5,
+          "prices": {
+            "O": 114,
+            "U": -145
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sam Hauser",
+          "team": "BOS",
+          "market": "Pts + Reb",
+          "line": 9.5,
+          "prices": {
+            "O": -107,
+            "U": -123
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sam Hauser",
+          "team": "BOS",
+          "market": "Rebounds",
+          "line": 2.5,
+          "prices": {
+            "O": -133,
+            "U": 101
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Assists",
+          "line": 5.5,
+          "prices": {
+            "O": 108,
+            "U": -142
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Pts + Reb",
+          "line": 17.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 12.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Points",
+          "line": 10.5,
+          "prices": {
+            "O": 105,
+            "U": -135
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Pts + Reb + Ast",
+          "line": 23.5,
+          "prices": {
+            "O": -110,
+            "U": -119
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 15.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ausar Thompson",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": -142,
+            "U": 108
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Pts + Reb + Ast",
+          "line": 23.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": -144,
+            "U": 110
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -126,
+            "U": -105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Points",
+          "line": 14.5,
+          "prices": {
+            "O": -105,
+            "U": -121
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Assists",
+          "line": 5.5,
+          "prices": {
+            "O": 121,
+            "U": -159
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Daniss Jenkins",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 19.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": -139,
+            "U": 106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Pts + Reb + Ast",
+          "line": 16.5,
+          "prices": {
+            "O": -125,
+            "U": -105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -114,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Pts + Reb",
+          "line": 14.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 4.5,
+          "prices": {
+            "O": 123,
+            "U": -163
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Duncan Robinson",
+          "team": "DET",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -157,
+            "U": 119
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Pts + Reb + Ast",
+          "line": 21.5,
+          "prices": {
+            "O": -126,
+            "U": -105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Pts + Reb",
+          "line": 18.5,
+          "prices": {
+            "O": -127,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": 110,
+            "U": -145
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 113,
+            "U": -149
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Threes",
+          "line": 3.5,
+          "prices": {
+            "O": 116,
+            "U": -153
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 18.5,
+          "prices": {
+            "O": -113,
+            "U": -116
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Points",
+          "line": 15.5,
+          "prices": {
+            "O": -110,
+            "U": -116
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Joe",
+          "team": "DET",
+          "market": "Assists",
+          "line": 2.5,
+          "prices": {
+            "O": -130,
+            "U": -101
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "John Collins",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 5.5,
+          "prices": {
+            "O": -103,
+            "U": -128
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "John Collins",
+          "team": "DET",
+          "market": "Points",
+          "line": 10.5,
+          "prices": {
+            "O": -103,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "John Collins",
+          "team": "DET",
+          "market": "Pts + Reb",
+          "line": 15.5,
+          "prices": {
+            "O": -121,
+            "U": -109
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "John Collins",
+          "team": "DET",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 149,
+            "U": -199
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 5.5,
+          "prices": {
+            "O": -128,
+            "U": -103
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Pts + Reb",
+          "line": 11.5,
+          "prices": {
+            "O": -109,
+            "U": -120
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -106,
+            "U": -120
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 11.5,
+          "prices": {
+            "O": -110,
+            "U": -120
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Pts + Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -110,
+            "U": -120
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 149,
+            "U": -198
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 2.5,
+          "prices": {
+            "O": -144,
+            "U": 109
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kevin Huerter",
+          "team": "DET",
+          "market": "Assists",
+          "line": 2.5,
+          "prices": {
+            "O": -147,
+            "U": 111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul Reed",
+          "team": "DET",
+          "market": "Pts + Ast",
+          "line": 11.5,
+          "prices": {
+            "O": -114,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul Reed",
+          "team": "DET",
+          "market": "Rebounds",
+          "line": 6.5,
+          "prices": {
+            "O": -104,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul Reed",
+          "team": "DET",
+          "market": "Reb + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": 105,
+            "U": -139
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul Reed",
+          "team": "DET",
+          "market": "Points",
+          "line": 9.5,
+          "prices": {
+            "O": -118,
+            "U": -108
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Paul Reed",
+          "team": "DET",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -126,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T00:22:51.899628Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T00:01:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        }
+      ]
     }
   ],
   "2026-12-05:MEM@POR": [
@@ -6047,6 +7517,1460 @@
             "O": -103,
             "U": -127
           }
+        }
+      ]
+    },
+    {
+      "book": "draftkings",
+      "quote": "2026-12-05T18:17:00-08:00",
+      "seen": "2026-12-06T02:37:39.618428+00:00",
+      "phase": "prematch",
+      "start": "2026-12-06T03:00Z",
+      "source": "https://moonshotparlays.com/props/nba/grizzlies-vs-trail-blazers/",
+      "quote_time_utc": null,
+      "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+      "quote_time_kind": null,
+      "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+      "record_type": "PREGAME_CAPTURE",
+      "digest": "f5da2ee9e4c62bc4a5c2ca2e2a22c4934054f89ee15ee413b2f91fdf2f3461c9",
+      "rows": [
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -156,
+            "U": 118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -124,
+            "U": -103
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 120,
+            "U": -159
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 21.5,
+          "prices": {
+            "O": -114,
+            "U": -116
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 4.5,
+          "prices": {
+            "O": -149,
+            "U": 113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cam Spencer",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": 100,
+            "U": -132
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": 137,
+            "U": -182
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 28.5,
+          "prices": {
+            "O": -116,
+            "U": -113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 20.5,
+          "prices": {
+            "O": -126,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 24.5,
+          "prices": {
+            "O": -123,
+            "U": -107
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Cedric Coward",
+          "team": "MEM",
+          "market": "Points",
+          "line": 17.5,
+          "prices": {
+            "O": -106,
+            "U": -120
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 103,
+            "U": -135
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -130,
+            "U": 102
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 13.5,
+          "prices": {
+            "O": -115,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Isaiah Stewart",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -185
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -135,
+            "U": 102
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Points",
+          "line": 9.5,
+          "prices": {
+            "O": -111,
+            "U": -115
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 126,
+            "U": -167
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Jaylen Wells",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -122,
+            "U": -108
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 106,
+            "U": -139
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": 113,
+            "U": -149
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -176
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 11.5,
+          "prices": {
+            "O": -104,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Reb + Ast",
+          "line": 12.5,
+          "prices": {
+            "O": -132,
+            "U": 100
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Points",
+          "line": 6.5,
+          "prices": {
+            "O": -123,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 8.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Kris Murray",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -132,
+            "U": 100
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 169,
+            "U": -225
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Points",
+          "line": 7.5,
+          "prices": {
+            "O": -129,
+            "U": 101
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": 119,
+            "U": -158
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Taylor Hendricks",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -108,
+            "U": -122
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": 110,
+            "U": -145
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Points",
+          "line": 20.5,
+          "prices": {
+            "O": -108,
+            "U": -118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 23.5,
+          "prices": {
+            "O": -113,
+            "U": -117
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Pts + Ast",
+          "line": 24.5,
+          "prices": {
+            "O": -120,
+            "U": -110
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Assists",
+          "line": 4.5,
+          "prices": {
+            "O": 110,
+            "U": -145
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Reb + Ast",
+          "line": 7.5,
+          "prices": {
+            "O": -101,
+            "U": -130
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ty Jerome",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 2.5,
+          "prices": {
+            "O": -160,
+            "U": 121
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Rebounds",
+          "line": 6.5,
+          "prices": {
+            "O": -138,
+            "U": 105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -107,
+            "U": -119
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Zach Edey",
+          "team": "MEM",
+          "market": "Pts + Reb",
+          "line": 15.5,
+          "prices": {
+            "O": -117,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 7.5,
+          "prices": {
+            "O": -108,
+            "U": -121
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 40.5,
+          "prices": {
+            "O": -121,
+            "U": -109
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Assists",
+          "line": 6.5,
+          "prices": {
+            "O": -112,
+            "U": -117
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Deni Avdija",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -154,
+            "U": 117
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 27.5,
+          "prices": {
+            "O": -126,
+            "U": -105
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Points",
+          "line": 12.5,
+          "prices": {
+            "O": -129,
+            "U": 101
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 25.5,
+          "prices": {
+            "O": -119,
+            "U": -111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 15.5,
+          "prices": {
+            "O": -109,
+            "U": -121
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Threes",
+          "line": 0.5,
+          "prices": {
+            "O": -202,
+            "U": 151
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 12.5,
+          "prices": {
+            "O": -103,
+            "U": -128
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Donovan Clingan",
+          "team": "POR",
+          "market": "Assists",
+          "line": 2.5,
+          "prices": {
+            "O": 133,
+            "U": -176
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 29.5,
+          "prices": {
+            "O": -116,
+            "U": -113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 109,
+            "U": -143
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Points",
+          "line": 19.5,
+          "prices": {
+            "O": -105,
+            "U": -121
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 136,
+            "U": -180
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Assists",
+          "line": 6.5,
+          "prices": {
+            "O": -115,
+            "U": -114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 22.5,
+          "prices": {
+            "O": -119,
+            "U": -111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 9.5,
+          "prices": {
+            "O": -140,
+            "U": 106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Ja Morant",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 25.5,
+          "prices": {
+            "O": -127,
+            "U": -104
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 5.5,
+          "prices": {
+            "O": -103,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 10.5,
+          "prices": {
+            "O": -117,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Robert Williams III",
+          "team": "POR",
+          "market": "Points",
+          "line": 4.5,
+          "prices": {
+            "O": -120,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": -151,
+            "U": 114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Assists",
+          "line": 3.5,
+          "prices": {
+            "O": 123,
+            "U": -163
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": 124,
+            "U": -164
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Points",
+          "line": 15.5,
+          "prices": {
+            "O": -114,
+            "U": -112
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 22.5,
+          "prices": {
+            "O": -106,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 18.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Scoot Henderson",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 18.5,
+          "prices": {
+            "O": -124,
+            "U": -106
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 10.5,
+          "prices": {
+            "O": -107,
+            "U": -123
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Points",
+          "line": 8.5,
+          "prices": {
+            "O": -101,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 12.5,
+          "prices": {
+            "O": -111,
+            "U": -118
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -111,
+            "U": -119
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Threes",
+          "line": 1.5,
+          "prices": {
+            "O": 123,
+            "U": -162
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -171,
+            "U": 129
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 5.5,
+          "prices": {
+            "O": -146,
+            "U": 111
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Sidy Cissoko",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 3.5,
+          "prices": {
+            "O": -150,
+            "U": 114
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Assists",
+          "line": 1.5,
+          "prices": {
+            "O": -113,
+            "U": -116
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Threes",
+          "line": 2.5,
+          "prices": {
+            "O": -101,
+            "U": -130
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Rebounds",
+          "line": 4.5,
+          "prices": {
+            "O": -148,
+            "U": 113
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Reb + Ast",
+          "line": 6.5,
+          "prices": {
+            "O": -121,
+            "U": -108
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Ast",
+          "line": 14.5,
+          "prices": {
+            "O": -123,
+            "U": -107
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Points",
+          "line": 13.5,
+          "prices": {
+            "O": -103,
+            "U": -124
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Reb",
+          "line": 18.5,
+          "prices": {
+            "O": -111,
+            "U": -119
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
+        },
+        {
+          "player": "Toumani Camara",
+          "team": "POR",
+          "market": "Pts + Reb + Ast",
+          "line": 20.5,
+          "prices": {
+            "O": -103,
+            "U": -127
+          },
+          "quote_time_utc": null,
+          "observed_at_utc": "2026-12-06T02:37:39.618428Z",
+          "quote_time_kind": null,
+          "source_snapshot_at_utc": "2026-12-06T02:17:00Z",
+          "is_main_line": null,
+          "line_type_source": "unverified"
         }
       ]
     }
