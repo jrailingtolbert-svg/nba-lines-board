@@ -157,6 +157,9 @@
 .challenger-score-result{margin:8px 0 0;font-weight:750}
 .challenger-score-final{margin:3px 0 0;color:var(--muted)}
 .challenger-snapshots{margin-bottom:12px}
+.sim-subtabs{flex-wrap:wrap;overflow:visible}.sim-subtabs button{min-height:40px}
+.matchup-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.box-score-jump{color:var(--accent);font-weight:750;font-size:12px;padding:5px 8px}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -537,8 +540,34 @@ function projectedBoxScore(g,host,z){
 }
 async function simulator(g,p){
  const shell=el("div");p.append(shell);
- if(!g.sim_ready){empty(shell,"No pregame run for this matchup yet. The simulator needs a supported quote or player history.");return;}
- empty(shell,"Loading the simulator run…");
+ const subnav=el("div",undefined,"tabs sim-subtabs");
+ subnav.setAttribute("role","tablist");subnav.setAttribute("aria-label","Simulator views");
+ const original=el("div"),box=el("div");original.id="sim-original";box.id="sim-box";
+ original.setAttribute("role","tabpanel");box.setAttribute("role","tabpanel");
+ shell.append(subnav,original,box);
+ let snapshot=null,boxDrawn=false;
+ const setView=mode=>{
+  state.simView=mode;const isBox=mode==="box";
+  original.hidden=isBox;box.hidden=!isBox;
+  bt.setAttribute("aria-selected",String(isBox));ot.setAttribute("aria-selected",String(!isBox));
+  if(isBox&&snapshot&&!boxDrawn){box.replaceChildren();projectedBoxScore(g,box,snapshot);boxDrawn=true;}
+  sethash();
+ };
+ const ot=tab(subnav,"Original Simulator",false,()=>setView("original")),
+       bt=tab(subnav,"Projected Box Score",false,()=>setView("box"));
+ ot.id="sim-original-tab";bt.id="sim-box-tab";
+ ot.setAttribute("aria-controls","sim-original");bt.setAttribute("aria-controls","sim-box");
+ original.setAttribute("aria-labelledby",ot.id);box.setAttribute("aria-labelledby",bt.id);
+ function showStatus(message,boxMessage=message){
+  original.replaceChildren();box.replaceChildren();empty(original,message);empty(box,boxMessage);
+ }
+ setView(state.simView);
+ if(!g.sim_ready){
+  showStatus("No pregame simulation is available for this matchup.",
+             "No projected box score for this matchup. Try another game with a published simulator run.");
+  return;
+ }
+ showStatus("Loading the simulator run…","Loading the projected box score…");
  try{
   if(!simulationCache.has(g.date)){
    const req=await fetch("./simulations/"+encodeURIComponent(g.date)+".json");
@@ -546,30 +575,14 @@ async function simulator(g,p){
    simulationCache.set(g.date,await req.json());
   }
   if(!shell.isConnected)return;
-  shell.replaceChildren();
+  original.replaceChildren();
   const z=simulationCache.get(g.date)[g.id];
-  if(!z||z.version!=="Market Scenario Simulator v1"){empty(shell,"No original simulator result in this snapshot.");return;}
+  if(!z||z.version!=="Market Scenario Simulator v1"){showStatus("No original simulator result in this snapshot.");return;}
   const labelLine=el("p",undefined,"desc");
   labelLine.append(el("strong","Original Dot’Tavious Simulator")," · "+z.draws.toLocaleString()+" simulated draws · Run "+ts(z.calculated_at)+".");
-  shell.append(labelLine);
-  if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");shell.append(cite);}
-  note(shell,"Score draws use the original market-anchored simulator, separate from Challenger. Player simulations use recent box scores when available.");
-  const subnav=el("div",undefined,"tabs sim-subtabs");
-  subnav.setAttribute("role","tablist");subnav.setAttribute("aria-label","Simulator views");
-  const original=el("div"),box=el("div");original.id="sim-original";box.id="sim-box";
-  original.setAttribute("role","tabpanel");box.setAttribute("role","tabpanel");
-  shell.append(subnav,original,box);
-  let boxDrawn=false;
-  const setView=mode=>{
-   state.simView=mode;const isBox=mode==="box";
-   original.hidden=isBox;box.hidden=!isBox;
-   bt.setAttribute("aria-selected",String(isBox));ot.setAttribute("aria-selected",String(!isBox));
-   if(isBox&&!boxDrawn){projectedBoxScore(g,box,z);boxDrawn=true;}
-   sethash();
-  };
-  const ot=tab(subnav,"Original Simulator",false,()=>setView("original")),
-        bt=tab(subnav,"Projected Box Score",false,()=>setView("box"));
-  ot.setAttribute("aria-controls","sim-original");bt.setAttribute("aria-controls","sim-box");
+  original.append(labelLine);
+  if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");original.append(cite);}
+  note(original,"Score draws use the original market-anchored simulator, separate from Challenger. Player simulations use recent box scores when available.");
   if(z.score){
    table(original,["Projection","Points"],[[g.away,z.score.away],[g.home,z.score.home],["Game total",z.score.total_mean]]
      .map(([team,v])=>[team,Number.isFinite(v)?v.toFixed(1):"—"]));
@@ -606,8 +619,9 @@ async function simulator(g,p){
   view.onchange=()=>{reset();draw();};bk.onchange=draw;query.oninput=draw;sort.onchange=draw;reset();draw();
   if(z.injuries?.published_at)text(original,"Injury input: "+ts(z.injuries.published_at)+(z.injuries.freshness==="stale"?" · stale":"")+".");
   if(z.player_history?.through)text(original,"Public box-score history through "+z.player_history.through+". Prop estimates are conditional on playing.");
+  snapshot=z;
   setView(state.simView);
- }catch{if(shell.isConnected){shell.replaceChildren();empty(shell,"Simulator snapshot could not load. Refresh and try again.");}}
+ }catch{if(shell.isConnected){showStatus("Simulator snapshot could not load. Refresh and try again.");}}
 }
 async function archiveHistory(g,host){
  const shelf=el("div");host.append(shelf);
@@ -983,7 +997,14 @@ function render(){
  const h=$("header");h.replaceChildren();
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
- sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
+ const actions=el("div",undefined,"matchup-actions");
+ actions.append(el("span",status(g),"pill"+(g.state==="in"?" warn":"")));
+ if(g.sim_ready&&state.pane!=="sim"){
+  const jump=el("button","Projected Box Score","box-score-jump");jump.type="button";
+  jump.onclick=()=>{state.simView="box";state.pane="sim";render();};
+  actions.append(jump);
+ }
+ sub.append(left,actions);h.append(sub);
  const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["sim","Simulator"],["alternates","Alternates"],["injury","Injuries"]);
  const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
  let active;
@@ -1007,6 +1028,14 @@ $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refre
  motion.onclick=()=>{paused=!paused;try{localStorage.setItem(key,paused?"1":"0");}catch{}update();};
  update();motion.hidden=false;
 }
+window.addEventListener("hashchange",()=>{
+ const route=hash(),week=Number(route.get("week"));
+ state.week=weeks.includes(week)?week:DATA.default_week;
+ state.game=route.get("game")||"";
+ state.pane=route.get("tab")||"live";
+ state.simView=route.get("view")==="box"?"box":"original";
+ render();
+});
 render();
 </script></body></html>
 

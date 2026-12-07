@@ -133,3 +133,26 @@ assert.equal(archive.teams.BOS[0].stats.AST,undefined);
 assert.equal(boxCtx.box({box_score:{BOS:[]}}).archived,false);
 assert.match(target,/Projected Box Score/);
 console.log("Verified projected box score archive, source precedence, and missing stat handling.");
+
+async function testVisibleBoxEntry(){
+ const make=(tag,value)=>({tag,value,attrs:{},children:[],isConnected:true,hidden:false,
+  append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;}});
+ const app={simView:"original"};
+ const c=vm.createContext({el:make,state:app,sethash:()=>{},empty:(p,s)=>p.append(make("p",s)),
+  tab:(p,label,on,fn)=>{const n=make("button",label);n.click=fn;p.append(n);return n;}});
+ const a=target.indexOf("async function simulator(g,p)"),b=target.indexOf("async function archiveHistory",a);
+ vm.runInContext(target.slice(a,b)+";this.open=simulator",c);
+ const root=make("root");
+ await c.open({sim_ready:false},root);
+ const [nav,original,box]=root.children[0].children;
+ assert.equal(nav.children[1].value,"Projected Box Score");
+ assert.equal(box.hidden,true);
+ nav.children[1].click();
+ assert.equal(box.hidden,false);
+ assert.equal(original.hidden,true);
+ assert.match(box.children[0].value,/No projected box score for this matchup/);
+ assert.match(target,/jump=el\("button","Projected Box Score"/);
+ assert.match(target,/addEventListener\("hashchange"/);
+ console.log("Verified the box shortcut, nested tabs before data loads, and hash navigation.");
+}
+testVisibleBoxEntry().catch(err=>{console.error(err);process.exitCode=1;});
