@@ -1,4 +1,4 @@
-"""Append-only provenance for live DraftKings research, not a pricing input."""
+"""Capture provenance for live DraftKings research, not a pricing input."""
 from datetime import timedelta, timezone
 from math import isfinite
 from zoneinfo import ZoneInfo
@@ -94,6 +94,13 @@ def finalized(archive, schedule, now):
             seen = dt(proxy["observed_at_utc"])
             cutoff = min(dt(start), dt(proxy["start_utc"])) - BUFFER if start else None
             out["near_close"] = dict(proxy, is_closer=bool(
-                cutoff and dt(now) >= cutoff and timedelta(0) < cutoff-seen <= CLOSE_WINDOW))
+                cutoff and dt(now) >= cutoff
+                and timedelta(0) < cutoff-seen <= CLOSE_WINDOW
+                and timedelta(0) < dt(start)-BUFFER-seen <= CLOSE_WINDOW))
+        if start and dt(now) >= dt(start)-BUFFER:
+            out["near_close_status"] = ("captured" if out.get("near_close",{}).get("is_closer")
+                                        else "missed")
+        else:
+            out.pop("near_close_status",None)
         report[event] = out
     return report

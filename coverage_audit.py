@@ -75,7 +75,8 @@ def main():
   day_total=[v for e,v in live_totals.items() if e.startswith(day+':')]
   coverage_by_date[day]={'paired_thresholds':count(all_props),'verified_main_thresholds':count(main_props),
                          'first_morning_totals':sum('first_morning' in v for v in day_total),
-                         'near_close_totals':sum(v.get('near_close',{}).get('is_closer') is True for v in day_total)}
+                         'near_close_totals':sum(v.get('near_close',{}).get('is_closer') is True for v in day_total),
+                         'missed_near_close_totals':sum(v.get('near_close_status')=='missed' for v in day_total)}
  summary=dict(first=str(first),last=str(last),valid_game_total_any_archive=len(total_events),timestamped_first_observed_totals=len(timed_first),verified_book_open_totals=len(official_open),
   paired_props=len(all_props),paired_prop_games=len({x[0] for x in all_props}),verified_main_props=len(main_props),post_freeze_paired_props=len(new_all),
   post_freeze_verified_main_props=len(new_mains),post_freeze_verified_main_games=len({x[0] for x in new_mains}),

@@ -59,6 +59,8 @@ class CaptureTests(unittest.TestCase):
             self.assertFalse(finalized(arch,SCHEDULE,dt(NEAR))[KEY]["near_close"]["is_closer"])
             moved={KEY:dict(SCHEDULE[KEY],start="2026-12-08T00:57:00Z")}
             self.assertFalse(finalized(arch,moved,dt(TIP))[KEY]["near_close"]["is_closer"])
+            delayed={KEY:dict(SCHEDULE[KEY],start="2026-12-08T01:25:00Z")}
+            self.assertEqual(finalized(arch,delayed,dt("2026-12-08T01:25:00Z"))[KEY]["near_close_status"],"missed")
 
     def test_stale_or_book_level_is_not_near_close(self):
         arch={}
