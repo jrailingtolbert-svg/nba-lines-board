@@ -68,6 +68,7 @@ async function verifyAlternates(){
   ]}
  }};
  const audit=vm.createContext({el,empty,note:empty,text:empty,ts:String,names:{},caps:String,pct:x=>Math.round(x*100)+"%",
+  searchControl:()=>({field:el("div"),input:el("input")}),
   fetch:async()=>({ok:true,json:async()=>payload}),table:(_,headers,rows)=>observed.push({headers,rows})});
  vm.runInContext(target.slice(start,end)+";this.open=alternates",audit);
  const parent=el("section");
@@ -138,13 +139,15 @@ async function testVisibleBoxEntry(){
  const make=(tag,value)=>({tag,value,attrs:{},children:[],isConnected:true,hidden:false,
   append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;}});
  const app={simView:"original"};
- const c=vm.createContext({el:make,state:app,sethash:()=>{},empty:(p,s)=>p.append(make("p",s)),
+ const c=vm.createContext({el:make,state:app,sethash:()=>{},
+  methodology:p=>{const d=make("details");p.append(d);return d;},empty:(p,s)=>p.append(make("p",s)),
   tab:(p,label,on,fn)=>{const n=make("button",label);n.click=fn;p.append(n);return n;}});
  const a=target.indexOf("async function simulator(g,p)"),b=target.indexOf("async function archiveHistory",a);
  vm.runInContext(target.slice(a,b)+";this.open=simulator",c);
  const root=make("root");
  await c.open({sim_ready:false},root);
- const [nav,original,box]=root.children[0].children;
+ const [nav,drawer,original,box]=root.children[0].children;
+ assert.equal(drawer.tag,"details");
  assert.equal(nav.children[1].value,"Projected Box Score");
  assert.equal(box.hidden,true);
  nav.children[1].click();
