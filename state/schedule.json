@@ -3362,13 +3362,13 @@
   "2026-12-06:SAC@DEN": {
     "id": "401937102",
     "start": "2026-12-07T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DEN",
     "away": "SAC",
-    "hp": 110.0,
-    "ap": 97.0,
+    "hp": 115.0,
+    "ap": 102.0,
     "cancelled": false,
-    "final": false
+    "final": true
   },
   "2026-12-07:MIA@IND": {
     "id": "401937103",
