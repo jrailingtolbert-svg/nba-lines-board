@@ -160,3 +160,26 @@ async function testVisibleBoxEntry(){
  console.log("Verified the box shortcut, nested tabs before data loads, and hash navigation.");
 }
 testVisibleBoxEntry().catch(err=>{console.error(err);process.exitCode=1;});
+
+function testSharedMethodology(){
+ const node=(tag,value,className)=>({tag,value,className,children:[],parentNode:null,attrs:{},
+  append(...items){for(const x of items){x.parentNode=this;this.children.push(x);}},
+  setAttribute(k,v){this.attrs[k]=v;},replaceChildren(){for(const x of this.children)x.parentNode=null;this.children=[];}});
+ const mock=vm.createContext({el:node,text:(dst,s)=>dst.append(node("p",s)),
+  document:{createTextNode:s=>node("#text",s)}});
+ const start=target.indexOf("const methodologyBodies="),end=target.indexOf("function empty(",start);
+ vm.runInContext(target.slice(start,end)+";this.helpers={note,methodology}",mock);
+ const p=node("main"),h=mock.helpers;
+ const body=h.methodology(p,"First rule");
+ h.note(p,"Second rule");h.note(p,"Unverified",{visible:true});
+ assert.equal(p.children.length,2);
+ assert.equal(body.children.length,2);
+ assert.equal(p.children[0].tag,"details");
+ assert.equal(p.children[1].tag,"p");
+ assert.equal(p.children[1].value,"Unverified");
+ p.replaceChildren();h.note(p,"Third rule");
+ assert.equal(p.children.length,1);
+ assert.equal(p.children[0].children[1].children[0].value,"Third rule");
+ console.log("Verified shared methodology deduplication, rerender and visible alerts.");
+}
+testSharedMethodology();
