@@ -23,3 +23,27 @@
 .paper-snapshot td{color:#fff1fa}
 .paper-audit > summary{font-size:.85rem}.paper-audit-body{margin-top:.5rem;color:#e5cce1}
 @media(max-width:610px){.paper-label-full{display:none}.paper-label-compact{display:inline}.paper-key b{font-size:.96rem}.paper-keys{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-case{grid-template-columns:minmax(0,1fr)}}
+
+.paper-ledger-link{display:inline-flex;align-items:center;min-height:40px;max-width:100%;padding:.3rem .68rem;margin:.18rem 0 .45rem;border:1px solid #9f638e;border-radius:999px;background:#38263f;color:#ffe1ed;text-decoration:none;font-size:.81rem;font-weight:750}
+.paper-ledger-link:hover{background:#4b3150;text-decoration:underline}.paper-ledger-link:focus-visible{outline:2px solid #ffd5ac;outline-offset:2px}
+.paper-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ai-ledger .controls select{max-inline-size:100%}
+.ai-ledger .paper-skeleton{--card:#291e36;min-block-size:118px;display:grid;align-content:center;gap:.62rem;background:var(--card);border-color:#49374e}
+.ai-ledger .paper-skeleton span{block-size:.8rem;border-radius:8px;background:#3a2c45;inline-size:68%}
+.ai-ledger .paper-skeleton span:nth-child(2){inline-size:34%}.ai-ledger .paper-skeleton span:nth-child(3){inline-size:44%}
+@media (prefers-reduced-motion: no-preference){
+ .ai-ledger .card-enter{animation:paper-card-enter 210ms ease-out var(--paper-enter-delay,0ms) both}
+ @keyframes paper-card-enter{from{opacity:.74;translate:0 5px}to{opacity:1;translate:0 0}}
+ .ai-ledger .paper-skeleton span{background:linear-gradient(90deg,#34283f 25%,#443650 50%,#34283f 75%);background-size:220% 100%;animation:paper-shimmer 1.4s ease-in-out infinite}
+ @keyframes paper-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+ @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and (overflow: clip){
+  :is(.paper-why,.paper-audit,.ai-ledger #list article > details)::details-content{
+   interpolate-size:allow-keywords;block-size:0;overflow:clip;overflow-clip-margin:3px;opacity:0;
+   transition:block-size 200ms cubic-bezier(.22,.72,.24,1),opacity 145ms ease-out,content-visibility 200ms allow-discrete
+  }
+  :is(.paper-why,.paper-audit,.ai-ledger #list article > details)[open]::details-content{block-size:auto;opacity:1}
+  @supports (interactivity: inert){
+   :is(.paper-why,.paper-audit,.ai-ledger #list article > details):not([open])::details-content{interactivity:inert}
+  }
+ }
+}

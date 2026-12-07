@@ -3,7 +3,11 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{background:linear-gradient(126deg,#392045,#72374f);border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:18px}h1{font-size:38px;margin:.2em 0}p{margin:.45em 0}a{color:var(--accent)}.muted,small{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}select{margin-left:5px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit;padding:5px}article{margin:8px 0;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.row{display:flex;justify-content:space-between;align-items:start;gap:10px}.result{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:2px 8px}.W{color:#a9eec1}.L{color:#ffc1bf}summary{cursor:pointer;color:var(--accent);font-size:14px}
 .paper-why{border-left:2px solid var(--accent,#f5a3d0);margin:6px 0;padding:4px 8px;font-size:13px}.paper-why summary{font-weight:750;cursor:pointer}.paper-why p{margin:5px 0}
 .paper-context-fact b{color:var(--bright,var(--text))}.paper-context{display:grid;gap:2px}.paper-context p{overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./paper-explanation.css?v=3"></head><body><header><div class="wrap"><a href="./">← PULSE board</a><h1>AI Paper</h1><p>DraftKings game markets and player props. Simulated picks only.</p></div></header><main class="wrap"><p id="summary" role="status">Loading the paper ledger…</p><div class="controls"><label>Slate <select id="day"></select></label><label>Market <select id="kind"><option value="">All markets</option><option value="game">Game lines</option><option value="prop">Player props</option></select></label></div><section id="list" aria-label="Paper picks"></section><p class="muted"><small>Prices are locked at paper selection time. Missing information is reported; it doesn't stop a selection. No real wagers are placed.</small></p></main><script src="./paper-explanation.js?v=3"></script><script>
+</style><link rel="stylesheet" href="./paper-explanation.css?v=4"></head><body class="ai-ledger"><header><div class="wrap"><a id="back-to-paper" class="paper-ledger-link" href="./">← PULSE board</a><h1>AI Paper</h1><p>DraftKings game markets and player props. Simulated picks only.</p></div></header><main class="wrap"><p id="summary" role="status" class="paper-sr">Loading the paper ledger…</p><div class="controls"><label>Slate <select id="day"></select></label><label>Matchup <select id="matchup"><option value="">All matchups</option></select></label><label>Market <select id="kind"><option value="">All markets</option><option value="game">Game lines</option><option value="prop">Player props</option></select></label></div><section id="list" aria-label="Paper picks" aria-busy="true">
+<article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
+<article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
+<article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
+</section><p class="muted"><small>Prices are locked at paper selection time. Missing information is reported; it doesn't stop a selection. No real wagers are placed.</small></p></main><script src="./paper-explanation.js?v=3"></script><script>
 const el=(tag,text,css)=>{const x=document.createElement(tag);x.textContent=text;if(css)x.className=css;return x};
 const by=id=>document.getElementById(id);
 const market=k=>({h2h:"Moneyline",totals:"Total",spreads:"Spread"})[k]||(k.startsWith("PROP:")?k.slice(5):k);
@@ -12,27 +16,69 @@ const pdate=PulsePaper.time;
 const name=k=>({model:"model forecast",simulation:"simulation",history:"historical results",quote:"DraftKings quote",game_history:"game history",prop_history:"prop history"})[k]||k;
 const paperExplanation=PulsePaper.explanation;
 
+function validDay(d){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return false;
+ const n=Date.parse(d+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===d;
+}
+function parseGame(s){
+ const m=/^(\d{4}-\d{2}-\d{2}):([A-Z]{3})@([A-Z]{3})$/.exec(s||"");
+ return m&&m[2]!==m[3]&&validDay(m[1])?{key:m[0],date:m[1],label:m[2]+" @ "+m[3]}:null;
+}
 async function load(){
- const ed=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York", year:"numeric",month:"2-digit",day:"2-digit"});
- const today=ed.format(new Date());
- const dates=Array.from({length:15},(_,i)=>ed.format(new Date(Date.now()+(1-i)*86400000)));
- if(!/^\d{4}-\d{2}-\d{2}$/.test(today))throw Error("Date format unavailable");
- by("day").replaceChildren(...dates.map(x=>el("option",x))); by("day").value=today;
- let rows=[], seq=0;
+ const ed=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York", year:"numeric",month:"2-digit",day:"2-digit"});
+ const today=ed.format(new Date()),daySel=by("day"),matchSel=by("matchup"),kindSel=by("kind"),list=by("list"),status=by("summary"),back=by("back-to-paper");
+ const params=new URLSearchParams(location.hash.slice(1)),origin=parseGame(params.get("game"));
+ const week=/^\d{1,2}$/.test(params.get("week")||"")?params.get("week"):null;
+ const requested=origin?.date||(validDay(params.get("date"))?params.get("date"):today);
+ const days=new Set([requested,...Array.from({length:15},(_,i)=>ed.format(new Date(Date.now()+(1-i)*86400000)))]);
+ for(const day of [...days].sort().reverse())daySel.append(new Option(day,day));
+ daySel.value=requested;
+ kindSel.value=["game","prop"].includes(params.get("kind"))?params.get("kind"):"";
+ let rows=[],seq=0,loading=false,problem=false,selected=origin?.key||"";
+ const placeholder=list.firstElementChild.cloneNode(true);
+ function route(){
+  const q=new URLSearchParams(),destination=new URLSearchParams({tab:"paper"});
+  if(selected){
+   q.set("game",selected);
+   destination.set("game",selected);
+   if(week&&selected===origin?.key){q.set("week",week);destination.set("week",week);}
+  }else{
+   q.set("date",daySel.value);
+  }
+  if(kindSel.value)q.set("kind",kindSel.value);
+  history.replaceState(null,"","#"+q.toString());
+  back.href=selected?"./#"+destination.toString():"./";
+  back.textContent=selected?"← Original Paper Wagers":"← PULSE board";
+ }
+ function matches(){
+  const games=new Set(rows.map(x=>x.event));
+  if(selected)games.add(selected);
+  matchSel.replaceChildren(new Option("All matchups",""),...[...games].sort().flatMap(k=>{const g=parseGame(k);return g?[new Option(g.label,g.key)]:[];}));
+  matchSel.value=selected;
+ }
  async function refresh(){
-  const id=++seq, d=by("day").value;
-  by("summary").textContent="Loading the paper ledger…";
-  let response=null;try{response=await fetch("ai-paper/"+encodeURIComponent(d)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)}catch{}
+  const id=++seq, d=daySel.value;
+  loading=true;problem=false;rows=[];route();matches();matchSel.disabled=true;
+  status.classList.add("paper-sr");status.textContent="Loading the paper ledger…";
+  list.setAttribute("aria-busy","true");
+  if(!list.querySelector(".paper-skeleton"))list.replaceChildren(...Array.from({length:3},()=>placeholder.cloneNode(true)));
+  let response=null;
+  try{
+   const r=await fetch("./ai-paper/"+encodeURIComponent(d)+".json",{cache:"no-cache"});
+   if(r.ok)response=await r.json();else if(r.status!==404)throw Error("Fetch failed");
+  }catch{if(id===seq)problem=true;}
   if(id!==seq)return;
-  rows=Array.isArray(response?.picks)?response.picks:[];
-  render();
+  rows=Array.isArray(response?.picks)?response.picks.filter(x=>parseGame(x?.event)?.date===d&&typeof x?.market==="string"):[];
+  loading=false;matchSel.disabled=false;matches();list.setAttribute("aria-busy","false");status.classList.remove("paper-sr");render();
  }
  function render(){
-  const slate=by("day").value,k=by("kind").value,visible=rows.filter(x=>(!slate||x.event.startsWith(slate))&&(!k||(k==="prop")===x.market.startsWith("PROP:")));
+  if(loading)return;
+  const k=kindSel.value,visible=rows.filter(x=>(!selected||x.event===selected)&&(!k||(k==="prop")===x.market.startsWith("PROP:")));
   const count=s=>visible.filter(x=>x.result===s).length;
-  by("summary").textContent=visible.length?count("W")+" wins · "+count("L")+" losses · "+count("PENDING")+" pending · "+(count("PUSH")+count("VOID"))+" pushes/voids":"No paper entries in this view yet.";
-  by("list").replaceChildren(...visible.map(x=>{
-    const box=el("article",""),row=el("div","","row"),result=x.result;
+  by("summary").textContent=visible.length?count("W")+" wins · "+count("L")+" losses · "+count("PENDING")+" pending · "+(count("PUSH")+count("VOID"))+" pushes/voids":problem?"The paper ledger couldn’t load. Refresh to try again.":selected?"No AI paper entries for "+parseGame(selected).label+" in this view yet.":"No paper entries in this view yet.";
+  list.replaceChildren(...visible.map((x,i)=>{
+    const box=el("article","",i<8?"card-enter":""),row=el("div","","row"),result=x.result;
+    if(i<8)box.style.setProperty("--paper-enter-delay",i*22+"ms");
     const title=(x.player?x.player+" · ":"")+market(x.market)+" · "+(x.side==="over"?"Over":x.side==="under"?"Under":x.side)+(x.line===null?"":" "+x.line)+" ("+odds(x.price)+")";
     row.append(el("strong",title),el("span",result,"result "+result));box.append(row,el("small",x.event.slice(11).replace("@"," at ")));
     const d=el("details","");d.append(el("summary","Pick details"),el("p","Locked "+pdate(x.asof)+". Estimate: "+(x.p*100).toFixed(1)+"% on a non-push outcome."));
@@ -45,7 +91,13 @@ async function load(){
     box.append(paperExplanation(x,true),d);return box;
   }));
  }
- by("day").addEventListener("change",refresh);by("kind").addEventListener("change",render);await refresh();
+ daySel.addEventListener("change",()=>{selected="";refresh();});
+ matchSel.addEventListener("change",()=>{selected=matchSel.value;route();render();});
+ kindSel.addEventListener("change",()=>{route();render();});
+ await refresh();
 }
-load().catch(()=>{by("summary").textContent="No AI paper ledger is published yet.";});
+load().catch(()=>{
+ by("summary").classList.remove("paper-sr");by("summary").textContent="The paper ledger couldn’t load.";
+ by("list").replaceChildren();by("list").setAttribute("aria-busy","false");
+});
 </script></body></html>

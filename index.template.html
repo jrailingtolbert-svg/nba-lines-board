@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULSE | NBA Lines Board</title>
 <link rel="stylesheet" href="./espn-media.css?v=1">
-<link rel="stylesheet" href="./paper-explanation.css?v=3">
+<link rel="stylesheet" href="./paper-explanation.css?v=4">
 <style>
 /* Sunset palette: pink through peach for navigation, teal and rose for outcomes. */
 :root{
@@ -517,7 +517,7 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 /* Native disclosures: animate the content box, never the summary or its focus ring. */
 @media (prefers-reduced-motion: no-preference) {
  @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and (overflow: clip) {
-  details:is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+  details:is(.coverage-disclosure,.market-details,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
    interpolate-size: allow-keywords;
    block-size: 0;
    overflow: clip;
@@ -526,12 +526,12 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
    transition: block-size 200ms cubic-bezier(.22,.72,.24,1),
     opacity 145ms ease-out, content-visibility 200ms allow-discrete;
   }
-  details[open]:is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+  details[open]:is(.coverage-disclosure,.market-details,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
    block-size: auto;
    opacity: 1;
   }
   @supports (interactivity: inert) {
-   details:not([open]):is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+   details:not([open]):is(.coverage-disclosure,.market-details,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
     interactivity: inert;
    }
   }
@@ -926,7 +926,11 @@ function visiblePropQuotes(rows,priced,showOneWay){
 }
 const weeks=[...new Set(DATA.games.map(x=>x.week))].sort((a,b)=>a-b);
 const hash=()=>new URLSearchParams(location.hash.slice(1));
-const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",simView:hash().get("view")==="box"?"box":"original",showOneWay:false,serial:0};
+function routedWeek(route){
+ const game=route.get("game");
+ return DATA.games.find(g=>g.id===game)?.week||Number(route.get("week"))||DATA.default_week;
+}
+const state={week:routedWeek(hash()),game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",simView:hash().get("view")==="box"?"box":"original",showOneWay:false,serial:0};
 function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});if(state.pane==="sim"&&state.simView==="box")p.set("view","box");history.replaceState(null,"","#"+p.toString());}
 function quote(x){return x.book==="draftkings"?"DraftKings":"Other books";}
 function useGame(){
@@ -1392,6 +1396,11 @@ function model(g,p,paperOnly=false){
   ]));
  }
  const h=el("h3","Paper ledger","models-group");p.append(h);
+ if(paperOnly){
+  const compare=el("a","Compare with AI Paper ledger →","paper-ledger-link");
+  compare.href="./ai-paper.html#"+new URLSearchParams({week:String(g.week),game:g.id,kind:"game"}).toString();
+  p.append(compare);
+ }
  if(paperOnly||!gameModels.length)methodology(p,rule);
  if(paper.length){
    table(p,["Book","Market","Locked side","Locked odds","Recorded","Model chance","Result","Net units","Observed close"],paper.map(x=>[
@@ -1826,7 +1835,7 @@ $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refre
  update();motion.hidden=false;
 }
 window.addEventListener("hashchange",()=>{
- const route=hash(),week=Number(route.get("week"));
+ const route=hash(),week=routedWeek(route);
  state.week=weeks.includes(week)?week:DATA.default_week;
  state.game=route.get("game")||"";
  state.pane=route.get("tab")||"live";
