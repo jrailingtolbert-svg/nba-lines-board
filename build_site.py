@@ -152,6 +152,8 @@ def github_json(repository,path):
         raise ValueError("Feed blob mismatch")
     return json.loads(raw)
 
+from pregame_guard import guarded, phase_ok
+
 def add_public_lines(state,schedule,now):
     source=github_json("kevbowl/odds-fetcher","odds/nba.json")
     history=read(state/"market_history.json",{})
@@ -169,14 +171,14 @@ def add_public_lines(state,schedule,now):
                 if m["key"] not in ("h2h","spreads","totals"):continue
                 quote=m.get("last_update") or bk.get("last_update")
                 group=(bk["key"],m["key"],quote)
-                if not quote or stamp(quote)>now or group in known:continue
+                if group in known or not phase_ok(e,bk,m) or not guarded(quote,now,now,g["start"],e["commence_time"],trusted_pregame=True):continue
                 side=[]
                 for x in m["outcomes"]:
                     p=num(x.get("price"))
                     k=team(x["name"]) if x["name"] not in ("Over","Under") else x["name"].lower()
                     if k and p is not None and abs(p)>=100:
                         side.append(dict(side=k,line=num(x.get("point")),american=p))
-                if side:rows.append(dict(book=bk["key"],market=m["key"],quote=quote,sides=side,source="PUBLIC_DK_RELAY"))
+                if side:rows.append(dict(book=bk["key"],market=m["key"],quote=quote,observed_at=now.isoformat(),phase="prematch",start=g["start"],sides=side,source="PUBLIC_DK_RELAY"))
         history[key]=sorted(rows,key=lambda x:stamp(x["quote"]),reverse=True)
     write(state/"market_history.json",history)
 
@@ -188,20 +190,21 @@ def archive_dk_props(state,webout,props,schedule,now,resight):
     for key,item in props.items():
         g=schedule.get(key)
         if not g or not g.get("start") or g.get("cancelled"):continue
-        quote,tip=stamp(item["quote"]),stamp(g["start"])
-        if not quote<tip or quote>now:continue
         seen=item.get("seen")
-        if seen and (stamp(seen)>=tip or stamp(seen)>now):continue
-        if not seen and (now>=tip or g.get("state")!="pre"):continue
+        observed=seen or now
+        if not phase_ok(item) or not guarded(item.get("quote"),observed,observed,g["start"],trusted_pregame=bool(seen) or g.get("state")=="pre"):continue
+        if seen and stamp(seen)>now:continue
         if not (item["source"].startswith(MOON+"/props/nba/") or item["source"]=="https://the-odds-api.com/sports/nba-odds.html"):continue
-        digest=hashlib.sha256(json.dumps(item["rows"],sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        valid_rows=[row for row in item["rows"] if phase_ok(row) and guarded(row.get("quote") or item.get("quote"),observed,observed,g["start"],trusted_pregame=True)]
+        if not valid_rows:continue
+        digest=hashlib.sha256(json.dumps(valid_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         day=key.split(":",1)[0]
         if day not in changes:changes[day]=read(index/(day+".json"),{})
         known=changes[day].setdefault(key,[])
         if not any(r["quote"]==item["quote"] and r["digest"]==digest for r in known):
-            known.append(dict(book="draftkings",quote=item["quote"],seen=seen or now.isoformat(),
+            known.append(dict(book="draftkings",quote=item["quote"],seen=seen or now.isoformat(),phase="prematch",start=g["start"],
                 source=item["source"],record_type="PREGAME_CAPTURE" if key in resight or seen else "RETAINED_PREGAME_TABLE",
-                digest=digest,rows=item["rows"]))
+                digest=digest,rows=valid_rows))
     for day,data in changes.items():write(index/(day+".json"),data)
     counts={}
     supplement=state/"supplemental_props"
@@ -412,7 +415,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             if key in injury_r.get("games",{}) and injury_r.get("status")=="available":injury_views[key]=r["injuries"]
         else:
             r["injuries"]=injury_views.get(key)
-        if r.get("start") and r["state"]=="pre" and now<stamp(r["start"])<=now+timedelta(hours=30) and (r["lines"] or r["props"] or r["other_props"]):
+        if r.get("start") and r["state"]=="pre" and now+timedelta(minutes=2)<stamp(r["start"])<=now+timedelta(hours=30) and (r["lines"] or r["props"] or r["other_props"]):
             try:
                 target_day=date.fromisoformat(day)
                 if day not in play_by_day:play_by_day[day]=role_play_data.for_game(play_rows,target_day)

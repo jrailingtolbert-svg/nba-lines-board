@@ -59,6 +59,8 @@ def fetch_json(url,limit=4_000_000):
         if len(raw)>limit:raise ValueError("feed size limit")
     return json.loads(raw)
 
+from pregame_guard import phase_ok, BUFFER
+
 def normalize_drop(payload,schedule,now):
     day=date.fromisoformat(payload["slate_date"])
     if day != now.astimezone(ET).date():
@@ -68,18 +70,18 @@ def normalize_drop(payload,schedule,now):
         if not key.startswith(day.isoformat()+":") or g.get("state")!="pre" or g.get("cancelled") or not g.get("start"):
             continue
         tip=stamp(g["start"])
-        if tip<=now:continue
+        if tip<=now+BUFFER:continue
         games.setdefault(frozenset((g["away"],g["home"])),[]).append(key)
     results={}
     for r in payload["rows"]:
-        if not isinstance(r,dict):continue
+        if not isinstance(r,dict) or not phase_ok(payload,r):continue
         t,o=club(r.get("team")),club(r.get("opp"))
         matches=games.get(frozenset((t,o)),[])
         name=r.get("player")
         market=MARKETS.get(r.get("stat"))
         if len(matches)!=1 or not t or not o or t==o or not market or not isinstance(name,str) or not 1<=len(name.strip())<=100:continue
         for q in (r,r.get("us")):
-            if not isinstance(q,dict):continue
+            if not isinstance(q,dict) or not phase_ok(q):continue
             book=str(q.get("book") or "").lower()
             if not re.fullmatch(r"[a-z0-9_]{2,30}",book) or book in {"underdog","prizepicks","consensus"} or (q is r and book not in US_ROOT):
                 continue

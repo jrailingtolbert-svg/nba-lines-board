@@ -20,6 +20,8 @@ def safe_url(route,params):
 def call(route,params):
     req=Request(safe_url(route,params),headers={"User-Agent":"NBA Research Board/1.0","Accept":"application/json"})
     with urlopen(req,timeout=15) as f:return json.loads(f.read(8*1024*1024))
+from pregame_guard import guarded, phase_ok
+
 def parse_event(event,start,now,teams=None):
     lines=[];out={}
     cutoff=stamp(start)
@@ -27,7 +29,7 @@ def parse_event(event,start,now,teams=None):
         if book["key"]!="draftkings":continue
         for m in book.get("markets",[]):
             key=m["key"];t=m.get("last_update") or book.get("last_update")
-            if not t or not stamp(t)<=now<cutoff:continue
+            if not phase_ok(event,book,m) or not guarded(t,now,now,cutoff,trusted_pregame=True):continue
             sides=[]
             for item in m.get("outcomes",[]):
                 n=item.get("name","").casefold()
@@ -49,7 +51,7 @@ def parse_event(event,start,now,teams=None):
                     prices={},quote=t,variant="alternate" if key.endswith("_alternate") else "standard",source="The Odds API"))
                 p["prices"]["O" if n in ("over","yes") else "U"]=int(price)
             if sides:
-                lines.append(dict(book="draftkings",market=key,quote=t,sides=sides,source="THE_ODDS_API"))
+                lines.append(dict(book="draftkings",market=key,quote=t,sides=sides,source="THE_ODDS_API",observed_at=now.isoformat(),phase="prematch",start=cutoff.isoformat()))
     return lines,list(out.values())
 
 def fetch_extended(schedule,now,props,history,request=call,key=None,cap=None):
