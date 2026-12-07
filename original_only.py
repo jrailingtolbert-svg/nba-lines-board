@@ -4,7 +4,7 @@ PAPER_RULES = frozenset(("Challenger v0.1 / paper spread rules v1",
                         "Challenger v0.1 / open paper v2"))
 SIMULATION = "Market Scenario Simulator v1"
 SIM_FIELDS = ("version", "draws", "score", "game_lines", "player_props",
-              "injuries", "calculated_at", "player_history")
+              "injuries", "calculated_at", "player_history", "box_score")
 SIM_NOTES = [
     "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
     "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",

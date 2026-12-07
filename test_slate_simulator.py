@@ -50,6 +50,35 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(r["player_props"][0]["p_push"],1)
         self.assertEqual(r["player_props"][1]["p_over"],1)
 
+    def test_box_reuses_original_prop_distribution_and_handles_missing(self):
+        quote=prop()
+        games=[{"date":f"2026-11-{20+i:02d}","player_name":"Jayson Tatum","PTS":12+i,"MIN":28} for i in range(8)]
+        # Same-day data is not eligible, even if a source includes it.
+        games += [{"date":"2026-12-05","player_name":"Jayson Tatum","PTS":500,"MIN":48}]
+        other=[{"date":f"2026-11-{20+i:02d}","player_name":"No Quote Player","PTS":7} for i in range(8)]
+        injured=[{"date":f"2026-11-{20+i:02d}","player_name":"Out Player","PTS":21} for i in range(8)]
+        history={"BOS":{"jaysontatum":games,"noquoteplayer":other,"outplayer":injured}}
+        g=self.game([quote])
+        inj={"teams":{"BOS":{"players":[{"player":"Out Player","status":"Out"}]}}}
+        r=simulate_game(g,injuries=inj,player_history=history)
+        rows={p["player"]:p for p in r["box_score"]["BOS"]}
+        self.assertEqual(rows["Jayson Tatum"]["stats"]["PTS"],r["player_props"][0]["projected"])
+        self.assertEqual(rows["Jayson Tatum"]["stats"]["MIN"],28)
+        self.assertNotIn("AST",rows["Jayson Tatum"]["stats"])
+        self.assertLess(rows["Jayson Tatum"]["stats"]["PTS"],20)
+        self.assertEqual(rows["No Quote Player"]["stats"]["PTS"],7)
+        self.assertEqual(rows["Out Player"]["stats"],{})
+        self.assertTrue(rows["Out Player"]["out"])
+        self.assertEqual(r["score"],simulate_game(g)["score"])
+
+    def test_box_market_fallback_requires_a_pair(self):
+        g=self.game([prop(p="Paired"),prop(p="Unpaired",prices={"O":-120})])
+        r=simulate_game(g)
+        rows={p["player"]:p for p in r["box_score"]["BOS"]}
+        self.assertEqual(rows["Paired"]["basis"]["PTS"],"market_only_reference")
+        self.assertEqual(rows["Paired"]["stats"]["PTS"],r["player_props"][0]["projected"])
+        self.assertNotIn("PTS",rows["Unpaired"]["stats"])
+
     def test_no_anchors_do_not_invent_numbers(self):
         r=simulate_game(dict(id="g",home="DET",away="BOS",lines=[], props={"rows":[]}))
         self.assertIsNone(r["score"])

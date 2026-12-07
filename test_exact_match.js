@@ -118,3 +118,18 @@ assert.equal(scoreContext.score({away:"BOS",home:"DET",state:"in",ap:32,hp:30},s
 const tie=scoreContext.score({away:"BOS",home:"DET",state:"pre"},[{...sample[0],away:100.02,home:100.04}]);
 assert.equal(tie.projected,"Even at the displayed precision");
 console.log("Verified Challenger team labels, latest original projection, margin and separate final result.");
+
+const simUi=target.slice(target.indexOf("const BOX_HEADERS="),target.indexOf("async function simulator(g,p)"));
+const boxCtx=vm.createContext({});
+vm.runInContext(simUi+";this.box=simulatorBoxData",boxCtx);
+const archive=boxCtx.box({player_props:[
+ {player:"Test",team:"BOS",market:"Points",projected:21.5,book:"draftkings",status:"recent_game_history"},
+ {player:"Test",team:"BOS",market:"Points",projected:24,book:"fanduel",status:"recent_game_history"},
+ {player:"Test",team:"BOS",market:"Assists",projected:null}
+]});
+assert.equal(archive.archived,true);
+assert.equal(archive.teams.BOS[0].stats.PTS,21.5);
+assert.equal(archive.teams.BOS[0].stats.AST,undefined);
+assert.equal(boxCtx.box({box_score:{BOS:[]}}).archived,false);
+assert.match(target,/Projected Box Score/);
+console.log("Verified projected box score archive, source precedence, and missing stat handling.");

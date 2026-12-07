@@ -218,6 +218,75 @@ def _prop_groups(props):
                 out[k] = candidate
     return out
 
+BOX_STATS = ("MIN","PTS","REB","AST","STL","BLK","TO","FGM","FGA","3PM","3PA","FTM","FTA","PF")
+OUT = frozenset(("out","inactive","did not play","dnp"))
+
+
+def _distribution(cache, event, key, anchor, history, date, draws):
+    """Use exactly the original prop sampler for both views."""
+    ck = key, "source_market" if anchor else "history_only"
+    if ck in cache:
+        return cache[ck]
+    team, player, kind = key
+    vals = _historical(history, team, player, kind, date)
+    rng = _rng(event, key, vals, anchor, VERSION)
+    hist = Counter()
+    pk = None
+    if len(vals) >= 8:
+        weights = [0.96 ** (len(vals) - i - 1) for i in range(len(vals))]
+        hist = Counter(rng.choices(vals, weights=weights, k=draws))
+        pk = "recent_game_history"
+    elif anchor:
+        _, at_line, fair, _ = anchor
+        if kind in (("DD",), ("TD",)) and at_line == 0.5:
+            hist = Counter(rng.choices((0, 1), weights=(1 - fair, fair), k=draws))
+        elif kind not in (("DD",), ("TD",)):
+            weights = _poisson_anchor(at_line, fair)
+            hist = Counter(rng.choices(range(len(weights)), weights=weights, k=draws))
+        if hist:
+            pk = "market_only_reference"
+    cache[ck] = hist, pk, len(vals)
+    return cache[ck]
+
+
+def _projected_box(game, quotes, history, status, anchors, cache, date, draws):
+    """Display original-simulator per-stat means; no roster optimism or team summation."""
+    history = history or {}
+    box = {}
+    for team in (game.get("away"),game.get("home")):
+        if not team:
+            continue
+        logs = history.get(team) or {}
+        dates = sorted({r["date"] for rr in logs.values() for r in rr if r.get("date") and r["date"]<date})
+        recent = set(dates[-5:])
+        candidates = {}
+        for nk,rr in logs.items():
+            # Only recent contributors, not stale former roster members from old boxes.
+            rows = [r for r in rr if r.get("date") in recent and r.get("player_name")]
+            if rows:
+                candidates[nk] = rows[-1]["player_name"]
+        for q in quotes:
+            if q.get("team")==team and q.get("player"):
+                candidates[_norm(q["player"])]=q["player"]
+        out = []
+        for nk,name in sorted(candidates.items()):
+            injury=status.get((team,nk))
+            blocked=str(injury).lower() in OUT
+            stats={}; sources={}
+            if not blocked:
+                for metric in BOX_STATS:
+                    k=team,nk,(metric,)
+                    hist,basis,_=_distribution(cache,game.get("id"),k,anchors.get(k),history,date,draws)
+                    if hist:
+                        stats[metric]=round(sum(x*n for x,n in hist.items())/draws,3)
+                        sources[metric]=basis
+            out.append(dict(player=name,stats=stats,basis=sources,injury_status=injury,
+                            out=blocked,conditional_on_play=True))
+        out.sort(key=lambda r:(r["out"],-r["stats"].get("PTS",-1),-r["stats"].get("MIN",-1),r["player"].casefold()))
+        box[team]=out
+    return box
+
+
 def simulate_game(game, injuries=None, player_history=None, draws=8000):
     """Return exact-line score and prop simulations, keeping market-only and history labels separate."""
     if not isinstance(draws, int) or not (256 <= draws <= 50000):
@@ -258,33 +327,12 @@ def simulate_game(game, injuries=None, player_history=None, draws=8000):
         result = dict(book=r["book"], quote=r.get("quote"), player=name, team=team, market=r.get("market"), line=line,
                       prices=r.get("prices"), source=r.get("source"), seen=r.get("seen"), injury_status=injury, status="unpriced_unsupported",
                       p_over=None, p_under=None, p_push=None, projected=None, conditional_on_play=True)
-        if str(injury).lower() in ("out", "inactive", "did not play", "dnp"):
+        if str(injury).lower() in OUT:
             result["status"] = "out_no_projection"
         elif kind and line is not None and 0 <= line <= 200:
             k = team, nk, kind
             anchor = anchors.get(k) if r["book"] == "draftkings" else None
-            basis = "source_market" if anchor else "history_only"
-            ck = k, basis
-            if ck not in cache:
-                vals = _historical(player_history, team, nk, kind, date)
-                rng = _rng(game.get("id"), k, vals, anchor, VERSION)
-                hist = Counter()
-                pk = None
-                if len(vals) >= 8:
-                    weights = [0.96 ** (len(vals) - i - 1) for i in range(len(vals))]
-                    hist = Counter(rng.choices(vals, weights=weights, k=draws))
-                    pk = "recent_game_history"
-                elif anchor:
-                    _, at_line, fair, _ = anchor
-                    if kind in (("DD",), ("TD",)) and at_line == 0.5:
-                        hist = Counter(rng.choices((0, 1), weights=(1 - fair, fair), k=draws))
-                    elif kind not in (("DD",), ("TD",)):
-                        weights = _poisson_anchor(at_line, fair)
-                        hist = Counter(rng.choices(range(len(weights)), weights=weights, k=draws))
-                    if hist:
-                        pk = "market_only_reference"
-                cache[ck] = hist, pk, len(vals)
-            hist, pk, n = cache[ck]
+            hist, pk, n = _distribution(cache, game.get("id"), k, anchor, player_history, date, draws)
             result["history_n"] = n
             result["status"] = pk or "unpriced_no_history_or_two_sided_quote"
             if hist:
@@ -295,6 +343,7 @@ def simulate_game(game, injuries=None, player_history=None, draws=8000):
                     result["anchor_line"], result["anchor_quote"] = anchor[1], anchor[3]
         props.append(result)
     return dict(version=VERSION, draws=draws, score=model, game_lines=outcomes, player_props=props,
+                box_score=_projected_box(game, prop_quotes, player_history, status, anchors, cache, date, draws),
                 injuries=dict(status=report.get("status"), published_at=report.get("published_at"), source=report.get("source"))
                           if isinstance(report, dict) else None,
                 notes=SIM_NOTES)
