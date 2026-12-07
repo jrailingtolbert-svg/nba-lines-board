@@ -512,6 +512,72 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
  .pulse-view .pulse .match-record dd{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.pulse-view .team-name-link{transition:none}}
+/* Native disclosures: animate the content box, never the summary or its focus ring. */
+@media (prefers-reduced-motion: no-preference) {
+ @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and (overflow: clip) {
+  details:is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+   interpolate-size: allow-keywords;
+   block-size: 0;
+   overflow: clip;
+   overflow-clip-margin: 3px;
+   opacity: 0;
+   transition: block-size 200ms cubic-bezier(.22,.72,.24,1),
+    opacity 145ms ease-out, content-visibility 200ms allow-discrete;
+  }
+  details[open]:is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+   block-size: auto;
+   opacity: 1;
+  }
+  @supports (interactivity: inert) {
+   details:not([open]):is(.coverage-disclosure,.market-details,.paper-why,.methodology-drawer,.prop-group,.pulse-plays,footer details)::details-content {
+    interactivity: inert;
+   }
+  }
+ }
+}
+
+/* Motion is brief, starts on user navigation or verified changes, and honors device settings. */
+.pulse-view .pulse .lead-line{
+ display:grid;grid-template-columns:var(--away-share,50%) minmax(0,1fr);
+ align-items:center;gap:3px;height:6px;opacity:.9;margin-top:4px;
+}
+.pulse-view .pulse .lead-line:not([data-has-score=true]){display:none}
+.pulse-view .pulse .lead-line i{display:block;min-width:0;height:5px;border-radius:5px}
+.pulse-view .pulse .lead-line i:first-child{background:#e7a5c9}
+.pulse-view .pulse .lead-line i:last-child{background:#97dfd0}
+.pulse-view .pulse .lead-line[data-lead=away] i:first-child{background:#ffb8e0}
+.pulse-view .pulse .lead-line[data-lead=home] i:last-child{background:#a1f7e1}
+.pulse-view .pulse .lead-line[data-lead=tie] i{opacity:.82}
+.pulse-view .pulse .live-center .pill.true-live{position:relative;isolation:isolate;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .pulse-view .card-enter{animation:pulse-card-enter .23s cubic-bezier(.18,.72,.32,1) var(--card-enter-delay,0ms) both}
+ @keyframes pulse-card-enter{from{opacity:.64;translate:0 7px}to{opacity:1;translate:0 0}}
+ .pulse-view :is(button:not(:disabled),.team-name-link,.team-pages-link){
+  transition:scale .13s ease-out,translate .14s ease-out,background-color .15s,border-color .15s;
+ }
+ .pulse-view :is(button:not(:disabled),.team-name-link,.team-pages-link):active{scale:.98}
+ .pulse-view .pulse .lead-line{transition:grid-template-columns .32s cubic-bezier(.22,.73,.3,1)}
+ .pulse-view .pulse .lead-line i{transition:background-color .2s,opacity .2s}
+ .pulse-view .pulse .live-center .pill.true-live::after{
+  content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 36%,rgba(191,255,231,.24) 49%,transparent 63%);
+  animation:pulse-live-sweep 5.6s ease-out infinite;
+ }
+ @keyframes pulse-live-sweep{
+  0%{translate:-110% 0;opacity:0}
+  4%{opacity:1}
+  18%,100%{translate:110% 0;opacity:0}
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .pulse-view #games .game:hover:not(:active){translate:2px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .pulse-view :is(.card-enter,.lead-line,.lead-line i,.price,.live-scoreboard strong),
+ .pulse-view .live-center .pill.true-live::after{
+  animation:none!important;transition:none!important;translate:none!important;scale:none!important;
+ }
+}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -1111,10 +1177,13 @@ async function simulator(g,p){
  shell.append(original,box);
  let snapshot=null,boxDrawn=false;
  const setView=mode=>{
+  const changed=state.simView!==mode,prior=state.simView==="box"?box:original;
+  if(changed)entryObservers.get(prior)?.();
   state.simView=mode;const isBox=mode==="box";
   original.hidden=isBox;box.hidden=!isBox;
   bt.setAttribute("aria-selected",String(isBox));ot.setAttribute("aria-selected",String(!isBox));
   if(isBox&&snapshot&&!boxDrawn){box.replaceChildren();projectedBoxScore(g,box,snapshot);boxDrawn=true;}
+  if(changed)animateCardEntry(isBox?box:original);
   sethash();
  };
  const ot=tab(subnav,"Original Simulator",false,()=>setView("original")),
@@ -1341,13 +1410,44 @@ function model(g,p,paperOnly=false){
  }else empty(p,"No paper entry recorded for this game.");
 }
 
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+const entryObservers=new WeakMap();
+function animateCardEntry(host){
+ entryObservers.get(host)?.();
+ if(motionPreference.matches||!host.isConnected)return;
+ let observer=null,timer=null,begun=false;
+ const clean=()=>{observer?.disconnect();clearTimeout(timer);entryObservers.delete(host);};
+ function start(){
+  if(begun||!host.isConnected||motionPreference.matches){clean();return;}
+  const cards=[...host.querySelectorAll(".market-group,.challenger-score")]
+     .filter(node=>!node.parentElement.closest(".market-group")&&!node.closest("[hidden]")).slice(0,8);
+  if(!cards.length)return;
+  begun=true;clean();
+  cards.forEach((node,i)=>{
+   node.classList.remove("card-enter");
+   node.style.setProperty("--card-enter-delay",i*24+"ms");
+   node.classList.add("card-enter");
+   const settle=event=>{if(event.target!==node||event.animationName!=="pulse-card-enter")return;
+    node.classList.remove("card-enter");node.style.removeProperty("--card-enter-delay");
+    node.removeEventListener("animationend",settle);node.removeEventListener("animationcancel",settle);
+   };
+   node.addEventListener("animationend",settle);node.addEventListener("animationcancel",settle);
+  });
+ }
+ entryObservers.set(host,clean);
+ start();
+ if(!begun&&typeof MutationObserver==="function"){
+  observer=new MutationObserver(start);observer.observe(host,{childList:true,subtree:true});
+  timer=setTimeout(clean,9000);
+ }
+}
 function liveTracker(g,p){
  const L=globalThis.NBALive;if(!L){empty(p,"Scoreboard did not load. Refresh and try again.");return;}
  const host=el("div",undefined,"pulse");p.append(host);
  const scorebar=el("div",undefined,"live-scoreboard"),left=el("div"),right=el("div",undefined,"pulse-home"),center=el("div",undefined,"live-center");
  const awayScore=el("strong","—"),homeScore=el("strong","—"),phase=el("span","Pregame","pill"),clock=el("small",""),lead=el("div",undefined,"lead-copy");
  const aDiff=el("small","", "team-name"),hDiff=el("small","", "team-name"),bar=el("div",undefined,"lead-line");
- bar.append(el("i"),el("i"));bar.setAttribute("aria-hidden","true");
+ bar.append(el("i"),el("i"));bar.setAttribute("aria-hidden","true");bar.title="Score margin, not win probability";
  left.append(scoreTeamLink(g,"away"),awayScore,aDiff,teamRecord(g,"away"));
  right.append(scoreTeamLink(g,"home"),homeScore,hDiff,teamRecord(g,"home"));
  left.style.setProperty("--team-mark",teamAccents[g.away]||"#d09dd8");
@@ -1378,8 +1478,11 @@ function liveTracker(g,p){
  let summary=null,activeGame=g,history=[],closes=[],oddsAt=0,lastResult=0,timer,busy=false,priceErr=false,oddsOK=false;
  let lastPlay=null,previous=new Map(),priorSignature="",preferredBook="draftkings";
  const opened=new Map();
+ let tipSignature="";
+ const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+ const motionClasses=["odds-rise","odds-fall","neutral-shift","margin-pop"];
  let viewPhase="Pregame";
- function animate(node,klass){node.classList.remove(klass);void node.offsetWidth;node.classList.add(klass);}
+ function animate(node,klass){node.classList.remove(klass);if(reducedMotion.matches)return;void node.offsetWidth;node.classList.add(klass); }
  function change(node,value,klass){if(node.textContent!==value){const had=node.textContent!==""&&node.textContent!=="—";node.textContent=value;if(had&&klass)animate(node,klass);}}
  function updateLiveHeader(x){
   const playing=x?.state==="in"&&!x.cancelled,final=x?.final===true;
@@ -1396,7 +1499,9 @@ function liveTracker(g,p){
   clock.textContent=summary?.detail||(final?"Game complete":delayed?"Awaiting ESPN score":g.start?slateTime.format(new Date(g.start))+" CT":"");
   const diff=scored?x.home-x.away:null;
   change(aDiff,diff==null?"":money(-diff),"margin-pop");change(hDiff,diff==null?"":money(diff),"margin-pop");
-  const leader=diff>0?"home":diff<0?"away":"";
+  const leader=diff===null?"":diff>0?"home":diff<0?"away":"tie";
+  bar.dataset.hasScore=String(diff!==null);
+  bar.style.setProperty("--away-share",Math.max(16,Math.min(84,50-2*(diff??0)))+"%");
   if(bar.dataset.lead!==leader){if(bar.dataset.lead&&leader)animate(lead,"margin-pop");bar.dataset.lead=leader;}
   change(lead,diff==null?"":diff===0?"Tied":(leader==="home"?g.home:g.away)+(final?" won by ":" leads by ")+Math.abs(diff));
   const play=summary?.plays?.[0];if(!play)return;
@@ -1418,7 +1523,8 @@ function liveTracker(g,p){
  const closeOrigin=r=>r.origin==="ESPN archive close / last"?"Archived closing / last":"Captured pregame";
  function disclosure(id,title,klass){
   const d=el("details",undefined,klass),s=el("summary",title);d.dataset.disclosure=id;d.open=opened.get(id)===true;
-  d.append(s);s.addEventListener("click",()=>opened.set(id,!d.open));
+  d.append(s);d.dataset.motionKey="disclosure:"+id;
+  d.addEventListener("toggle",()=>{if(d.isConnected)opened.set(id,d.open);});
   return d;
  }
  function priceMovement(before,r){
@@ -1443,6 +1549,7 @@ function liveTracker(g,p){
  }
  function makeGroup(group,pp){
   const {entries,id,title}=group,card=el("section",undefined,"market-group"),heading=el("h3",title,"market-heading");
+  card.dataset.motionKey="market:"+id;
   heading.append(el("small",entries.some(({r})=>r.origin==="ESPN archive close / last")?"ARCHIVED CLOSE / LAST":"PREGAME CAPTURE"));card.append(heading);
   const headings=el("div",undefined,"market-grid market-columns");
   const when=viewPhase==="Live"?"Live status":viewPhase==="Final"?"Final result":viewPhase==="Score delayed"?"Last known status":"Status";
@@ -1451,6 +1558,7 @@ function liveTracker(g,p){
   const d=disclosure(id,"Market details"+(pickCount?" · "+pickCount+" paper "+(pickCount===1?"pick":"picks"):""),"market-details"),info=el("div",undefined,"market-meta");
   for(const {r,a,dir,marginChanged,before} of entries){
    const row=el("div",undefined,"market-grid"),sp=el("b",sideName(r)),num=el("div",undefined,"price"+(dir==="higher"?" odds-rise":dir==="lower"?" odds-fall":dir==="threshold"?" neutral-shift":""));
+   row.dataset.motionKey="side:"+keyFor(r);
    if(r.market==="h2h"||r.line==null)num.append(el("span",money(r.american)));
    else num.append(el("span",lineName(r),"threshold"),el("small","Odds "+money(r.american)));
    if(dir){
@@ -1484,9 +1592,43 @@ function liveTracker(g,p){
     if(model.length)detail.append(" · "+model.map(v=>v.model+" "+pct(v.p)).join(" · "));
    }
    if(dir&&before)detail.append(" · Previous "+(before.line==null?"":money(before.line)+" / ")+money(before.price));
-   info.append(detail);for(const pick of picks)info.append(paperExplanation(pick,false,g));
+   detail.dataset.motionKey="detail:"+keyFor(r);info.append(detail);
+   for(const [i,pick] of picks.entries()){const why=paperExplanation(pick,false,g);why.dataset.motionKey="why:"+keyFor(r)+":"+i;info.append(why); }
   }
   d.append(info);card.append(d);return card;
+ }
+ function patchChildren(target,source){
+  const key=node=>node.nodeType===1?node.dataset.motionKey||"":"";
+  const same=(a,b)=>a?.nodeType===b.nodeType&&(a.nodeType!==1||a.tagName===b.tagName);
+  const existing=[...target.childNodes], keyed=new Map(existing.filter(x=>key(x)).map(x=>[key(x),x]));
+  const used=new Set();let cursor=target.firstChild;
+  for(const incoming of [...source.childNodes]){
+   const k=key(incoming);
+   if(k&&!same(keyed.get(k),incoming))keyed.delete(k);
+   const current=k?keyed.get(k):[...existing].find(x=>!key(x)&&!used.has(x)&&same(x,incoming));
+   const node=current||incoming;
+   if(current){used.add(current);patchNode(current,incoming);}
+   if(node!==cursor)target.insertBefore(node,cursor);
+   cursor=node.nextSibling;
+  }
+  for(const old of existing)if(!used.has(old))old.remove();
+ }
+ function patchNode(target,source){
+  if(target.nodeType!==1){if(target.nodeValue!==source.nodeValue)target.nodeValue=source.nodeValue;return;}
+  const preserveOpen=target.tagName==="DETAILS",entering=target.classList.contains("card-enter");
+  const effects=motionClasses.filter(c=>source.classList.contains(c));
+  for(const a of [...target.attributes])if(!(preserveOpen&&a.name==="open")&&!(entering&&a.name==="style")&&!source.hasAttribute(a.name))target.removeAttribute(a.name);
+  for(const a of [...source.attributes]){
+   if(preserveOpen&&a.name==="open")continue;
+   const value=entering&&a.name==="class"?a.value+" card-enter":a.value;
+   if(target.getAttribute(a.name)!==value)target.setAttribute(a.name,value);
+  }
+  if(source._pulseFill){
+   target._pulseFill=source._pulseFill;
+   if(target.open&&!source.open){source.open=true;source._pulseFill(source);}
+  }
+  patchChildren(target,source);
+  for(const klass of effects)animate(target,klass);
  }
  function display(){
   const x=summary||((activeGame.state==="post"||activeGame.state==="in")&&Number.isFinite(activeGame.hp)&&Number.isFinite(activeGame.ap)?
@@ -1504,9 +1646,13 @@ function liveTracker(g,p){
   const total=selectedMain.find(r=>r.market==="totals"&&Number.isFinite(r.line));
   const cards=[["Spread",spread?spread.side+" "+money(spread.line):null],["Total",total?.line??null]].filter(([,v])=>v!==null);
   marketsAtTip.hidden=viewPhase!=="Pregame"||!cards.length;
-  if(!marketsAtTip.hidden)marketsAtTip.replaceChildren(...cards.map(([k,v])=>{
-   const item=el("div");item.append(el("small",k),el("b",v));return item;
-  }));
+  const tipSig=JSON.stringify(cards);
+  if(!marketsAtTip.hidden&&tipSignature!==tipSig){
+   tipSignature=tipSig;
+   marketsAtTip.replaceChildren(...cards.map(([k,v])=>{
+    const item=el("div");item.append(el("small",k),el("b",v));return item;
+   }));
+  }
   const s=q.value.trim().toLowerCase(),pp=(activeGame.published_paper||g.model_report?.paper||[]).filter(originalPick);
   const next=new Map(),entries=[];
   for(const r of rows){
@@ -1523,10 +1669,10 @@ function liveTracker(g,p){
     (filter==="all"||filter===category(z.market))).map(z=>({r:{...z,american:z.price,quote:z.asof||z.quote,origin:"Locked paper"},a:L.grade(activeGame,z,x),dir:0}));
   const sig=JSON.stringify([viewPhase,book.value,filter,s,entries.map(({r,a})=>[r,a,L.marked(pp,r)]),locked]);
   if(sig===priorSignature)return;priorSignature=sig;
-  const oldFocus=document.activeElement?.closest?.("[data-disclosure]")?.dataset.disclosure;
-  result.replaceChildren();
-  if(!entries.length&&!locked.length){empty(result,"No captured sides match. Unavailable markets aren’t estimated.");return;}
-  const body=el("div",undefined,"pulse-markets"),groups=new Map(),players=new Map();
+  const focused=document.activeElement,oldFocus=focused?.closest?.("[data-disclosure]")?.dataset.disclosure;
+  const content=el("div");
+  if(!entries.length&&!locked.length){empty(content,"No captured sides match. Unavailable markets aren’t estimated.");patchChildren(result,content);return;}
+  const body=el("div",undefined,"pulse-markets"),groups=new Map(),players=new Map();body.dataset.motionKey="markets";
   for(const v of entries){
    const r=v.r,id=groupFor(r);
    if(!groups.has(id))groups.set(id,{id,title:prices[r.market]||r.market,entries:[]});
@@ -1547,10 +1693,11 @@ function liveTracker(g,p){
   for(const {key,player,team,groups} of players.values()){
    const count=groups.reduce((n,v)=>n+v.entries.length,0),d=disclosure(key,player,"market-group prop-group");
    d.firstChild.append(el("span",[team,count+" sides"].filter(Boolean).join(" · "),"group-count"));
-   const fill=()=>{if(!d.open||d.children.length>1)return;for(const group of groups)d.append(makeGroup(group,pp));};
-   d.addEventListener("toggle",fill);fill();body.append(d);
+   d._pulseFill=target=>{if(!target.open||target.children.length>1)return;for(const group of groups)target.append(makeGroup(group,pp));};
+   d.addEventListener("toggle",()=>d._pulseFill(d));
+   d._pulseFill(d);body.append(d);
   }
-  result.append(body);
+  content.append(body);
   if(locked.length){
    const d=disclosure("locked","Paper picks locked at other lines ("+locked.length+")","pulse-plays");
    for(const {r,a} of locked){
@@ -1558,9 +1705,10 @@ function liveTracker(g,p){
     d.append(el("p",line+" · "+a.result+(a.margin==null?"":" "+money(a.margin)),"quote-meta"));
     d.append(paperExplanation(r,false,g));
    }
-   result.append(d);
+   content.append(d);
   }
-  if(oldFocus){const d=[...result.querySelectorAll("[data-disclosure]")].find(n=>n.dataset.disclosure===oldFocus);d?.firstChild?.focus({preventScroll:true});}
+  patchChildren(result,content);
+  if(oldFocus&&document.activeElement!==focused){const d=[...result.querySelectorAll("[data-disclosure]")].find(n=>n.dataset.disclosure===oldFocus);d?.firstChild?.focus({preventScroll:true});}
  }
  async function json(url,missingOK=false){
   const res=await fetch(url,{cache:"no-cache",credentials:"omit",signal:AbortSignal.timeout(8000)});
@@ -1669,11 +1817,11 @@ function render(){
   if(target.left<view.left)tabs.scrollLeft+=target.left-view.left-3;
   else if(target.right>view.right)tabs.scrollLeft+=target.right-view.right+3;
  }
+ const pane=$("pane"),scene=g.id+"|"+state.pane,changed=!!pane.dataset.scene&&pane.dataset.scene!==scene;
+ entryObservers.get(pane)?.();
  renderMobileNav();renderPane(g);sethash();
- const pane=$("pane"),changed=pane.dataset.game&&pane.dataset.game!==g.id;
- pane.classList.remove("matchup-arrive");
- if(changed){void pane.offsetWidth;pane.classList.add("matchup-arrive");}
- pane.dataset.game=g.id;
+ if(changed)animateCardEntry(pane);
+ pane.dataset.scene=scene;
 }
 const buildKind={schedule:"scheduled",fallback:"automatic fallback",workflow_dispatch:"on demand",push:"repo update"};
 $("built").textContent="Board checked "+ts(DATA.generated)+(buildKind[DATA.refresh?.trigger]?" · "+buildKind[DATA.refresh.trigger]:"");

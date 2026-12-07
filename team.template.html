@@ -59,6 +59,33 @@ html{scroll-behavior:smooth;scroll-padding-top:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){.lead::after{display:none}.masthead .brand b{background:none;color:CanvasText}.watch-card:first-child,.watch-panel{border-color:Highlight}}
+/* Native disclosures: animate the content box, never the summary or its focus ring. */
+@media (prefers-reduced-motion: no-preference) {
+ @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and (overflow: clip) {
+  details.watch-help::details-content {
+   interpolate-size: allow-keywords;
+   block-size: 0;
+   overflow: clip;
+   overflow-clip-margin: 3px;
+   opacity: 0;
+   transition: block-size 200ms cubic-bezier(.22,.72,.24,1),
+    opacity 145ms ease-out, content-visibility 200ms allow-discrete;
+  }
+  details.watch-help[open]::details-content {
+   block-size: auto;
+   opacity: 1;
+  }
+  @supports (interactivity: inert) {
+   details.watch-help:not([open])::details-content {
+    interactivity: inert;
+   }
+  }
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .team-jumps a,.back{transition:scale .13s ease-out,background-color .15s}
+ .team-jumps a:active,.back:active{scale:.98}
+}
 </style>
 </head>
 <body>

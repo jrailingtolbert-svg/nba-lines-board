@@ -139,7 +139,7 @@ async function testVisibleBoxEntry(){
  const make=(tag,value)=>({tag,value,attrs:{},children:[],isConnected:true,hidden:false,
   append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;}});
  const app={simView:"original"};
- const c=vm.createContext({el:make,state:app,sethash:()=>{},
+ const c=vm.createContext({el:make,state:app,sethash:()=>{}, entryObservers:new WeakMap(),animateCardEntry:()=>{},
   methodology:p=>{const d=make("details");p.append(d);return d;},empty:(p,s)=>p.append(make("p",s)),
   tab:(p,label,on,fn)=>{const n=make("button",label);n.click=fn;p.append(n);return n;}});
  const a=target.indexOf("async function simulator(g,p)"),b=target.indexOf("async function archiveHistory",a);
