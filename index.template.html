@@ -578,6 +578,7 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
   animation:none!important;transition:none!important;translate:none!important;scale:none!important;
  }
 }
+.paper-context-fact b{color:var(--bright,var(--text))}.paper-context{display:grid;gap:2px}.paper-context p{overflow-wrap:anywhere}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -1380,11 +1381,271 @@ function paperReason(x,ai=false,game){
  const context=x.market==="spreads"?"Late scoring can change the cover without changing the winner.":x.market==="totals"?"Possession count and scoring efficiency can change the total.":metric?"Minutes, role and opportunities can change the stat.":"A late lead change can flip the outright result.";
  return [basketball,model,"No pick-specific game script was recorded. "+context+" That’s context, not a claim about why this pick was made."];
 }
+
+const paperContextMemo=new Map();
+const paperTeamNames=Object.freeze({ATL:"Atlanta Hawks",BOS:"Boston Celtics",BKN:"Brooklyn Nets",CHA:"Charlotte Hornets",CHI:"Chicago Bulls",CLE:"Cleveland Cavaliers",DAL:"Dallas Mavericks",DEN:"Denver Nuggets",DET:"Detroit Pistons",GSW:"Golden State Warriors",HOU:"Houston Rockets",IND:"Indiana Pacers",LAC:"LA Clippers",LAL:"Los Angeles Lakers",MEM:"Memphis Grizzlies",MIA:"Miami Heat",MIL:"Milwaukee Bucks",MIN:"Minnesota Timberwolves",NOP:"New Orleans Pelicans",NYK:"New York Knicks",OKC:"Oklahoma City Thunder",ORL:"Orlando Magic",PHI:"Philadelphia 76ers",PHX:"Phoenix Suns",POR:"Portland Trail Blazers",SAC:"Sacramento Kings",SAS:"San Antonio Spurs",TOR:"Toronto Raptors",UTA:"Utah Jazz",WAS:"Washington Wizards"});
+const paperTeam=t=>paperTeamNames[t]||t||"Unknown team";
+const paperDate=s=>typeof s==="string"&&/^\d\d\d\d-\d\d-\d\d$/.test(s);
+const paperStamp=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(s)?Date.parse(s):NaN;
+const paperNum=n=>Number.isFinite(n)?String(Math.round(n*10)/10):null;
+function paperFact(label,value){
+ const p=el("p","","paper-context-fact");
+ p.append(el("b",label+" "),value);return p;
+}
+function paperContextDay(day){
+ if(!paperContextMemo.has(day)){
+  const item={status:"loading",data:null};
+  item.done=fetch("./paper-context/"+encodeURIComponent(day)+".json",{cache:"no-cache"}).then(r=>{
+   if(!r.ok){if(r.status===404)return null;throw Error("HTTP");}
+   return r.json();
+  }).then(data=>{item.data=data;item.status="ready";},()=>{item.status="error";});
+  paperContextMemo.set(day,item);
+ }
+ return paperContextMemo.get(day);
+}
+
+
+function paperStyle(style,away,home){
+ const summarize=(v,own)=>{
+  if(!v||!Number.isInteger(v.games)||v.games<=0)return "";
+  const m=[["efg",own?"eFG":"opponent eFG","%"],["three_rate",own?"three-point attempt share":"opponent three-point attempt share","%"],["ft_rate",own?"FTA per 100 FGA":"opponent FTA per 100 FGA",""],["tov",own?"recorded player turnovers/game":"opponent player turnovers/game",""]];
+  const s=m.filter(([k])=>Number.isFinite(v[k])).map(([k,name,unit])=>paperNum(v[k])+unit+" "+name);
+  return s.length?s.join(" · ")+" ("+v.games+" games)":"";
+ };
+ return [away,home].flatMap(t=>[["Offense",summarize(style?.[t]?.own,true)],["Defense",summarize(style?.[t]?.allowed,false)]]
+  .filter(([,v])=>v).map(([k,v])=>[paperTeam(t)+" "+k.toLowerCase()+":",v]));
+}
+
+
+function paperRecord(v,cutoff){
+ if(!v||!Number.isInteger(v.n)||v.n<=0||!Array.isArray(v.dates)||!v.dates.length||
+    !v.dates.every(d=>paperDate(d)&&d<cutoff))return null;
+ return v;
+}
+function paperTeamRead(t,a,venue){
+ if(!a)return "";
+ const record=Number.isInteger(a.w)&&Number.isInteger(a.l)?a.w+"–"+a.l+" · ":"";
+ const range=[...a.dates].sort();
+ const values=[["ppg","scored"],["opp_ppg","allowed"],["margin","average margin"]].filter(([k])=>Number.isFinite(a[k]))
+  .map(([k,label])=>label+" "+paperNum(a[k]));
+ return paperTeam(t)+": "+record+a.n+" "+venue+" games ("+range[0]+(range[0]===range.at(-1)?"":" to "+range.at(-1))+")"+(values.length?" · "+values.join(" / ")+" points per game":"")+".";
+}
+function paperRoutes(x,rec,h2h,away,home){
+ const out=[],pro=[],con=[];
+ const t=x.side===away||x.side===home?x.side:null,opp=t===away?home:away;
+ function angle(d,positive,msg){if(Number.isFinite(d)&&Math.abs(d)>.0001)(positive?pro:con).push(msg);}
+ const h=h2h[0],tag=r=>r.venue?"same-venue":"recent";
+ if(t&&(x.market==="h2h"||x.market==="spreads")){
+  const required=x.market==="spreads"&&Number.isFinite(x.line)?-x.line:0;
+  const r=rec[t]?.venue||rec[t]?.last5,op=rec[opp]?.venue||rec[opp]?.last5;
+  if(Number.isFinite(r?.margin)){
+   const gap=r.margin-required;
+   angle(gap,gap>0,paperTeam(t)+" averaged a "+paperNum(r.margin)+"-point scoring margin in "+r.n+" "+tag(r)+" games, "+(gap>0?"on the favorable":"on the unfavorable")+" side of the "+paperNum(required)+"-point margin needed here.");
+  }
+  if(h){
+   const margin=t===h.home?h.hp-h.ap:h.ap-h.hp,gap=margin-required;
+   angle(gap,gap>0,paperTeam(t)+"’s "+paperNum(margin)+"-point margin in the last meeting ("+h.date+") would "+(gap>0?"clear":"miss")+" this lock’s margin. One meeting is a small sample.");
+  }
+  if(Number.isFinite(op?.margin)&&op.margin>0)con.push(paperTeam(opp)+" also had a positive average margin ("+paperNum(op.margin)+") across "+op.n+" "+tag(op)+" games. The recent scoring evidence is not one-sided.");
+ }else if(x.market==="totals"&&Number.isFinite(x.line)){
+  for(const tm of [away,home]){
+   const r=rec[tm]?.venue||rec[tm]?.last5;
+   if(!Number.isFinite(r?.ppg)||!Number.isFinite(r?.opp_ppg))continue;
+   const total=r.ppg+r.opp_ppg,d=total-x.line;
+   angle(d,x.side==="over"?d>0:d<0,paperTeam(tm)+"’s "+r.n+" "+tag(r)+" games averaged "+paperNum(total)+" combined points, "+(d>0?"above":"below")+" the "+x.line+" lock.");
+  }
+  if(h){const total=h.hp+h.ap,d=total-x.line;
+   angle(d,x.side==="over"?d>0:d<0,"The last meeting finished at "+total+" combined points on "+h.date+", "+(d>0?"above":"below")+" today’s "+x.line+" threshold. That one game is not a pace forecast.");
+  }
+ }
+ const take=(a,n)=>a.slice(0,n).join(" ");
+ if(pro.length)out.push(["Support for this side:",take(pro,2)]);
+ if(con.length)out.push(["Counterpoint:",take(con,2)]);
+ if(pro.length&&!con.length)out.push(["Counterpoint:","Earlier scores depend on who each team played. They do not isolate today’s minutes, opponent adjustments or possession count."]);
+ if(!pro.length&&con.length)out.push(["Support for this side:","The available basketball samples did not show a clear edge on this side. The logged selection rule is shown separately."]);
+ return out;
+}
+
+
+const paperMetric={points:["pts"],rebounds:["reb"],assists:["ast"],"3-pointers made":["fg3m"],steals:["stl"],blocks:["blk"],turnovers:["to"],"points + rebounds":["pts","reb"],"points + assists":["pts","ast"],"rebounds + assists":["reb","ast"],"pts + rebs + asts":["pts","reb","ast"],"blocks + steals":["blk","stl"]};
+const paperPlayerKey=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
+function paperPlayerContext(x,s,cutoff,away,home){
+ const who=x.player,market=x.market.slice(5),lookup=paperPlayerKey(who),keys=paperMetric[market.toLowerCase()];
+ const hits=[away,home].filter(t=>s.players?.[t]?.[lookup]);
+ if(hits.length!==1)return [["Player and role:","No unambiguous prior-date "+(who||"player")+" log was available for the two teams. A team scoring average cannot explain this prop."]];
+ const t=hits[0],opp=t===away?home:away,logs=s.players[t][lookup];
+ const r=paperRecord(logs.recent,cutoff),v=paperRecord(logs.versus,cutoff),out=[];
+ const count=(o,k)=>Number.isInteger(o?.stat_n?.[k])?o.stat_n[k]:o?.n;
+ const mean=(o)=>o&&keys?.every(k=>Number.isFinite(o[k])&&count(o,k)>0&&(keys.length===1||count(o,k)===o.n))?keys.reduce((total,k)=>total+o[k],0):null;
+ const ns=o=>keys?.length===1?count(o,keys[0]):o.n;
+ function read(o,title,sample){
+  if(!o)return;
+  const n=mean(o),desc=[Number.isFinite(o.min)&&count(o,"min")>0?paperNum(o.min)+" minutes"+(count(o,"min")===o.n?"":" across "+count(o,"min")+" with a minutes record"):null,Number.isFinite(n)?paperNum(n)+" "+market+(ns(o)===o.n?"":" across "+ns(o)+" with that stat"):null].filter(Boolean);
+  if(desc.length)out.push([title,who+" ("+paperTeam(t)+") averaged "+desc.join(" and ")+" per game over "+o.n+" "+sample+" ("+[...o.dates].sort().join(", ")+")."]);
+ }
+ read(r,"Recent production and workload:","recorded games");read(v,"Against "+paperTeam(opp)+":","head-to-head games");
+ for(const [sample,label] of [[r,"recent recorded games"],[v,"recorded games against "+paperTeam(opp)]]){
+  const observed=paperObservedProp(x,sample,cutoff,keys,market);
+  if(observed)out.push(["At this exact line:",who+" would have hit this "+x.side+" in "+observed.w+" of "+observed.n+" "+label+(observed.p?" ("+observed.p+" push"+(observed.p===1?"":"es")+")":"")+". This is a historical count, not a forecast."]);
+ }
+ const align=[];
+ for(const [a,label] of [[r,"recent games"],[v,"games against "+paperTeam(opp)]]){
+  const stat=mean(a);
+  if(Number.isFinite(stat)&&Number.isFinite(x.line)&&stat!==x.line){
+   const toward=x.side==="over"?stat>x.line:stat<x.line;
+   align.push([toward?"Support for this side:":"Counterpoint:",who+" averaged "+paperNum(stat)+" "+market+" over "+ns(a)+" "+label+", "+(stat>x.line?"above":"below")+" the "+x.line+" lock. A mean is not a hit rate."]);
+  }
+ }
+ out.push(...align);
+ if(!align.some(a=>a[0]==="Counterpoint:"))out.push(["Counterpoint:","Past minutes are observed workload, not a projected rotation. No verified position-level defensive assignment or comparable shot/opportunity split was available at lock."]);
+ if(!v)out.push(["Opponent evidence:","No verified opponent-specific sample for "+who+" was available at lock."]);
+ return out.length?out:[["Player and role:","No verified player-level history or rotation data was available at lock."]];
+}
+
+function paperObservedProp(x,group,cutoff,keys,market){
+ if(!group||!Array.isArray(group.games)||!Number.isFinite(x.line))return null;
+ const metric=market.toLowerCase();
+ const flags=metric==="to record a double double"?"dd":metric==="to record a triple double"?"td":null;
+ if(flags&&x.line!==.5)return null;
+ const values=group.games.flatMap(g=>{
+  if(!paperDate(g.date)||g.date>=cutoff)return [];
+  if(flags)return g[flags]===0||g[flags]===1?[g[flags]]:[];
+  return keys&&keys.every(k=>Number.isFinite(g[k]))?[keys.reduce((n,k)=>n+g[k],0)]:[];
+ });
+ if(!values.length)return null;
+ const w=values.filter(v=>x.side==="over"?v>x.line:v<x.line).length,p=values.filter(v=>v===x.line).length;
+ return {w,p,n:values.length};
+}
+function paperScript(x,s,r,away,home){
+ const own=c=>s.style?.[c]?.own, allowed=c=>s.style?.[c]?.allowed;
+ const eff=(pair,key)=>Number.isFinite(pair?.[key])?paperNum(pair[key]):null;
+ const team=x.side===away||x.side===home?x.side:null, other=team===away?home:away;
+ const lines=[];
+ if(team&&(x.market==="h2h"||x.market==="spreads")){
+  const convert=eff(own(team),"efg"),indulge=eff(allowed(other),"efg");
+  if(convert!==null&&indulge!==null)
+   lines.push(paperTeam(team)+"’s shot-conversion route is to sustain its recent "+convert+"% eFG against a "+paperTeam(other)+" defense that allowed "+indulge+"% in its measured sample. Those are separate historical samples, not a head-to-head efficiency forecast.");
+  const ct=eff(own(team),"tov"),ot=eff(own(other),"tov");
+  if(ct!==null&&ot!==null&&Math.abs(Number(ct)-Number(ot))>=1)
+   lines.push((Number(ct)<Number(ot)?paperTeam(team)+" has recorded fewer player turnovers in the comparison":paperTeam(other)+" has recorded fewer player turnovers, a real counterweight")+" ("+ct+" vs. "+ot+" per game). Protecting the ball preserves chances to get a shot.");
+  if(x.market==="spreads"&&Number.isFinite(x.line)&&x.line<0)
+   lines.push("Winning is not enough here: late free throws or a backdoor score can decide the cover even if the winner does not change.");
+  else if(x.market==="spreads"&&Number.isFinite(x.line)&&x.line>0)
+   lines.push("The positive spread can survive a close loss. It is a competitiveness case, not the same claim as winning outright.");
+ }else if(x.market==="totals"){
+  const t=[away,home].filter(c=>own(c)&&Number.isFinite(own(c).three_rate)).sort((a,b)=>own(b).three_rate-own(a).three_rate)[0];
+  if(t)lines.push(paperTeam(t)+" took "+paperNum(own(t).three_rate)+"% of its shots from three in the measured sample. A cold night from deep supports an under; hot conversion can lift the total without more possessions.");
+  const f=[away,home].filter(c=>own(c)&&Number.isFinite(own(c).ft_rate)).sort((a,b)=>own(b).ft_rate-own(a).ft_rate)[0];
+  if(f)lines.push(paperTeam(f)+" generated "+paperNum(own(f).ft_rate)+" free-throw attempts per 100 field-goal attempts. Repeated trips to the line or late fouling can add points with the clock stopped"+(x.side==="under"?", a risk for the under.":"."));
+  if(!lines.length)lines.push("The total depends on both teams’ shot conversion and number of opportunities. No verified pace estimate is supplied by the scoring sample.");
+ }else if(x.market.startsWith("PROP:")){
+  const market=x.market.slice(5).toLowerCase(),player=paperPlayerKey(x.player);
+  const belongs=[away,home].filter(c=>s.players?.[c]?.[player]),t=belongs.length===1?belongs[0]:null,opp=t===away?home:away;
+  let route="";
+  if(/double double|triple double/.test(market))route="This needs production across separate categories in the same game. Strong scoring alone does not satisfy the rebounds or assists leg.";
+  else if(/rebounds/.test(market)){
+   const miss=t&&eff(own(opp),"fg_misses");
+   route="Rebound opportunities depend on missed shots and floor time"+(miss?"; "+paperTeam(opp)+" missed "+miss+" field goals per game in the reconciled sample":"")+". Those misses are not assigned to any player.";
+  }else if(/assists/.test(market))route="Assists need both a creation role and teammates who finish the chances. A change in on-ball duties or teammate shooting can break this route.";
+  else if(/3-pointers/.test(market))route="Three-point volume creates the opportunities; conversion can swing the result even if minutes and attempts hold.";
+  else if(/steals|blocks|turnovers/.test(market))route="This stat depends on specific possessions and matchups, not just minutes. No verified one-on-one defensive assignment was available.";
+  else route="Scoring needs enough minutes and shot or free-throw volume. Efficiency can move the outcome even if the minutes hold.";
+  if(route)lines.push(route);
+ }
+ return lines.length?lines.slice(0,3).join(" "):"No lineup-level advantage was verified. The earlier box scores describe the matchup, not a recorded prediction of who guards whom.";
+}
+
+function paperMatchupContext(payload,x,g){
+ const event=x.event||g?.id||"",m=/^(\d\d\d\d-\d\d-\d\d):([A-Z]{3})@([A-Z]{3})$/.exec(event),locked=paperStamp(x.asof);
+ if(!m||!Number.isFinite(locked)||payload?.date!==m[1])return null;
+ const [,eventDay,away,home]=m,record=payload.games?.[event];
+ if(record?.event!==event||record.date!==eventDay||record.away!==away||record.home!==home)return null;
+ const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(locked)).map(p=>[p.type,p.value]));
+ const lockDay=parts.year+"-"+parts.month+"-"+parts.day,latest=lockDay<eventDay?lockDay:eventDay;
+ const s=(Array.isArray(record.snapshots)?record.snapshots:[]).filter(v=>paperDate(v?.before_date)&&v.before_date<=latest).sort((a,b)=>b.before_date.localeCompare(a.before_date))[0];
+ if(!s)return null;
+ const out=[["Evidence cutoff:","Final scores before "+s.before_date+" Eastern only. This is matchup context, separate from the stored selection model and not a causal log or new prediction."]];
+ const r={},h=(Array.isArray(s.h2h?.games)?s.h2h.games:[]).filter(x=>paperDate(x.date)&&x.date<s.before_date&&
+  (x.away===away&&x.home===home||x.away===home&&x.home===away)&&Number.isFinite(x.ap)&&Number.isFinite(x.hp)).sort((a,b)=>b.date.localeCompare(a.date));
+ for(const [t,site] of [[away,"away"],[home,"home"]]){
+  const p=s.teams?.[t]||{},last5=paperRecord(p.last5,s.before_date),venue=paperRecord(p.venue,s.before_date);
+  r[t]={last5,venue:venue?{...venue,venue:true}:null};
+  if(last5)out.push([paperTeam(t)+" recent form:",paperTeamRead(t,last5,"recent")]);
+  if(venue)out.push([paperTeam(t)+" venue split:",paperTeamRead(t,venue,venue.label||site)]);
+  const rest=s.rest?.[t];
+  if(s.before_date===eventDay&&paperDate(rest?.last_date)&&rest.last_date<s.before_date&&Number.isInteger(rest.days_off)&&rest.days_off>=0){
+   const repeated=Number.isInteger(rest.games_in_4_nights)?"; "+rest.games_in_4_nights+" games in four nights including this matchup":"";
+   out.push([paperTeam(t)+" schedule:",(rest.days_off===0?"Second night of a back-to-back":rest.days_off+" full "+(rest.days_off===1?"day":"days")+" off")+" after "+rest.last_date+repeated+". Schedule alone does not establish fatigue."]);
+  }
+  if(!x.market.startsWith("PROP:")){
+   const contributors=Object.values(s.players?.[t]||{}).flatMap(p=>{
+    const r=paperRecord(p.recent,s.before_date),who=p.name||p.player;
+    return r&&r.n>=3&&typeof who==="string"&&Number.isFinite(r.pts)?[{who,r}]:[];
+   }).sort((a,b)=>b.r.pts-a.r.pts).slice(0,2);
+   if(contributors.length)out.push([paperTeam(t)+" recent contributors:",contributors.map(({who,r})=>who+" ("+[["pts","PTS"],["reb","REB"],["ast","AST"],["min","MIN"]].filter(([k])=>Number.isFinite(r[k])).map(([k,label])=>paperNum(r[k])+" "+label+(Number.isInteger(r.stat_n?.[k])&&r.stat_n[k]!==r.n?" (n="+r.stat_n[k]+")":"")).join(", ")+" per game in "+r.n+" appearances)").join("; ")+". These are past roles, not a lineup or assignment forecast."]);
+  }
+ }
+ if(h.length){
+  const rows=h.slice(0,3).map(z=>z.date+": "+paperTeam(z.away)+" "+z.ap+(z.neutral===true?" vs ":" at ")+paperTeam(z.home)+" "+z.hp+(z.neutral===true?" (neutral court)":""));
+  out.push(["Head-to-head:",h.length+" verified prior "+(h.length===1?"meeting":"meetings")+" in this sample. "+rows.join("; ")+"."]);
+ }else out.push(["Head-to-head:","No verified earlier meeting in this sample."]);
+ const style=s.style||(record.style_before_date===s.before_date?record.style:null);
+ const styles=paperStyle(style,away,home);
+ out.push(...styles);
+ if(!styles.length)out.push(["Scoring and defense:","No reconciled shooting, free-throw or turnover split was available at this lock. Points allowed alone does not measure defensive efficiency or pace."]);
+ const inj=(Array.isArray(record.injuries)?record.injuries:[]).filter(v=>paperStamp(v?.published_at)<=locked).sort((a,b)=>paperStamp(b.published_at)-paperStamp(a.published_at))[0];
+ if(inj){
+  for(const t of [away,home]){
+   const team=inj.teams?.[t],role=p=>paperRecord(s.players?.[t]?.[paperPlayerKey(p.name)]?.recent,s.before_date);
+   const players=(Array.isArray(team?.players)?team.players:[]).filter(p=>p?.name&&p?.status)
+    .filter(p=>!(/g league/i.test(p.reason||""))||p.name===x.player||Number(role(p)?.min)>=15)
+    .sort((a,b)=>Number(b.name===x.player)-Number(a.name===x.player)||(Number(role(b)?.min)||0)-(Number(role(a)?.min)||0)).slice(0,6);
+   out.push([paperTeam(t)+" injury report:",players.length?players.map(p=>p.name+" ("+p.status+(p.reason?": "+p.reason.replace(/^Injury\/Illness\s*[-–]\s*/i,""):"")+")").join("; ")+" · "+inj.published_at+".":
+    team?.status==="confirmed_clear"?"No injuries listed in the "+inj.published_at+" report.":"No relevant verified injury status shown in the "+inj.published_at+" report. Not proof of a healthy roster."]);
+   const important=players.find(p=>["Out","Doubtful","Questionable"].includes(p.status)&&role(p)?.n>=3&&role(p)?.min>=22);
+   if(important){
+    const rr=role(important);
+    out.push(["Rotation impact:",important.name+" averaged "+paperNum(rr.min)+" minutes in "+rr.n+" recent appearances. "+(important.status==="Out"?"Those minutes need replacing.":"If he sits, those minutes need replacing.")+" The data does not say which teammate will inherit the role."]);
+   }
+  }
+ }else out.push(["Availability:","No verified injury report published by this lock. No absence or usage boost is assumed."]);
+ if(x.market.startsWith("PROP:"))out.push(...paperPlayerContext(x,s,s.before_date,away,home));
+ else{
+  const routes=paperRoutes(x,r,h,away,home);
+  out.push(...(routes.length?routes:[["Support and counterpoint:","The prior sample was insufficient or did not distinguish this exact paper side."]]));
+ }
+ out.push(["Basketball game script:",paperScript(x,s,r,away,home)]);
+ const first=["Support for this side:","Counterpoint:","Basketball game script:","At this exact line:"];
+ return [...first.flatMap(label=>out.filter(([key])=>key===label)),...out.filter(([key])=>!first.includes(key))];
+}
 function paperExplanation(x,ai=false,g){
- const d=el("details","","paper-why");d.append(el("summary","Why this paper pick"));
- paperReason(x,ai,g).forEach((v,i)=>{const p=el("p","");p.append(el("b",["Basketball logic: ","Model logic: ","Game script: "][i]),v);d.append(p);});
+ const d=el("details","","paper-why"),box=el("div","","paper-context");
+ const [grading,model]=paperReason(x,ai,g);
+ d.append(el("summary","Why this paper pick"),box,
+  paperFact("Model logic:",model),paperFact("Locked line / grading:",grading));
+ const event=x.event||g?.id||"",day=event.slice(0,10);
+ const fallback="Verified matchup/player evidence was not available by the time of this pick. No rotation, head-to-head result or opponent matchup is assumed.";
+ if(!paperDate(day)){box.append(paperFact("Basketball evidence:",fallback));return d;}
+ const fetchState=paperContextDay(day);
+ function paint(){
+  const rows=paperMatchupContext(fetchState.data,x,g);
+  const facts=rows?.length?rows.map(([title,text])=>paperFact(title,text)):[paperFact("Basketball evidence:",fetchState.status==="error"?"The pregame context file could not be loaded. No matchup details are inferred.":fallback)];
+  if(rows?.length){
+   const sources=paperFact("Sources:","");const link=(label,href)=>{const a=el("a",label);a.href=href;return a;};
+   sources.append(link("ESPN results","https://www.espn.com/nba/schedule")," · ",
+      link("NBA box-score archive","https://github.com/llimllib/nba_data")," · ",
+      link("NBA injury reports","https://official.nba.com/nba-injury-report-2026-27-season/"));
+   facts.push(sources);
+  }
+  box.replaceChildren(...facts);
+ }
+ if(fetchState.status==="loading"){
+  box.append(paperFact("Basketball evidence:","Loading verified pregame context…"));
+  fetchState.done.then(()=>{if(box.isConnected)paint();});
+ }else paint();
  return d;
 }
+
 function model(g,p,paperOnly=false){
  const model=g.model_report,gameModels=(model?.games||[]).filter(x=>x.model===ORIGINAL_MODEL),paper=(model?.paper||[]).filter(originalPick);
  if(!paperOnly&&!gameModels.length&&!paper.length){empty(p,"No published model run or paper selection for this matchup.");return;}

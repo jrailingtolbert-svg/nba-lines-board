@@ -22,6 +22,7 @@ from original_only import challenger_report, slate
 from alternate_display import public_day
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
 from prop_quote import annotate, quote_identity
+from paper_publish import publish_paper_context
 from team_stats import collect_team_data
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
@@ -493,6 +494,9 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     write(state/"dk_props.json",props);write(state/"underdog.json",archive_ud)
     write(state/"schedule.json",schedule)
     if not public:write(state/"model.json",ft)
+    if public:
+        stamp_stats["paper_context"] = publish_paper_context(ROOT,state,webout,games=games,schedule=schedule,
+              injuries=injury_views,player_history=player_hist,now=now)
     template=(ROOT/"index.template.html").read_text()
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
