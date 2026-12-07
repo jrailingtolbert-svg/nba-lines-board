@@ -62,7 +62,7 @@ class ChallengerPropsTests(TestCase):
         with TemporaryDirectory() as tmp:
             state,web=Path(tmp)/"state",Path(tmp)/"web"
             def run(t=NOW):
-                return publish(state,web,games=g,official=g,offers=q,seen_this_run={EVENT},history=h,through="2026-12-06",now=t)
+                return publish(state,web,games=g,official=g,offers=q,seen_this_run={EVENT},history=h,through="2026-12-06",now=t,enable_new=True)
             self.assertEqual(run()[0]["new_picks"],1)
             q[EVENT]["rows"]=[{**OFFER,"prices":{"O":150,"U":-180}}]
             self.assertEqual(run()[0]["new_picks"],0)
@@ -74,3 +74,15 @@ class ChallengerPropsTests(TestCase):
             self.assertEqual((picks[0]["result"],picks[0]["price"],picks[0]["actual"]),("W",-120,29))
             self.assertEqual(metrics["brier_by_market"]["Pts + Rebs + Asts"]["n"],1)
             self.assertEqual(json.loads((web/"challenger-props"/"2026-12-07.json").read_text())["picks"],picks)
+
+    def test_default_is_paused_and_keeps_existing_rows(self):
+        g,q,h=fixture()
+        with TemporaryDirectory() as tmp:
+            paths=Path(tmp)/"state",Path(tmp)/"web"
+            args=dict(games=g,official=g,offers=q,seen_this_run={EVENT},history=h,through="2026-12-06",now=NOW)
+            self.assertEqual(publish(*paths,**args)[0]["new_picks"],0)
+            self.assertEqual(publish(*paths,**args,enable_new=True)[0]["new_picks"],1)
+            status,picks=publish(*paths,**args)
+            self.assertFalse(status["new_picks_enabled"])
+            self.assertEqual(status["new_picks"],0)
+            self.assertEqual(len(picks),1)

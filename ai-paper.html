@@ -24,6 +24,7 @@ if(challenger){
  fetch("./challenger-props/status.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{
   if(x?.model!=="Challenger Props v0.1")return;
   const health=by("lane-health");health.hidden=false;
+  if(x.new_picks_enabled===false){health.textContent="New paper picks paused for research. Existing entries remain visible and will still be graded.";return;}
   health.textContent="Checked "+pdate(x.last_checked_utc)+" · "+x.reread_games+" matchup snapshots reread · "+
     x.eligible_player_markets+" player markets eligible on the latest refresh."+
     (x.skipped?.box_history_unavailable_or_stale?" Player box history was unavailable or stale; no new picks were made.":"");

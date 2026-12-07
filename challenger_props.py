@@ -16,6 +16,7 @@ from prop_quote import prop_quote
 from sources import ET
 
 VERSION = "Challenger Props v0.1"
+NEW_PAPER_ENTRIES_ENABLED = False  # Research only; existing paper entries can still settle.
 EVENT = re.compile(r"(\d{4}-\d{2}-\d{2}):([A-Z]{3})@([A-Z]{3})")
 LABELS = {
     "Points": ("PTS",), "Rebounds": ("REB",), "Assists": ("AST",), "3-Pointers Made": ("3PM",),
@@ -211,13 +212,16 @@ def _write(f,payload):
     f.write_text(json.dumps(payload,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n")
 
 
-def publish(state,web,*,games,official,offers,seen_this_run,history,through,now):
+def publish(state,web,*,games,official,offers,seen_this_run,history,through,now,enable_new=NEW_PAPER_ENTRIES_ENABLED):
     target=state/"challenger_props"
     try:
         ready=history and 1<=(now.astimezone(ET).date()-date.fromisoformat(through)).days<=4
     except (ValueError,TypeError):
         ready=False
-    changes,skipped=choose(games,official,offers,seen_this_run,history,now) if ready else ({},{"box_history_unavailable_or_stale":1})
+    if not enable_new:
+        changes,skipped={},{"paper_entries_paused":1}
+    else:
+        changes,skipped=choose(games,official,offers,seen_this_run,history,now) if ready else ({},{"box_history_unavailable_or_stale":1})
     days=defaultdict(list)
     for f in target.glob("????-??-??.json"):
         packet=json.loads(f.read_text())
@@ -241,7 +245,7 @@ def publish(state,web,*,games,official,offers,seen_this_run,history,through,now)
     for p in all_picks:
         if p["result"] in ("W","L"):
             scores[p["market"][5:]].append((p["p"]-(p["result"]=="W"))**2)
-    health=dict(model=VERSION,paper_only=True,last_checked_utc=now.isoformat(),reread_games=len(seen_this_run),
+    health=dict(model=VERSION,paper_only=True,new_picks_enabled=bool(enable_new),last_checked_utc=now.isoformat(),reread_games=len(seen_this_run),
                 eligible_player_markets=len(changes),new_picks=new,results=dict(counts),skipped=skipped,
                 brier_by_market={m:dict(n=len(v),brier=round(sum(v)/len(v),6)) for m,v in scores.items()})
     _write(web/"challenger-props"/"status.json",health)
