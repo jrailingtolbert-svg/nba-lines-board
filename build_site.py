@@ -153,9 +153,11 @@ def github_json(repository,path):
     return json.loads(raw)
 
 from pregame_guard import guarded, phase_ok
+from dk_capture import timestamps, record_total, finalized
 
-def add_public_lines(state,schedule,now):
+def add_public_lines(state,schedule,now,totals_capture=None,clock=None):
     source=github_json("kevbowl/odds-fetcher","odds/nba.json")
+    now=clock() if clock else now
     history=read(state/"market_history.json",{})
     for e in source:
         if e.get("sport_key")!="basketball_nba":continue
@@ -171,14 +173,22 @@ def add_public_lines(state,schedule,now):
                 if m["key"] not in ("h2h","spreads","totals"):continue
                 quote=m.get("last_update") or bk.get("last_update")
                 group=(bk["key"],m["key"],quote)
-                if group in known or not phase_ok(e,bk,m) or not guarded(quote,now,now,g["start"],e["commence_time"],trusted_pregame=True):continue
+                if not phase_ok(e,bk,m) or not guarded(quote,now,now,g["start"],e["commence_time"],trusted_pregame=True):continue
                 side=[]
                 for x in m["outcomes"]:
                     p=num(x.get("price"))
                     k=team(x["name"]) if x["name"] not in ("Over","Under") else x["name"].lower()
                     if k and p is not None and abs(p)>=100:
                         side.append(dict(side=k,line=num(x.get("point")),american=p))
-                if side:rows.append(dict(book=bk["key"],market=m["key"],quote=quote,observed_at=now.isoformat(),phase="prematch",start=g["start"],sides=side,source="PUBLIC_DK_RELAY"))
+                if side:
+                    row=dict(book=bk["key"],market=m["key"],quote=quote,observed_at=now.isoformat(),phase="prematch",
+                        start=g["start"],sides=side,source="PUBLIC_DK_RELAY",is_main_line=True,
+                        **timestamps(now, quote=m.get("last_update"), quote_kind="provider_market_last_update"))
+                    if totals_capture is not None:
+                        record_total(totals_capture,key,row,now,g["start"],e["commence_time"])
+                    if group not in known:
+                        rows.append(row)
+                        known.add(group)
         history[key]=sorted(rows,key=lambda x:stamp(x["quote"]),reverse=True)
     write(state/"market_history.json",history)
 
@@ -197,13 +207,30 @@ def archive_dk_props(state,webout,props,schedule,now,resight):
         if not (item["source"].startswith(MOON+"/props/nba/") or item["source"]=="https://the-odds-api.com/sports/nba-odds.html"):continue
         valid_rows=[row for row in item["rows"] if phase_ok(row) and guarded(row.get("quote") or item.get("quote"),observed,observed,g["start"],trusted_pregame=True)]
         if not valid_rows:continue
-        digest=hashlib.sha256(json.dumps(valid_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        # The relay's "Lines pulled" time is a publisher snapshot, not a book quote.
+        relay=item["source"].startswith(MOON+"/props/nba/")
+        normalized=[]
+        for row in valid_rows:
+            row_relay=relay or row.get("source")=="Moonshot Parlays"
+            normalized.append({
+                **row,
+                **timestamps(row.get("observed_at_utc") or observed,
+                             quote=None if row_relay else row.get("quote_time_utc"),
+                             quote_kind=None if row_relay else row.get("quote_time_kind"),
+                             snapshot=(row.get("quote") or item["quote"]) if row_relay else row.get("source_snapshot_at_utc")),
+                "is_main_line": None if row_relay else row.get("is_main_line"),
+                "line_type_source": "unverified" if row_relay else row.get("line_type_source","unverified"),
+            })
+        valid_rows=normalized
+        digest_rows=[{k:v for k,v in row.items() if k!="observed_at_utc"} for row in valid_rows]
+        digest=hashlib.sha256(json.dumps(digest_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         day=key.split(":",1)[0]
         if day not in changes:changes[day]=read(index/(day+".json"),{})
         known=changes[day].setdefault(key,[])
         if not any(r["quote"]==item["quote"] and r["digest"]==digest for r in known):
             known.append(dict(book="draftkings",quote=item["quote"],seen=seen or now.isoformat(),phase="prematch",start=g["start"],
-                source=item["source"],record_type="PREGAME_CAPTURE" if key in resight or seen else "RETAINED_PREGAME_TABLE",
+                source=item["source"],**timestamps(observed, snapshot=item["quote"] if relay else None),
+                record_type="PREGAME_CAPTURE" if key in resight or seen else "RETAINED_PREGAME_TABLE",
                 digest=digest,rows=valid_rows))
     for day,data in changes.items():write(index/(day+".json"),data)
     counts={}
@@ -259,12 +286,14 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             pages={path:p.submit(web_fetch,urljoin(MOON,path)) for path in links}
             for path,f in pages.items():
                 try:
-                    key,s=parse_props(f.result(),urljoin(MOON,path),now)
+                    page=f.result()
+                    seen_at=now if source_fixture or fixture else datetime.now(timezone.utc)
+                    key,s=parse_props(page,urljoin(MOON,path),seen_at)
                     if key not in props or stamp(s["quote"])>=stamp(props[key]["quote"]):
                         old=props.get(key,{})
                         if s["quote"]==old.get("quote") and s["rows"]==old.get("rows") and old.get("seen"):
                             s["seen"]=old["seen"]
-                        else:s["seen"]=now.isoformat()
+                        else:s["seen"]=seen_at.isoformat()
                         props[key]=s
                         resight.add(key)
                 except Exception as err:stamp_stats[path]=str(err)
@@ -293,16 +322,25 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         games[k]=dict(home=r["home"],away=r["away"],start=r["start"],hp=r["hp"] if r["final"] else None,ap=r["ap"] if r["final"] else None,
                       state="cancelled" if r["cancelled"] else r["state"],espn_id=r.get("id"))
     histories=latest_history(db)
+    totals_path=state/"dk_total_capture.json"
+    totals_capture=read(totals_path,{})
+    clock=lambda:datetime.now(timezone.utc)
     if public and not fixture:
         try:
-            add_public_lines(state,schedule,now)
+            add_public_lines(state,schedule,now,totals_capture,clock)
         except Exception as err:stamp_stats["game_feed"]=str(err)
     public_history=read(state/"market_history.json",{})
     if public and not fixture:
-        extended=fetch_extended(schedule,now,props,public_history)
+        extended=fetch_extended(schedule,now,props,public_history,totals_capture=totals_capture,clock=clock)
         stamp_stats["extended_draftkings"]=extended
         if extended.get("games"):write(state/"market_history.json",public_history)
-    if public:histories=public_history
+    if public:
+        histories=public_history
+        snapshots=finalized(totals_capture,schedule,clock() if not fixture else now)
+        write(totals_path,snapshots)
+        write(webout/"dk-total-capture.json",snapshots)
+        stamp_stats["dk_total_capture"]={k:sum(k in x for x in snapshots.values())
+                                        for k in ("first_morning","last_pregame","near_close")}
     else:
         for k,qs in public_history.items():histories.setdefault(k,qs)
     ft=read(state/"model.json",{}) if not public else {}
@@ -397,7 +435,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(json.dumps({"source":independent.get("source"),"games":rows},separators=(",",":"))+"\n")
     stamp_stats["draftkings_archive_games"]=len(recorded)
-    prop_counts=archive_dk_props(state,webout,props,schedule,now,resight)
+    prop_counts=archive_dk_props(state,webout,props,schedule,clock() if public and not fixture else now,resight)
     simdir=state/"simulations";simdir.mkdir(parents=True,exist_ok=True)
     daily={}
     for path in simdir.glob("????-??-??.json"):daily[path.stem]=read(path,{})

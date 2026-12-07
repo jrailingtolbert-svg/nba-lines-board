@@ -60,6 +60,7 @@ def fetch_json(url,limit=4_000_000):
     return json.loads(raw)
 
 from pregame_guard import phase_ok, BUFFER
+from dk_capture import timestamps
 
 def normalize_drop(payload,schedule,now):
     day=date.fromisoformat(payload["slate_date"])
@@ -91,7 +92,8 @@ def normalize_drop(payload,schedule,now):
             side={"over":"O","under":"U"}.get(str(q.get("side")).lower())
             if side and side not in odds and (p:=american(q.get("price"))) is not None:odds[side]=p
             if not odds:continue
-            x=dict(book=book,player=name.strip(),team=t,market=market,line=line,prices=odds,source=CREDIT,quote=None)
+            x=dict(book=book,player=name.strip(),team=t,market=market,line=line,prices=odds,source=CREDIT,quote=None,
+                   is_main_line=None,line_type_source="unverified",**timestamps(now))
             items=results.setdefault(matches[0],{})
             k=market_key(x)
             old=items.get(k)
@@ -110,9 +112,11 @@ def capture_drop(schedule,now,state):
     changed=0
     for game,items in rows.items():
         snapshots=stored.setdefault(game,[])
-        digest=hashlib.sha256(json.dumps(items,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        digest_rows=[{k:v for k,v in row.items() if k!="observed_at_utc"} for row in items]
+        digest=hashlib.sha256(json.dumps(digest_rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         if snapshots and snapshots[-1]["digest"]==digest:continue
         snapshots.append(dict(source=CREDIT,seen=now.isoformat(),quote=None,rows=items,digest=digest,
+                              **timestamps(now),
                               record_type="PREGAME_SOURCE_OBSERVATION"))
         changed+=1
     if changed:

@@ -1,7 +1,7 @@
 """Optional licensed event-level DraftKings feed. No API key, usage or charges by default."""
 import json, os, re
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from sources import day_of, num, row_id, stamp, team
@@ -21,6 +21,7 @@ def call(route,params):
     req=Request(safe_url(route,params),headers={"User-Agent":"NBA Research Board/1.0","Accept":"application/json"})
     with urlopen(req,timeout=15) as f:return json.loads(f.read(8*1024*1024))
 from pregame_guard import guarded, phase_ok
+from dk_capture import timestamps, prop_tags, record_total
 
 def parse_event(event,start,now,teams=None):
     lines=[];out={}
@@ -30,6 +31,7 @@ def parse_event(event,start,now,teams=None):
         for m in book.get("markets",[]):
             key=m["key"];t=m.get("last_update") or book.get("last_update")
             if not phase_ok(event,book,m) or not guarded(t,now,now,cutoff,trusted_pregame=True):continue
+            timing=timestamps(now, quote=m.get("last_update"), quote_kind="provider_market_last_update")
             sides=[]
             for item in m.get("outcomes",[]):
                 n=item.get("name","").casefold()
@@ -48,13 +50,14 @@ def parse_event(event,start,now,teams=None):
                 ident=norm(player)
                 tcode=(teams or {}).get(ident,"")
                 p=out.setdefault((ident,label,line,key),dict(player=player,team=tcode,market=label,line=line,
-                    prices={},quote=t,variant="alternate" if key.endswith("_alternate") else "standard",source="The Odds API"))
+                    prices={},quote=t,variant="alternate" if key.endswith("_alternate") else "standard",source="The Odds API",source_market_key=key,**timing))
                 p["prices"]["O" if n in ("over","yes") else "U"]=int(price)
             if sides:
-                lines.append(dict(book="draftkings",market=key,quote=t,sides=sides,source="THE_ODDS_API",observed_at=now.isoformat(),phase="prematch",start=cutoff.isoformat()))
+                lines.append(dict(book="draftkings",market=key,quote=t,sides=sides,source="THE_ODDS_API",observed_at=now.isoformat(),phase="prematch",start=cutoff.isoformat(),is_main_line=not key.startswith("alternate_"),**timing))
+    prop_tags(out.values())
     return lines,list(out.values())
 
-def fetch_extended(schedule,now,props,history,request=call,key=None,cap=None):
+def fetch_extended(schedule,now,props,history,request=call,key=None,cap=None,totals_capture=None,clock=None):
     k=key or os.getenv("NBA_ODDS_API_KEY")
     if not k:return {"status":"not_configured","games":0}
     # Never print an authenticated URL or exception containing a URL.
@@ -83,19 +86,25 @@ def fetch_extended(schedule,now,props,history,request=call,key=None,cap=None):
             if raw.get("id")!=mid or row_id(day_of(raw["commence_time"]),team(raw["home_team"]),team(raw["away_team"]))!=eid:continue
             p=props.get(eid,{})
             alias={re.sub(r"[^a-z0-9]","",r["player"].lower()):r["team"] for r in p.get("rows",[]) if r.get("team")}
-            lines,rows=parse_event(raw,tip.isoformat(),now,alias)
+            observed=clock() if clock else now
+            tip=min(tip,stamp(raw["commence_time"]))
+            lines,rows=parse_event(raw,tip.isoformat(),observed,alias)
+            if totals_capture is not None:
+                for line in lines:record_total(totals_capture,eid,line,observed,tip)
             if lines:
                 h=history.setdefault(eid,[])
                 seen={(x["book"],x["market"],x["quote"],x.get("source")) for x in h}
                 h.extend(x for x in lines if (x["book"],x["market"],x["quote"],x.get("source")) not in seen)
                 h.sort(key=lambda x:stamp(x["quote"]),reverse=True)
             if rows:
-                unique={(r["player"],r["market"],r["line"]):r for r in rows}
+                unique={}
+                for r in sorted(rows,key=lambda x: x["variant"] != "alternate"):
+                    unique[r["player"],r["market"],r["line"]]=r
                 for r in p.get("rows",[]):
                     k2=(r["player"],r["market"],r["line"])
                     if k2 not in unique and not p.get("api_seen"):unique[k2]=dict(r,source="Moonshot Parlays",quote=p["quote"])
                 props[eid]=dict(source="https://the-odds-api.com/sports/nba-odds.html",quote=max(x["quote"] for x in rows),
-                               tip=tip.isoformat(),rows=list(unique.values()),api_seen=now.isoformat(),seen=now.isoformat())
+                               tip=tip.isoformat(),rows=list(unique.values()),api_seen=observed.isoformat(),seen=observed.isoformat())
             meta["games"]+=int(bool(lines or rows))
         except Exception:meta["errors"]+=1
     return meta
