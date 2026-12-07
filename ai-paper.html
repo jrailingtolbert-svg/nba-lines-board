@@ -11,9 +11,9 @@ const name=k=>({model:"model forecast",simulation:"simulation",history:"historic
 async function load(){
  const ed=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York", year:"numeric",month:"2-digit",day:"2-digit"});
  const today=ed.format(new Date());
- const dates=Array.from({length:14},(_,i)=>ed.format(new Date(Date.now()-i*86400000)));
+ const dates=Array.from({length:15},(_,i)=>ed.format(new Date(Date.now()+(1-i)*86400000)));
  if(!/^\d{4}-\d{2}-\d{2}$/.test(today))throw Error("Date format unavailable");
- by("day").replaceChildren(...dates.map(x=>el("option",x)));
+ by("day").replaceChildren(...dates.map(x=>el("option",x))); by("day").value=today;
  let rows=[], seq=0;
  async function refresh(){
   const id=++seq, d=by("day").value;
@@ -33,7 +33,10 @@ async function load(){
     row.append(el("strong",title),el("span",result,"result "+result));box.append(row,el("small",x.event.slice(11).replace("@"," at ")));
     const d=el("details","");d.append(el("summary","Pick details"),el("p","Locked "+pdate(x.asof)+". Estimate: "+(x.p*100).toFixed(1)+"% on a non-push outcome."));
     if(x.inputs?.length)d.append(el("p","Used: "+x.inputs.map(name).join(", ")+"."));
-    if(x.coverage_gaps?.length)d.append(el("p","Unavailable: "+x.coverage_gaps.map(name).join(", ")+".","muted"));
+    const used=x.inputs||[], gaps=new Set(x.coverage_gaps||[]);
+    for(const input of ["model","simulation"])if(!used.includes(input))gaps.add(input);
+    if(!used.includes("history"))gaps.add(x.market.startsWith("PROP:")?"prop_history":"game_history");
+    if(gaps.size)d.append(el("p","Insufficient data: "+[...gaps].map(name).join(", ")+". Paper pick used the inputs shown above.","muted"));
     if(x.actual!==null&&x.actual!==undefined)d.append(el("p","Recorded outcome: "+x.actual+"."));
     box.append(d);return box;
   }));
