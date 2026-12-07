@@ -179,6 +179,13 @@ def matchup_records(schedule, verified_games, available=None, now=None):
     return out
 
 
+def verified_headshot_id(athlete):
+    ident = str(athlete.get("id", ""))
+    href = (athlete.get("headshot") or {}).get("href")
+    return ident if (re.fullmatch(r"[1-9][0-9]{0,10}", ident)
+                     and href == f"https://a.espncdn.com/i/headshots/nba/players/full/{ident}.png") else None
+
+
 def parse_players(payload, season):
     requested = payload.get("requestedSeason") or {}
     if str(requested.get("year")) != str(season) or _season_type(requested.get("type")) != "2":
@@ -212,8 +219,10 @@ def parse_players(payload, season):
                 n = None
             stats[field] = (int(n) if field == "gp" and n.is_integer() else round(n, 1)) if n is not None else None
         pos = a.get("position") or {}
+        headshot = verified_headshot_id(a)
         out[code].append({"name": name.strip(), "position": pos.get("abbreviation"),
-                          "multi_team": len(a.get("teams") or []) > 1, **stats})
+                          "multi_team": len(a.get("teams") or []) > 1,
+                          **({"espn_headshot_id": headshot} if headshot else {}), **stats})
     return {code: sorted(rows, key=lambda p: (-(p["pts"] or 0), p["name"])) for code, rows in out.items()}
 
 

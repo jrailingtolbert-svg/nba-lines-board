@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULSE | NBA Lines Board</title>
+<link rel="stylesheet" href="./espn-media.css?v=1">
 <style>
 /* Sunset palette: pink through peach for navigation, teal and rose for outcomes. */
 :root{
@@ -579,6 +580,14 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
  }
 }
 .paper-context-fact b{color:var(--bright,var(--text))}.paper-context{display:grid;gap:2px}.paper-context p{overflow-wrap:anywhere}
+.pulse-view .slate-team{display:inline-flex;align-items:center;gap:4px}
+.slate-team .team-logo{--media-size:17px}.pulse-view .team-name-link:not(.scorebox-team-link){display:inline-flex;align-items:center;gap:5px}
+.team-name-link .team-logo{--media-size:23px}.scorebox-team-link .team-logo{--media-size:45px}
+.pulse-view .matchup-team-link{vertical-align:baseline}
+.pulse-view .player-identity{--media-size:30px}
+.pulse-view .prop-group .player-identity{--media-size:35px;white-space:normal}
+.challenger-team .team-name-link .team-logo{--media-size:25px}
+@media(max-width:480px){.scorebox-team-link .team-logo{--media-size:37px}.team-name-link .team-logo{--media-size:19px}}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -633,7 +642,7 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 <main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div><details class="coverage-disclosure"><summary>Data coverage &amp; quote times</summary><p id="coverage" class="note"></p></details>
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
-<footer><details><summary>Research notes &amp; data sources</summary><p>Prices are snapshots, not checkout odds or official closes. Forecasts are experimental and paper wagers use no real money. PULSE is independent of DraftKings. Times are Central.</p></details></footer></main>
+<footer><details><summary>Research notes &amp; data sources</summary><p>Prices are snapshots, not checkout odds or official closes. Forecasts are experimental and paper wagers use no real money. PULSE is independent of DraftKings. Times are Central. Player photos and team logos via ESPN.</p></details></footer></main>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Primary navigation">
  <div class="mobile-research-menu" id="mobile-research-menu" aria-label="Research views" hidden></div>
  <button class="mobile-nav-action" type="button" data-nav="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h18v16H3zM12 4v16M8 8v8M16 8v8"/></svg><span>Board</span></button>
@@ -642,9 +651,11 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
  <button class="mobile-nav-action" type="button" data-nav="research" aria-expanded="false" aria-controls="mobile-research-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 16.5a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM15 15l5 5"/></svg><span>Research</span></button>
 </nav>
 <script src="./nba-live.js?v=status-v2"></script>
+<script src="./espn-media.js?v=1"></script>
 <script>
 "use strict";
 const DATA=/*__NBA_DATA__*/;
+PulseMedia.setPortraits(DATA.player_portraits||{});
 const $=id=>document.getElementById(id), prices={h2h:"Moneyline",spreads:"Spread",totals:"Total",alternate_spreads:"Alternate spread",alternate_totals:"Alternate total"};
 const names={ATL:"Hawks",BOS:"Celtics",BKN:"Nets",CHA:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHX:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
 const teamAccents={ATL:"#eb6272",BOS:"#78c4a4",BKN:"#aa9faf",CHA:"#85b9d4",CHI:"#e96986",CLE:"#ba748e",DAL:"#7dabc8",DEN:"#dca673",DET:"#849df1",GSW:"#e3b979",HOU:"#e47383",IND:"#d8b573",LAC:"#9c8ed5",LAL:"#c78bdc",MEM:"#8ca8e1",MIA:"#e37988",MIL:"#7daa94",MIN:"#83a9bf",NOP:"#b6a27d",NYK:"#e3a178",OKC:"#7ebed9",ORL:"#82aaf2",PHI:"#8599df",PHX:"#ba8bc6",POR:"#e47988",SAC:"#b193de",SAS:"#a7acc0",TOR:"#df7995",UTA:"#ad8cde",WAS:"#9a9cd8"};
@@ -792,6 +803,15 @@ function displayPill(value,column){
  const p=el("span",({W:"Win",L:"Loss",PUSH:"Push",VOID:"Void",PENDING:"Pending"})[v]||v,"quote-pill");
  p.dataset.tone=tone;return p;
 }
+// Data cards and wide tables share values, but each gets its own image and fallback.
+function valueLabel(x){return x instanceof Node?x.querySelector(".player-identity-label")?.textContent??x.textContent:x;}
+function putValue(target,x){
+ if(x instanceof Node&&x.matches?.(".player-identity")){
+  const label=valueLabel(x),{portraitName:name,portraitTeam:team}=x.dataset;
+  target.append(PulseMedia.player(name,team,label!==name));
+ }else target.textContent=x??"—";
+ return target;
+}
 function table(dst,headers,rows,options={}){
  if(!rows.length){empty(dst,"No rows available in this snapshot.");return;}
  const plan=cardPlan(headers,options),deck=el("div",undefined,"pulse data-deck"),cards=el("div",undefined,"pulse-markets shared-cards"),wrap=el("div",undefined,"tablewrap wide-view");
@@ -804,21 +824,21 @@ function table(dst,headers,rows,options={}){
  const groups=[];
  // Split only adjacent rows to preserve rank, chronology, and original order.
  rows.forEach((r,i)=>{
-  const title=plan.title(r),last=groups.at(-1);
-  if(last?.title===title&&last.items.length<6)last.items.push([r,i]);
-  else groups.push({title,items:[[r,i]]});
+  const title=plan.title(r),key=valueLabel(title),last=groups.at(-1);
+  if(last?.key===key&&last.items.length<6)last.items.push([r,i]);
+  else groups.push({title,key,items:[[r,i]]});
  });
  let builtTable=false,loaded=0;
  function fillTable(){
   if(builtTable)return;builtTable=true;
   const t=el("table"),head=el("thead"),b=el("tbody"),r=el("tr");
   for(const x of headers){const th=el("th",x);th.scope="col";r.append(th);}head.append(r);
-  for(const [i,items] of rows.entries()){const tr=el("tr");for(const [j,x] of items.entries()){const td=el("td");const pill=displayPill(x,headers[j]||"");if(pill)td.append(pill);else td.textContent=x;tr.append(td);}b.append(tr);if(options.explain){const er=el("tr"),td=el("td");td.colSpan=headers.length;td.append(options.explain(i));er.append(td);b.append(er);}}
+  for(const [i,items] of rows.entries()){const tr=el("tr");for(const [j,x] of items.entries()){const td=el("td");const pill=displayPill(x,headers[j]||"");if(pill)td.append(pill);else putValue(td,x);tr.append(td);}b.append(tr);if(options.explain){const er=el("tr"),td=el("td");td.colSpan=headers.length;td.append(options.explain(i));er.append(td);b.append(er);}}
   t.append(head,b);wrap.append(t);
  }
  function buildCard({title,items}){
   const card=el("section",undefined,"market-group shared-card");
-  const heading=el("h3",title,"market-heading");heading.append(el("small",items.length+" "+(items.length===1?"row":"rows")));card.append(heading);
+  const heading=putValue(el("h3",undefined,"market-heading"),title);heading.append(el("small",items.length+" "+(items.length===1?"row":"rows")));card.append(heading);
   const labels=plan.labels?.(items[0][0])||plan.cols;
   const cols=labels.length===2?" cols-two":" cols-three";
   const header=el("div",undefined,"market-grid market-columns shared-grid"+cols);
@@ -826,9 +846,9 @@ function table(dst,headers,rows,options={}){
   for(const [r,i] of items){
    const line=el("div",undefined,"market-grid shared-grid"+cols);
    for(const [j,value] of (plan.variants?.(r)||plan.cells(r,i)).entries()){
-    const {primary,secondary,tone}=value&&typeof value==="object"?value:cardCell(value);
+    const {primary,secondary,tone}=value&&typeof value==="object"&&!(value instanceof Node)?value:cardCell(value);
     const node=el("div",undefined,"shared-cell"+(j===0?" shared-lead":"")+(tone?" shared-"+tone:""));
-    const pill=displayPill(primary,labels[j]||"");node.append(pill||el("span",primary??"—","shared-primary"));
+    const pill=displayPill(primary,labels[j]||"");node.append(pill||putValue(el("span",undefined,"shared-primary"),primary));
     if(secondary)node.append(el("small",secondary));line.append(node);
    }
    card.append(line);if(options.explain)card.append(options.explain(i));
@@ -840,7 +860,7 @@ function table(dst,headers,rows,options={}){
    if(!details.open||meta.children.length)return;
    for(const [r] of items){
     const info=el("dl");
-    for(const [i,label] of headers.entries())info.append(el("dt",label),el("dd",r[i]??"—"));
+    for(const [i,label] of headers.entries())info.append(el("dt",label),putValue(el("dd"),r[i]));
     meta.append(info);
    }
   });
@@ -958,7 +978,7 @@ function renderRail(g){
   const matchup=el("span",undefined,"slate-teams");
   for(const [i,code] of [x.away,x.home].entries()){
    if(i)matchup.append(el("span","@","slate-at"));
-   const club=el("span",code,"slate-team");club.dataset.team=code;club.style.setProperty("--team-mark",teamAccents[code]||"#b68dba");matchup.append(club);
+   const club=el("span",undefined,"slate-team");club.append(PulseMedia.logo(code),code);club.dataset.team=code;club.style.setProperty("--team-mark",teamAccents[code]||"#b68dba");matchup.append(club);
   }
   const start=x.start&&Number.isFinite(Date.parse(x.start))?slateTime.format(new Date(x.start))+" CT":"";
   const when=[dayof(x.date),start].filter(Boolean).join(" · ");
@@ -1011,7 +1031,8 @@ function teamHref(g,code){
  return "./team.html?"+params.toString();
 }
 function teamLink(g,code,klass=""){
- const a=el("a",names[code]||code,"team-name-link"+(klass?" "+klass:""));
+ const a=el("a",undefined,"team-name-link"+(klass?" "+klass:""));
+ a.append(PulseMedia.logo(code),el("span",names[code]||code));
  a.href=teamHref(g,code);a.title="View "+(names[code]||code)+" team page";return a;
 }
 function recordText(record){
@@ -1042,7 +1063,7 @@ function matchupRecords(g,h){
 }
 function scoreTeamLink(g,side){
  const code=g[side],button=teamLink(g,code,"scorebox-team-link");
- button.replaceChildren(el("span",code,"team-text"),el("span",names[code]||code,"team-name"));
+ button.replaceChildren(PulseMedia.logo(code),el("span",code,"team-text"),el("span",names[code]||code,"team-name"));
  return button;
 }
 function status(g){return g.state==="post"?"Final":g.state==="in"?"In progress":g.state==="cancelled"?"Cancelled":g.state==="archived"?"Archive":"Pregame";}
@@ -1088,8 +1109,8 @@ function props(g,p){
   if(!filtered.length){empty(results,priced&&!include.checked&&rows.length&&!view.length?"No two-way prices. Turn on Show one-way quotes to see available prices.":"No props match this filter.");return;}
   table(results,priced?["Player","Market","Line","Over","Under","Quote basis","Source / time"]:["Player","Market","Threshold"],
    sortSimProps(filtered,"player").map(x=>priced?
-    [x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,propPriceText(x,"O"),propPriceText(x,"U"),
-     x.is_two_way?"Two-way · no-vig":"One-way · raw only",x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]:[x.player+" · "+x.team,x.market,x.line]));
+    [PulseMedia.player(x.player,x.team,true),x.market+(x.variant==="alternate"?" (alt)":""),x.line,propPriceText(x,"O"),propPriceText(x,"U"),
+     x.is_two_way?"Two-way · no-vig":"One-way · raw only",x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]:[PulseMedia.player(x.player,x.team,true),x.market,x.line]));
  }
  q.oninput=filter;kind.onchange=filter;include.onchange=filter;filter();
 }
@@ -1164,7 +1185,7 @@ function projectedBoxScore(g,host,z){
    return x.injury_status?x.injury_status+" · "+source:source;
   };
   table(host,["Player","Projected MIN",...BOX_HEADERS.slice(1),"Status / basis"],
-   rows.map(x=>[x.player,...BOX_HEADERS.map(k=>fmt(x.stats?.[k])),description(x)]));
+   rows.map(x=>[PulseMedia.player(x.player,team),...BOX_HEADERS.map(k=>fmt(x.stats?.[k])),description(x)]));
  }
 }
 async function simulator(g,p){
@@ -1243,7 +1264,7 @@ async function simulator(g,p){
    if(prop){
     rows=sortSimProps(rows,sort.value);
     table(grid,["Player","Market","Line","Quoted O / U","Sim O / U","Push","Projected","NBA status","Basis","Source / time"],rows.map(x=>[
-     x.player+(x.team?" · "+x.team:""),x.market,x.line??"—",x.prices?money(x.prices.O)+" / "+money(x.prices.U):"—",
+     PulseMedia.player(x.player,x.team,true),x.market,x.line??"—",x.prices?money(x.prices.O)+" / "+money(x.prices.U):"—",
      pct(x.p_over)+" / "+pct(x.p_under),pct(x.p_push),Number.isFinite(x.projected)?x.projected.toFixed(1):"—",x.injury_status||"—",marketView[x.status]||x.status,x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]));
    }else{
     table(grid,["Market","Side","Line","Quoted odds","Sim win","Sim lose","Push","Quote time"],rows.map(x=>[
@@ -1303,7 +1324,7 @@ function move(g,p){
    const toolbar=el("div",undefined,"toolbar");toolbar.append(search);shelf.append(toolbar);const data=el("div");shelf.append(data);
    const redraw=()=>{data.replaceChildren();const f=q.value.trim().toLowerCase();
     const chosen=rows.flatMap(s=>s.rows.filter(r=>(r.player+" "+r.market).toLowerCase().includes(f))
-      .map(r=>[ts(s.quote),ts(s.seen),r.player+" · "+r.team,r.market,r.line,money(r.prices.O),money(r.prices.U)]));
+      .map(r=>[ts(s.quote),ts(s.seen),PulseMedia.player(r.player,r.team,true),r.market,r.line,money(r.prices.O),money(r.prices.U)]));
     text(data,chosen.length+" observed player lines across "+rows.length+" captured snapshots.");
     if(chosen.length)table(data,["Quote time","Observed","Player","Market","Line","Over","Under"],chosen);
     else empty(data,"No archived player props match that filter.");
@@ -1953,6 +1974,7 @@ function liveTracker(g,p){
   }
   for(const {key,player,team,groups} of players.values()){
    const count=groups.reduce((n,v)=>n+v.entries.length,0),d=disclosure(key,player,"market-group prop-group");
+   d.firstChild.replaceChildren(PulseMedia.player(player,team));
    d.firstChild.append(el("span",[team,count+" sides"].filter(Boolean).join(" · "),"group-count"));
    d._pulseFill=target=>{if(!target.open||target.children.length>1)return;for(const group of groups)target.append(makeGroup(group,pp));};
    d.addEventListener("toggle",()=>d._pulseFill(d));
@@ -2031,7 +2053,7 @@ async function alternates(g,p){
    result.replaceChildren();text(result,rows.length+" of "+game.rows.length+" forecasts");
    if(!rows.length){empty(result,"No forecasts match these filters.");return;}
    table(result,["Player","Market","Generated line","Side","Forecast probability"],rows.map(x=>[
-    x.player+" · "+x.team,alternateMarkets[x.market],x.line,caps(x.side),pct(x.p)]));
+    PulseMedia.player(x.player,x.team,true),alternateMarkets[x.market],x.line,caps(x.side),pct(x.p)]));
   }
   q.oninput=draw;market.onchange=draw;side.onchange=draw;sort.onchange=draw;draw();
  }catch{if(host.isConnected){host.replaceChildren();empty(host,"Alternate forecasts could not load. Try refreshing PULSE.");}}

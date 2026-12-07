@@ -62,6 +62,15 @@ class TestTeamStats(unittest.TestCase):
         p["requestedSeason"]["year"]=2026
         with self.assertRaises(ValueError): ts.parse_players(p,2027)
 
+    def test_espn_portrait_requires_matching_provider_athlete_id(self):
+        player = {"id": "3945274", "headshot": {"href": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"}}
+        self.assertEqual(ts.verified_headshot_id(player), "3945274")
+        for href in ("https://evil.test/3945274.png",
+                     "https://a.espncdn.com/i/headshots/nba/players/full/1.png",
+                     "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png?redirect=x"):
+            self.assertIsNone(ts.verified_headshot_id({**player, "headshot": {"href": href}}))
+        self.assertIsNone(ts.verified_headshot_id({"id": "3945274"}))
+
     def test_offline_fixture_does_not_write_or_present_zeroes(self):
         class ReadOnlyState:
             def __truediv__(self, name):

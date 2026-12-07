@@ -484,7 +484,7 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         write(webout/"refresh-health.json",refresh)
     data=dict(generated=now.isoformat(),refresh=refresh,default_week=week(now.astimezone(CT).date().isoformat()),today=today.isoformat(),coverage=stamp_stats,
               games=sorted((r for r in games.values() if r["week"]>0),key=lambda r:(r["date"],r["start"] or "",r["away"])))
-    # Team records are display-only and are added after all model/simulator work.
+    # Team records and ESPN portraits are display-only, after all model/simulator work.
     targets={k:{**v,**schedule.get(k,{})} for k,v in games.items()}
     team_records, team_data = collect_team_data(targets,state,now,fetch=None if fixture or source_fixture else http)
     for g in data["games"]:
@@ -497,11 +497,26 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     if public:
         stamp_stats["paper_context"] = publish_paper_context(ROOT,state,webout,games=games,schedule=schedule,
               injuries=injury_views,player_history=player_hist,now=now)
+    # The verified seed covers the first build even with a pre-upgrade stats cache.
+    # Keep exact name + team only, and suppress ambiguous identities in the browser.
+    media_seed=read(ROOT/"espn-headshots.json",{})
+    media={code:[*media_seed.get(code,[])] for code in team_data["teams"]}
+    for code, row in team_data["teams"].items():
+        known={(name,ident) for name,ident in media[code]}
+        for player in row["players"]:
+            ident=player.get("espn_headshot_id")
+            if ident and (player["name"],ident) not in known:
+                media[code].append([player["name"],ident])
+                known.add((player["name"],ident))
+    data["player_portraits"]=media
     template=(ROOT/"index.template.html").read_text()
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
     (webout/"team.html").write_bytes((ROOT/"team.template.html").read_bytes())
     write(webout/"team-stats.json",team_data)
+    for media_file in ("espn-media.js","espn-media.css"):
+        (webout/media_file).write_bytes((ROOT/media_file).read_bytes())
+    (webout/"espn-portraits.json").write_text(json.dumps(media,ensure_ascii=False,separators=(",",":"))+"\n")
     (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())
     (webout/"ai-paper.html").write_bytes((ROOT/"ai-paper.html").read_bytes())
     for paper in sorted((ROOT/"ai-paper").glob("????-??-??.json")):

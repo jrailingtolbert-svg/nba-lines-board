@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Team stats | PULSE</title>
+<link rel="stylesheet" href="./espn-media.css?v=1">
 <style>
 :root{color-scheme:dark;--canvas:#110e1b;--panel:#191525;--card:#211b2f;--line:#52415a;--muted:#c8b9d3;--ink:#fff3fb;--pink:#ff9bcf;--positive:#a2f0d9;--negative:#ffc0cb;--sunset:linear-gradient(118deg,#ff88c7,#ffb383)}
 *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:var(--pink);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
@@ -86,13 +87,21 @@ html{scroll-behavior:smooth;scroll-padding-top:14px}
  .team-jumps a,.back{transition:scale .13s ease-out,background-color .15s}
  .team-jumps a:active,.back:active{scale:.98}
 }
+.identity{align-items:flex-start}.identity-copy{display:grid;justify-items:start;gap:3px}
+.team-profile-logo{--media-size:62px}
+.watch-card-head{align-items:center}.watch-card-head .watch-name{margin:0}
+.watch-card-head .player-identity{--media-size:42px;white-space:normal}
+.player-table .player-identity{--media-size:33px}
+.recent-team{display:inline-flex;align-items:center;gap:6px}
+.recent-team .team-logo{--media-size:24px}
+@media(max-width:640px){.team-profile-logo{--media-size:49px}.watch-card-head .player-identity{--media-size:36px}}
 </style>
 </head>
 <body>
 <header class="masthead"><div class="frame"><a href="./" class="brand" aria-label="PULSE board"><span>NBA RESEARCH</span><b>PULSE</b></a><a href="./" class="back" id="board-back"><span aria-hidden="true">←</span> Back to board</a></div></header>
 <main class="frame">
  <section class="lead" aria-label="Team overview" id="team-overview">
-  <div class="lead-first"><div class="identity"><span class="abbr" id="team-code" aria-hidden="true">NBA</span><div class="identity-copy"><p class="kicker" id="season-label">NBA team stats</p><h1 id="team-name">Team profile</h1></div></div><label class="team-picker">Choose a team<select id="teams" aria-label="Choose an NBA team"></select></label></div>
+  <div class="lead-first"><div class="identity"><div class="identity-copy"><p class="kicker" id="season-label">NBA team stats</p><span id="team-mark"></span><h1 id="team-name">Team profile</h1></div></div><label class="team-picker">Choose a team<select id="teams" aria-label="Choose an NBA team"></select></label></div>
   <p class="status" id="status" role="status">Loading ESPN team and player data…</p>
   <div class="metrics" id="summary" hidden></div>
  </section>
@@ -120,9 +129,10 @@ html{scroll-behavior:smooth;scroll-padding-top:14px}
    <p class="help" id="player-help" hidden>Counting stats are per game, except games played. Shooting columns are percentages. ESPN season averages for players who changed teams may include games with their previous team.</p>
   </section>
  </div>
- <footer class="footer"><span>Regular-season reference stats, not forecasts.</span><a id="espn-source" href="https://www.espn.com/nba/stats">Source: ESPN NBA stats</a></footer>
+ <footer class="footer"><span>Regular-season reference stats, not forecasts. Player photos and team logos via ESPN.</span><a id="espn-source" href="https://www.espn.com/nba/stats">Source: ESPN NBA stats</a></footer>
  <noscript><p class="empty">Turn on JavaScript to switch teams and load the published ESPN stats.</p></noscript>
 </main>
+<script src="./espn-media.js?v=1"></script>
 <script>
 "use strict";
 const TEAM_NAMES={ATL:"Atlanta Hawks",BOS:"Boston Celtics",BKN:"Brooklyn Nets",CHA:"Charlotte Hornets",CHI:"Chicago Bulls",CLE:"Cleveland Cavaliers",DAL:"Dallas Mavericks",DEN:"Denver Nuggets",DET:"Detroit Pistons",GSW:"Golden State Warriors",HOU:"Houston Rockets",IND:"Indiana Pacers",LAC:"LA Clippers",LAL:"Los Angeles Lakers",MEM:"Memphis Grizzlies",MIA:"Miami Heat",MIL:"Milwaukee Bucks",MIN:"Minnesota Timberwolves",NOP:"New Orleans Pelicans",NYK:"New York Knicks",OKC:"Oklahoma City Thunder",ORL:"Orlando Magic",PHI:"Philadelphia 76ers",PHX:"Phoenix Suns",POR:"Portland Trail Blazers",SAC:"Sacramento Kings",SAS:"San Antonio Spurs",TOR:"Toronto Raptors",UTA:"Utah Jazz",WAS:"Washington Wizards"};
@@ -151,7 +161,8 @@ function renderWatch(row){
  const metrics=[["pts","PTS"],["reb","REB"],["ast","AST"],["stl","STL"],["blk","BLK"]];
  for(const [index,player] of rows.entries()){
   const card=el("article",undefined,"watch-card"),head=el("div",undefined,"watch-card-head");
-  head.append(el("span",String(index+1),"watch-rank"),el("h3",player.name,"watch-name"));card.append(head);
+  const name=el("h3",undefined,"watch-name");name.append(PulseMedia.player(player.name,code(args.get("team"))||"BOS"));
+  head.append(el("span",String(index+1),"watch-rank"),name);card.append(head);
   const score=n(player.watch_score)?player.watch_score:player.score;
   card.append(el("p",(n(score)?"All-around "+score.toFixed(1)+" / 100 · ":"")+(n(player.gp)?player.gp+" GP":"Season averages"),"watch-score"));
   const dl=el("dl",undefined,"watch-stats");
@@ -175,7 +186,8 @@ function render(team,data){
  const recent=Array.isArray(row.recent)?row.recent.filter(g=>g&&["W","L"].includes(g.result)&&code(g.opponent)).slice(0,5):[];
  $("recent-panel").hidden=!recent.length;$("recent").replaceChildren();
  for(const game of recent){
-  const tr=el("tr"),g=el("th",(game.venue==="away"?"@ ":game.venue==="neutral"?"Neutral vs ":"vs ")+TEAM_NAMES[code(game.opponent)]),result=el("td");
+  const tr=el("tr"),g=el("th"),result=el("td"),label=el("span",undefined,"recent-team");
+  label.append(PulseMedia.logo(code(game.opponent)),(game.venue==="away"?"@ ":game.venue==="neutral"?"Neutral vs ":"vs ")+TEAM_NAMES[code(game.opponent)]);g.append(label);
   result.append(el("span",game.result,"result "+game.result));g.scope="row";
   tr.append(g,el("td",gameDate(game.date)),result,el("td",n(game.points)&&n(game.opponent_points)?game.points+"–"+game.opponent_points:"—"));$("recent").append(tr);
  }
@@ -185,7 +197,7 @@ function render(team,data){
  const playerChecked=stamp(row.stats_asof);
  $("player-count").textContent=players.length?players.length+" players · season averages"+(playerChecked?" · "+playerChecked:""):"Regular season averages";
  $("players").replaceChildren(...players.map(x=>{
-  const tr=el("tr"),th=el("th",x.name);th.scope="row";if(x.multi_team)th.title="ESPN season average may include multiple teams";tr.append(th);
+  const tr=el("tr"),th=el("th");th.append(PulseMedia.player(x.name,team));th.scope="row";if(x.multi_team)th.title="ESPN season average may include multiple teams";tr.append(th);
   for(const key of types)tr.append(el("td",field(x,key),key==="pts"?"emphasis":undefined));
   return tr;
  }));
@@ -201,11 +213,18 @@ if(/^\d{1,2}$/.test(week||"")&&/^\d{4}-\d{2}-\d{2}:[A-Z]{3}@[A-Z]{3}$/.test(game
 const team=code(args.get("team"))||"BOS";picker.value=team;
 const colors={"ATL":["#f17687","#ffd393","#3b1825"],"BOS":["#77dcb0","#e1e3a9","#172f2b"],"BKN":["#e3dce9","#b3b5cb","#29252f"],"CHA":["#67d8d2","#c49cee","#1c2c3a"],"CHI":["#ff8399","#f2dded","#391e32"],"CLE":["#f88bab","#ffca7c","#391c32"],"DAL":["#85bcff","#d7e3fa","#162b48"],"DEN":["#f3ca81","#97aefa","#232a47"],"DET":["#ff849e","#91aefe","#29264a"],"GSW":["#93aefe","#f6cb6d","#24294c"],"HOU":["#ff819c","#eccee6","#391a30"],"IND":["#f7cc7d","#a9b8ee","#262743"],"LAC":["#f48fa7","#a5c2ff","#262848"],"LAL":["#d6a2ff","#ffd170","#382547"],"MEM":["#9fc0f3","#f9d18c","#1c2b45"],"MIA":["#ff8f9c","#ffce86","#3b1d2c"],"MIL":["#85cfaa","#f0d9ad","#1b302b"],"MIN":["#8bb4ff","#b9e887","#1c2d3e"],"NOP":["#d5b18c","#eda8b9","#272a41"],"NYK":["#ffac73","#9fbeff","#29294a"],"OKC":["#80d4f5","#ffac8a","#1a2e42"],"ORL":["#81c5ff","#d8d9ef","#192c46"],"PHI":["#91b9ff","#ff9eb0","#242b47"],"PHX":["#df9eff","#ffab79","#372346"],"POR":["#fa879c","#c7c5da","#382331"],"SAC":["#cfa7ff","#cbc9db","#342345"],"SAS":["#d5d5e5","#a9c1d5","#252a35"],"TOR":["#ff899d","#e4ccda","#381f31"],"UTA":["#b79bfa","#b6ed8a","#2e2541"],"WAS":["#fa8eab","#a5b9ec","#2e263f"]};
 ["--team-primary","--team-secondary","--team-deep"].forEach((name,i)=>document.documentElement.style.setProperty(name,colors[team][i]));
-$("team-code").textContent=team;$("team-name").textContent=TEAM_NAMES[team];document.title=TEAM_NAMES[team]+" stats | PULSE";
+$("team-mark").replaceChildren(PulseMedia.logo(team,"team-profile-logo"));$("team-name").textContent=TEAM_NAMES[team];document.title=TEAM_NAMES[team]+" stats | PULSE";
 picker.addEventListener("change",()=>{const target=code(picker.value);if(!target)return;const next=new URL(location.href);next.searchParams.set("team",target);location.assign(next.href);});
-fetch("./team-stats.json",{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(12000)})
- .then(r=>{if(!r.ok)throw Error("Missing team data");return r.json();})
- .then(d=>{if(!d?.teams||typeof d.teams!=="object")throw Error("Invalid team data");render(team,d);})
+function readJSON(path){return fetch(path,{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(6000)}).then(r=>{if(!r.ok)throw Error("Missing data");return r.json();});}
+readJSON("./team-stats.json")
+ .then(d=>{if(!d?.teams||typeof d.teams!=="object")throw Error("Invalid team data");
+  const players=d.teams[team]?.players||[];
+  PulseMedia.setPortraits({[team]:players.filter(p=>p.espn_headshot_id).map(p=>[p.name,p.espn_headshot_id])});
+  render(team,d);
+  if(players.some(p=>!p.espn_headshot_id)){
+   readJSON("./espn-portraits.json").then(m=>{PulseMedia.setPortraits(m);PulseMedia.hydrate($("content"));}).catch(()=>{});
+  }
+ })
  .catch(()=>{$("status").textContent="The team stats snapshot couldn’t load. Refresh to retry, or open ESPN below.";});
 </script>
 </body>

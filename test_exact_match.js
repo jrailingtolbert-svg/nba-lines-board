@@ -68,6 +68,7 @@ async function verifyAlternates(){
   ]}
  }};
  const audit=vm.createContext({el,empty,note:empty,text:empty,ts:String,names:{},caps:String,pct:x=>Math.round(x*100)+"%",
+  PulseMedia:{player:(name,team,showTeam)=>name+(showTeam?" · "+team:"")},
   searchControl:()=>({field:el("div"),input:el("input")}),
   fetch:async()=>({ok:true,json:async()=>payload}),table:(_,headers,rows)=>observed.push({headers,rows})});
  vm.runInContext(target.slice(start,end)+";this.open=alternates",audit);
