@@ -500,7 +500,9 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         stamp_stats["challenger_props"], challenger_prop_picks = publish_challenger_props(
             state, webout, games=games, official=schedule, offers=props,
             seen_this_run=resight if not (fixture or source_fixture) else set(), history=player_hist,
-            through=history_health.get("through"), now=clock() if not (fixture or source_fixture) else now)
+            through=history_health.get("through"), now=clock() if not (fixture or source_fixture) else now,
+            fetch_box=None if (fixture or source_fixture) else lambda url:json.loads(http(url)),
+            injury_reports=read(state/"paper_injury_context.json",{}))
         stamp_stats["paper_context"] = publish_paper_context(ROOT,state,webout,games=games,schedule=schedule,
               injuries=injury_views,player_history=player_hist,now=now,extra_picks=challenger_prop_picks)
     # The verified seed covers the first build even with a pre-upgrade stats cache.

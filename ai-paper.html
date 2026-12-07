@@ -113,6 +113,14 @@ async function load(){
       const a=el("a","View captured DraftKings source");a.href=x.source;a.rel="noopener noreferrer";a.target="_blank";d.append(a);
      }
     }
+    if(challenger&&x.result==="VOID"&&x.settlement_evidence){
+     const reason=el("p","Verified non-participation. Zero paper units; excluded from win rate and Brier.");
+     const href=x.settlement_evidence.box;
+     if(/^https:\/\/www\.espn\.com\/nba\/boxscore\/_\/gameId\/[0-9]{1,16}$/.test(href||"")){
+      const a=el("a","Final box score");a.href=href;a.target="_blank";a.rel="noopener noreferrer";reason.append(" ",a);
+     }
+     d.append(reason);
+    }
     if(x.actual!==null&&x.actual!==undefined)d.append(el("p","Recorded outcome: "+x.actual+"."));
     box.append(paperExplanation(x,!challenger),d);return box;
   }));

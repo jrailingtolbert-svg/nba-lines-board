@@ -4,6 +4,7 @@ Uses observed prop thresholds and prices, not generated alternates. Probabilitie
 are from recency-weighted pregame player boxes, not a sportsbook/AI blend.
 """
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from math import isfinite
 import json
@@ -14,6 +15,7 @@ from player_history import norm
 from pregame_guard import dt, guarded, phase_ok
 from prop_quote import prop_quote
 from sources import ET
+from challenger_prop_settlement import confirmed_dnp
 
 VERSION = "Challenger Props v0.1"
 NEW_PAPER_ENTRIES_ENABLED = False  # Research only; existing paper entries can still settle.
@@ -182,9 +184,9 @@ def choose(games, official, offers, seen_this_run, history, now):
     return out,dict(skip)
 
 
-def settle(pick, games, history, through, now):
+def settle(pick, games, history, through, now, dnp=None):
     g=games.get(pick["event"],{})
-    if pick["result"]!="PENDING":
+    if pick["result"] not in ("PENDING","UNMATCHED"):
         return pick
     state=g.get("state")
     if state=="cancelled" or g.get("cancelled") is True:
@@ -196,6 +198,9 @@ def settle(pick, games, history, through, now):
     box=rows[0] if len(rows)==1 else {}
     actual=value(box,pick["market"][5:]) if number(box.get("MIN")) and box["MIN"]>0 else None
     if actual is None:
+        proof=(dnp or {}).get((pick["event"],pick["team"],norm(pick["player"])))
+        if proof:
+            return {**pick,"result":"VOID","units":0,"actual":None,"settlement_evidence":proof}
         # Never infer a DNP or zero from a missing box; keep it out of scoring.
         if through and through>=day.isoformat() and now.astimezone(ET).date()>day+timedelta(days=2):
             return {**pick,"result":"UNMATCHED"}
@@ -212,7 +217,7 @@ def _write(f,payload):
     f.write_text(json.dumps(payload,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n")
 
 
-def publish(state,web,*,games,official,offers,seen_this_run,history,through,now,enable_new=NEW_PAPER_ENTRIES_ENABLED):
+def publish(state,web,*,games,official,offers,seen_this_run,history,through,now,enable_new=NEW_PAPER_ENTRIES_ENABLED,fetch_box=None,injury_reports=None):
     target=state/"challenger_props"
     try:
         ready=history and 1<=(now.astimezone(ET).date()-date.fromisoformat(through)).days<=4
@@ -233,8 +238,30 @@ def publish(state,web,*,games,official,offers,seen_this_run,history,through,now,
         if key not in locked:
             days[p["event"][:10]].append(p)
             new+=1
+    verified={}
+    if fetch_box:
+        needed=set()
+        for rows in days.values():
+            for p in rows:
+                event=p["event"]
+                game=official.get(event,{})
+                if (p["result"] in ("PENDING","UNMATCHED") and game.get("final") is True and
+                        re.fullmatch(r"[0-9]{1,16}",str(game.get("id",""))) and
+                        (now.astimezone(ET).date()-date.fromisoformat(event[:10])).days<=7 and
+                        settle(p,official,history,through,now)["result"] in ("PENDING","UNMATCHED")):
+                    needed.add(event)
+        def verify(event):
+            game=official[event]
+            try:
+                doc=fetch_box(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={game['id']}")
+                return confirmed_dnp(doc,game,(injury_reports or {}).get(event,()))
+            except (OSError,ValueError,TypeError,KeyError,AttributeError):
+                return {}
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for event,proof in zip(sorted(needed),pool.map(verify,sorted(needed))):
+                verified.update({(event,*key):v for key,v in proof.items()})
     for d,rows in days.items():
-        rows=[settle(p,official,history,through,now) for p in rows]
+        rows=[settle(p,official,history,through,now,dnp=verified) for p in rows]
         doc=dict(date=d,model=VERSION,picks=rows)
         for f in (target/(d+".json"),web/"challenger-props"/(d+".json")):
             _write(f,doc)
