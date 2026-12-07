@@ -152,6 +152,7 @@ async function testVisibleBoxEntry(){
  assert.equal(original.hidden,true);
  assert.match(box.children[0].value,/No projected box score for this matchup/);
  assert.match(target,/jump=el\("button","Projected Box Score"/);
+ assert.match(target,/box-score-quick.*quick.append\(boxScoreJump\(\)\)/);
  assert.match(target,/addEventListener\("hashchange"/);
  console.log("Verified the box shortcut, nested tabs before data loads, and hash navigation.");
 }

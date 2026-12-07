@@ -159,7 +159,7 @@
 .challenger-snapshots{margin-bottom:12px}
 .sim-subtabs{flex-wrap:wrap;overflow:visible}.sim-subtabs button{min-height:40px}
 .matchup-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.box-score-jump{color:var(--accent);font-weight:750;font-size:12px;padding:5px 8px}
+.box-score-quick{margin-bottom:8px}.box-score-jump{color:var(--accent);font-weight:750;font-size:12px;padding:5px 8px}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -982,7 +982,15 @@ async function alternates(g,p){
   q.oninput=draw;market.onchange=draw;side.onchange=draw;sort.onchange=draw;draw();
  }catch{if(host.isConnected){host.replaceChildren();empty(host,"Alternate forecasts could not load. Try refreshing PULSE.");}}
 }
-function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="live")liveTracker(g,p);else if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else if(state.pane==="alternates")alternates(g,p);else lines(g,p);}
+function boxScoreJump(){
+ const jump=el("button","Projected Box Score","box-score-jump");jump.type="button";
+ jump.onclick=()=>{state.simView="box";state.pane="sim";render();};
+ return jump;
+}
+function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="live"){
+ if(g.sim_ready){const quick=el("div",undefined,"matchup-actions box-score-quick");quick.append(boxScoreJump());p.append(quick);}
+ liveTracker(g,p);
+}else if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else if(state.pane==="alternates")alternates(g,p);else lines(g,p);}
 function render(){
  if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
@@ -999,11 +1007,7 @@ function render(){
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  const actions=el("div",undefined,"matchup-actions");
  actions.append(el("span",status(g),"pill"+(g.state==="in"?" warn":"")));
- if(g.sim_ready&&state.pane!=="sim"){
-  const jump=el("button","Projected Box Score","box-score-jump");jump.type="button";
-  jump.onclick=()=>{state.simView="box";state.pane="sim";render();};
-  actions.append(jump);
- }
+ if(g.sim_ready&&state.pane!=="sim"&&state.pane!=="live")actions.append(boxScoreJump());
  sub.append(left,actions);h.append(sub);
  const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["sim","Simulator"],["alternates","Alternates"],["injury","Injuries"]);
  const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
