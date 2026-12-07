@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_06_15PM.pdf",
-  "published_at": "2026-12-07T23:15:00+00:00",
-  "checked_at": "2026-12-07T23:21:52.680253+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_06_45PM.pdf",
+  "published_at": "2026-12-07T23:45:00+00:00",
+  "checked_at": "2026-12-07T23:50:04.963151+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -88,7 +88,7 @@
           },
           {
             "player": "Coby White",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Low Back Soreness Return to Competition"
           }
         ]
@@ -170,7 +170,7 @@
           },
           {
             "player": "Josh Giddey",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
           },
           {
@@ -180,8 +180,8 @@
           },
           {
             "player": "Jaylin Sellers",
-            "status": "Out",
-            "reason": "G League - Two-Way"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Caleb Wilson",
