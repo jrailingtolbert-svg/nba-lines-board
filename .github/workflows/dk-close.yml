@@ -1,0 +1,28 @@
+name: Capture DraftKings near-close totals
+on:
+  schedule:
+    - cron: '23,53 0-7,15-23 * * *'
+  workflow_dispatch:
+concurrency:
+  group: nba-market-pages
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 capture_dk_close.py
+      - name: Save timestamped totals capture
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test ! -f state/dk_total_capture.json; then exit 0; fi
+          git add state/dk_total_capture.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Record DraftKings near-close total observations'
+          git push origin HEAD:main
