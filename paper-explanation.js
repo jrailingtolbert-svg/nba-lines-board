@@ -180,6 +180,8 @@ function summary(x,g,e,isAI){
   const [,,away,home]=eventParts(x.event||g?.id)||[];
   const line=ref.lines.find(v=>v.market===x.market&&v.side===x.side&&v.line===x.line);
   d.append(node("p","Original Challenger: "+away+" "+one(ref.away)+" · "+home+" "+one(ref.home)+" · "+pct(line.p)+" at this line"+(isAI?" (separate reference, not the AI blend).":" (raw forecast, not the paper-rule probability)."),"paper-sub"));
+ }else if(x.model==="Challenger Props v0.1"&&x.sample){
+  d.append(node("p",x.sample.games+" pre-lock appearances · "+one(x.sample.minutes)+" MIN/game (weighted) · observed range "+x.sample.observed_low+"–"+x.sample.observed_high+".","paper-sub"));
  }else d.append(node("p","No exact-line, pre-lock Challenger score reference was verified.","paper-sub"));
  if(e?.risk){
   const p=e.risk,why=p.reason?.replace(/^Injury\/Illness\s*[-–]\s*/i,""),stats=[Number.isFinite(p.recent?.min)?one(p.recent.min)+" MIN/game":null,Number.isFinite(p.recent?.pts)?one(p.recent.pts)+" PPG":null].filter(Boolean);
@@ -256,9 +258,10 @@ function audit(x,e,g,isAI){
  add("Evidence cutoff",e?"Completed game dates strictly before "+day(e.s.before_date)+" Eastern. Availability uses the latest official report published by lock.":"No verified, time-matched basketball sample.");
  const w={model:"model ×4",simulation:"simulation ×3",history:"history ×2",quote:"DraftKings quote ×1"};
  const model=isAI?(x.inputs||[]).map(k=>w[k]).filter(Boolean).join(", "):
+  x.model==="Challenger Props v0.1"?"Independent recency-weighted exact-threshold player history with symmetric smoothing. Quotes are used to rank estimated paper return, not to set probabilities. No minimum edge; one selection per player and market. Not the original team Challenger, AI Paper, or the frozen alternate model.":
   x.model?.endsWith("/ paper spread rules v1")?"Original spread rules v1 blends one quarter of the raw model’s gap from the no-vig market and uses a 0.5 pp entry threshold.":"Open Paper v2 evaluates projected win / loss / push outcomes and the locked price.";
  add("Model logic",isAI?(model?"Logged input labels: "+model+". Individual component values were not saved here.":"The input breakdown wasn’t saved.")+" The AI ranked sides by estimated paper return at the lock.":model);
- const gaps=Array.isArray(x.coverage_gaps)?x.coverage_gaps.filter(k=>["model","simulation","game_history","prop_history"].includes(k)):[];
+ const gaps=Array.isArray(x.coverage_gaps)?x.coverage_gaps.filter(k=>["model","simulation","game_history","prop_history","injury_report","availability_uncertain"].includes(k)):[];
  if(gaps.length)add("Input gaps",gaps.map(k=>k.replaceAll("_"," ")).join(", ")+".");
  add("Market math","Break-even uses the locked American price, with vig. The gap compares the locked estimate to that price; it is not a no-vig market estimate, proven edge, or actual return. No opposite quote was inferred.");
  if(e?.h.length){

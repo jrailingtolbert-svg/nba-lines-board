@@ -23,6 +23,7 @@ from alternate_display import public_day
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
 from prop_quote import annotate, quote_identity
 from paper_publish import publish_paper_context
+from challenger_props import publish as publish_challenger_props
 from team_stats import collect_team_data
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
@@ -495,8 +496,13 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     write(state/"schedule.json",schedule)
     if not public:write(state/"model.json",ft)
     if public:
+        # A distinct paper-only lane. None of its results are model or AI inputs.
+        stamp_stats["challenger_props"], challenger_prop_picks = publish_challenger_props(
+            state, webout, games=games, official=schedule, offers=props,
+            seen_this_run=resight if not (fixture or source_fixture) else set(), history=player_hist,
+            through=history_health.get("through"), now=clock() if not (fixture or source_fixture) else now)
         stamp_stats["paper_context"] = publish_paper_context(ROOT,state,webout,games=games,schedule=schedule,
-              injuries=injury_views,player_history=player_hist,now=now)
+              injuries=injury_views,player_history=player_hist,now=now,extra_picks=challenger_prop_picks)
     # The verified seed covers the first build even with a pre-upgrade stats cache.
     # Keep exact name + team only, and suppress ambiguous identities in the browser.
     media_seed=read(ROOT/"espn-headshots.json",{})
@@ -518,7 +524,14 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         (webout/media_file).write_bytes((ROOT/media_file).read_bytes())
     (webout/"espn-portraits.json").write_text(json.dumps(media,ensure_ascii=False,separators=(",",":"))+"\n")
     (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())
-    (webout/"ai-paper.html").write_bytes((ROOT/"ai-paper.html").read_bytes())
+    ledger_template=(ROOT/"ai-paper.html").read_text()
+    (webout/"ai-paper.html").write_text(ledger_template)
+    (webout/"challenger-props.html").write_text(ledger_template.replace('data-paper-lane="ai"', 'data-paper-lane="challenger-props"')
+        .replace("PULSE | AI Paper","PULSE | Challenger Props").replace("<h1>AI Paper</h1>","<h1>Challenger Props</h1>")
+        .replace("DraftKings game markets and player props. Simulated picks only.",
+                 "Experimental DraftKings player props. Simulated picks only. Separate from AI Paper and the original game Challenger.")
+        .replace("Prices are locked at paper selection time. Missing information is reported; it doesn't stop a selection. No real wagers are placed.",
+                 "One paper entry per player, market, and matchup. No minimum edge or pick cap. No actual wagers. This research lane does not use the frozen alternates or change the validation gate."))
     for paper in sorted((ROOT/"ai-paper").glob("????-??-??.json")):
         (webout/"ai-paper").mkdir(exist_ok=True)
         (webout/"ai-paper"/paper.name).write_bytes(paper.read_bytes())

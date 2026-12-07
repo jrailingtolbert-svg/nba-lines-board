@@ -653,7 +653,7 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 </nav>
 <script src="./nba-live.js?v=status-v2"></script>
 <script src="./espn-media.js?v=1"></script>
-<script src="./paper-explanation.js?v=3"></script>
+<script src="./paper-explanation.js?v=4"></script>
 <script>
 "use strict";
 const DATA=/*__NBA_DATA__*/;
@@ -1399,7 +1399,9 @@ function model(g,p,paperOnly=false){
  if(paperOnly){
   const compare=el("a","Compare with AI Paper ledger →","paper-ledger-link");
   compare.href="./ai-paper.html#"+new URLSearchParams({week:String(g.week),game:g.id,kind:"game"}).toString();
-  p.append(compare);
+  const propsLink=el("a","Challenger Props →","paper-ledger-link");
+  propsLink.href="./challenger-props.html#"+new URLSearchParams({week:String(g.week),game:g.id,kind:"prop"}).toString();
+  p.append(compare," ",propsLink);
  }
  if(paperOnly||!gameModels.length)methodology(p,rule);
  if(paper.length){

@@ -41,7 +41,7 @@ def _instant(s):
         return None
 
 
-def _requested(root, games, now):
+def _requested(root, games, now, extra_picks=()):
     today = now.astimezone(ET).date()
     out, props = set(), {}
     def include(key,pick):
@@ -66,6 +66,9 @@ def _requested(root, games, now):
             key = pick.get("event")
             if isinstance(key, str) and EVENT.fullmatch(key) and key.startswith(path.stem + ":"):
                 include(key,pick)
+    for pick in extra_picks:
+        if pick.get("real_wager") is False and EVENT.fullmatch(pick.get("event","")):
+            include(pick["event"],pick)
     return out.intersection(games), props
 
 
@@ -149,13 +152,13 @@ def _model_refs(game):
     return sorted(rows,key=lambda m:_instant(m["asof"]))[-160:]
 
 
-def publish_paper_context(root, state, webout, *, games, schedule, injuries, player_history, now):
+def publish_paper_context(root, state, webout, *, games, schedule, injuries, player_history, now, extra_picks=()):
     """Refresh display evidence for pending events; archive historical evidence once generated."""
     cache = _read(state / "team_stats_cache.json", {})
     verified = cache.get("games", {})
     extra = _read(root / "paper-h2h-prior.json", {})
     previous = extra.get("games", ()) if extra.get("season") == cache.get("season", 0)-1 else ()
-    requested, props = _requested(root, games, now)
+    requested, props = _requested(root, games, now, extra_picks)
     official = _capture_reports(state,root,schedule,injuries,requested,now)
     directory = state / "paper_context"
     packets = {}
