@@ -62,6 +62,15 @@ function modelRef(x,g,archive){
    v.lines.some(z=>z.market===x.market&&z.side===x.side&&z.line===x.line&&range(z.p,0,1)))
   .sort((a,b)=>stamp(b.asof)-stamp(a.asof))[0]||null;
 }
+function bulletins(rows,locked,tip){
+ const history=(Array.isArray(rows)?rows:[]).filter(v=>Number.isFinite(stamp(v?.published_at))&&
+  /^https:\/\/ak-static\.cms\.nba\.com\/referee\/injury\/Injury-Report_[^/?#]+\.pdf$/.test(v.source||""))
+  .sort((a,b)=>stamp(a.published_at)-stamp(b.published_at));
+ const report=history.filter(v=>stamp(v.published_at)<=locked&&(!Number.isFinite(tip)||stamp(v.published_at)<tip)).at(-1)||null;
+ // A later timestamp explains a missing pre-lock bulletin, never supplies a status.
+ const later=history.find(v=>stamp(v.published_at)>locked)?.published_at||null;
+ return {report,later};
+}
 function read(payload,x,g){
  const event=x.event||g?.id,m=eventParts(event),locked=stamp(x.asof),tip=stamp(g?.start);
  if(!m||!Number.isFinite(locked)||Number.isFinite(tip)&&locked>=tip||payload?.date!==m[1])return null;
@@ -79,16 +88,14 @@ function read(payload,x,g){
  const h=(s.h2h?.games||[]).filter(v=>paperDate(v?.date)&&v.date<s.before_date&&
   (v.home===home&&v.away===away||v.home===away&&v.away===home)&&Number.isFinite(v.hp)&&Number.isFinite(v.ap))
   .sort((a,b)=>b.date.localeCompare(a.date));
- const report=(archive.injuries||[]).filter(v=>stamp(v?.published_at)<=locked&&(!Number.isFinite(tip)||stamp(v.published_at)<tip)&&
-  /^https:\/\/ak-static\.cms\.nba\.com\/referee\/injury\/Injury-Report_[^/?#]+\.pdf$/.test(v.source||""))
-  .sort((a,b)=>stamp(b.published_at)-stamp(a.published_at))[0]||null;
+ const {report,later}=bulletins(archive.injuries,locked,tip);
  const injuries=clubs.flatMap(t=>(report?.teams?.[t]?.players||[]).filter(p=>typeof p.name==="string"&&typeof p.status==="string").map(p=>{
   const recent=record(s.players?.[t]?.[paperPlayerKey(p.name)]?.recent,s.before_date);
   return {...p,team:t,recent,isProp:!!x.player&&paperPlayerKey(p.name)===paperPlayerKey(x.player)};
  })).sort((a,b)=>Number(b.isProp)-Number(a.isProp)||((b.recent?.min||0)-(a.recent?.min||0)));
  const risk=injuries.find(p=>p.isProp&&["Out","Doubtful","Questionable","Probable"].includes(p.status))||
   injuries.find(p=>["Out","Doubtful","Questionable"].includes(p.status)&&p.recent?.n>=3&&p.recent.min>=22)||null;
- return {away,home,date,s,archive,r,styles,h,report,injuries,risk};
+ return {away,home,date,s,archive,r,styles,h,report,later,injuries,risk};
 }
 function analyze(x,e){
  const pro=[],con=[],facts=[];
@@ -155,7 +162,8 @@ function node(tag,text,cls){const d=document.createElement(tag);if(text!==undefi
 function cell(tag,text,scope){const x=node(tag,text);if(scope)x.scope=scope;return x;}
 function anchor(label,url){const a=node("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
 const odds=n=>n===null?"Unavailable":(n>0?"+":"")+n;
-const metric=(label,val)=>{const d=node("div",undefined,"paper-key");d.append(node("b",val),node("span",label));return d;};
+const edgeTone=n=>n===null||Number((n*100).toFixed(2))===0?"neutral":n>0?"positive":"negative";
+const metric=(label,val,kind,tone)=>{const d=node("div",undefined,"paper-key paper-key-"+kind);if(tone)d.dataset.tone=tone;d.append(node("b",val),node("span",label));return d;};
 function pickTitle(x){
  if(x.market==="h2h")return x.side+" moneyline";
  if(x.market==="spreads")return x.side+" "+signed(x.line,Number.isInteger(x.line)?0:1);
@@ -166,7 +174,7 @@ function summary(x,g,e,isAI){
  d.append(node("h4",pickTitle(x)));
  const k=node("div",undefined,"paper-keys");
  const label=x.market==="h2h"?"Locked win chance":x.market==="spreads"?"Locked cover chance":"Locked side chance";
- k.append(metric(label,pct(m.p)),metric("DraftKings price",odds(m.price)),metric("Quoted break-even",pct(m.implied)),metric("Gap vs. break-even",m.gap===null?"Unavailable":pp(m.gap)));
+ k.append(metric(label,pct(m.p),"prob"),metric("Break-even",pct(m.implied),"break-even"),metric("Locked DK price",odds(m.price),"price"),metric("Net edge vs. break-even",m.gap===null?"Unavailable":edgeTone(m.gap)==="neutral"?"0.00 pp":pp(m.gap),"edge",edgeTone(m.gap)));
  d.append(k);
  if(ref){
   const [,,away,home]=eventParts(x.event||g?.id)||[];
@@ -174,11 +182,17 @@ function summary(x,g,e,isAI){
   d.append(node("p","Original Challenger: "+away+" "+one(ref.away)+" · "+home+" "+one(ref.home)+" · "+pct(line.p)+" at this line"+(isAI?" (separate reference, not the AI blend).":" (raw forecast, not the paper-rule probability)."),"paper-sub"));
  }else d.append(node("p","No exact-line, pre-lock Challenger score reference was verified.","paper-sub"));
  if(e?.risk){
-  const p=e.risk,desc=[p.reason?.replace(/^Injury\/Illness\s*[-–]\s*/i,""),Number.isFinite(p.recent?.min)?one(p.recent.min)+" MIN/game":null,Number.isFinite(p.recent?.pts)?one(p.recent.pts)+" PPG":null].filter(Boolean);
-  const chip=node("p",undefined,"paper-risk");
-  chip.append(node("strong",p.team+" availability · "+p.name+" ("+p.status+")"),desc.length?" · "+desc.join(" · ")+(p.recent?" (recent workload/scoring)":""):"");
+  const p=e.risk,why=p.reason?.replace(/^Injury\/Illness\s*[-–]\s*/i,""),stats=[Number.isFinite(p.recent?.min)?one(p.recent.min)+" MIN/game":null,Number.isFinite(p.recent?.pts)?one(p.recent.pts)+" PPG":null].filter(Boolean);
+  const chip=node("div",undefined,"paper-risk");
+  chip.append(node("strong",p.team+" · "+p.name+" ("+p.status+")"));
+  chip.append(node("span",["Bulletin at lock: "+time(e.report.published_at),why,stats.length?stats.join(" · ")+" recently":null].filter(Boolean).join(" · "),"paper-risk-meta"));
   d.append(chip);
- }else if(e&&!e.report)d.append(node("p","Availability unverified at lock; no injury adjustment inferred.","paper-risk"));
+ }else if(e){
+  const coverage=[e.away,e.home].filter(t=>!["submitted","confirmed_clear"].includes(e.report?.teams?.[t]?.status));
+  if(e.report&&coverage.length===0)d.append(node("p","Injury bulletin at lock: "+time(e.report.published_at)+".","paper-sub"));
+  else if(e.report)d.append(node("div","Bulletin at lock: "+time(e.report.published_at)+" · "+coverage.join(" / ")+" availability unverified.","paper-risk"));
+  else d.append(node("div",e.later?"Only a post-lock injury bulletin was archived ("+time(e.later)+"). Status excluded.":"No verified injury bulletin at lock.","paper-risk"));
+ }
  if(Number.isInteger(x.line))d.append(node("p","Probability and break-even are compared on non-push outcomes.","paper-sub"));
  return d;
 }
@@ -202,29 +216,31 @@ function snapshot(e,analysis){
  const {away,home,r,styles,s}=e,clubs=[away,home];
  const table=node("table"),thead=node("thead"),head=node("tr");head.append(cell("th","Metric","col"),...clubs.map(t=>cell("th",t,"col")));thead.append(head);table.append(thead);
  const tbody=node("tbody");
- function row(label,f){
-  const tr=node("tr");tr.append(cell("th",label,"row"),...clubs.map(t=>cell("td",f(t))));tbody.append(tr);
+ function row(label,short,f){
+  const tr=node("tr"),th=cell("th",undefined,"row");th.setAttribute("aria-label",label);th.title=label;
+  th.append(node("span",label,"paper-label-full"),node("span",short,"paper-label-compact"));
+  tr.append(th,...clubs.map(t=>cell("td",f(t))));tbody.append(tr);
  }
  const paired=(t,key,suffix="")=>{
   const v=styles[t];return [v?.own?.[key],v?.allowed?.[key]].map(n=>Number.isFinite(n)?one(n)+suffix:"—").join(" / ");
  };
  const renderForm=a=>a?wl(a)+" · "+signed(a.margin):"—";
- row("Recent W–L · margin",t=>renderForm(r[t].recent));
- row("Away / home W–L · margin",t=>renderForm(r[t].venue));
- row("Venue points scored / allowed",t=>r[t].venue?one(r[t].venue.ppg)+" / "+one(r[t].venue.opp_ppg):"—");
- row("eFG% · own / opponent",t=>paired(t,"efg","%"));
- row("Player turnovers/game · own / opp.",t=>paired(t,"tov"));
- row("Off. rebound % · own / opp.",t=>paired(t,"oreb_rate","%"));
- row("FTA per 100 FGA · own / opp.",t=>paired(t,"ft_rate"));
- row("3PA share · own / opponent",t=>paired(t,"three_rate","%"));
- row("Estimated pace · poss/48 min",t=>{
+ row("Recent W–L · margin","Recent W–L · Margin",t=>renderForm(r[t].recent));
+ row("Away / home W–L · margin","Venue W–L · Margin",t=>renderForm(r[t].venue));
+ row("Venue points scored / allowed","Venue PPG",t=>r[t].venue?one(r[t].venue.ppg)+" / "+one(r[t].venue.opp_ppg):"—");
+ row("eFG% · own / opponent","eFG%",t=>paired(t,"efg","%"));
+ row("Player turnovers/game · own / opp.","TOV / Game",t=>paired(t,"tov"));
+ row("Off. rebound % · own / opp.","OREB%",t=>paired(t,"oreb_rate","%"));
+ row("FTA per 100 FGA · own / opp.","FTA / 100 FGA",t=>paired(t,"ft_rate"));
+ row("3PA share · own / opponent","3PA Share",t=>paired(t,"three_rate","%"));
+ row("Estimated pace · poss/48 min","Hist. Pace",t=>{
   const z=styles[t]?.own;return Number.isFinite(z?.pace)?one(z.pace)+" ("+z.pace_games+" g)":"—";
  });
- row("Full rest days before tip",t=>{
+ row("Full rest days before tip","Rest Days",t=>{
   const z=s.rest?.[t];return Number.isInteger(z?.days_off)?(z.days_off===0?"0 · back-to-back":z.days_off+" · last "+day(z.last_date)):
     paperDate(z?.last_date)?"Unverified · last "+day(z.last_date):"Unverified";
  });
- row("Reconciled box games",t=>styles[t]?.own?.games??"—");
+ row("Reconciled box games","Box Games",t=>styles[t]?.own?.games??"—");
  table.append(tbody);section.append(table,node("p","Own / opponent = recorded team output / output allowed. Pace estimates use prior box scores, not a projected game tempo. A dash means the metric was not verified.","paper-sub"));
  if(analysis.facts.length)list(section,analysis.facts,"");
  return section;
@@ -256,7 +272,7 @@ function audit(x,e,g,isAI){
     team?.status==="confirmed_clear"?"No injuries listed.":team?.status==="not_submitted"?"Not submitted at lock.":"Availability not established.");
   }
   const src=node("p");src.append(anchor("Official report · "+time(e.report.published_at),e.report.source));box.append(src);
- }else add("Injury report","No official report verified by this lock.");
+ }else add("Injury report",e?.later?"First archived bulletin was post-lock ("+time(e.later)+"); no status from it was used.":"No official report verified by this lock.");
  add("Estimated-only / unverified","Historical pace ≈ mean of both teams’ FGA + 0.44 × FTA − offensive rebounds + summed player turnovers, scaled to 48 minutes. No individual defensive assignments, replacement minutes, or projected game script were verified.");
  const src=node("p");src.append(anchor("ESPN results","https://www.espn.com/nba/schedule")," · ",anchor("NBA box-score archive","https://github.com/llimllib/nba_data")," · ",anchor("NBA statistical glossary","https://www.nba.com/stats/help/glossary"));
  box.append(src);d.append(box);return d;
@@ -282,6 +298,6 @@ function explanation(x,isAI=false,g){
  };
  wrap.addEventListener("toggle",fill);return wrap;
 }
-return Object.freeze({explanation,lockedMath,read,analyze,modelRef,mechanics,time,pickTitle});
+return Object.freeze({explanation,lockedMath,read,analyze,modelRef,mechanics,time,pickTitle,edgeTone,bulletins});
 })();
 if(typeof module!=="undefined")module.exports=globalThis.PulsePaper;

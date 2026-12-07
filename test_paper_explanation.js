@@ -29,3 +29,14 @@ const playerLog={...role,games:dates.map((date,i)=>({date,pts:[28,27,22][i]})),s
 r.snapshots[0].players.MIA.giannisantetokounmpo.recent=playerLog;
 assert.match(JSON.stringify(p.analyze(q,p.read(packet,q,{})).pro),/2 hit, 1 missed/);
 console.log("Verified separate lock math, venue evidence, injury/forecast lookahead rejection, and exact prop counts.");
+
+assert.equal(p.edgeTone(m.gap),"negative");
+assert.equal(p.edgeTone(p.lockedMath({...x,price:-114,p:.5390480072777681}).gap),"positive");
+assert.equal(p.edgeTone(0),"neutral");
+assert.equal(p.edgeTone(.0000001),"neutral");
+assert.equal(p.edgeTone(null),"neutral");
+assert.equal(p.bulletins([old],Date.parse("2026-12-07T12:59:00Z"),NaN).report,null);
+assert.equal(p.bulletins([old],Date.parse("2026-12-07T12:59:00Z"),NaN).later,old.published_at);
+assert.equal(p.bulletins([old],Date.parse(old.published_at),NaN).report,old);
+assert.equal(e.report.published_at,"2026-12-07T13:00:00Z");
+assert.equal(e.later,"2026-12-07T13:04:00Z");
