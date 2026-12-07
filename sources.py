@@ -29,7 +29,8 @@ def game_state(events):
             cancelled=state.get("name") in {"STATUS_CANCELED","STATUS_CANCELLED"}
             if not h[0] or not a[0]: continue
             out[k]=dict(id=e["id"],start=start,state=state["state"],home=h[0],away=a[0],hp=h[1],ap=a[1],
-                        cancelled=cancelled,final=bool(state.get("completed")) and state["state"]=="post"
+                        cancelled=cancelled,neutral_site=c.get("neutralSite") is True,
+                        final=bool(state.get("completed")) and state["state"]=="post"
                         and None not in (h[1],a[1]) and h[1]!=a[1])
         except (KeyError,IndexError,TypeError,ValueError): continue
     return out

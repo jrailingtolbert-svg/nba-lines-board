@@ -471,6 +471,47 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
  .pulse-view .toolbar:has(.prop-sidedness){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
  .pulse-view .toolbar .prop-sidedness{grid-column:auto;font-size:12px}
 }
+
+/* Matchup context uses whole-season, last-five, and venue records from before tip. */
+.pulse-view .team-name-link{color:var(--bright);text-decoration:none;border-radius:6px;transition:color .15s,background-color .15s}
+.pulse-view .team-name-link:hover{color:#ffd2eb;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.pulse-view .matchup-team-link{display:inline-block;border-bottom:1px solid #a36c93;padding:2px 3px;margin-inline:-3px;line-height:1.2}
+.pulse-view .scorebox-team-link{display:inline-flex;flex-direction:column;align-items:center;gap:3px;justify-content:center;min-height:44px;padding:3px 6px}
+.pulse-view .scorebox-team-link:hover{background:#41314c;color:#ffe0ef}
+.pulse-view .pulse .scorebox-team-link .team-name{color:#ead2e8;overflow-wrap:anywhere}
+.pulse-view .pulse .live-scoreboard[data-stage=pregame] .team-name{display:block}
+.pulse-view .team-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 15px}
+.pulse-view .team-record-group{border:1px solid var(--shell-line);border-radius:11px;padding:8px 10px;background:var(--card);min-width:0}
+.pulse-view .team-record-group h3{font-size:12px;line-height:1.28;color:var(--muted);font-weight:750;margin:0 0 5px;white-space:normal}
+.pulse-view .match-record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 0;max-width:370px;font-variant-numeric:tabular-nums}
+.pulse-view .match-record>div{min-width:0}
+.pulse-view .match-record dt{color:var(--muted);font-size:10px;line-height:1.3}
+.pulse-view .match-record dd{color:var(--bright);font-weight:820;font-size:13px;margin:0;line-height:1.25;white-space:nowrap}
+.pulse-view .pulse .match-record{margin:8px auto 0;max-width:235px;padding-top:7px;border-top:1px solid var(--shell-line)}
+.pulse-view .match-record-caption{display:block;grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:600;margin:0 0 3px;line-height:1.25}
+.pulse-view .pulse .live-scoreboard .match-record-caption{margin:0;text-align:center}
+.pulse-view .pulse .live-scoreboard:has(.match-record) .match-prices{margin-top:0}
+.pulse-view .pulse .live-scoreboard:has(.match-record) .team-name{margin-top:2px}
+.pulse-view .team-pages-link{font-size:12px;color:#f4c9e4;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--shell-line);border-radius:8px;padding:4px 10px;min-height:32px;text-decoration:none;font-weight:760;white-space:nowrap}
+.pulse-view .team-pages-link:hover{background:var(--control-hover);color:var(--bright)}
+.pulse-view .mast-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;min-width:0}
+.pulse-view .mast-actions #built{max-width:none}
+@media(max-width:760px){
+ .pulse-view .mast-actions{gap:6px}.pulse-view .mast-actions #built{display:block;font-size:9px;max-width:103px}
+ .pulse-view .team-pages-link{min-height:42px;padding-inline:10px}
+ .pulse-view .team-record-grid{gap:7px;margin-bottom:11px}
+ .pulse-view .team-record-group{padding:6px 7px}
+ .pulse-view .team-record-group .match-record{gap:3px}
+ .pulse-view .pulse .live-scoreboard{grid-template-columns:minmax(0,1fr) minmax(59px,.72fr) minmax(0,1fr);column-gap:5px}
+ .pulse-view .pulse .match-record{gap:2px}
+ .pulse-view .pulse .match-record dt{font-size:9px}.pulse-view .pulse .match-record dd{font-size:12px}
+}
+@media(max-width:350px){
+ .pulse-view .pulse .match-record{grid-template-columns:1fr;gap:3px}
+ .pulse-view .pulse .match-record>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px;text-align:start}
+ .pulse-view .pulse .match-record dd{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.pulse-view .team-name-link{transition:none}}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -518,7 +559,7 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
   </svg>
  </div>
  <div class="frame">
-  <div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><small id="built" class="muted"></small></div>
+  <div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><div class="mast-actions"><small id="built" class="muted"></small><a class="team-pages-link" href="./team.html">Teams</a></div></div>
   <div class="pulse-brand-row"><h1 id="board-title">PULSE</h1><button id="scenery-motion" class="scenery-motion" type="button" aria-label="Pause scenery" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path class="scenery-pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="scenery-play-icon" d="M5 3v14l12-7z"/></svg></button></div>
  </div>
 </header>
@@ -897,6 +938,46 @@ function renderMobileNav(){
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&researchOpen){researchOpen=false;renderMobileNav();$("mobile-nav").querySelector('[data-nav="research"]')?.focus({preventScroll:true});}});
 document.addEventListener("click",e=>{if(researchOpen&&!$("mobile-nav").contains(e.target)){researchOpen=false;renderMobileNav();}});
+function teamHref(g,code){
+ const params=new URLSearchParams({team:code,week:String(g.week),game:g.id,tab:state.pane});
+ if(state.pane==="sim"&&state.simView==="box")params.set("view","box");
+ return "./team.html?"+params.toString();
+}
+function teamLink(g,code,klass=""){
+ const a=el("a",names[code]||code,"team-name-link"+(klass?" "+klass:""));
+ a.href=teamHref(g,code);a.title="View "+(names[code]||code)+" team page";return a;
+}
+function recordText(record){
+ return record&&Number.isInteger(record.w)&&record.w>=0&&Number.isInteger(record.l)&&record.l>=0?record.w+"–"+record.l:"—";
+}
+function teamRecord(g,venue){
+ const r=g.team_records?.[venue];
+ const neutral=g.neutral_site===true||g.team_records?.neutral_site===true;
+ const site=neutral?"neutral":venue;
+ const dl=el("dl",undefined,"match-record");
+ for(const [title,key] of [["Season","season"],["Last 5","last5"],[neutral?"Neutral":venue==="home"?"Home":"Away",site]]){
+  const segment=el("div"),value=r?.[key],dd=el("dd",recordText(value));
+  dd.setAttribute("aria-label",recordText(value)==="—"?"Record not available":value.w+" wins, "+value.l+" losses");
+  segment.append(el("dt",title),dd);dl.append(segment);
+ }
+ return dl;
+}
+function matchupRecords(g,h){
+ if(!g.team_records?.away&&!g.team_records?.home)return;
+ h.append(el("span","Regular season W–L entering this game","match-record-caption"));
+ const grid=el("div",undefined,"team-record-grid");
+ for(const side of ["away","home"]){
+  const group=el("div",undefined,"team-record-group"),title=el("h3");
+  title.append(teamLink(g,g[side])," · "+((g.neutral_site||g.team_records?.neutral_site)?"Neutral":side==="away"?"Away":"Home"));
+  group.append(title,teamRecord(g,side));grid.append(group);
+ }
+ h.append(grid);
+}
+function scoreTeamLink(g,side){
+ const code=g[side],button=teamLink(g,code,"scorebox-team-link");
+ button.replaceChildren(el("span",code,"team-text"),el("span",names[code]||code,"team-name"));
+ return button;
+}
 function status(g){return g.state==="post"?"Final":g.state==="in"?"In progress":g.state==="cancelled"?"Cancelled":g.state==="archived"?"Archive":"Pregame";}
 function lines(g,p){
  const bs=[...new Set(g.lines.map(m=>m.book))].sort((a,b)=>a==="draftkings"?-1:b==="draftkings"?1:a.localeCompare(b));
@@ -1189,7 +1270,8 @@ function challengerScore(g,p,models){
  const grid=el("div",undefined,"challenger-score-grid");
  for(const t of data.teams){
   const box=el("div",undefined,"challenger-team");
-  box.append(el("small",t.site+" · "+t.code),el("b",t.name),el("strong",t.score??"—"),el("small","Projected points"));
+  const title=el("b");title.append(teamLink(g,t.code));
+  box.append(el("small",t.site+" · "+t.code),title,el("strong",t.score??"—"),el("small","Projected points"));
   if(t.actual!==null)box.append(el("small","Final: "+t.actual));
   grid.append(box);
  }
@@ -1266,12 +1348,13 @@ function liveTracker(g,p){
  const awayScore=el("strong","—"),homeScore=el("strong","—"),phase=el("span","Pregame","pill"),clock=el("small",""),lead=el("div",undefined,"lead-copy");
  const aDiff=el("small","", "team-name"),hDiff=el("small","", "team-name"),bar=el("div",undefined,"lead-line");
  bar.append(el("i"),el("i"));bar.setAttribute("aria-hidden","true");
- left.append(el("span",g.away,"team-text"),awayScore,el("span",names[g.away]||g.away,"team-name"),aDiff);
- right.append(el("span",g.home,"team-text"),homeScore,el("span",names[g.home]||g.home,"team-name"),hDiff);
+ left.append(scoreTeamLink(g,"away"),awayScore,aDiff,teamRecord(g,"away"));
+ right.append(scoreTeamLink(g,"home"),homeScore,hDiff,teamRecord(g,"home"));
  left.style.setProperty("--team-mark",teamAccents[g.away]||"#d09dd8");
  right.style.setProperty("--team-mark",teamAccents[g.home]||"#8cceb6");
  const marketsAtTip=el("div",undefined,"match-prices");marketsAtTip.hidden=true;
- center.append(phase,clock,lead);scorebar.append(left,center,right,bar,marketsAtTip);scorebar.setAttribute("aria-label","Score and point differential");host.append(scorebar);
+ center.append(phase,clock,lead);scorebar.append(left,center,right,bar,marketsAtTip);scorebar.setAttribute("aria-label","Score, point differential and records entering this game");
+ host.append(scorebar,el("span","Regular season W–L entering this game","match-record-caption"));
  const newest=el("div",undefined,"latest-play");newest.hidden=true;const newestText=el("span");
  newest.append(el("b","Latest play"),newestText);host.append(newest);
  const meta=el("div",undefined,"freshness"),fresh=el("strong","Checking captured quotes…"),basis=el("small","Pregame odds, not live prices");
@@ -1565,12 +1648,15 @@ function render(){
  const times=g.coverage||{};
  $("coverage").textContent=dayof(g.date)+" DraftKings coverage: "+cm+"/"+slate.length+" games with moneyline, spread and total · "+cp+"/"+slate.length+" with at least one prop. This game: main quotes "+ts(times.dk_latest)+" · primary prop snapshot "+ts(times.dk_props_at)+". A new build does not mean the quotes changed.";
  const h=$("header");h.replaceChildren();
- const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
+ const sub=el("div",undefined,"sub"),left=el("div"),title=el("h2");
+ title.append(teamLink(g,g.away,"matchup-team-link")," at ",teamLink(g,g.home,"matchup-team-link"));
+ left.append(el("div",g.away+" AT "+g.home,"eyebrow"),title);
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  const actions=el("div",undefined,"matchup-actions");
  actions.append(el("span",status(g),"pill"+(g.state==="in"?" warn":"")));
  if(g.sim_ready&&state.pane!=="sim"&&state.pane!=="live")actions.append(boxScoreJump());
  sub.append(left,actions);h.append(sub);
+ if(state.pane!=="live")matchupRecords(g,h);
  const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["paper","Paper Wagers"],["sim","Simulator"],["alternates","Alternates"],["injury","Injuries"]);
  const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
  let active;

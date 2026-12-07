@@ -183,3 +183,22 @@ function testSharedMethodology(){
  console.log("Verified shared methodology deduplication, rerender and visible alerts.");
 }
 testSharedMethodology();
+
+function testMatchupRecordLinks(){
+ const elem=(tag,value,className)=>({tag,value,className,children:[],attrs:{},
+  setAttribute(k,v){this.attrs[k]=v;},append(...xs){this.children.push(...xs);},replaceChildren(...xs){this.children=xs;}});
+ const mock=vm.createContext({URLSearchParams,state:{pane:"sim",simView:"box"},names:{CHI:"Bulls",BKN:"Nets"},el:elem});
+ const a=target.indexOf("function teamHref("),b=target.indexOf("function status(",a);
+ vm.runInContext(target.slice(a,b)+";this.records={teamHref,teamRecord,recordText}",mock);
+ const g={id:"2026-12-07:BKN@CHI",week:8,away:"BKN",home:"CHI",team_records:{
+  away:{season:{w:9,l:13},last5:{w:2,l:3},away:{w:3,l:7},home:{w:6,l:6}},
+  home:{season:{w:11,l:11},last5:{w:4,l:1},home:{w:7,l:4}}}};
+ const away=mock.records.teamRecord(g,"away"),home=mock.records.teamRecord(g,"home");
+ assert.equal(away.children[2].children[0].value,"Away");assert.equal(away.children[2].children[1].value,"3–7");
+ assert.equal(home.children[2].children[0].value,"Home");assert.equal(home.children[2].children[1].value,"7–4");
+ assert.equal(mock.records.recordText(null),"—");
+ assert.equal(mock.records.teamRecord({...g,neutral_site:true},"away").children[2].children[0].value,"Neutral");
+ assert.match(mock.records.teamHref(g,"BKN"),/^\.\/team\.html\?team=BKN&week=8&game=2026-12-07%3ABKN%40CHI&tab=sim&view=box$/);
+ console.log("Verified matchup venue records, unavailable states and team links.");
+}
+testMatchupRecordLinks();

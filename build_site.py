@@ -22,6 +22,7 @@ from original_only import challenger_report, slate
 from alternate_display import public_day
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
 from prop_quote import annotate, quote_identity
+from team_stats import collect_team_data
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
 PACIFIC=ZoneInfo("America/Los_Angeles")
@@ -482,12 +483,21 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         write(webout/"refresh-health.json",refresh)
     data=dict(generated=now.isoformat(),refresh=refresh,default_week=week(now.astimezone(CT).date().isoformat()),today=today.isoformat(),coverage=stamp_stats,
               games=sorted((r for r in games.values() if r["week"]>0),key=lambda r:(r["date"],r["start"] or "",r["away"])))
+    # Team records are display-only and are added after all model/simulator work.
+    targets={k:{**v,**schedule.get(k,{})} for k,v in games.items()}
+    team_records, team_data = collect_team_data(targets,state,now,fetch=None if fixture or source_fixture else http)
+    for g in data["games"]:
+        context=team_records.get(g["id"])
+        if context:
+            g["team_records"]=context
     write(state/"dk_props.json",props);write(state/"underdog.json",archive_ud)
     write(state/"schedule.json",schedule)
     if not public:write(state/"model.json",ft)
     template=(ROOT/"index.template.html").read_text()
     datajs=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     webout.mkdir(parents=True,exist_ok=True);(webout/"index.html").write_text(template.replace("/*__NBA_DATA__*/",datajs))
+    (webout/"team.html").write_bytes((ROOT/"team.template.html").read_bytes())
+    write(webout/"team-stats.json",team_data)
     (webout/"nba-live.js").write_bytes((ROOT/"nba-live.js").read_bytes())
     (webout/"ai-paper.html").write_bytes((ROOT/"ai-paper.html").read_bytes())
     for paper in sorted((ROOT/"ai-paper").glob("????-??-??.json")):

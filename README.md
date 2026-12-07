@@ -25,3 +25,8 @@ PULSE publishes two forecast engines only: the original **Dot’Tavious Challeng
 ### Supplemental public prop snapshots
 [Drop Coverage public projections JSON](https://thedropcoverage.com/api) is polled on each refresh. Only attributable sportsbook prices and exact thresholds are ingested. DraftKings fills only previously uncovered thresholds; other U.S. sportsbook rows stay under their own names. The same merged rows drive Player props and Simulator. Drop Coverage's data does not supply per-quote time, so these rows show first observed time for that version, not a newly quoted price. The system archives changed snapshots before tip and does not use this source’s predictions, edges, or hit rates. No paid key is needed.
 
+
+### Team records and player stats
+Click either team name on a matchup, or use **Teams**, to open one of the 30 team pages. The board shows regular-season records entering the game: overall, last five, and the relevant home or away split. Past games exclude the selected game's result and later results; unknown stats stay blank. The team pages show the latest regular-season records, scoring splits, recent scores and individual season stats.
+ 
+The display-only archive uses public ESPN team schedules, scoreboards and NBA season player statistics. Neutral-site games can count toward the overall record but not the home/away venue splits; the NBA Cup championship does not count. The cache reuses verified public data and publishes independent schedule/player refresh timestamps. Records and player stats are not inputs to Challenger, the simulator, or paper picks.
