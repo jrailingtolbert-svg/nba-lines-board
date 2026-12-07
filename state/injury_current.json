@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_12_30PM.pdf",
-  "published_at": "2026-12-07T17:30:00+00:00",
-  "checked_at": "2026-12-07T17:44:16.849349+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_12_45PM.pdf",
+  "published_at": "2026-12-07T17:45:00+00:00",
+  "checked_at": "2026-12-07T17:51:15.823548+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -110,6 +110,11 @@
             "player": "Kawhi Leonard",
             "status": "Out",
             "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Kevin McCullar Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           }
         ]
       }
