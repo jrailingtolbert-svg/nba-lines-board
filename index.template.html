@@ -195,7 +195,7 @@
   <div class="pulse-brand-row"><h1 id="board-title">PULSE</h1><button id="scenery-motion" class="scenery-motion" type="button" aria-label="Pause scenery" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path class="scenery-pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="scenery-play-icon" d="M5 3v14l12-7z"/></svg></button></div>
  </div>
 </header>
-<main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><p style="margin:7px 0 10px"><a href="./ai-paper.html">AI Paper picks</a></p><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div><details class="coverage-disclosure"><summary>Data coverage &amp; quote times</summary><p id="coverage" class="note"></p></details>
+<main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div><details class="coverage-disclosure"><summary>Data coverage &amp; quote times</summary><p id="coverage" class="note"></p></details>
 <div class="grid"><aside class="rail" aria-label="Week schedule"><h3 id="slate">Games</h3><select id="phone-games" class="phone-games" aria-label="Select matchup"></select><div id="games" role="tablist" aria-label="Matchups"></div></aside>
 <section class="detail" id="detail" aria-label="Matchup details"><div id="header"></div><div id="tabs" class="tabs" role="tablist" aria-label="Game information"></div><div id="pane" role="tabpanel"></div></section></div>
 <footer>Prices are sourced snapshots, not checkout odds. Archived lines are the last observed quote, not an official close. Model projections are experimental. Paper wagers are simulated. Independent research; not affiliated with DraftKings. Times are Central.</footer></main>
@@ -325,46 +325,34 @@ function table(dst,headers,rows,options={}){
 }
 function tab(dst,l,active,fn){const b=el("button",l);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(active));b.addEventListener("click",fn);dst.append(b);return b;}
 const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+"%":"—";
-const norm=s=>(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
-const mkAliases={points:"pts",rebounds:"reb",assists:"ast",threes:"3pm","3pointersmade":"3pm",
- ptsrebsasts:"pra",ptsrebast:"pra",pointsreboundsassists:"pra",ptsreb:"pr",pointsrebounds:"pr",
- ptsast:"pa",pointsassists:"pa",rebast:"ra",reboundsassists:"ra"};
-const marketKey=s=>mkAliases[norm(s)]||norm(s);
-const bookShort=s=>s==="draftkings"?"DK":s;
+const ORIGINAL_MODEL="Challenger v0.1";
+const originalPick=x=>x.real_wager===false&&["Challenger v0.1 / paper spread rules v1","Challenger v0.1 / open paper v2"].includes(x.model);
 const matchLine=(x,y)=>x==null?y==null:y!=null&&Number(x)===Number(y);
 function fitGame(g,m,side,line){
  const yes=new Map();
- for(const model of (g.model_report?.games||[]).slice().sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))){
+ for(const model of (g.model_report?.games||[]).filter(x=>x.model===ORIGINAL_MODEL).sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))){
   if(yes.has(model.model))continue;
   const v=model.lines.find(x=>x.market===m&&x.side===side&&matchLine(x.line,line));
   if(v&&Number.isFinite(v.p))yes.set(model.model,{...v,model:model.model,asof:model.asof});
  }
  return [...yes.values()];
 }
-function fitProp(g,book,r){
- return (g.model_report?.props||[]).filter(x=>x.book===book&&x.team===r.team&&norm(x.player)===norm(r.player)&&
-          marketKey(x.market)===marketKey(r.market)&&matchLine(x.line,r.line)).sort((a,b)=>Date.parse(b.asof)-Date.parse(a.asof))[0];
-}
 function showGameModels(g,m,z){
  const x=fitGame(g,m,z.side,z.line);return x.length?x.map(v=>v.model+" "+pct(v.p)+(v.push?" ("+pct(v.push)+" push)":"")).join(" · "):"Not priced at this line";
 }
 function showPaperAt(g,book,m,z){
- return (g.model_report?.paper||[]).filter(x=>x.real_wager===false&&x.book===book&&x.market===m&&x.side===z.side&&matchLine(x.line,z.line))
+ return (g.model_report?.paper||[]).filter(x=>originalPick(x)&&x.book===book&&x.market===m&&x.side===z.side&&matchLine(x.line,z.line))
   .map(x=>x.result+" @ "+money(x.price)).join(" · ")||"—";
 }
-function rankPropRows(rows,getFit,mode){
- const valid=new Set(["over","under","base_over","base_under"]);
- const field=valid.has(mode)?mode:null;
- return rows.map(row=>{
-  const fit=getFit(row);
-  const p=field?fit?.[field]:null;
-  return {row,fit,rank:Number.isFinite(p)&&p>=0&&p<=1?p:-1};
- }).sort((a,b)=>b.rank-a.rank||a.row.player.localeCompare(b.row.player)||
-  a.row.market.localeCompare(b.row.market)||a.row.line-b.row.line);
+function sortSimProps(rows,mode){
+ const field=mode==="over"?"p_over":mode==="under"?"p_under":null;
+ const p=x=>field&&Number.isFinite(x[field])?x[field]:-1;
+ return rows.slice().sort((a,b)=>p(b)-p(a)||
+  a.player.localeCompare(b.player)||a.market.localeCompare(b.market)||a.line-b.line);
 }
 const weeks=[...new Set(DATA.games.map(x=>x.week))].sort((a,b)=>a-b);
 const hash=()=>new URLSearchParams(location.hash.slice(1));
-const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",propSort:"player",serial:0};
+const state={week:Number(hash().get("week"))||DATA.default_week,game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",serial:0};
 function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});history.replaceState(null,"","#"+p.toString());}
 function quote(x){return x.book==="draftkings"?"DraftKings":"Other books";}
 function useGame(){
@@ -424,36 +412,19 @@ function props(g,p){
  const q=el("input");q.type="search";q.placeholder="Search player or team";q.setAttribute("aria-label","Search player or team");
  const kind=el("select");kind.setAttribute("aria-label","Prop market");
  for(const k of ["",...new Set(rows.map(e=>e.market).sort())]){const opt=el("option",k||"All prop markets");opt.value=k;kind.append(opt);}
- const sort=el("select");sort.setAttribute("aria-label","Sort by model probability");
- for(const [id,name] of [["player","Player A–Z"],["over","Highest model Over (context)"],
-  ["under","Highest model Under (context)"],["base_over","Highest model Over (standalone)"],["base_under","Highest model Under (standalone)"]]){
-  const option=el("option",name);option.value=id;sort.append(option);
- }
- q.value=state.filter;kind.value=state.kind;sort.value=state.propSort;const controls=el("div",undefined,"toolbar");controls.append(q,kind,sort);p.append(controls);
+ q.value=state.filter;kind.value=state.kind;
+ const controls=el("div",undefined,"toolbar");controls.append(q,kind);p.append(controls);
  const results=el("div");p.append(results);
- function filter(){state.filter=q.value;state.kind=kind.value;state.propSort=sort.value;results.replaceChildren();
+ function filter(){state.filter=q.value;state.kind=kind.value;results.replaceChildren();
   const f=state.filter.trim().toLowerCase();const filtered=rows.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f)));
-  const picked=rankPropRows(filtered,x=>fitProp(g,state.propbook,x),state.propSort);
-  results.append(el("p",picked.length+" of "+rows.length+" lines","desc"));
-  if(!picked.length){empty(results,"No props match this filter.");return;}
-  if(state.propSort!=="player"){
-   const ranked=picked.filter(x=>x.rank>=0).length;
-   text(results,ranked?ranked+" ranked by the selected model probability. Lines without that forecast appear last.":"No exact forecasts for this model and side in the current filter.");
-  }
-  if(g.model_report?.props?.length)text(results,"Prop Lab probabilities are conditional on playing. Standalone and game-context estimates are shown separately. Push probability, when applicable, is not counted as Over or Under.");
-  table(results,priced?["Player","Market","Line","Over","Under","Source / time","Model O / U","Projected","Model snapshot"]:["Player","Market","Threshold","Model higher / lower","Model snapshot"],picked.map(({row:x,fit})=>{
-   const est=fit?"Standalone "+pct(fit.base_over)+" / "+pct(fit.base_under)+(Number.isFinite(fit.over)?" · Context "+pct(fit.over)+" / "+pct(fit.under):"")+((fit.push||fit.base_push)?" · Push "+pct(fit.push||fit.base_push):""):"Not priced at this line";
-   return priced?[x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,money(x.prices.O),money(x.prices.U),x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote),est,fit?.mean!=null?fit.mean.toFixed(1):"—",fit?ts(fit.asof):"—"]:
-      [x.player+" · "+x.team,x.market,x.line,est,fit?ts(fit.asof):"—"];
-  }),{
-   forecastTitle:state.propSort==="player"?(priced?"Model O / U":"Model higher / lower"):
-    (state.propSort.includes("under")?(priced?"Model Under":"Model Lower"):(priced?"Model Over":"Model Higher")),
-   forecasts:picked.map(({fit,rank})=>state.propSort==="player"?
-    (fit?(Number.isFinite(fit.over)?cardCell(pct(fit.over)+" / "+pct(fit.under),"Game context"):cardCell(pct(fit.base_over)+" / "+pct(fit.base_under),"Standalone")):"—"):
-    (rank>=0?cardCell(pct(rank),state.propSort.startsWith("base_")?"Standalone":"Game context"):"—"))
-  });
+  results.append(el("p",filtered.length+" of "+rows.length+" lines","desc"));
+  if(!filtered.length){empty(results,"No props match this filter.");return;}
+  table(results,priced?["Player","Market","Line","Over","Under","Source / time"]:["Player","Market","Threshold"],
+   sortSimProps(filtered,"player").map(x=>priced?
+    [x.player+" · "+x.team,x.market+(x.variant==="alternate"?" (alt)":""),x.line,money(x.prices.O),money(x.prices.U),
+     x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]:[x.player+" · "+x.team,x.market,x.line]));
  }
- q.oninput=filter;kind.onchange=filter;sort.onchange=filter;filter();
+ q.oninput=filter;kind.onchange=filter;filter();
 }
 function moveGame(g,p){
  text(p,"Timestamped game-market history. These are observed pregame quotes only; the last observed quote is not necessarily the official close.");
@@ -484,7 +455,7 @@ function injury(g,p){
   if(x?.players?.length)table(p,["Player","NBA status","Report reason"],x.players.map(y=>[y.player,y.status,y.reason||"—"]));
   else text(p,x?.status==="confirmed_clear"?"The bulletin explicitly reported no injuries.":"A missing or unsubmitted list does not mean the roster is healthy.");
  }
- note(p,"The simulator shows a market baseline and separate, experimental Minutes & Roles scenarios. Its standard prop view skips reported Out players and flags other statuses. Challenger v0.1 does not use injuries. The separately run Injury Shadow and Pace + Injury models, and Prop Lab when a verified report was supplied, incorporate injury information.");
+ note(p,"Challenger v0.1 does not use injury information. The original simulator skips players reported out in its prop view; its team scores are not adjusted again for injuries.");
 }
 async function simulator(g,p){
  const shell=el("div");p.append(shell);
@@ -499,68 +470,24 @@ async function simulator(g,p){
   if(!shell.isConnected)return;
   shell.replaceChildren();
   const z=simulationCache.get(g.date)[g.id];
-  if(!z){empty(shell,"No simulator result in this snapshot.");return;}
+  if(!z||z.version!=="Market Scenario Simulator v1"){empty(shell,"No original simulator result in this snapshot.");return;}
   const labelLine=el("p",undefined,"desc");
-  labelLine.append(el("strong","Slate Simulator")," · "+z.draws.toLocaleString()+" simulated draws · Run "+ts(z.calculated_at)+".");
+  labelLine.append(el("strong","Original Dot’Tavious Simulator")," · "+z.draws.toLocaleString()+" simulated draws · Run "+ts(z.calculated_at)+".");
   shell.append(labelLine);
   if(z.player_props.some(x=>x.seen&&x.source)){const cite=el("p",undefined,"desc");cite.append("Supplemental prop prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),".");shell.append(cite);}
-  note(shell,"Separate from Models & paper. Score draws are anchored to the market, so they aren’t independent evidence of a betting edge. The market baseline uses recent box scores for props when available. Minutes & Roles is an independent experiment with separate scores and prop distributions.");
+  note(shell,"Score draws use the original market-anchored simulator, separate from Challenger. Player simulations use recent box scores when available.");
   if(z.score){
    table(shell,["Projection","Points"],[[g.away,z.score.away],[g.home,z.score.home],["Game total",z.score.total_mean]]
      .map(([team,v])=>[team,Number.isFinite(v)?v.toFixed(1):"—"]));
   }
-  const role=z.role_scenarios;
-  const section=el("details");section.open=true;section.append(el("summary","Minutes & Roles · experimental"));shell.append(section);
-  if(!role?.cases?.length){text(section,"No new-model output in this snapshot. Archived market projections remain unchanged.");}
-  else{
-   note(section,"No comparable-lineup matching. Projects 240 regulation minutes per team, then applies player efficiency and opponent shot-zone data. The injury scenarios make no assumptions about the odds of a player sitting.");
-   const fmt=v=>Number.isFinite(v)?v.toFixed(2):"—";
-   const stage={group:"Cup group play",quarterfinal:"Cup quarterfinal",semifinal:"Cup semifinal",championship:"Cup championship"};
-   text(section,"Schedule: "+(stage[role.cup_stage]||"No verified Cup stage")+" · Cup effects require historical evidence, not an automatic boost.");
-   table(section,["Team","Points scored / 100 poss.","Points allowed / 100 poss.","Possessions / game"],
-    [g.away,g.home].map(t=>[t,fmt(role.team_ratings?.[t]?.off_rating?.[0]),fmt(role.team_ratings?.[t]?.def_rating?.[0]),fmt(role.team_ratings?.[t]?.possessions?.[0])]));
-   for(const club of [g.away,g.home]){
-    const pc=role.play_context?.[club];if(!pc)continue;
-    const details=el("details");details.append(el("summary",club+" shot profile & foul trends"));section.append(details);
-    table(details,["Zone","Scored / attempt","Allowed / attempt","Team attempts","Opponent attempts"],
-     ["paint","outside"].map(k=>[k,fmt(pc.offense?.[k]?.points_per_attempt),fmt(pc.defense?.[k]?.points_per_attempt),
-       pc.offense?.[k]?.attempts??"—",pc.defense?.[k]?.attempts??"—"]));
-    const counts={ftm:"FT made",fta:"FT attempts",four_point_plays:"Made four-point plays",offensive_fouls:"Offensive fouls",
-                  defensive_fouls:"Defensive fouls",unclassified_fouls:"Unclassified fouls"};
-    table(details,["Stat","Per team game","Verified games"],Object.entries(counts).map(([k,v])=>[v,fmt(pc.averages?.[k]?.per_game),pc.averages?.[k]?.games??"—"]));
-    details.append(link("Team and player averages + game logs (JSON)","team-efficiency/"+club+".json"));
-   }
-   for(const c of role.cases){
-    const titles={confirmed_statuses:"Confirmed statuses",uncertain_play:"If uncertain players play",uncertain_sit:"If uncertain players sit"};
-    const panel=el("details");panel.open=true;panel.append(el("summary",titles[c.mode]||"Scenario"));section.append(panel);
-    table(panel,["Team","Projected points","Rest","Bench minutes","Bench points","Injury coverage"],[g.away,g.home].map(t=>{
-     const v=c.teams[t]||{};return [t,fmt(c.expected_points[t]),v.back_to_back?"Back-to-back":v.rest_days==null?"Unknown":v.rest_days+" days",
-      fmt(v.bench_minutes),fmt(v.bench_points),v.injury_status==="available"?"Verified":"Not verified"];}));
-    if(c.score)text(panel,"Middle 80%: total "+c.score.total_range.join(" to ")+" · home margin "+c.score.home_margin_range.join(" to ")+".");
-    for(const t of [g.away,g.home]){
-     const club=el("details");club.append(el("summary",t+" rotation and player rates"));panel.append(club);
-     const v=c.teams[t]||{};
-     if(v.out?.length)text(club,"Out: "+v.out.join(", ")+".");
-     if(!v.players?.length){text(club,"Not enough reliable rotation data.");continue;}
-     text(club,"Roster: "+(v.roster_status==="timestamped_espn_roster"?"current, timestamped":"inferred from recent games")+".");
-     table(club,["Player","Role","Minutes","Pts / used play","PTS","REB","AST","FTM / FTA","Four-point plays","Off. / def. fouls"],
-      v.players.map(p=>[p.name,p.role,fmt(p.minutes),fmt(p.points_per_used_play),fmt(p.projected.PTS),fmt(p.projected.REB),fmt(p.projected.AST),
-       fmt(p.projected.FTM)+" / "+fmt(p.projected.FTA),fmt(p.projected.FOUR_POINT_PLAYS),fmt(p.projected.OFFENSIVE_FOULS)+" / "+fmt(p.projected.DEFENSIVE_FOULS)]));
-    }
-    if(c.score?.exact_lines?.length){
-     const d=el("details");d.append(el("summary","DraftKings game lines"));panel.append(d);
-     table(d,["Market","Side","Line","Win","Push"],c.score.exact_lines.map(x=>[prices[x.market]||x.market,x.side,x.line??"—",pct(x.p_win),pct(x.p_push)]));
-    }
-    if(c.role_props?.length){
-     const d=el("details");d.append(el("summary","DraftKings player props"));panel.append(d);
-     table(d,["Player","Market","Line","Projected","Over","Under","Push"],c.role_props.map(x=>[x.player,x.market,x.line,fmt(x.projected),pct(x.p_over),pct(x.p_under),pct(x.p_push)]));
-    }
-   }
-  }
-  const bar=el("div",undefined,"toolbar"),view=el("select"),bk=el("select"),query=el("input");
+  const bar=el("div",undefined,"toolbar"),view=el("select"),bk=el("select"),query=el("input"),sort=el("select");
   view.setAttribute("aria-label","Simulator market type");for(const k of ["Game lines","Player props"]){const o=el("option",k);o.value=k;view.append(o);}
   bk.setAttribute("aria-label","Simulator sportsbook");query.type="search";query.placeholder="Filter player or market";query.setAttribute("aria-label","Search simulated props");
-  bar.append(view,bk,query);shell.append(bar);
+  sort.setAttribute("aria-label","Sort simulated prop probability");
+  for(const [id,txt] of [["player","Player A–Z"],["over","Highest simulated Over"],["under","Highest simulated Under"]]){
+   const o=el("option",txt);o.value=id;sort.append(o);
+  }
+  bar.append(view,bk,query,sort);shell.append(bar);
   const grid=el("div");shell.append(grid);
   const data=()=>view.value==="Player props"?z.player_props:z.game_lines;
   const reset=()=>{const old=bk.value;bk.replaceChildren();
@@ -568,11 +495,12 @@ async function simulator(g,p){
    bk.value=[...bk.options].some(o=>o.value===old)?old:"draftkings";
   };
   function draw(){
-   const prop=view.value==="Player props";query.hidden=!prop;grid.replaceChildren();
-   const q=query.value.trim().toLowerCase();const rows=data().filter(x=>x.book===bk.value&&(!prop||!q||(x.player+" "+x.market+" "+x.team).toLowerCase().includes(q)));
+   const prop=view.value==="Player props";query.hidden=!prop;sort.hidden=!prop;grid.replaceChildren();
+   const q=query.value.trim().toLowerCase();let rows=data().filter(x=>x.book===bk.value&&(!prop||!q||(x.player+" "+x.market+" "+x.team).toLowerCase().includes(q)));
    if(!rows.length){empty(grid,"No simulated "+(prop?"player props":"game lines")+" for this book and filter.");return;}
    text(grid,rows.length+" lines · "+rows.filter(x=>Number.isFinite(prop?x.p_over:x.p_win)).length+" priced.");
    if(prop){
+    rows=sortSimProps(rows,sort.value);
     table(grid,["Player","Market","Line","Quoted O / U","Sim O / U","Push","Projected","NBA status","Basis","Source / time"],rows.map(x=>[
      x.player+(x.team?" · "+x.team:""),x.market,x.line??"—",x.prices?money(x.prices.O)+" / "+money(x.prices.U):"—",
      pct(x.p_over)+" / "+pct(x.p_under),pct(x.p_push),Number.isFinite(x.projected)?x.projected.toFixed(1):"—",x.injury_status||"—",marketView[x.status]||x.status,x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]));
@@ -581,7 +509,7 @@ async function simulator(g,p){
        prices[x.market]||x.market,x.side,x.line==null?"—":gameCategory(x.market)?money(x.line):x.line,money(x.american),pct(x.p_win),pct(x.p_loss),pct(x.p_push),ts(x.quote)]));
    }
   }
-  view.onchange=()=>{reset();draw();};bk.onchange=draw;query.oninput=draw;reset();draw();
+  view.onchange=()=>{reset();draw();};bk.onchange=draw;query.oninput=draw;sort.onchange=draw;reset();draw();
   if(z.injuries?.published_at)text(shell,"Injury input: "+ts(z.injuries.published_at)+(z.injuries.freshness==="stale"?" · stale":"")+".");
   if(z.player_history?.through)text(shell,"Public box-score history through "+z.player_history.through+". Prop estimates are conditional on playing.");
  }catch{if(shell.isConnected){shell.replaceChildren();empty(shell,"Simulator snapshot could not load. Refresh and try again.");}}
@@ -647,11 +575,11 @@ function move(g,p){
  sel.onchange=paint;paint();
 }
 function model(g,p){
- const model=g.model_report,gameModels=model?.games||[],paper=(model?.paper||[]).filter(x=>x.real_wager===false);
+ const model=g.model_report,gameModels=(model?.games||[]).filter(x=>x.model===ORIGINAL_MODEL),paper=(model?.paper||[]).filter(originalPick);
  if(!gameModels.length&&!paper.length){empty(p,"No published model run or paper selection for this matchup.");return;}
  if(gameModels.length){
-  p.append(el("h3","Model runs"));
-  text(p,"Published pregame forecasts. A model only appears beside an offer it priced at that exact line. Older model runs and alternate totals are kept here.");
+  p.append(el("h3","Original Dot’Tavious Challenger"));
+  text(p,"Original Challenger v0.1 pregame forecasts. An estimate appears beside an offer only at the exact line and side it priced.");
   table(p,["Model","Snapshot","Expected away–home","Priced sides"],gameModels.map(x=>[
     x.model,(x.asof_kind?x.asof_kind+": ":"")+ts(x.asof),
     x.away==null||x.home==null?"Winner only":x.away.toFixed(1)+"–"+x.home.toFixed(1),
@@ -789,7 +717,7 @@ function liveTracker(g,p){
   updateLiveHeader(x);
   meta.textContent=(lastResult?"ESPN checked "+ts(new Date(lastResult).toISOString())+" · ":"")+
     (priceErr?"Archive check failed · ":"")+"The line and odds are captured before tip. Live status compares the current score or stat with that line, not a prediction.";
-  const s=q.value.trim().toLowerCase(),pp=activeGame.published_paper||g.model_report?.paper||[];
+  const s=q.value.trim().toLowerCase(),pp=(activeGame.published_paper||g.model_report?.paper||[]).filter(originalPick);
   const next=new Map(),entries=[];
   for(const r of rows){
    const k=keyFor(r),before=previous.get(k);
@@ -885,7 +813,7 @@ function render(){
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
- const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Models & paper"],["sim","Simulator"],["injury","Injuries"]);
+ const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["sim","Simulator"],["injury","Injuries"]);
  const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
  let active;
  for(const [id,l] of opts){

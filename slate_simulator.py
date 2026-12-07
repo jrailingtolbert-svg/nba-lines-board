@@ -14,9 +14,9 @@ import random
 import re
 from statistics import NormalDist
 import unicodedata
-from role_engine import matchup, with_draws, player_prop_draws
+from original_only import SIMULATION, SIM_NOTES
 
-VERSION = "Market Scenario Simulator v1"
+VERSION = SIMULATION
 ND = NormalDist()
 BOOK_PRIORITY = ("draftkings", "fanduel", "betmgm", "caesars")
 MARKETS = {
@@ -218,7 +218,7 @@ def _prop_groups(props):
                 out[k] = candidate
     return out
 
-def simulate_game(game, injuries=None, player_history=None, draws=8000, role_context=None, play_context=None):
+def simulate_game(game, injuries=None, player_history=None, draws=8000):
     """Return exact-line score and prop simulations, keeping market-only and history labels separate."""
     if not isinstance(draws, int) or not (256 <= draws <= 50000):
         raise ValueError("draws must be an integer from 256 through 50000")
@@ -294,52 +294,7 @@ def simulate_game(game, injuries=None, player_history=None, draws=8000, role_con
                 if pk == "market_only_reference":
                     result["anchor_line"], result["anchor_quote"] = anchor[1], anchor[3]
         props.append(result)
-    role_output = None
-    if role_context:
-        valid = isinstance(report,dict) and report.get("status")=="available" and report.get("freshness")=="fresh"
-        role_output=with_draws(matchup(role_context,date,home,away,report.get("teams") if valid else {},
-                                       play_context,neutral=game.get("neutral",False)),home,away,draws)
-        for case in role_output.get("cases",[]):
-            if case.get("score"):
-                score=case["score"]
-                rng=random.Random(95)  # Same draw stream as the displayed scenario summary.
-                from role_engine import score_draws
-                ss=score_draws(case["expected_points"][home],case["expected_points"][away],rng,draws)
-                mg=Counter(h-a for h,a in ss);tt=Counter(h+a for h,a in ss)
-                score["exact_lines"]=[]
-                for row in outcomes:
-                    kind={"alternate_spreads":"spreads","alternate_totals":"totals"}.get(row["market"],row["market"])
-                    side, p = row["side"], row["line"]
-                    if row["book"]!="draftkings":continue
-                    if kind=="totals" and side in ("over","under") and p is not None:
-                        probs=_split(tt,lambda v:(v-p)*(1 if side=="over" else -1))
-                    elif side in (home,away) and (kind=="h2h" or kind=="spreads" and p is not None):
-                        probs=_split(mg,lambda v:v*(1 if side==home else -1)+(0 if kind=="h2h" else p))
-                    else:continue
-                    score["exact_lines"].append({**row,"p_win":probs[0],"p_loss":probs[1],"p_push":probs[2]})
-            cache2={}
-            roster={(t,p["key"]):p for t,v in case["teams"].items() for p in v["players"]}
-            case["role_props"]=[]
-            for row in props:
-                t, nm = row.get("team"),_norm(row.get("player"))
-                pl=roster.get((t,nm))
-                kind=MARKETS.get(_norm(row.get("market","")))
-                if row["book"]!="draftkings" or pl is None or kind is None or row["line"] is None:continue
-                if (t,nm) not in cache2:
-                    hh=role_context.get("teams",{}).get(t,{}).get("players",{}).get(nm,[])
-                    cache2[t,nm]=player_prop_draws(pl,hh,date,_rng(game.get("id"),t,nm,case["mode"]),min(draws,2000))
-                vals=[sum(v[k] for k in kind) for v in cache2[t,nm] if all(k in v for k in kind)]
-                if len(vals)<.9*min(draws,2000):continue
-                o,u,push=_split(Counter(vals),lambda v:v-row["line"])
-                case["role_props"].append({**row,"status":"experimental_minutes_roles","p_over":o,"p_under":u,
-                                           "p_push":push,"projected":round(sum(vals)/len(vals),3)})
     return dict(version=VERSION, draws=draws, score=model, game_lines=outcomes, player_props=props,
-                role_scenarios=role_output,
                 injuries=dict(status=report.get("status"), published_at=report.get("published_at"), source=report.get("source"))
                           if isinstance(report, dict) else None,
-                notes=["Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
-                       "Props use recent box-score samples where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
-                       "Prop estimates are conditional on the player participating; reported Out players are not priced.",
-                       "Minutes and Roles scenarios are experimental and separate from the market baseline."])
-
-
+                notes=SIM_NOTES)

@@ -16,9 +16,9 @@ from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num, E
 from book_extension import fetch_extended
 from archive_odds import collect_archive
 from nba_injuries import fetch_injury_report, injuries_for_game
-import role_inputs, role_play_data
 from player_history import collect as collect_history, for_game as player_game_history
 from slate_simulator import simulate_game
+from original_only import challenger_report, slate
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
@@ -389,33 +389,9 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         try:player_hist,history_health=collect_history(today)
         except Exception as err:history_health={"status":"unavailable","reason":type(err).__name__}
     stamp_stats["player_history"]=history_health
-    rotation_history=None
-    play_rows=[]
-    play_health={}
-    role_rosters={}
-    if not fixture:
-        try:rotation_history=role_inputs.collect(today)
-        except Exception as error:stamp_stats["role_history_error"]=type(error).__name__
-        try:role_rosters=role_inputs.collect_rosters({x for g in schedule.values() if g.get("state")=="pre" for x in (g.get("home"),g.get("away")) if x})
-        except Exception as error:stamp_stats["role_roster_error"]=type(error).__name__
-        try:play_rows,play_health=role_play_data.collect(today)
-        except Exception as error:play_health={"status":"unavailable","reason":type(error).__name__}
-    play_by_day={}
-    stamp_stats["role_play_history"]=play_health
-    if play_rows:
-        for club, context in role_play_data.for_game(play_rows,today).items():
-            keep=("game_id","date","team","opponent","ftm","fta","four_point_plays","offensive_fouls",
-                  "defensive_fouls","unclassified_fouls","offense","defense")
-            def concise(row):
-                return {k:row.get(k) for k in keep}
-            per_game=[{**concise(row),"players":{pid:{**concise(p),"name":p.get("name"),
-               "minutes":p.get("minutes")} for pid,p in row["players"].items()}} for row in context["per_game"]]
-            pack={**context,"per_game":per_game,"cutoff":today.isoformat(),"source":role_play_data.SOURCE}
-            path=webout/"team-efficiency"/(club+".json")
-            path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_text(json.dumps(pack,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n")
     stamp_stats["injuries"]={k:injury_r.get(k) for k in ("status","freshness","published_at")}
-    published=read(ROOT/"site-model-data.json",{})
+    published={e:f for e,r in read(ROOT/"site-model-data.json",{}).items()
+               if (f:=challenger_report(r))}
     archive_file=state/"open_close_archive.json"
     independent=read(archive_file,{"games":{},"checked_at":None,"source":None})
     due=not independent.get("checked_at") or now-stamp(independent["checked_at"])>timedelta(hours=6)
@@ -438,7 +414,12 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     prop_counts=archive_dk_props(state,webout,props,schedule,clock() if public and not fixture else now,resight)
     simdir=state/"simulations";simdir.mkdir(parents=True,exist_ok=True)
     daily={}
-    for path in simdir.glob("????-??-??.json"):daily[path.stem]=read(path,{})
+    for path in simdir.glob("????-??-??.json"):
+        old=read(path,{})
+        clean=slate(old)
+        if clean!=old:
+            write(path,clean)
+        daily[path.stem]=clean
     for key,r in games.items():
         hs=histories.get(key,[])
         current={}
@@ -456,10 +437,8 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         if r.get("start") and r["state"]=="pre" and now+timedelta(minutes=2)<stamp(r["start"])<=now+timedelta(hours=30) and (r["lines"] or r["props"] or r["other_props"]):
             try:
                 target_day=date.fromisoformat(day)
-                if day not in play_by_day:play_by_day[day]=role_play_data.for_game(play_rows,target_day)
-                role_data=role_inputs.for_game(rotation_history,target_day,{r["away"],r["home"]},home=r["home"],away=r["away"],roster_snapshots=role_rosters,as_of=datetime.now(timezone.utc)) if rotation_history else None
                 result=simulate_game(r,injuries=r.get("injuries"),player_history=player_game_history(player_hist,target_day,{r["away"],r["home"]}),
-                                     draws=8000,role_context=role_data,play_context=play_by_day[day])
+                                     draws=8000)
                 result["calculated_at"]=now.isoformat()
                 result["player_history"]=history_health
                 if result.get("injuries"):result["injuries"]["freshness"]=(r.get("injuries") or {}).get("freshness")
@@ -471,7 +450,6 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         r["coverage"]={"dk_core":sorted(verified),"dk_latest":max((x["quote"] for x in verified.values()),key=stamp,default=None),
                        "dk_prop_count":len(r["props"]["rows"]) if r["props"] else 0,"dk_props_at":r["props"]["quote"] if r["props"] else None,
                        "book_count":len({x["book"] for x in r["lines"]})}
-        if key in ft:r["model"]=ft[key]
         if key in published:r["model_report"]=paper_state(published[key],r)
     for key,value in daily.items():
         if value:
