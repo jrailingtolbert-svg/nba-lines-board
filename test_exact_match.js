@@ -52,3 +52,36 @@ assert.equal(ranked("player"),"ABCD");
 assert.equal(ctx.match.showPaperAt({model_report:{paper:[{...pick,model:"AI Paper",result:"W"}]}},
   "draftkings","spreads",ticket),"—");
 console.log("Original simulator probability sort checks passed.");
+
+async function verifyAlternates(){
+ const start=target.indexOf("const alternateCache=");
+ const end=target.indexOf("function renderPane(",start);
+ const empty=(n,value)=>n.append({content:value});
+ const el=(tag,content)=>({tag,content,value:"",children:[],isConnected:true,
+  append(...values){this.children.push(...values);if(this.tag==="select"&&values.length&&this.children.length===values.length)this.value=values[0].value;},
+  replaceChildren(){this.children=[];},setAttribute(k,v){this[k]=v;}});
+ const observed=[];
+ let payload={date:"2026-12-07",version:"v0.2-frozen-22647",unverified:true,games:{
+  "2026-12-07:BKN@CHI":{asof:"2026-12-07T15:00Z",rows:[
+   {player:"Player A",team:"CHI",market:"PTS",side:"over",line:22.5,p:.61},
+   {player:"Player B",team:"BKN",market:"REB",side:"under",line:6.5,p:.84}
+  ]}
+ }};
+ const audit=vm.createContext({el,empty,note:empty,text:empty,ts:String,names:{},caps:String,pct:x=>Math.round(x*100)+"%",
+  fetch:async()=>({ok:true,json:async()=>payload}),table:(_,headers,rows)=>observed.push({headers,rows})});
+ vm.runInContext(target.slice(start,end)+";this.open=alternates",audit);
+ const parent=el("section");
+ await audit.open({date:"2026-12-07",id:"2026-12-07:BKN@CHI"},parent);
+ assert.match(parent.children[0].content,/^Unverified:/);
+ assert.equal(observed[0].rows[0][0],"Player B · BKN");
+ assert.equal(observed[0].rows[0][2],6.5);
+ const side=parent.children[1].children[1].children[2];
+ side.value="over";side.onchange();
+ assert.equal(observed[1].rows.length,1);
+ assert.equal(observed[1].rows[0][0],"Player A · CHI");
+ const missing=el("section");
+ await audit.open({date:"2026-12-07",id:"2026-12-07:AAA@BBB"},missing);
+ assert.match(missing.children[1].children[0].content,/No alternate forecasts/);
+ console.log("Verified unverified warning, generated threshold, sorting, filter, and empty match.");
+}
+verifyAlternates().catch(err=>{console.error(err);process.exitCode=1;});

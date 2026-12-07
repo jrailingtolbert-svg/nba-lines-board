@@ -19,6 +19,7 @@ from nba_injuries import fetch_injury_report, injuries_for_game
 from player_history import collect as collect_history, for_game as player_game_history
 from slate_simulator import simulate_game
 from original_only import challenger_report, slate
+from alternate_display import public_day
 from public_snapshots import capture_drop, supplemental_for_game, merge_props
 MOON="https://moonshotparlays.com"
 ANCHOR=date(2026,10,19)
@@ -488,6 +489,16 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
     for paper in sorted((ROOT/"ai-paper").glob("????-??-??.json")):
         (webout/"ai-paper").mkdir(exist_ok=True)
         (webout/"ai-paper"/paper.name).write_bytes(paper.read_bytes())
+    if public:
+        for path in sorted((ROOT/"alternate-forecasts").glob("????-??-??.json")):
+            try:
+                packet=public_day(read(path,{}),path.stem,now)
+                if packet:
+                    q=webout/"alternate-forecasts"/path.name
+                    q.parent.mkdir(exist_ok=True)
+                    q.write_text(json.dumps(packet,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
+            except (ValueError,TypeError,AttributeError,KeyError):
+                print("Skipped invalid alternate display file:",path.name)
     live_days={}
     for g in data["games"]:
         if abs((today-date.fromisoformat(g["date"])).days)>7:continue

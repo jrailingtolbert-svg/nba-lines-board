@@ -229,6 +229,8 @@ function cardPlan(headers,options){
   variants:r=>r[0]==="Moneyline"?[caps(r[1]),"To win",r[3]]:null};
  if(first==="Player"&&has("NBA status")&&has("Report reason"))return {
   title:()=> "Injury report",cols:["Player","NBA status"],cells:r=>[r[0],cardCell(r[1],"",statusTone(r[1]))]};
+ if(first==="Player"&&has("Generated line"))return {
+  title:r=>r[0],cols:["Generated line","Forecast"],cells:r=>[cardCell(r[3]+" "+r[2],r[1]),r[4]]};
  if(first==="Player"&&has("Sim O / U"))return {
   title:r=>r[0],cols:["Prop / line","Quoted O / U","Sim O / U"],cells:r=>[cardCell(r[2],r[1]),r[3],r[4]]};
  if(first==="Player"&&has("Over"))return {
@@ -372,7 +374,7 @@ function renderRail(g){
  $("games").replaceChildren();
  const list=DATA.games.filter(x=>x.week===state.week);
  $("slate").textContent=list.length+" "+(list.length===1?"game":"games");
- const go=x=>{state.game=x.id;state.pane=state.pane==="live"?"live":"lines";state.book="draftkings";state.propbook="draftkings";state.kind="";state.filter="";render();if(matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});};
+ const go=x=>{state.game=x.id;state.pane=["live","alternates"].includes(state.pane)?state.pane:"lines";state.book="draftkings";state.propbook="draftkings";state.kind="";state.filter="";render();if(matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});};
  const picker=$("phone-games");picker.replaceChildren();
  for(const x of list){const o=el("option",dayof(x.date)+" · "+x.away+" @ "+x.home+(x.state==="in"?" · LIVE":x.state==="post"?" · Final":""));o.value=x.id;picker.append(o);}
  picker.value=g.id;picker.onchange=()=>{const x=list.find(x=>x.id===picker.value);if(x)go(x);};
@@ -797,11 +799,50 @@ function liveTracker(g,p){
  }
  book.onchange=()=>{preferredBook=book.value;display();};q.oninput=display;display();timer=setInterval(check,20_000);check();
 }
-function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="live")liveTracker(g,p);else if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else lines(g,p);}
+const alternateCache=new Map(),alternateMarkets=Object.freeze({"PTS":"Points","REB":"Rebounds","AST":"Assists","3PM":"3-Pointers Made","STL":"Steals","BLK":"Blocks","TO":"Turnovers","PRA":"Points + Rebounds + Assists","PR":"Points + Rebounds","PA":"Points + Assists","RA":"Rebounds + Assists","STL+BLK":"Steals + Blocks"});
+async function alternates(g,p){
+ note(p,"Unverified: These are model-generated player prop thresholds and probabilities. They are not DraftKings lines or paper picks and do not feed the Model or Simulator tabs.");
+ const host=el("div");p.append(host);
+ empty(host,"Loading alternate forecasts…");
+ try{
+  if(!alternateCache.has(g.date)){
+   const req=await fetch("./alternate-forecasts/"+encodeURIComponent(g.date)+".json",{cache:"no-cache"});
+   if(req.status===404){if(host.isConnected){host.replaceChildren();empty(host,"No alternate forecasts published for this game yet.");}return;}
+   if(!req.ok)throw Error("HTTP "+req.status);
+   const data=await req.json();
+   if(data.date!==g.date||data.unverified!==true||data.version!=="v0.2-frozen-22647")throw Error("Unexpected alternate forecast format");
+   alternateCache.set(g.date,data);
+  }
+  if(!host.isConnected)return;
+  host.replaceChildren();
+  const game=alternateCache.get(g.date).games?.[g.id];
+  if(!game?.rows?.length){empty(host,"No alternate forecasts published for this game yet.");return;}
+  text(host,"Forecasted "+ts(game.asof)+" · "+game.rows.length+" player and market forecasts");
+  const controls=el("div",undefined,"toolbar"),q=el("input"),market=el("select"),side=el("select"),sort=el("select"),result=el("div");
+  q.type="search";q.placeholder="Search player or team";q.setAttribute("aria-label","Search alternate player forecasts");
+  const choices=(select,title,items)=>{select.setAttribute("aria-label",title);for(const [id,name] of items){const o=el("option",name);o.value=id;select.append(o);}};
+  choices(market,"Alternate stat market",[["","All markets"],...Object.entries(alternateMarkets)]);
+  choices(side,"Alternate forecast side",[["","Over and Under"],["over","Over only"],["under","Under only"]]);
+  choices(sort,"Sort alternate forecasts",[["prob","Highest probability"],["name","Player A–Z"]]);
+  controls.append(q,market,side,sort);host.append(controls,result);
+  function draw(){
+   const needle=q.value.trim().toLowerCase();
+   const rows=game.rows.filter(x=>(!market.value||x.market===market.value)&&(!side.value||x.side===side.value)&&
+    (!needle||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(needle)))
+    .sort((a,b)=>(sort.value==="prob"?b.p-a.p:0)||a.player.localeCompare(b.player)||a.market.localeCompare(b.market));
+   result.replaceChildren();text(result,rows.length+" of "+game.rows.length+" forecasts");
+   if(!rows.length){empty(result,"No forecasts match these filters.");return;}
+   table(result,["Player","Market","Generated line","Side","Forecast probability"],rows.map(x=>[
+    x.player+" · "+x.team,alternateMarkets[x.market],x.line,caps(x.side),pct(x.p)]));
+  }
+  q.oninput=draw;market.onchange=draw;side.onchange=draw;sort.onchange=draw;draw();
+ }catch{if(host.isConnected){host.replaceChildren();empty(host,"Alternate forecasts could not load. Try refreshing PULSE.");}}
+}
+function renderPane(g){const p=$("pane");p.replaceChildren();if(state.pane==="live")liveTracker(g,p);else if(state.pane==="props")props(g,p);else if(state.pane==="history")move(g,p);else if(state.pane==="model")model(g,p);else if(state.pane==="sim")simulator(g,p);else if(state.pane==="injury")injury(g,p);else if(state.pane==="alternates")alternates(g,p);else lines(g,p);}
 function render(){
  if(!weeks.length){empty($("pane"),"No games returned from the schedule feed.");return;}
  if(!weeks.includes(state.week))state.week=weeks[weeks.length-1];const g=useGame();state.game=g.id;
- if(!["lines","props","history","live","model","sim","injury"].includes(state.pane))state.pane="lines";
+ if(!["lines","props","history","live","model","sim","injury","alternates"].includes(state.pane))state.pane="lines";
  document.body.classList.add("pulse-view");
  $("detail").classList.toggle("scoreboard-selected",state.pane==="live");
  renderWeeks();renderRail(g);
@@ -813,7 +854,7 @@ function render(){
  const sub=el("div",undefined,"sub"),left=el("div");left.append(el("div",g.away+" AT "+g.home,"eyebrow"),el("h2",(names[g.away]||g.away)+" at "+(names[g.home]||g.home)));
  left.append(el("p",(g.start?ts(g.start):dayof(g.date))+(g.state==="post"&&g.ap!==null?" · Final "+g.ap+"–"+g.hp:""),"muted"));
  sub.append(left,el("span",status(g),"pill"+(g.state==="in"?" warn":"")));h.append(sub);
- const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["sim","Simulator"],["injury","Injuries"]);
+ const opts=[["live","Scoreboard"],["lines","Game lines"],["props","Player props"+(g.props?" ("+g.props.rows.length+")":"")],["history","Line history"]];opts.push(["model","Model & paper"],["sim","Simulator"],["alternates","Alternates"],["injury","Injuries"]);
  const tabs=$("tabs"),previousScroll=tabs.scrollLeft;tabs.replaceChildren();
  let active;
  for(const [id,l] of opts){
