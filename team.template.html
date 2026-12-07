@@ -23,18 +23,61 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:9px 11px
 .footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:17px;color:var(--muted);font-size:12px}.footer a{display:inline-flex;align-items:center;min-height:32px}
 @media(max-width:640px){main.frame{padding-top:13px}.masthead .frame{padding-block:10px}.lead,.panel{border-radius:12px}.identity{gap:9px}.abbr{min-width:48px;min-height:40px;font-size:13px}.team-picker{flex:1 1 100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px;gap:7px}.metric{padding:8px 10px}.back{font-size:13px}.record-table th,.record-table td{padding:8px}.player-table th,.player-table td{padding:8px}}
 @media(forced-colors:active){.brand b{background:none;color:CanvasText}.lead,.panel,.metric,.scroll{border:1px solid CanvasText}}
+
+/* Team identity layer; shared structure and motion for every NBA club. */
+:root{--team-primary:#c899ed;--team-secondary:#ff9bcf;--team-deep:#26172f}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+.masthead{border-bottom-color:var(--team-primary);background:radial-gradient(165% 200% at 85% 175%,var(--team-primary) -30%,transparent 58%),linear-gradient(118deg,#201527,var(--team-deep) 80%)}
+.masthead .brand b{color:var(--ink)}
+@supports(background-clip:text){.masthead .brand b{background-image:linear-gradient(118deg,var(--team-primary),var(--team-secondary));color:transparent}}
+.lead{position:relative;isolation:isolate;overflow:hidden;border-top:2px solid var(--team-primary);background:radial-gradient(ellipse at 90% 12%,var(--team-deep) 0%,transparent 73%),var(--panel)}
+.lead::after{content:"";position:absolute;z-index:-1;right:-3%;top:-75%;width:58%;height:245%;background:repeating-linear-gradient(130deg,transparent 0px,transparent 22px,var(--team-secondary) 23px,var(--team-secondary) 24px);opacity:.09;pointer-events:none;transform:translateX(0)}
+.abbr,.metric:first-child{border-color:var(--team-primary);background:var(--team-deep);color:var(--ink)}
+.team-jumps{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px}
+.team-jumps a{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:5px 10px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:730}
+.team-jumps a:hover{border-color:var(--team-primary)}
+.watch-panel{border-top:2px solid var(--team-primary);background:radial-gradient(ellipse at top right,var(--team-deep) 0%,transparent 63%),var(--panel)}
+.watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.watch-card{padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
+.watch-card:first-child{border-color:var(--team-primary)}
+.watch-name{margin:1px 0 0;font-size:16px;line-height:1.16;letter-spacing:-.018em;overflow-wrap:anywhere}
+.watch-card-head{display:flex;align-items:start;gap:7px;margin-bottom:3px}
+.watch-rank{flex:none;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--team-primary);border-radius:7px;color:var(--ink);background:var(--team-deep);font-size:12px;font-weight:830}
+.watch-score{font-size:12px;margin:0 0 8px 31px;color:var(--muted)}
+.watch-stats{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;text-align:center}
+.watch-stats div{min-width:0;border-radius:6px;padding:5px 2px;background:#191423}
+.watch-stats dt{font-size:10px;color:var(--muted);font-weight:700}
+.watch-stats dd{margin:0;font-size:13px;color:var(--ink);font-weight:810}
+.watch-help{color:var(--muted);font-size:12px;margin-top:8px}
+.watch-help summary{min-height:40px;display:list-item;align-content:center;cursor:pointer;color:var(--ink);font-weight:700}
+.watch-help p{padding:5px 0;max-width:76ch}
+@media(max-width:685px){.watch-grid{grid-template-columns:minmax(0,1fr)}.watch-card{padding:9px 10px}.watch-score{margin-bottom:6px}.team-jumps a{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){
+ .watch-card{animation:watch-appear .35s ease-out both}.watch-card:nth-child(2){animation-delay:.07s}.watch-card:nth-child(3){animation-delay:.14s}.lead::after{animation:team-stripes .6s ease-out both}
+ @keyframes watch-appear{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes team-stripes{from{opacity:0;transform:translateX(5%)}to{opacity:.09;transform:translateX(0)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(forced-colors:active){.lead::after{display:none}.masthead .brand b{background:none;color:CanvasText}.watch-card:first-child,.watch-panel{border-color:Highlight}}
 </style>
 </head>
 <body>
 <header class="masthead"><div class="frame"><a href="./" class="brand" aria-label="PULSE board"><span>NBA RESEARCH</span><b>PULSE</b></a><a href="./" class="back" id="board-back"><span aria-hidden="true">←</span> Back to board</a></div></header>
 <main class="frame">
- <section class="lead" aria-label="Team overview">
+ <section class="lead" aria-label="Team overview" id="team-overview">
   <div class="lead-first"><div class="identity"><span class="abbr" id="team-code" aria-hidden="true">NBA</span><div class="identity-copy"><p class="kicker" id="season-label">NBA team stats</p><h1 id="team-name">Team profile</h1></div></div><label class="team-picker">Choose a team<select id="teams" aria-label="Choose an NBA team"></select></label></div>
   <p class="status" id="status" role="status">Loading ESPN team and player data…</p>
   <div class="metrics" id="summary" hidden></div>
  </section>
  <div class="stack" id="content" hidden>
-  <section class="panel" aria-labelledby="split-title">
+  <nav class="team-jumps" aria-label="Team profile sections"><a href="#team-overview">Overview</a><a href="#players-watch">Players to Watch</a><a href="#record-splits">Record splits</a><a href="#player-stats">Player stats</a></nav>
+  <section class="panel watch-panel" aria-labelledby="watch-title" id="players-watch">
+   <div class="panel-head"><h2 id="watch-title">Players to Watch</h2><small id="watch-date">Daily all-around ranking</small></div>
+   <div class="watch-grid" id="watch-list" hidden></div>
+   <p id="watch-empty" class="empty" hidden>No Players to Watch ranking is available for this team yet.</p>
+   <details class="watch-help"><summary>How the ranking works</summary><p>Ranks eligible players by the average of their league percentiles for points, rebounds, assists, steals, and blocks per game. Players need at least five games and all five stats. The watchlist refreshes after the first complete ESPN update at or after 6 a.m. Central. This is not a game forecast or an indication that a player is available to play tonight.</p></details>
+  </section>
+  <section class="panel" id="record-splits" aria-labelledby="split-title">
    <div class="panel-head"><h2 id="split-title">Record splits</h2><small>Completed regular-season games</small></div>
    <div class="scroll" role="region" aria-label="Team record and scoring splits; scroll horizontally if needed" tabindex="0"><table class="record-table"><caption class="sr">Win, loss and scoring splits</caption><thead><tr><th scope="col">Split</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Win %</th><th scope="col" title="Points scored per game">PPG</th><th scope="col" title="Points allowed per game">Opp PPG</th></tr></thead><tbody id="splits"></tbody></table></div>
    <p class="help">Last 5 uses up to five completed games. Venue splits exclude neutral-site games. PPG is scored; Opp PPG is allowed. A dash means a split wasn’t available.</p>
@@ -43,7 +86,7 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:9px 11px
    <div class="panel-head"><h2 id="recent-title">Recent games</h2><small>Most recent first</small></div>
    <div class="scroll"><table class="record-table"><caption class="sr">Latest completed games</caption><thead><tr><th scope="col">Opponent</th><th scope="col">Date</th><th scope="col">Result</th><th scope="col">Score</th></tr></thead><tbody id="recent"></tbody></table></div>
   </section>
-  <section class="panel" aria-labelledby="player-title">
+  <section class="panel" id="player-stats" aria-labelledby="player-title">
    <div class="panel-head"><h2 id="player-title">Player stats</h2><small id="player-count">Regular season averages</small></div>
    <div class="scroll" id="player-scroll" role="region" aria-label="Player stats table; scroll horizontally for more columns" tabindex="0" hidden><table class="player-table"><caption class="sr">Player per-game and shooting stats</caption><thead><tr><th scope="col">Player</th><th scope="col" title="Games played">GP</th><th scope="col" title="Minutes per game">MIN</th><th scope="col" title="Points per game">PTS</th><th scope="col" title="Rebounds per game">REB</th><th scope="col" title="Assists per game">AST</th><th scope="col" title="Steals per game">STL</th><th scope="col" title="Blocks per game">BLK</th><th scope="col" title="Turnovers per game">TO</th><th scope="col" title="Field goal percentage">FG%</th><th scope="col" title="Three-point percentage">3P%</th><th scope="col" title="Free throw percentage">FT%</th></tr></thead><tbody id="players"></tbody></table></div>
    <p id="player-empty" class="empty" hidden>ESPN season player stats weren’t available for this team.</p>
@@ -69,6 +112,26 @@ function record(row){return row&&Number.isInteger(row.w)&&Number.isInteger(row.l
 function stamp(v){const d=typeof v==="string"?new Date(v):null;return d&&n(d.valueOf())?ct.format(d):null;}
 function gameDate(v){const d=typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?new Date(v+"T00:00:00Z"):null;return d&&n(d.valueOf())?dates.format(d):"—";}
 function field(row,key){const v=row[key];if(!n(v))return "—";if(key==="gp")return String(v);return v.toFixed(1)+(key.endsWith("_pct")?"%":"");}
+
+function renderWatch(row){
+ const list=$("watch-list"),empty=$("watch-empty");
+ const rows=Array.isArray(row.watch)?row.watch.filter(v=>v&&typeof v.name==="string"&&v.name.trim()).slice(0,3):[];
+ const day=typeof row.watch_date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(row.watch_date)?gameDate(row.watch_date):null;
+ const checked=stamp(row.watch_asof);
+ $("watch-date").textContent=day&&day!=="—"?"Snapshot: "+day:checked?"Snapshot: "+checked:"Daily all-around ranking";
+ if(checked)$("watch-date").title="Source captured "+checked;
+ list.hidden=!rows.length;empty.hidden=!!rows.length;list.replaceChildren();
+ const metrics=[["pts","PTS"],["reb","REB"],["ast","AST"],["stl","STL"],["blk","BLK"]];
+ for(const [index,player] of rows.entries()){
+  const card=el("article",undefined,"watch-card"),head=el("div",undefined,"watch-card-head");
+  head.append(el("span",String(index+1),"watch-rank"),el("h3",player.name,"watch-name"));card.append(head);
+  const score=n(player.watch_score)?player.watch_score:player.score;
+  card.append(el("p",(n(score)?"All-around "+score.toFixed(1)+" / 100 · ":"")+(n(player.gp)?player.gp+" GP":"Season averages"),"watch-score"));
+  const dl=el("dl",undefined,"watch-stats");
+  for(const [k,label] of metrics){const group=el("div");group.append(el("dt",label),el("dd",field(player,k)));dl.append(group);}
+  card.append(dl);list.append(card);
+ }
+}
 function render(team,data){
  const row=data.teams[team]||{}, season=Number.isInteger(data.season)?(data.season-1)+"–"+String(data.season).slice(-2):null;
  $("season-label").textContent=season?season+" regular season":"NBA team stats";
@@ -81,7 +144,7 @@ function render(team,data){
   const tr=el("tr"),head=el("th",label);head.scope="row";const scoring=row.splits?.[key];
   tr.append(head,el("td",wl?.[0]??"—"),el("td",wl?.[1]??"—"),el("td",pct),el("td",field(scoring||{},"ppg")),el("td",field(scoring||{},"opp_ppg")));splits.append(tr);
  }
- aggregate.hidden=false;$("content").hidden=false;
+ aggregate.hidden=false;$("content").hidden=false;renderWatch(row);
  const recent=Array.isArray(row.recent)?row.recent.filter(g=>g&&["W","L"].includes(g.result)&&code(g.opponent)).slice(0,5):[];
  $("recent-panel").hidden=!recent.length;$("recent").replaceChildren();
  for(const game of recent){
@@ -109,6 +172,8 @@ if(/^\d{1,2}$/.test(week||"")&&/^\d{4}-\d{2}-\d{2}:[A-Z]{3}@[A-Z]{3}$/.test(game
  $("board-back").href="./#"+dest.toString();
 }
 const team=code(args.get("team"))||"BOS";picker.value=team;
+const colors={"ATL":["#f17687","#ffd393","#3b1825"],"BOS":["#77dcb0","#e1e3a9","#172f2b"],"BKN":["#e3dce9","#b3b5cb","#29252f"],"CHA":["#67d8d2","#c49cee","#1c2c3a"],"CHI":["#ff8399","#f2dded","#391e32"],"CLE":["#f88bab","#ffca7c","#391c32"],"DAL":["#85bcff","#d7e3fa","#162b48"],"DEN":["#f3ca81","#97aefa","#232a47"],"DET":["#ff849e","#91aefe","#29264a"],"GSW":["#93aefe","#f6cb6d","#24294c"],"HOU":["#ff819c","#eccee6","#391a30"],"IND":["#f7cc7d","#a9b8ee","#262743"],"LAC":["#f48fa7","#a5c2ff","#262848"],"LAL":["#d6a2ff","#ffd170","#382547"],"MEM":["#9fc0f3","#f9d18c","#1c2b45"],"MIA":["#ff8f9c","#ffce86","#3b1d2c"],"MIL":["#85cfaa","#f0d9ad","#1b302b"],"MIN":["#8bb4ff","#b9e887","#1c2d3e"],"NOP":["#d5b18c","#eda8b9","#272a41"],"NYK":["#ffac73","#9fbeff","#29294a"],"OKC":["#80d4f5","#ffac8a","#1a2e42"],"ORL":["#81c5ff","#d8d9ef","#192c46"],"PHI":["#91b9ff","#ff9eb0","#242b47"],"PHX":["#df9eff","#ffab79","#372346"],"POR":["#fa879c","#c7c5da","#382331"],"SAC":["#cfa7ff","#cbc9db","#342345"],"SAS":["#d5d5e5","#a9c1d5","#252a35"],"TOR":["#ff899d","#e4ccda","#381f31"],"UTA":["#b79bfa","#b6ed8a","#2e2541"],"WAS":["#fa8eab","#a5b9ec","#2e263f"]};
+["--team-primary","--team-secondary","--team-deep"].forEach((name,i)=>document.documentElement.style.setProperty(name,colors[team][i]));
 $("team-code").textContent=team;$("team-name").textContent=TEAM_NAMES[team];document.title=TEAM_NAMES[team]+" stats | PULSE";
 picker.addEventListener("change",()=>{const target=code(picker.value);if(!target)return;const next=new URL(location.href);next.searchParams.set("team",target);location.assign(next.href);});
 fetch("./team-stats.json",{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(12000)})

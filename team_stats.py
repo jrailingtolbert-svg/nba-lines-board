@@ -7,6 +7,7 @@ import math
 import re
 
 from sources import ET, canon, team
+from team_watch import freeze_daily_watch, watch_day
 
 SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 PLAYER_FEED = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete"
@@ -216,7 +217,7 @@ def parse_players(payload, season):
     return {code: sorted(rows, key=lambda p: (-(p["pts"] or 0), p["name"])) for code, rows in out.items()}
 
 
-def build_team_archive(season, verified_games, available, players, stats_asof, now, schedule_asof):
+def build_team_archive(season, verified_games, available, players, stats_asof, now, schedule_asof, watch=None):
     bins = _team_games(verified_games, now)
     teams = {}
     for code, (_, name) in sorted(CLUBS.items()):
@@ -228,6 +229,9 @@ def build_team_archive(season, verified_games, available, players, stats_asof, n
                        "recent": list(reversed(games[-5:])) if record is not None else [],
                        "players": players.get(code, []), "stats_status": "available" if players.get(code) else "unavailable",
                        "stats_asof": stats_asof if players.get(code) else None,
+                       "watch": (watch or {}).get("teams", {}).get(code, []),
+                       "watch_asof": (watch or {}).get("asof"),
+                       "watch_date": (watch or {}).get("date"),
                        "source": f"https://www.espn.com/nba/team/stats/_/name/{code.lower()}/{slug}"}
     return {"asof": now.isoformat(), "season": season, "schedule_asof": schedule_asof,
             "standings_source": STANDINGS, "teams": teams}
@@ -251,7 +255,14 @@ def collect_team_data(schedule, state, now, fetch=None):
     games = cache.get("games", {})
     available = set(cache.get("available", []))
     pending = {}
+    bootstrapped = False
     if fetch is not None:
+        cached_at = _time(cache.get("stats_asof"))
+        if not cache.get("watch") and cached_at is not None and cached_at <= now and watch_day(cached_at) == watch_day(now):
+            watch = freeze_daily_watch(None, cache.get("players"), cached_at, CLUBS)
+            if watch is not None:
+                cache["watch"] = watch
+                bootstrapped = True
         if _due(cache.get("schedule_attempt"), now, 24*60 if len(available)==len(CLUBS) else 6*60):
             pending.update({f"team:{code}": f"{SITE}/teams/{ident}/schedule?season={season}&seasontype=2"
                             for code,(ident,_) in CLUBS.items()})
@@ -261,7 +272,11 @@ def collect_team_data(schedule, state, now, fetch=None):
                 day = now.astimezone(ET).date() - timedelta(days=delay)
                 pending[f"score:{day.isoformat()}"] = f"{SITE}/scoreboard?dates={day:%Y%m%d}"
             cache["score_attempt"] = now.isoformat()
-        if _due(cache.get("player_attempt"), now, 6*60 if cache.get("players") else 60):
+        current_watch = (cache.get("watch") or {}).get("date") == watch_day(now)
+        prior_attempt = _time(cache.get("player_attempt"))
+        first_attempt_in_period = prior_attempt is None or watch_day(prior_attempt) != watch_day(now)
+        if ((not current_watch and first_attempt_in_period) or
+                _due(cache.get("player_attempt"), now, 6*60 if current_watch and cache.get("players") else 60)):
             pending["players"] = f"{PLAYER_FEED}?season={season}&seasontype=2&limit=1000"
             cache["player_attempt"] = now.isoformat()
     def read(url):
@@ -276,7 +291,12 @@ def collect_team_data(schedule, state, now, fetch=None):
                     if key == "players":
                         p = parse_players(payload, season)
                         if p:
-                            cache["players"], cache["stats_asof"] = p, now.isoformat()
+                            complete = set(p) == set(CLUBS)
+                            if complete or not cache.get("players"):
+                                cache["players"], cache["stats_asof"] = p, now.isoformat()
+                            watch = freeze_daily_watch(cache.get("watch"), p, now, CLUBS)
+                            if watch is not None:
+                                cache["watch"] = watch
                         continue
                     is_team = key.startswith("team:")
                     if is_team:
@@ -299,9 +319,10 @@ def collect_team_data(schedule, state, now, fetch=None):
                     cache["schedule_asof"] = now.isoformat()
                 except (OSError, ValueError, KeyError, TypeError, AttributeError):
                     continue
+    if pending or bootstrapped:
         cache.update(games=games, available=sorted(available))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")) + "\n")
     return (matchup_records(schedule, games, available, now),
             build_team_archive(season, games, available, cache.get("players", {}), cache.get("stats_asof"),
-                               now, cache.get("schedule_asof")))
+                               now, cache.get("schedule_asof"), cache.get("watch")))
