@@ -1,0 +1,64 @@
+name: Archive NBA pre-tip prices
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pre-tip-archive.yml'
+      - 'capture_near_close.py'
+      - 'near_close_sources.py'
+      - 'test_capture_near_close.py'
+      - 'test_near_close_sources.py'
+  schedule:
+    - cron: '6,21,36,51 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Plan only; never write a snapshot'
+        type: boolean
+        default: true
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test archive timing and source validation
+        if: github.event_name == 'push'
+        run: python3 -m unittest -q test_capture_near_close test_near_close_sources
+      - name: Watch scheduled tips and collect safely
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          if [ "$DRY_RUN" = "true" ] || [ "$TRIGGER" = "push" ]; then
+            python3 capture_near_close.py --dry-run
+          else
+            python3 capture_near_close.py
+          fi
+      - name: Append new event snapshots without blocking PULSE refreshes
+        shell: bash
+        run: |
+          if [ ! -d state/near_close ]; then exit 0; fi
+          mapfile -t captures < <(git ls-files --others --exclude-standard -- state/near_close)
+          if [ "${#captures[@]}" = 0 ]; then exit 0; fi
+          backup=$(mktemp -d)
+          for p in "${captures[@]}"; do cp --parents "$p" "$backup"; rm "$p"; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --depth=1 origin pre-tip-archive
+            git reset --hard FETCH_HEAD
+            for p in "${captures[@]}"; do
+              if [ ! -e "$p" ]; then mkdir -p "$(dirname "$p")"; cp "$backup/$p" "$p"; fi
+            done
+            git add state/near_close
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Archive timed NBA pre-tip market observations'
+            if git push origin HEAD:pre-tip-archive; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
