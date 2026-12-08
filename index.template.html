@@ -976,8 +976,9 @@ function routedWeek(route){
  const game=route.get("game");
  return DATA.games.find(g=>g.id===game)?.week||Number(route.get("week"))||DATA.default_week;
 }
-const state={week:routedWeek(hash()),game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",simView:hash().get("view")==="box"?"box":"original",showOneWay:false,serial:0};
-function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});if(state.pane==="sim"&&state.simView==="box")p.set("view","box");history.replaceState(null,"","#"+p.toString());}
+const routeSimMarket=p=>p.get("market")==="threes"?"Threes":p.get("market")==="props"?"Player props":"Game lines";
+const state={simMarket:routeSimMarket(hash()),week:routedWeek(hash()),game:hash().get("game")||"",pane:hash().get("tab")||"live",book:"draftkings",propbook:"draftkings",filter:"",kind:"",simView:hash().get("view")==="box"?"box":"original",showOneWay:false,serial:0};
+function sethash(){const p=new URLSearchParams({week:state.week,game:state.game,tab:state.pane});if(state.pane==="sim"){if(state.simView==="box")p.set("view","box");if(state.simMarket!=="Game lines")p.set("market",state.simMarket==="Threes"?"threes":"props");}history.replaceState(null,"","#"+p.toString());}
 function quote(x){return x.book==="draftkings"?"DraftKings":"Other books";}
 function useGame(){
  const list=DATA.games.filter(x=>x.week===state.week),today=DATA.today;
@@ -1239,6 +1240,7 @@ function injury(g,p){
  note(p,"Challenger v0.1 does not use injury information. The original simulator skips players reported out in its prop view; its team scores are not adjusted again for injuries.");
 }
 const BOX_HEADERS=["MIN","PTS","REB","AST","STL","BLK","TO","FGM","FGA","3PM","3PA","FTM","FTA","PF"];
+const madeThreesMarket=label=>["threes","3pm","3pointersmade","threepointersmade","3pointfieldgoals"].includes(String(label??"").toLowerCase().replace(/[^a-z0-9]/g,""));
 function simulatorBoxData(z){
  if(z.box_score)return {teams:z.box_score,archived:false};
  // Never backfill past projections with today's player history.
@@ -1337,7 +1339,7 @@ async function simulator(g,p){
   }
   const bar=el("div",undefined,"toolbar"),sort=el("select");
   const {field:search,input:query}=searchControl("Filter player or market","Search simulated props");
-  const view=segmentControl("Simulator market type",[["Game lines","Game lines"],["Player props","Player props"]],"Game lines",Infinity,"Market type");
+  const view=segmentControl("Simulator market type",[["Game lines","Game lines"],["Player props","Player props"],["Threes","3-Pointers Made"]],state.simMarket,Infinity,"Market type");
   const bk=segmentControl("Simulator sportsbook",[],"draftkings",4,"Sportsbook");
   sort.setAttribute("aria-label","Sort simulated prop probability");
   for(const [id,txt] of [["player","Player A–Z"],["over","Highest simulated Over"],["under","Highest simulated Under"]]){
@@ -1345,14 +1347,15 @@ async function simulator(g,p){
   }
   bar.append(view.field,bk.field,search,sort);original.append(bar);
   const grid=el("div");original.append(grid);
-  const data=()=>view.value==="Player props"?z.player_props:z.game_lines;
+  const data=()=>view.value==="Game lines"?z.game_lines:view.value==="Threes"?z.player_props.filter(x=>madeThreesMarket(x.market)):z.player_props;
   const reset=()=>bk.setChoices(["draftkings",...new Set(data().map(x=>x.book).filter(x=>x&&x!=="draftkings"))].map(k=>[k,label(k)]));
 
 
   function draw(){
-   const prop=view.value==="Player props";search.hidden=!prop;sort.hidden=!prop;grid.replaceChildren();
+   const prop=view.value!=="Game lines",threes=view.value==="Threes";search.hidden=!prop;sort.hidden=!prop;grid.replaceChildren();
+   if(threes)grid.append(el("h3","3-Pointers Made"));
    const q=query.value.trim().toLowerCase();let rows=data().filter(x=>x.book===bk.value&&(!prop||!q||(x.player+" "+x.market+" "+x.team).toLowerCase().includes(q)));
-   if(!rows.length){empty(grid,"No simulated "+(prop?"player props":"game lines")+" for this book and filter.");return;}
+   if(!rows.length){empty(grid,threes?"No 3-pointers made lines in this simulator snapshot for the selected sportsbook and filter.":"No simulated "+(prop?"player props":"game lines")+" for this book and filter.");return;}
    text(grid,rows.length+" lines · "+rows.filter(x=>Number.isFinite(prop?x.p_over:x.p_win)).length+" priced.");
    if(prop){
     rows=sortSimProps(rows,sort.value);
@@ -1364,7 +1367,7 @@ async function simulator(g,p){
        prices[x.market]||x.market,x.side,x.line==null?"—":gameCategory(x.market)?money(x.line):x.line,money(x.american),pct(x.p_win),pct(x.p_loss),pct(x.p_push),ts(x.quote)]));
    }
   }
-  view.onchange=()=>{reset();draw();};bk.onchange=draw;query.oninput=draw;sort.onchange=draw;reset();draw();
+  view.onchange=()=>{state.simMarket=view.value;sethash();reset();draw();};bk.onchange=draw;query.oninput=draw;sort.onchange=draw;reset();draw();
   if(z.injuries?.published_at)text(rules,"Injury input: "+ts(z.injuries.published_at)+(z.injuries.freshness==="stale"?" · stale":"")+".");
   if(z.player_history?.through)text(rules,"Public box-score history through "+z.player_history.through+". Prop estimates are conditional on playing.");
   snapshot=z;
@@ -1929,6 +1932,7 @@ window.addEventListener("hashchange",()=>{
  state.game=route.get("game")||"";
  state.pane=route.get("tab")||"live";
  state.simView=route.get("view")==="box"?"box":"original";
+ state.simMarket=routeSimMarket(route);
  render();
 });
 render();
