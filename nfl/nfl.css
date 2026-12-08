@@ -1,0 +1,26 @@
+.nfl-view #board-title small{font-size:.43em;color:var(--amber);font-weight:800;letter-spacing:.13em;margin-left:.25rem}
+.nfl-view .mast-actions [aria-current]{border-color:var(--accent)}
+.nfl-view #pane{min-height:15rem;padding:.5rem 0 1.1rem}
+.nfl-view #pane h2{margin:.45rem 0 .55rem;font-size:1.25rem}
+.nfl-view .nfl-match{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.25rem 0 .65rem}
+.nfl-view .nfl-team{display:grid;gap:.15rem;justify-items:start;border:1px solid var(--hair);background:var(--card);padding:.65rem .75rem;border-radius:12px}
+.nfl-view .nfl-team strong{color:var(--bright);font-size:clamp(1rem,4vw,1.45rem);line-height:1.15}
+.nfl-view .nfl-team span,.nfl-view .nfl-faint{color:var(--muted);font-size:.81rem}
+.nfl-view .nfl-pair{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.45rem 0}
+.nfl-view .nfl-kpi{flex:1 1 9rem;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:.65rem .8rem;display:grid;gap:.16rem}
+.nfl-view .nfl-kpi b{font-size:1.26rem;color:var(--bright)}
+.nfl-view .nfl-kpi small{color:var(--muted)}
+.nfl-view .nfl-pill{padding:.3rem .55rem;border:1px solid var(--hair);border-radius:999px;color:var(--amber);font-size:.73rem;font-weight:730}
+.nfl-view table{width:100%;table-layout:auto}
+.nfl-view .nfl-table{font-variant-numeric:tabular-nums;overflow:auto}
+.nfl-view .nfl-table th{text-align:left}
+.nfl-view .nfl-table :is(th,td){padding:.53rem .5rem}
+.nfl-view .nfl-empty{padding:.75rem;border:1px solid var(--hair);border-radius:10px;background:var(--card);color:var(--muted)}
+.nfl-view .nfl-sub{margin:.85rem 0 .45rem;font-size:.95rem}
+.nfl-view .nfl-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.55rem 0}
+.nfl-view .nfl-navitem{padding:.45rem .68rem}
+.nfl-view .nfl-meter{height:.5rem;background:var(--negative);border-radius:999px;overflow:hidden}
+.nfl-view .nfl-meter span{display:block;height:100%;background:var(--positive)}
+.nfl-view #status:empty{display:none}
+.nfl-view [hidden]{display:none!important}
+@media(max-width:760px){.nfl-view .nfl-table td{padding:.45rem .35rem}.nfl-view #pane{padding-bottom:.65rem}.nfl-view .nfl-team{padding:.5rem .6rem}}

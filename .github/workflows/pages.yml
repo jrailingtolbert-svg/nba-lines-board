@@ -7,11 +7,15 @@ on:
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Refresh NFL PULSE data']
+    types: [completed]
 concurrency:
   group: nba-market-pages
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 7
     permissions:
@@ -36,6 +40,8 @@ jobs:
           NBA_HEAD_MESSAGE: ${{ github.event.head_commit.message }}
           NBA_ODDS_API_KEY: ${{ secrets.NBA_ODDS_API_KEY }}
           NBA_ODDS_EVENT_CAP: ${{ vars.NBA_ODDS_EVENT_CAP || '4' }}
+      - name: Assemble the separate NFL section
+        run: python nfl/build_web.py --site site_build
       - name: Append the public market archive
         run: |
           git config user.name 'github-actions[bot]'
