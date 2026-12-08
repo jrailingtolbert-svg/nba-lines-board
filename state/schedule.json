@@ -3380,11 +3380,11 @@
   "2026-12-07:MIA@IND": {
     "id": "401937103",
     "start": "2026-12-08T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "IND",
     "away": "MIA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 25.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
