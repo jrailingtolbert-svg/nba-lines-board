@@ -59,3 +59,19 @@ class ContextTests(unittest.TestCase):
                                           {**quote(23),"is_main_line":False}]),
                snap("2026-12-08T00:59:00Z",[quote(22)],tip="2026-12-08T00:58:00Z")])
         self.assertEqual(p.annotate(quote(30),date(2026,12,8))["posted"],dict(over=1,under=0,push=0))
+
+    def test_supplemental_observation_fills_only_missing_primary(self):
+        source="https://thedropcoverage.com/api"
+        time="2026-12-08T00:50:00Z"
+        seen=dict(source=source,seen=time,record_type="PREGAME_SOURCE_OBSERVATION",
+                  rows=[{**quote(22.5),"book":"draftkings","source":source,"observed_at_utc":time}])
+        day=date(2026,12,8)
+        self.assertEqual(ctx([seen,seen]).annotate(quote(30),day)["posted"],dict(over=0,under=1,push=0))
+        primary=snap("2026-12-08T00:30:00Z",[quote(19.5)])
+        self.assertEqual(ctx([seen,primary]).annotate(quote(30),day)["posted"],dict(over=1,under=0,push=0))
+        for invalid in ({**seen,"seen":"2026-12-08T00:59:00Z"},
+                        {**seen,"rows":[{**seen["rows"][0],"book":"fanduel"}]},
+                        {**seen,"rows":[{**seen["rows"][0],"prices":{"O":-110}}]},
+                        {**seen,"rows":[{**seen["rows"][0],"phase":"live"}]},
+                        {**seen,"rows":[*seen["rows"],{**seen["rows"][0],"line":21.5}]}):
+            self.assertEqual(ctx([invalid]).annotate(quote(30),day)["posted"],dict(over=0,under=0,push=0))

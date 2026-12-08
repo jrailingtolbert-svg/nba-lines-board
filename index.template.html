@@ -1136,7 +1136,7 @@ function historicalPropFooter(row){
   line.append(el("span",label,"split-label"));
   if(!record||!record.over&&!record.under&&!record.push){
    const empty=el("span",emptyText,"split-empty");
-   if(emptyText==="First posted line")empty.title="No earlier graded lines in the PULSE DraftKings archive";
+   if(emptyText==="No prior graded lines")empty.title="No earlier graded lines in the PULSE DraftKings archive";
    line.append(empty);root.append(line);return;
   }
   const {over,under,push}=record,total=over+under;
@@ -1164,7 +1164,7 @@ function historicalPropFooter(row){
   root.append(line);
  }
  part("At "+row.line+" (Season)",stats?.season,"No season history");
- part("DK Prop History",stats?.posted,stats?.posted?"First posted line":"History unavailable",true);
+ part("DK Prop History",stats?.posted,stats?.posted?"No prior graded lines":"History unavailable",true);
  return root;
 }
 function props(g,p){
@@ -1189,7 +1189,7 @@ function props(g,p){
  if(dk&&g.props.source){const detail=el("p",undefined,"desc");detail.append("DraftKings via ",link(g.props.source.includes("the-odds-api")?"The Odds API":"Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");rules.append(detail);
   if(Date.now()-Date.parse(g.props.quote)>1800000)text(rules,"Archived or delayed quote. Confirm the price and line in the sportsbook.");}
  if(dk)p.append(el("p","Select Over / Under History on a player card to see both records for each line.","desc"));
- if(dk)text(rules,"Season vs the displayed line uses prior played regular-season games. Posted props use one archived paired DraftKings line per prior game, at that game’s own threshold. Pushes are separate and left out of Over %. Posted history only covers the lines PULSE captured.");
+ if(dk)text(rules,"Season vs the displayed line uses prior played regular-season games. Posted props use one archived paired DraftKings line per prior game, at that game’s own threshold. Pushes are separate and left out of Over %. Posted history includes captured paired DraftKings lines, with supplemental pregame observations used only when the primary archive has no gradable line. It is not a complete DraftKings archive.");
  if(rows.some(r=>r.seen&&r.source)){const detail=el("p",undefined,"desc");detail.append("Supplemental prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),". Observed time is not sportsbook quote time.");rules.append(detail);}
  const results=el("div");p.append(results);
  function filter(){state.filter=q.value;state.kind=kind.value;state.showOneWay=include.checked;results.replaceChildren();

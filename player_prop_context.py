@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from math import isfinite
 
 from player_history import STAT, norm
-from pregame_guard import dt, phase_ok
+from pregame_guard import BUFFER, dt, phase_ok
 from prop_quote import prop_quote
 from sources import canon
 
@@ -23,6 +23,7 @@ _GROUPS = {
     ("TD",): ("to record a triple double", "triple double"),
 }
 MARKETS = {norm(x): cols for cols, aliases in _GROUPS.items() for x in aliases}
+SUPPLEMENTAL_SOURCE = "https://thedropcoverage.com/api"
 
 def number(x):
     return type(x) in (int, float) and isfinite(x)
@@ -93,8 +94,12 @@ class PlayerPropContext:
             for snap in sorted(snapshots,key=lambda x:str(x.get("seen",""))):
                 seen=stamp(snap.get("observed_at_utc") or snap.get("seen"))
                 starts=[x for x in (listed,stamp(snap.get("start")),stamp(snap.get("tip"))) if x]
-                if (snap.get("book")!="draftkings" or snap.get("record_type")!="PREGAME_CAPTURE"
-                        or not phase_ok(snap) or not seen or not seen<min(starts)
+                supplemental=(snap.get("record_type")=="PREGAME_SOURCE_OBSERVATION"
+                              and snap.get("source")==SUPPLEMENTAL_SOURCE)
+                primary=(snap.get("book")=="draftkings" and snap.get("record_type")=="PREGAME_CAPTURE")
+                cutoff=min(starts)-BUFFER if supplemental else min(starts)
+                if (not (primary or supplemental)
+                        or not phase_ok(snap) or not seen or not seen<cutoff
                         or not isinstance(snap.get("rows"),list)):
                     continue
                 groups=defaultdict(list)
@@ -103,7 +108,8 @@ class PlayerPropContext:
                     name=norm(str(row.get("player") or ""))
                     club=row.get("team")
                     if (cols is None or (club,name) not in matched or len(matched[(club,name)])!=1
-                            or row.get("book","draftkings")!="draftkings" or not phase_ok(row)
+                            or row.get("book",None if supplemental else "draftkings")!="draftkings"
+                            or (supplemental and row.get("source")!=SUPPLEMENTAL_SOURCE) or not phase_ok(row)
                             or not number(row.get("line")) or row["line"]<0):
                         continue
                     groups[(club,name,cols)].append(row)
@@ -122,7 +128,9 @@ class PlayerPropContext:
                         src=stamp(row.get("quote_time_utc") or row.get("source_snapshot_at_utc") or row.get("quote")
                                   or snap.get("source_snapshot_at_utc") or snap.get("quote"))
                         rowseen=stamp(row.get("observed_at_utc")) or seen
-                        if not src or not src <= rowseen <= seen or not rowseen<min(starts):
+                        # Supplemental snapshots have an observation time, not a native book quote time.
+                        if (not rowseen <= seen or not rowseen<cutoff
+                                or (src is None and not supplemental) or (src is not None and src>rowseen)):
                             continue
                         prices=prop_quote(row.get("prices") or {})
                         if row.get("is_two_way") is False or not prices["is_two_way"]:
@@ -133,7 +141,7 @@ class PlayerPropContext:
                         value=actual(stats,cols)
                         if value is not None:
                             key=(pid,cols)
-                            rank=(bool(mains),seen)
+                            rank=(primary,bool(mains),seen)
                             if key not in last or rank >= last[key][0]:
                                 last[key]=(rank,value,next(iter(pair))[0])
             for key,(_,value,line) in last.items():
@@ -159,13 +167,16 @@ def collect_context(today, schedule, directory, reader):
     logs=reader("player_game_logs",season,["team_id","game_id","player_id","game_date","opp_team_id","home",*STAT])
     archives={}
     import json
-    for f in sorted(directory.glob("????-??-??.json")):
-        try:
-            day=date.fromisoformat(f.stem)
-            if not date(season-1,7,1)<=day<date(season,7,1):continue
-            table=json.loads(f.read_text())
-            if isinstance(table,dict):
-                archives.update({e:s for e,s in table.items() if e[:10]==f.stem})
-        except (OSError,ValueError):
-            continue
+    for archive in (directory, directory.with_name("supplemental_props")):
+        for f in sorted(archive.glob("????-??-??.json")):
+            try:
+                day=date.fromisoformat(f.stem)
+                if not date(season-1,7,1)<=day<date(season,7,1):continue
+                table=json.loads(f.read_text())
+                if not isinstance(table,dict):continue
+                for event,snapshots in table.items():
+                    if event[:10]==f.stem and isinstance(snapshots,list):
+                        archives.setdefault(event,[]).extend(s for s in snapshots if isinstance(s,dict))
+            except (OSError,ValueError):
+                continue
     return PlayerPropContext(players,teams,logs,schedule,archives)
