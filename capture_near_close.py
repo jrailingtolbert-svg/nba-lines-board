@@ -9,7 +9,7 @@ from pathlib import Path
 from time import sleep
 
 from build_site import MOON, github_json, http, parse_props, read
-from near_close_sources import capture_event, match_relay, trusted_tip
+from near_close_sources import POLL_WINDOW, capture_event, match_relay, trusted_tip
 from sources import ESPN, ET, game_state
 
 WINDOW_START = timedelta(minutes=3)
@@ -91,16 +91,22 @@ def _path(state, event):
 
 
 def collect(state, watch, *, clock=now_utc, pause=sleep, fetch_score=scoreboard,
-            fetch_relay=relay, prop_paths=discover_props, fetch_prop=http, dry_run=False):
+            fetch_relay=relay, prop_paths=discover_props, fetch_prop=http, dry_run=False,
+            poll_window=False, archived_paths=()):
+    archived = set(archived_paths)
+    def exists(event):
+        path = _path(state, event)
+        return path.exists() or path.relative_to(state).as_posix() in archived
+
     started = clock()
     schedule = fetch_score(started)
     if not choose_targets(schedule, None, started, watch + timedelta(minutes=20),
-                          lambda e: _path(state, e).exists()):
+                          exists):
         print("No upcoming eligible games", flush=True)
         return 0
     seed, _ = observed(fetch_relay, clock)
     current = clock()
-    targets = choose_targets(schedule, seed, current, watch, lambda e: _path(state, e).exists(),
+    targets = choose_targets(schedule, seed, current, watch, exists,
                              read(state / "dk_props.json", {}))
     print("Planned window groups:", sorted((t.isoformat(), sorted(e)) for t, e in targets.items()),
           flush=True)
@@ -109,19 +115,27 @@ def collect(state, watch, *, clock=now_utc, pause=sleep, fetch_score=scoreboard,
     urls, _ = observed(lambda: prop_paths(state, [e for es in targets.values() for e in es]), clock)
     urls = urls or {}
     captured = set()
+    window_start = POLL_WINDOW if poll_window else WINDOW_START
     for planned, keys in sorted(targets.items()):
         staged = {}
         # Groups are fetched together so simultaneous tips share one scoreboard and relay poll.
-        for offset in (OBSERVE_OFFSET, timedelta(minutes=2, seconds=26)):
-            pending = [e for e in keys if not _path(state, e).exists()
-                       and not (staged.get(e, {}).get("draftkings_props") and
-                                len(staged[e]["game_markets"].get("draftkings", [])) == 3)]
+        # A delayed runner already in the wide window fetches immediately.
+        # Save the latest valid observation for each market; retry close to T–3.
+        offsets = ((min(POLL_WINDOW, planned - clock()), OBSERVE_OFFSET,
+                    timedelta(minutes=2, seconds=26)) if poll_window
+                   else (OBSERVE_OFFSET, timedelta(minutes=2, seconds=26)))
+        for idx, offset in enumerate(offsets):
+            if poll_window and idx == 0 and offset <= OBSERVE_OFFSET:
+                continue  # The normal first poll already runs immediately.
+            pending = [e for e in keys if not exists(e)
+                       and (poll_window or not (staged.get(e, {}).get("draftkings_props") and
+                               len(staged[e]["game_markets"].get("draftkings", [])) == 3))]
             if not pending:
                 break
             remaining = ((planned - offset) - clock()).total_seconds()
             if remaining > 0:
                 pause(remaining)
-            if not planned - WINDOW_START <= clock() < planned - WINDOW_END:
+            if not planned - window_start <= clock() < planned - WINDOW_END:
                 break
             entries = [(e, url) for e in pending for url in urls.get(e, ())[:1]]
             with ThreadPoolExecutor(max_workers=40) as p:
@@ -148,16 +162,30 @@ def collect(state, watch, *, clock=now_utc, pause=sleep, fetch_score=scoreboard,
                             except (ValueError, KeyError):
                                 pass
                     record = capture_event(event, refreshed[event], matched.get(event), seen,
-                                           prop=item, prop_seen=prop_seen, scheduled_tip=planned)
+                                           prop=item, prop_seen=prop_seen, scheduled_tip=planned,
+                                           window_start=window_start)
                     if not record or not (record.get("game_markets") or record.get("draftkings_props")):
                         continue
                     previous = staged.get(event)
                     if previous and previous["listed_tip_utc"] == record["listed_tip_utc"]:
-                        record["game_markets"] = {**previous["game_markets"], **record["game_markets"]}
+                        merged = {}
+                        for source in (previous, record):
+                            for book, rows in source["game_markets"].items():
+                                book_rows = merged.setdefault(book, {})
+                                book_rows.update((row["market"], row) for row in rows)
+                        record["game_markets"] = {bk: list(rows.values()) for bk, rows in merged.items()}
                         for key in ("draftkings_props", "prop_tip_utc", "game_observed_at_utc"):
                             record[key] = record[key] or previous[key]
                     staged[event] = record
         for event, record in staged.items():
+            if poll_window:
+                tip = datetime.fromisoformat(record["listed_tip_utc"])
+                start = tip - WINDOW_START
+                stamps = [r["observed_at_utc"] for rs in record["game_markets"].values() for r in rs]
+                if record["draftkings_props"]:
+                    stamps.append(record["draftkings_props"]["observed_at_utc"])
+                record["capture_window"] = ("T3_T2" if all(datetime.fromisoformat(s) >= start for s in stamps)
+                                            else "T15_T2_poll")
             path = _path(state, event)
             path.parent.mkdir(parents=True, exist_ok=True)
             try:
@@ -169,15 +197,20 @@ def collect(state, watch, *, clock=now_utc, pause=sleep, fetch_score=scoreboard,
             captured.add(event)
             print("Archived", event, flush=True)
         for event in keys:
-            if event not in captured and not _path(state, event).exists():
-                print("Missed safe closing window:", event, flush=True)
+            if event not in captured and not exists(event):
+                print("No eligible pregame observation:", event, flush=True)
     return len(captured)
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--state", default=Path("state"), type=Path)
-    a.add_argument("--watch-minutes", default=22, type=int, choices=range(1, 23))
+    a.add_argument("--watch-minutes", default=22, type=int, choices=range(1, 37))
     a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--poll-window", action="store_true")
+    a.add_argument("--archive-manifest", type=Path)
     args = a.parse_args()
-    collect(args.state, timedelta(minutes=args.watch_minutes), dry_run=args.dry_run)
+    archived = (args.archive_manifest.read_text().splitlines()
+                if args.archive_manifest else ())
+    collect(args.state, timedelta(minutes=args.watch_minutes), dry_run=args.dry_run,
+            poll_window=args.poll_window, archived_paths=archived)

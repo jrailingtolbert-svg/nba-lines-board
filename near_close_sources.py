@@ -8,6 +8,7 @@ from prop_quote import parse_american, prop_quote
 from sources import ET, row_id, team
 
 T3 = timedelta(minutes=3)
+POLL_WINDOW = timedelta(minutes=15)
 MAX_QUOTE_AGE = timedelta(minutes=15)
 BOOKS = {"draftkings": "draftkings", "circasports": "circasports",
          "lowvig": "lowvig", "lowvigag": "lowvig"}
@@ -86,8 +87,8 @@ def trusted_tip(event, game, relay_event=None, prop=None):
     return min(t for t in (official, book, _prop_tip(event, prop)) if t is not None)
 
 
-def _in_window(seen, tip):
-    return seen is not None and tip - T3 <= seen < tip - BUFFER
+def _in_window(seen, tip, window_start=T3):
+    return seen is not None and tip - window_start <= seen < tip - BUFFER
 
 
 def _sides(game, kind, market):
@@ -201,8 +202,10 @@ def _props(event, game, prop, seen):
     }
 
 
-def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=None, scheduled_tip=None):
-    """Return one local T–3 to strictly before T–2 observation; invalid windows return None."""
+def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=None, scheduled_tip=None, window_start=T3):
+    """Archive an observed pregame snapshot, never an official sportsbook close."""
+    if window_start not in (T3, POLL_WINDOW):
+        raise ValueError("Unsupported archive observation window")
     tip = trusted_tip(event, game, relay_event, prop)
     if tip is None:
         return None
@@ -210,7 +213,7 @@ def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=N
     if original is not None and original.astimezone(ET).date() == tip.astimezone(ET).date():
         tip = min(tip, original)
     game_at, prop_at = _aware(game_seen), _aware(prop_seen)
-    game_ok, prop_ok = _in_window(game_at, tip), _in_window(prop_at, tip)
+    game_ok, prop_ok = _in_window(game_at, tip, window_start), _in_window(prop_at, tip, window_start)
     if not game_ok and not prop_ok:
         return None
     markets = _game_markets(event, game, relay_event, game_at) if game_ok else {}
@@ -220,7 +223,7 @@ def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=N
         "listed_tip_utc": _as_utc(tip), "official_schedule_tip_utc": _as_utc(_official_start(event, game)),
         "relay_tip_utc": _as_utc(_aware(relay_event.get("commence_time"))) if _relay_key(relay_event)==event else None,
         "prop_tip_utc": _as_utc(_prop_tip(event, prop)),
-        "window_opens_utc": _as_utc(tip-T3), "cutoff_utc": _as_utc(tip-BUFFER),
+        "window_opens_utc": _as_utc(tip-window_start), "cutoff_utc": _as_utc(tip-BUFFER),
         "benchmark": "local_relay_snapshot_not_official_close", "official_close": False,
         "game_source": RELAY_URL, "game_observed_at_utc": _as_utc(game_at) if game_ok else None,
         "game_markets": markets, "draftkings_props": props,

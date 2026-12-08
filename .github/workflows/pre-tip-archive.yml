@@ -9,7 +9,11 @@ on:
       - 'test_capture_near_close.py'
       - 'test_near_close_sources.py'
   schedule:
-    - cron: '6,21,36,51 * * * *'
+    - cron: '2,12,22,32,42,52 20-23,0-5 * * *'
+  workflow_run:
+    workflows: ['Refresh NBA Lines website']
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,8 +22,13 @@ on:
         default: true
 jobs:
   capture:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 26
+    timeout-minutes: 43
     permissions:
       contents: write
     steps:
@@ -35,10 +44,20 @@ jobs:
           TRIGGER: ${{ github.event_name }}
         run: |
           if [ "$DRY_RUN" = "true" ] || [ "$TRIGGER" = "push" ]; then
-            python3 capture_near_close.py --dry-run
-          else
-            python3 capture_near_close.py
+            python3 capture_near_close.py --poll-window --dry-run
+            exit
           fi
+          WATCH=22
+          if [ "$TRIGGER" = "workflow_run" ]; then
+            WATCH=36
+            case "$(date -u +%H)" in
+              20|21|22|23|00|01|02|03|04|05) ;;
+              *) echo "Outside the evening capture window"; exit 0 ;;
+            esac
+          fi
+          git fetch --depth=1 origin pre-tip-archive
+          git ls-tree -r --name-only FETCH_HEAD -- state/near_close | sed 's|^state/||' > "$RUNNER_TEMP/pre-tip-existing.txt"
+          python3 capture_near_close.py --poll-window --watch-minutes "$WATCH" --archive-manifest "$RUNNER_TEMP/pre-tip-existing.txt"
       - name: Append new event snapshots without blocking PULSE refreshes
         shell: bash
         run: |
