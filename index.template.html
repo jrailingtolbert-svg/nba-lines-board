@@ -131,6 +131,9 @@
 .pulse-masthead button.scenery-motion{min-height:36px;width:38px;padding:3px 0;font-size:16px;line-height:1;font-weight:850;background:#261630d9;border-color:#b27a9c;color:#fff0f7}
 .scenery-motion svg{display:block;margin:auto}.scenery-play-icon,.pulse-masthead[data-scenery-paused=true] .scenery-pause-icon{display:none}.pulse-masthead[data-scenery-paused=true] .scenery-play-icon{display:initial}
 .pulse-masthead .mast small{color:#f2d9ef}
+.ai-bettor-link{gap:.35rem;flex-wrap:wrap;line-height:1.2}
+.ai-bettor-link span{font-size:.68rem;opacity:.87}
+@media(max-width:360px){.ai-bettor-link span{display:none}}
 .sunset-fronds{transform-origin:0px 0px;animation:sunset-sway 7.5s ease-in-out infinite alternate}
 .sunset-fronds-far{animation-duration:9.5s;animation-delay:-3.8s}
 .sunset-glow{animation:sunset-heat 8.5s ease-in-out infinite alternate}
@@ -666,7 +669,7 @@ td[data-label="Over / Under History"]{min-width:13rem}
  </div>
  <div class="frame">
   <div class="mast"><div class="brand"><span aria-hidden="true" class="mark">▤</span> NBA Research</div><div class="mast-actions"><small id="built" class="muted"></small><a class="team-pages-link" href="./team.html">Teams</a></div></div>
-  <div class="pulse-brand-row"><h1 id="board-title">PULSE</h1><button id="scenery-motion" class="scenery-motion" type="button" aria-label="Pause scenery" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path class="scenery-pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="scenery-play-icon" d="M5 3v14l12-7z"/></svg></button></div>
+  <div class="pulse-brand-row"><h1 id="board-title">PULSE</h1><a class="team-pages-link ai-bettor-link" href="./ai-paper.html#kind=threes">AI Bettor <span>View only</span></a><button id="scenery-motion" class="scenery-motion" type="button" aria-label="Pause scenery" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path class="scenery-pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="scenery-play-icon" d="M5 3v14l12-7z"/></svg></button></div>
  </div>
 </header>
 <main class="frame"><div class="eyebrow">2026–27 season <span id="weekrange"></span></div><div id="weeks" class="weeks" role="tablist" aria-label="NBA weeks"></div><details class="coverage-disclosure"><summary>Data coverage &amp; quote times</summary><p id="coverage" class="note"></p></details>
@@ -1481,7 +1484,7 @@ function model(g,p,paperOnly=false){
  }
  const h=el("h3","Paper ledger","models-group");p.append(h);
  if(paperOnly){
-  const compare=el("a","Compare with AI Paper ledger →","paper-ledger-link");
+  const compare=el("a","View AI Bettor paper ledger →","paper-ledger-link");
   compare.href="./ai-paper.html#"+new URLSearchParams({week:String(g.week),game:g.id,kind:"game"}).toString();
   const propsLink=el("a","Challenger Props →","paper-ledger-link");
   propsLink.href="./challenger-props.html#"+new URLSearchParams({week:String(g.week),game:g.id,kind:"prop"}).toString();
