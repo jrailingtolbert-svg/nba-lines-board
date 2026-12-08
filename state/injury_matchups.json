@@ -904,9 +904,9 @@
     }
   },
   "2026-12-08:BOS@ATL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_01_00PM.pdf",
-    "published_at": "2026-12-08T18:00:00+00:00",
-    "checked_at": "2026-12-08T18:01:10.254723+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_01_15PM.pdf",
+    "published_at": "2026-12-08T18:15:00+00:00",
+    "checked_at": "2026-12-08T18:20:14.619737+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -948,9 +948,9 @@
     }
   },
   "2026-12-08:SAS@MEM": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_01_00PM.pdf",
-    "published_at": "2026-12-08T18:00:00+00:00",
-    "checked_at": "2026-12-08T18:01:10.254723+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_01_15PM.pdf",
+    "published_at": "2026-12-08T18:15:00+00:00",
+    "checked_at": "2026-12-08T18:20:14.619737+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -962,6 +962,11 @@
             "player": "Tobias Harris",
             "status": "Out",
             "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Luke Kornet",
+            "status": "Out",
+            "reason": "Personal Reasons"
           },
           {
             "player": "Jayden Quaintance",
