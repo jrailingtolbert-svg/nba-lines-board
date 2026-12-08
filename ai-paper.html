@@ -3,7 +3,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{background:linear-gradient(126deg,#392045,#72374f);border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:18px}h1{font-size:38px;margin:.2em 0}p{margin:.45em 0}a{color:var(--accent)}.muted,small{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}select{margin-left:5px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit;padding:5px}article{margin:8px 0;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.row{display:flex;justify-content:space-between;align-items:start;gap:10px}.result{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:2px 8px}.W{color:#a9eec1}.L{color:#ffc1bf}summary{cursor:pointer;color:var(--accent);font-size:14px}
 .paper-why{border-left:2px solid var(--accent,#f5a3d0);margin:6px 0;padding:4px 8px;font-size:13px}.paper-why summary{font-weight:750;cursor:pointer}.paper-why p{margin:5px 0}
 .paper-context-fact b{color:var(--bright,var(--text))}.paper-context{display:grid;gap:2px}.paper-context p{overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./paper-explanation.css?v=4"></head><body class="ai-ledger" data-paper-lane="ai"><header><div class="wrap"><a id="back-to-paper" class="paper-ledger-link" href="./">← PULSE board</a> <a id="switch-ledger" class="paper-ledger-link" href="./challenger-props.html">Challenger Props →</a><h1>AI Bettor</h1><p><strong>View only.</strong> Existing DraftKings paper entries still get graded. No new AI picks are made.</p></div></header><main class="wrap"><p id="summary" role="status" class="paper-sr">Loading the paper ledger…</p><p id="lane-health" class="muted" hidden></p><div class="controls"><label>Slate <select id="day"></select></label><label>Matchup <select id="matchup"><option value="">All matchups</option></select></label><label>Market <select id="kind"><option value="">All markets</option><option value="game">Game lines</option><option value="prop">Player props</option><option value="threes">3-pointers made</option></select></label></div><section id="list" aria-label="Paper picks" aria-busy="true">
+.market-shelf{margin:1.2rem 0 1.45rem}.market-shelf-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .8rem;margin-bottom:.5rem}.market-shelf h2{font-size:1.2rem;margin:0}.market-grid-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.65rem;align-items:start}.market-grid-list article{margin:0;min-width:0}.ai-pct{display:inline-flex;font-size:1.12rem;font-weight:800;font-variant-numeric:tabular-nums;margin:.25rem 0;color:var(--accent)}.market-shelf a:focus-visible,.controls select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style><link rel="stylesheet" href="./paper-explanation.css?v=4"></head><body class="ai-ledger" data-paper-lane="ai"><header><div class="wrap"><a id="back-to-paper" class="paper-ledger-link" href="./">← PULSE board</a> <a id="switch-ledger" class="paper-ledger-link" href="./challenger-props.html">Challenger Props →</a><h1>AI Bettor</h1><p><strong>View only.</strong> Existing DraftKings paper entries still get graded. No new AI picks are made.</p></div></header><main class="wrap"><p id="summary" role="status" class="paper-sr">Loading the paper ledger…</p><p id="lane-health" class="muted" hidden></p><div class="controls"><label>Slate <select id="day"></select></label><label>Matchup <select id="matchup"><option value="">All matchups</option></select></label><label>Market <select id="kind"><option value="">All markets</option><option value="game">Game lines</option><option value="prop">Player props</option><option value="threes">3-pointers made</option></select></label><label>Sort <select id="ai-sort"><option value="high">Highest AI probability</option><option value="low">Lowest AI probability</option><option value="recent">Most recently locked</option></select></label></div><section id="list" aria-label="Paper picks" aria-busy="true">
 <article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
 <article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
 <article class="paper-skeleton" aria-hidden="true"><span></span><span></span><span></span></article>
@@ -20,6 +21,7 @@ const ledgerDir=challenger?"challenger-props":"ai-paper";
 const nextLedger=challenger?"ai-paper.html":"challenger-props.html";
 if(challenger){
  by("kind").closest("label").hidden=true;
+ by("ai-sort").closest("label").hidden=true;
  by("switch-ledger").textContent="AI Paper →";
  fetch("./challenger-props/status.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{
   if(x?.model!=="Challenger Props v0.1")return;
@@ -41,7 +43,7 @@ function parseGame(s){
 }
 async function load(){
  const ed=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York", year:"numeric",month:"2-digit",day:"2-digit"});
- const today=ed.format(new Date()),daySel=by("day"),matchSel=by("matchup"),kindSel=by("kind"),list=by("list"),status=by("summary"),back=by("back-to-paper");
+ const today=ed.format(new Date()),daySel=by("day"),matchSel=by("matchup"),kindSel=by("kind"),sortSel=by("ai-sort"),list=by("list"),status=by("summary"),back=by("back-to-paper");
  const params=new URLSearchParams(location.hash.slice(1)),origin=parseGame(params.get("game"));
  const week=/^\d{1,2}$/.test(params.get("week")||"")?params.get("week"):null;
  const requested=origin?.date||(validDay(params.get("date"))?params.get("date"):today);
@@ -49,9 +51,12 @@ async function load(){
  for(const day of [...days].sort().reverse())daySel.append(new Option(day,day));
  daySel.value=requested;
  kindSel.value=["game","prop","threes"].includes(params.get("kind"))?params.get("kind"):"";
- let rows=[],seq=0,loading=false,problem=false,selected=origin?.key||"";
+ const sortValues=["high","low","recent"];
+ sortSel.value=sortValues.includes(params.get("sort"))?params.get("sort"):"high";
+ const scoped=q=>!challenger&&q.get("market")?.length<=90?q.get("market"):"";
+ let focusMarket=scoped(params),rows=[],seq=0,loading=false,problem=false,selected=origin?.key||"";
  const placeholder=list.firstElementChild.cloneNode(true);
- function route(){
+ function routeParams(){
   const q=new URLSearchParams(),destination=new URLSearchParams({tab:"paper"});
   if(selected){
    q.set("game",selected);
@@ -61,7 +66,13 @@ async function load(){
    q.set("date",daySel.value);
   }
   if(kindSel.value)q.set("kind",kindSel.value);
-  const switchQuery=new URLSearchParams(q);switchQuery.set("kind","prop");
+  if(!challenger&&sortSel.value!=="high")q.set("sort",sortSel.value);
+  if(focusMarket)q.set("market",focusMarket);
+  return {q,destination};
+ }
+ function route(){
+  const {q,destination}=routeParams();
+  const switchQuery=new URLSearchParams(q);switchQuery.set("kind","prop");switchQuery.delete("market");switchQuery.delete("sort");
   by("switch-ledger").href="./"+nextLedger+"#"+switchQuery.toString();
   history.replaceState(null,"","#"+q.toString());
   back.href=selected?"./#"+destination.toString():"./";
@@ -90,15 +101,18 @@ async function load(){
  }
  function render(){
   if(loading)return;
-  const k=kindSel.value,visible=rows.filter(x=>(!selected||x.event===selected)&&(!k||(k==="threes"?x.market==="PROP:3-Pointers Made":(k==="prop")===x.market.startsWith("PROP:"))));
+  const k=kindSel.value,visible=rows.filter(x=>(!selected||x.event===selected)&&(!focusMarket||x.market===focusMarket)&&(!k||(k==="threes"?x.market==="PROP:3-Pointers Made":(k==="prop")===x.market.startsWith("PROP:"))));
   const count=s=>visible.filter(x=>x.result===s).length;
   by("summary").textContent=visible.length?count("W")+" wins · "+count("L")+" losses · "+count("PENDING")+" pending · "+(count("PUSH")+count("VOID"))+" pushes/voids":problem?"The paper ledger couldn’t load. Refresh to try again.":selected?"No "+(challenger?"Challenger Props":"AI paper")+" entries for "+parseGame(selected).label+" in this view yet.":"No paper entries in this view yet.";
   if(challenger)visible.sort((a,b)=>b.estimated_units-a.estimated_units||a.player.localeCompare(b.player));
-  list.replaceChildren(...visible.map((x,i)=>{
+  else visible.sort((a,b)=>(sortSel.value==="recent"?0:sortSel.value==="low"?a.p-b.p:b.p-a.p)||(Date.parse(b.asof)-Date.parse(a.asof))||a.event.localeCompare(b.event)||String(a.player||a.side).localeCompare(String(b.player||b.side)));
+  function pickCard(x,i){
     const box=el("article","",i<8?"card-enter":""),row=el("div","","row"),result=x.result;
     if(i<8)box.style.setProperty("--paper-enter-delay",i*22+"ms");
     const title=(x.player?x.player+" · ":"")+market(x.market)+" · "+(x.side==="over"?"Over":x.side==="under"?"Under":x.side)+(x.line===null?"":" "+x.line)+" ("+odds(x.price)+")";
-    row.append(el("strong",title),el("span",result,"result "+result));box.append(row,el("small",x.event.slice(11).replace("@"," at ")));
+    row.append(el("strong",title),el("span",result,"result "+result));box.append(row);
+    if(!challenger)box.append(el("span",(100*x.p).toFixed(1)+"% AI probability","ai-pct"),el("br",""));
+    box.append(el("small",x.event.slice(11).replace("@"," at ")));
     const d=el("details","");d.append(el("summary","Pick details"),el("p","Locked "+pdate(x.asof)+". Estimate: "+(x.p*100).toFixed(1)+"% on a non-push outcome."));
     if(x.inputs?.length)d.append(el("p","Used: "+x.inputs.map(name).join(", ")+"."));
     const used=x.inputs||[], gaps=new Set(x.coverage_gaps||[]);
@@ -123,11 +137,34 @@ async function load(){
     }
     if(x.actual!==null&&x.actual!==undefined)d.append(el("p","Recorded outcome: "+x.actual+"."));
     box.append(paperExplanation(x,!challenger),d);return box;
+  }
+  if(challenger){list.replaceChildren(...visible.map(pickCard));return;}
+  const groups=new Map();
+  if(focusMarket)groups.set(focusMarket,[]);
+  for(const x of visible){if(!groups.has(x.market))groups.set(x.market,[]);groups.get(x.market).push(x);}
+  list.replaceChildren(...[...groups].map(([m,picks])=>{
+   const shelf=el("section","","market-shelf"),head=el("div","","market-shelf-header"),cards=el("div","","market-grid-list");
+   head.append(el("h2",market(m)),el("small",picks.length+" "+(picks.length===1?"entry":"entries")));
+   const {q}=routeParams(),link=el("a",focusMarket?"← Back to market overview":"Show all "+picks.length,"paper-ledger-link");
+   if(focusMarket)q.delete("market");else q.set("market",m);
+   link.href="#"+q.toString();
+   link.setAttribute("aria-label",focusMarket?"Back to market overview":"Show all "+picks.length+" "+market(m)+" entries");
+   head.append(link);
+   cards.append(...(focusMarket?picks:picks.slice(0,5)).map(pickCard));
+   shelf.append(head,cards);return shelf;
   }));
  }
  daySel.addEventListener("change",()=>{selected="";refresh();});
  matchSel.addEventListener("change",()=>{selected=matchSel.value;route();render();});
- kindSel.addEventListener("change",()=>{route();render();});
+ kindSel.addEventListener("change",()=>{focusMarket="";route();render();});
+ sortSel.addEventListener("change",()=>{route();render();});
+ window.addEventListener("hashchange",()=>{
+  const q=new URLSearchParams(location.hash.slice(1));
+  const next=scoped(q);
+  if(next===focusMarket)return;
+  focusMarket=next;render();
+  if(typeof list.scrollIntoView==="function")list.scrollIntoView({block:"start"});
+ });
  await refresh();
 }
 load().catch(()=>{
