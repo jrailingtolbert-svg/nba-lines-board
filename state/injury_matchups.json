@@ -904,9 +904,9 @@
     }
   },
   "2026-12-08:BOS@ATL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_15PM.pdf",
-    "published_at": "2026-12-08T21:15:00+00:00",
-    "checked_at": "2026-12-08T21:20:40.256165+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_45PM.pdf",
+    "published_at": "2026-12-08T21:45:00+00:00",
+    "checked_at": "2026-12-08T21:49:55.355551+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -918,6 +918,11 @@
       "ATL": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Rafael Castro",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
           {
             "player": "Luguentz Dort",
             "status": "Out",
@@ -948,9 +953,9 @@
     }
   },
   "2026-12-08:SAS@MEM": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_15PM.pdf",
-    "published_at": "2026-12-08T21:15:00+00:00",
-    "checked_at": "2026-12-08T21:20:40.256165+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_04_45PM.pdf",
+    "published_at": "2026-12-08T21:45:00+00:00",
+    "checked_at": "2026-12-08T21:49:55.355551+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
