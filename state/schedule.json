@@ -3383,8 +3383,8 @@
     "state": "in",
     "home": "IND",
     "away": "MIA",
-    "hp": 25.0,
-    "ap": 26.0,
+    "hp": 74.0,
+    "ap": 70.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3392,11 +3392,11 @@
   "2026-12-07:CHA@TOR": {
     "id": "401937104",
     "start": "2026-12-08T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "TOR",
     "away": "CHA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 29.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3404,11 +3404,11 @@
   "2026-12-07:BKN@CHI": {
     "id": "401937105",
     "start": "2026-12-08T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHI",
     "away": "BKN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 9.0,
+    "ap": 8.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3416,11 +3416,11 @@
   "2026-12-07:GSW@NOP": {
     "id": "401937106",
     "start": "2026-12-08T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "NOP",
     "away": "GSW",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 7.0,
+    "ap": 6.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
