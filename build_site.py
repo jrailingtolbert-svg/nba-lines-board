@@ -16,7 +16,8 @@ from sources import game_state, canon, row_id, day_of, ESPN, stamp, team, num, E
 from book_extension import fetch_extended
 from archive_odds import collect_archive
 from nba_injuries import fetch_injury_report, injuries_for_game
-from player_history import collect as collect_history, for_game as player_game_history
+from player_history import collect as collect_history, for_game as player_game_history, read_table as read_player_table
+from player_prop_context import collect_context
 from slate_simulator import simulate_game
 from original_only import challenger_report, slate
 from alternate_display import public_day
@@ -505,6 +506,23 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
             injury_reports=read(state/"paper_injury_context.json",{}))
         stamp_stats["paper_context"] = publish_paper_context(ROOT,state,webout,games=games,schedule=schedule,
               injuries=injury_views,player_history=player_hist,now=now,extra_picks=challenger_prop_picks)
+    # Attach display metadata only after the simulator and all paper lanes have run.
+    if public and not fixture and not source_fixture:
+        try:
+            context=collect_context(today,schedule,state/"dk_prop_history",read_player_table)
+            count=0
+            for g in data["games"]:
+                if not g.get("props") or not g["props"].get("rows"):
+                    continue
+                target_day=date.fromisoformat(g["date"])
+                g["props"]={**g["props"],"rows":[
+                    {**row,"historical_display":context.annotate(row,target_day)}
+                    for row in g["props"]["rows"]]}
+                count+=len(g["props"]["rows"])
+            stamp_stats["prop_display_history"]={"through":context.through.isoformat() if context.through else None,
+                                                  "rows":count}
+        except Exception as err:
+            stamp_stats["prop_display_history"]={"status":"unavailable","reason":type(err).__name__}
     # The verified seed covers the first build even with a pre-upgrade stats cache.
     # Keep exact name + team only, and suppress ambiguous identities in the browser.
     media_seed=read(ROOT/"espn-headshots.json",{})
@@ -570,4 +588,3 @@ if __name__=="__main__":
     a=ap.parse_args()
     if a.at and not (a.fixtures and a.source_fixtures):ap.error("--at requires both fixture inputs")
     run(a.out,a.db,a.site,a.state,stamp(a.at) if a.at else datetime.now(timezone.utc),a.fixtures,a.public,a.source_fixtures)
-

@@ -589,6 +589,9 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 .pulse-view .prop-group .player-identity{--media-size:35px;white-space:normal}
 .challenger-team .team-name-link .team-logo{--media-size:25px}
 @media(max-width:480px){.scorebox-team-link .team-logo{--media-size:37px}.team-name-link .team-logo{--media-size:19px}}
+.prop-history-footer{display:grid;gap:.25rem;font-size:.78rem;line-height:1.35;font-variant-numeric:tabular-nums;min-width:0}
+.prop-history-footer span{display:block;white-space:normal;overflow-wrap:anywhere}
+.prop-history-footer .prop-history-label{font-weight:650;color:inherit}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -1085,6 +1088,22 @@ function lines(g,p){
  table(p,["Market","Side","Line","Odds","Quote time","Model chance","Paper"],rows.flatMap(x=>x.sides.map(z=>
   [prices[x.market]||x.market,z.side,z.line===null?"—":gameCategory(x.market)?money(z.line):z.line,money(z.american),ts(x.quote),showGameModels(g,x.market,z),showPaperAt(g,state.book,x.market,z)])));
 }
+function historicalPropFooter(row){
+ const root=el("div",undefined,"prop-history-footer");
+ const pct=(r)=>r.over+r.under>0?((100*r.over/(r.over+r.under)).toFixed(1)+"% Over"):"no decisions";
+ const result=(r)=>r.over+"–"+r.under+(r.push?"–"+r.push:"");
+ const stats=row.historical_display;
+ function info(label,value){
+  const line=el("span");line.append(el("strong",label+" ","prop-history-label"),value);
+  root.append(line);
+ }
+ const a=stats?.season,b=stats?.posted;
+ info("Season vs "+row.line+":",a&&a.over+a.under+a.push?result(a)+" ("+pct(a)+")":"No box-score history");
+ info("Posted props:",b&&b.over+b.under+b.push?
+  b.over+"–"+b.under+"–"+b.push+(b.over+b.under+b.push<3?" (low sample)":" ("+pct(b)+")"):
+  b?"No graded prior lines":"History unavailable");
+ return root;
+}
 function props(g,p){
 
  const extra=(g.alternate_book_props||[]);
@@ -1106,6 +1125,7 @@ function props(g,p){
  const rules=methodology(p,priced?"Two-way percentages remove the vig. On a one-way quote, (raw) is the implied probability with vig still included. A dash means the feed did not supply that side.":"Underdog pick’em lines are not DraftKings prices and are not straight bet odds.");
  if(dk&&g.props.source){const detail=el("p",undefined,"desc");detail.append("DraftKings via ",link(g.props.source.includes("the-odds-api")?"The Odds API":"Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");rules.append(detail);
   if(Date.now()-Date.parse(g.props.quote)>1800000)text(rules,"Archived or delayed quote. Confirm the price and line in the sportsbook.");}
+ if(dk)text(rules,"Season vs the displayed line uses prior played regular-season games. Posted props use one archived paired DraftKings line per prior game, at that game’s own threshold. Pushes are separate and left out of Over %. Posted history only covers the lines PULSE captured.");
  if(rows.some(r=>r.seen&&r.source)){const detail=el("p",undefined,"desc");detail.append("Supplemental prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),". Observed time is not sportsbook quote time.");rules.append(detail);}
  const results=el("div");p.append(results);
  function filter(){state.filter=q.value;state.kind=kind.value;state.showOneWay=include.checked;results.replaceChildren();
@@ -1113,9 +1133,9 @@ function props(g,p){
   const filtered=view.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f)));
   results.append(el("p",filtered.length+" of "+view.length+" lines"+(priced&&!include.checked?" · Two-way lines only · "+(rows.length-view.length)+" one-way hidden":""),"desc"));
   if(!filtered.length){empty(results,priced&&!include.checked&&rows.length&&!view.length?"No two-way prices. Turn on Show one-way quotes to see available prices.":"No props match this filter.");return;}
-  table(results,priced?["Player","Market","Line","Over","Under","Quote basis","Source / time"]:["Player","Market","Threshold"],
+  table(results,priced?["Player","Market","Line","Over","Under",...(dk?["History"]:[]),"Quote basis","Source / time"]:["Player","Market","Threshold"],
    sortSimProps(filtered,"player").map(x=>priced?
-    [PulseMedia.player(x.player,x.team,true),x.market+(x.variant==="alternate"?" (alt)":""),x.line,propPriceText(x,"O"),propPriceText(x,"U"),
+    [PulseMedia.player(x.player,x.team,true),x.market+(x.variant==="alternate"?" (alt)":""),x.line,propPriceText(x,"O"),propPriceText(x,"U"),...(dk?[historicalPropFooter(x)]:[]),
      x.is_two_way?"Two-way · no-vig":"One-way · raw only",x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]:[PulseMedia.player(x.player,x.team,true),x.market,x.line]));
  }
  q.oninput=filter;kind.onchange=filter;include.onchange=filter;filter();
@@ -1846,4 +1866,3 @@ window.addEventListener("hashchange",()=>{
 });
 render();
 </script></body></html>
-
