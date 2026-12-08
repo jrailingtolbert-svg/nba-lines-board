@@ -25,6 +25,14 @@ def build(site, root):
         parsed = json.loads(data)
         if not isinstance(parsed,dict):
             raise ValueError(f"Malformed NFL snapshot: {name}")
+        if name=='sim':
+            full=root/'sim'/'holdout_2024_2025.json'
+            if full.is_file():
+                report=json.loads(full.read_text(encoding='utf-8'))
+                (out/'data'/'snap-holdout-2024-2025.json').write_text(json.dumps(report,separators=(',',':')),encoding='utf-8')
+                # This report is tied to the launch engine; never imply it is a new validation run.
+                parsed['full_holdout_2024_2025']=report
+                data=json.dumps(parsed,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
         (out/'data'/f'{name}.json').write_bytes(data)
 
 def main():

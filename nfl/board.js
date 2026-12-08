@@ -204,11 +204,15 @@ function research(host){
   if(!props.validation.strict_sharp_closing_overlap)empty(host,"No eligible sharp prop closes for Brier, log loss, or closing-line comparison.");
  }
  if(sim?.validation){
+  const full=sim.full_holdout_2024_2025,agg=full?.validation||sim.validation.aggregate;
   host.append(el("h3","Snap simulator · historical calibration check","nfl-sub"));
-  if(sim.validation.label)host.append(el("p",sim.validation.label,"nfl-faint"));
-  const agg=sim.validation.aggregate;
-  if(agg?.metrics)table(host,["Measure","Simulated","Observed"],Object.entries(agg.metrics).map(([k,v])=>[pretty(k),n(v.simulated,2),n(v.observed,2)]));
-  if(agg?.games)host.append(el("p",agg.games+" held-out games sampled · diagnostic, not full-season validation.","nfl-faint"));
+  if(full){
+   host.append(el("p","Launch engine · 2024–25 holdout · "+agg.games+" games × "+full.draws_per_game.toLocaleString()+" trials. Research only, with no sharp-close comparison.","nfl-faint"));
+   cards(host,[["Win Brier",n(agg.win_brier,4)],["Margin MAE",n(agg.margin_mae,2)],["Total MAE",n(agg.total_mae,2)]]);
+  }else if(sim.validation.label)host.append(el("p",sim.validation.label,"nfl-faint"));
+  if(agg?.metrics)table(host,["Measure","Simulated","Observed"],Object.entries(agg.metrics).map(([k,v])=>[pretty(k),k==="overtime"?p(v.simulated):n(v.simulated,2),k==="overtime"?p(v.observed):n(v.observed,2)]));
+  if(full){const download=el("a","View full simulator validation report");download.href="./data/snap-holdout-2024-2025.json";host.append(download);}
+  else if(agg?.games)host.append(el("p",agg.games+" held-out games sampled · diagnostic, not full-season validation.","nfl-faint"));
   if(sim.coverage?.notes)disclosure(host,"Snap engine data and limits",sim.coverage.notes.join(" "));
  }
  disclosure(host,"Coverage",`Game archive: ${c.game_archive_rows??"—"} games since ${c.game_archive_from??"—"}. Player logs: ${c.player_rows??0}. Verified prop odds: ${c.props_rows??0}. Live game quote rows: ${c.market_quote_rows??0}.`);
