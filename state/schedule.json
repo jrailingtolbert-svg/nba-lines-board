@@ -3904,5 +3904,29 @@
     "cancelled": false,
     "neutral_site": false,
     "final": false
+  },
+  "2026-12-15:SAS@CLE": {
+    "id": "401910115",
+    "start": "2026-12-16T01:00Z",
+    "state": "pre",
+    "home": "CLE",
+    "away": "SAS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-15:DEN@POR": {
+    "id": "401910116",
+    "start": "2026-12-16T04:00Z",
+    "state": "pre",
+    "home": "POR",
+    "away": "DEN",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
   }
 }
