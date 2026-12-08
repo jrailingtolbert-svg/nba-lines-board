@@ -589,7 +589,12 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 .pulse-view .prop-group .player-identity{--media-size:35px;white-space:normal}
 .challenger-team .team-name-link .team-logo{--media-size:25px}
 @media(max-width:480px){.scorebox-team-link .team-logo{--media-size:37px}.team-name-link .team-logo{--media-size:19px}}
-.prop-card-history{display:grid;gap:.35rem;margin:0;padding:.55rem .75rem .75rem;border-top:1px solid var(--hair);min-width:0}
+.prop-history-drawer>summary{display:list-item;cursor:pointer;padding:.65rem .75rem;color:var(--text,#f4f2fd);font-weight:680;font-size:.8rem;min-height:44px;box-sizing:border-box}
+.prop-history-drawer>summary:focus-visible{outline:2px solid var(--amber,#ffc788);outline-offset:-2px}
+.shared-card>.prop-history-drawer{border-top:1px solid var(--hair)}
+.prop-card-history{display:grid;gap:.35rem;margin:0;padding:.35rem .75rem .7rem;min-width:0}
+.prop-card-history+.prop-card-history{border-top:1px solid var(--hair)}
+td>.prop-history-drawer>summary{padding-inline:.3rem}
 .prop-card-history>strong{font-size:.77rem;color:var(--text,#f4f2fd)}
 .prop-splits{display:grid;gap:.68rem;padding:.15rem 0;font-size:.8rem;line-height:1.35;font-variant-numeric:tabular-nums}
 .split-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.24rem .45rem;min-width:0}
@@ -839,6 +844,11 @@ function putValue(target,x){
  else target.textContent=x??"—";
  return target;
 }
+function propHistoryDrawer(){
+ const drawer=el("details",undefined,"prop-history-drawer");
+ drawer.append(el("summary","Over / Under History"));
+ return drawer;
+}
 function table(dst,headers,rows,options={}){
  if(!rows.length){empty(dst,"No rows available in this snapshot.");return;}
  const plan=cardPlan(headers,options),deck=el("div",undefined,"pulse data-deck"),cards=el("div",undefined,"pulse-markets shared-cards"),wrap=el("div",undefined,"tablewrap wide-view");
@@ -848,11 +858,11 @@ function table(dst,headers,rows,options={}){
   for(const x of document.querySelectorAll(".data-deck"))x.syncLayout();
  };
  control.append(toggle);deck.append(control,cards,wrap);dst.append(deck);
- const groups=[];
+ const groups=[],historyIndex=headers.indexOf("Over / Under History");
  // Split only adjacent rows to preserve rank, chronology, and original order.
  rows.forEach((r,i)=>{
   const title=plan.title(r),key=valueLabel(title),last=groups.at(-1);
-  if(last?.key===key&&last.items.length<6)last.items.push([r,i]);
+  if(last?.key===key&&(historyIndex>=0||last.items.length<6))last.items.push([r,i]);
   else groups.push({title,key,items:[[r,i]]});
  });
  let builtTable=false,loaded=0;
@@ -860,7 +870,7 @@ function table(dst,headers,rows,options={}){
   if(builtTable)return;builtTable=true;
   const t=el("table"),head=el("thead"),b=el("tbody"),r=el("tr");
   for(const x of headers){const th=el("th",x);th.scope="col";r.append(th);}head.append(r);
-  for(const [i,items] of rows.entries()){const tr=el("tr");for(const [j,x] of items.entries()){const td=el("td");if(headers[j]==="Over / Under History")td.dataset.label=headers[j];const pill=displayPill(x,headers[j]||"");if(pill)td.append(pill);else putValue(td,x);tr.append(td);}b.append(tr);if(options.explain){const er=el("tr"),td=el("td");td.colSpan=headers.length;td.append(options.explain(i));er.append(td);b.append(er);}}
+  for(const [i,items] of rows.entries()){const tr=el("tr");for(const [j,x] of items.entries()){const td=el("td");if(j===historyIndex){td.dataset.label=headers[j];td.append(putValue(propHistoryDrawer(),x));}else{const pill=displayPill(x,headers[j]||"");if(pill)td.append(pill);else putValue(td,x);}tr.append(td);}b.append(tr);if(options.explain){const er=el("tr"),td=el("td");td.colSpan=headers.length;td.append(options.explain(i));er.append(td);b.append(er);}}
   t.append(head,b);wrap.append(t);
  }
  function buildCard({title,items}){
@@ -870,7 +880,7 @@ function table(dst,headers,rows,options={}){
   const cols=labels.length===2?" cols-two":" cols-three";
   const header=el("div",undefined,"market-grid market-columns shared-grid"+cols);
   header.append(...labels.map(x=>el("span",x)));card.append(header);
-  const historyIndex=headers.indexOf("Over / Under History");
+  const historyDrawer=historyIndex>=0?propHistoryDrawer():null;
   for(const [r,i] of items){
    const line=el("div",undefined,"market-grid shared-grid"+cols);
    for(const [j,value] of (plan.variants?.(r)||plan.cells(r,i)).entries()){
@@ -880,13 +890,14 @@ function table(dst,headers,rows,options={}){
     if(secondary)node.append(el("small",secondary));line.append(node);
    }
    card.append(line);
-   if(historyIndex>=0&&r[historyIndex] instanceof Node){
+   if(historyDrawer&&r[historyIndex] instanceof Node){
     const history=el("div",undefined,"prop-card-history");
-    history.append(el("strong","Over / Under History"));
-    card.append(putValue(history,r[historyIndex]));
+    history.append(el("strong",r[1]+" · "+r[2]));
+    historyDrawer.append(putValue(history,r[historyIndex]));
    }
    if(options.explain)card.append(options.explain(i));
   }
+  if(historyDrawer&&historyDrawer.children.length>1)card.append(historyDrawer);
   const details=el("details",undefined,"market-details");
   const summary=el("summary",options.detailsTitle||"Details"),meta=el("div",undefined,"market-meta shared-meta");
   details.append(summary,meta);card.append(details);
@@ -1177,7 +1188,7 @@ function props(g,p){
  const rules=methodology(p,priced?"Two-way percentages remove the vig. On a one-way quote, (raw) is the implied probability with vig still included. A dash means the feed did not supply that side.":"Underdog pick’em lines are not DraftKings prices and are not straight bet odds.");
  if(dk&&g.props.source){const detail=el("p",undefined,"desc");detail.append("DraftKings via ",link(g.props.source.includes("the-odds-api")?"The Odds API":"Moonshot Parlays",g.props.source)," · "+ts(g.props.quote)+".");rules.append(detail);
   if(Date.now()-Date.parse(g.props.quote)>1800000)text(rules,"Archived or delayed quote. Confirm the price and line in the sportsbook.");}
- if(dk)p.append(el("p","Over / Under History is shown below the odds for each prop.","desc"));
+ if(dk)p.append(el("p","Select Over / Under History on a player card to see both records for each line.","desc"));
  if(dk)text(rules,"Season vs the displayed line uses prior played regular-season games. Posted props use one archived paired DraftKings line per prior game, at that game’s own threshold. Pushes are separate and left out of Over %. Posted history only covers the lines PULSE captured.");
  if(rows.some(r=>r.seen&&r.source)){const detail=el("p",undefined,"desc");detail.append("Supplemental prices via ",link("Drop Coverage","https://thedropcoverage.com/api"),". Observed time is not sportsbook quote time.");rules.append(detail);}
  const results=el("div");p.append(results);
