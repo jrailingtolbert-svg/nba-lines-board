@@ -589,9 +589,25 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 .pulse-view .prop-group .player-identity{--media-size:35px;white-space:normal}
 .challenger-team .team-name-link .team-logo{--media-size:25px}
 @media(max-width:480px){.scorebox-team-link .team-logo{--media-size:37px}.team-name-link .team-logo{--media-size:19px}}
-.prop-history-footer{display:grid;gap:.25rem;font-size:.78rem;line-height:1.35;font-variant-numeric:tabular-nums;min-width:0}
-.prop-history-footer span{display:block;white-space:normal;overflow-wrap:anywhere}
-.prop-history-footer .prop-history-label{font-weight:650;color:inherit}
+.prop-splits{display:grid;gap:.35rem;padding:.15rem 0;font-size:.75rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.split-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(2.4rem,auto) minmax(1.6rem,1fr) 3.3rem;align-items:center;gap:.34rem;min-width:0}
+.split-label{color:var(--muted);overflow-wrap:break-word}
+.split-record,.split-pct{font-weight:700;text-align:right;white-space:nowrap}
+.split-bar-track{height:5px;min-width:0;border-radius:999px;overflow:hidden;background:#615b73}
+.split-bar-fill{height:100%;background:#8f9fc1}
+.split-row.is-high .split-bar-fill{background:#63c9a6}
+.split-row.is-low .split-bar-track{background:#b86e72}
+.split-row.is-high .split-pct{color:var(--positive,#6bdbb3)}
+.split-row.is-low .split-pct{color:var(--amber,#ffc788)}
+.split-empty{grid-column:2/-1;color:var(--muted);text-align:right}
+.split-no-decision{grid-column:3/-1}
+.split-sample{grid-column:2/-1;justify-self:end;color:var(--muted);font-size:.68rem}
+td[data-label="History"]{min-width:15rem}
+@media(max-width:760px){
+ .tablewrap:not(.wide-view) td[data-label="History"]{grid-column:1/-1;min-width:0}
+ .tablewrap:not(.wide-view) td[data-label="History"]::before{display:none}
+ .prop-splits{padding:.32rem 0 0;border-top:1px solid var(--hair)}
+}
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
  <div class="sunset-scene" aria-hidden="true">
@@ -1089,19 +1105,36 @@ function lines(g,p){
   [prices[x.market]||x.market,z.side,z.line===null?"—":gameCategory(x.market)?money(z.line):z.line,money(z.american),ts(x.quote),showGameModels(g,x.market,z),showPaperAt(g,state.book,x.market,z)])));
 }
 function historicalPropFooter(row){
- const root=el("div",undefined,"prop-history-footer");
- const pct=(r)=>r.over+r.under>0?((100*r.over/(r.over+r.under)).toFixed(1)+"% Over"):"no decisions";
- const result=(r)=>r.over+"–"+r.under+(r.push?"–"+r.push:"");
+ const root=el("div",undefined,"prop-splits");
  const stats=row.historical_display;
- function info(label,value){
-  const line=el("span");line.append(el("strong",label+" ","prop-history-label"),value);
+ function part(label,record,emptyText,posted=false){
+  const line=el("div",undefined,"split-row");
+  line.append(el("span",label,"split-label"));
+  if(!record||!record.over&&!record.under&&!record.push){
+   const empty=el("span",emptyText,"split-empty");
+   if(emptyText==="First posted line")empty.title="No earlier graded lines in the PULSE DraftKings archive";
+   line.append(empty);root.append(line);return;
+  }
+  const {over,under,push}=record,total=over+under;
+  const lowSample=posted&&total+push<3;
+  const exact=total?100*over/total:null,pct=exact===null?null:Math.round(exact);
+  const nums=el("span",over+"–"+under+(push?"–"+push:""),"split-record");
+  nums.setAttribute("aria-label",over+" Over, "+under+" Under"+(push?", "+push+" Push":""));
+  line.append(nums);
+  if(pct!==null){
+   if(!lowSample&&pct>=60)line.classList.add("is-high");
+   else if(!lowSample&&pct<=35)line.classList.add("is-low");
+   const bar=el("div",undefined,"split-bar-track"),fill=el("div",undefined,"split-bar-fill");
+   bar.setAttribute("aria-hidden","true");fill.style.width=exact+"%";bar.append(fill);
+   const badge=el("span",pct+"% O","split-pct");
+   badge.setAttribute("aria-label",pct+" percent Over");
+   line.append(bar,badge);
+  }else line.append(el("span","All pushes","split-empty split-no-decision"));
+  if(lowSample)line.append(el("span","Low sample","split-sample"));
   root.append(line);
  }
- const a=stats?.season,b=stats?.posted;
- info("Season vs "+row.line+":",a&&a.over+a.under+a.push?result(a)+" ("+pct(a)+")":"No box-score history");
- info("Posted props:",b&&b.over+b.under+b.push?
-  b.over+"–"+b.under+"–"+b.push+(b.over+b.under+b.push<3?" (low sample)":" ("+pct(b)+")"):
-  b?"No graded prior lines":"History unavailable");
+ part("At "+row.line+" (Season)",stats?.season,"No season history");
+ part("DK Prop History",stats?.posted,stats?.posted?"First posted line":"History unavailable",true);
  return root;
 }
 function props(g,p){
