@@ -3416,14 +3416,14 @@
   "2026-12-07:GSW@NOP": {
     "id": "401937106",
     "start": "2026-12-08T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "NOP",
     "away": "GSW",
-    "hp": 112.0,
-    "ap": 105.0,
+    "hp": 119.0,
+    "ap": 120.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:NYK@CHA": {
     "id": "401937107",
