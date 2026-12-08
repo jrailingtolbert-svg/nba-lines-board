@@ -589,24 +589,27 @@ body{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;scroll-pad
 .pulse-view .prop-group .player-identity{--media-size:35px;white-space:normal}
 .challenger-team .team-name-link .team-logo{--media-size:25px}
 @media(max-width:480px){.scorebox-team-link .team-logo{--media-size:37px}.team-name-link .team-logo{--media-size:19px}}
-.prop-splits{display:grid;gap:.35rem;padding:.15rem 0;font-size:.75rem;line-height:1.35;font-variant-numeric:tabular-nums}
-.split-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(2.4rem,auto) minmax(1.6rem,1fr) 3.3rem;align-items:center;gap:.34rem;min-width:0}
-.split-label{color:var(--muted);overflow-wrap:break-word}
-.split-record,.split-pct{font-weight:700;text-align:right;white-space:nowrap}
-.split-bar-track{height:5px;min-width:0;border-radius:999px;overflow:hidden;background:#615b73}
+.prop-splits{display:grid;gap:.68rem;padding:.15rem 0;font-size:.8rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.split-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.24rem .45rem;min-width:0}
+.split-label{color:var(--muted);font-weight:680;overflow-wrap:break-word}
+.split-record{grid-column:1/-1;grid-row:2;display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .65rem;color:var(--text,#f4f2fd)}
+.split-count{white-space:nowrap;font-size:.85rem}
+.split-count strong{font-size:1.02rem;font-weight:800;margin-right:.18rem}
+.split-pct{grid-row:1;grid-column:2;text-align:right;white-space:nowrap;font-weight:700;color:var(--muted)}
+.split-bar-track{grid-column:1/-1;grid-row:3;height:5px;min-width:0;border-radius:999px;overflow:hidden;background:#615b73}
 .split-bar-fill{height:100%;background:#8f9fc1}
 .split-row.is-high .split-bar-fill{background:#63c9a6}
 .split-row.is-low .split-bar-track{background:#b86e72}
 .split-row.is-high .split-pct{color:var(--positive,#6bdbb3)}
 .split-row.is-low .split-pct{color:var(--amber,#ffc788)}
-.split-empty{grid-column:2/-1;color:var(--muted);text-align:right}
-.split-no-decision{grid-column:3/-1}
-.split-sample{grid-column:2/-1;justify-self:end;color:var(--muted);font-size:.68rem}
-td[data-label="History"]{min-width:15rem}
+.split-empty,.split-no-decision{color:var(--muted)}
+.split-empty{grid-column:1/-1}
+.split-sample{grid-column:1/-1;color:var(--muted);font-size:.7rem}
+td[data-label="Over / Under History"]{min-width:13rem}
 @media(max-width:760px){
- .tablewrap:not(.wide-view) td[data-label="History"]{grid-column:1/-1;min-width:0}
- .tablewrap:not(.wide-view) td[data-label="History"]::before{display:none}
- .prop-splits{padding:.32rem 0 0;border-top:1px solid var(--hair)}
+ .tablewrap:not(.wide-view) td[data-label="Over / Under History"]{grid-column:1/-1;min-width:0}
+ .tablewrap:not(.wide-view) td[data-label="Over / Under History"]::before{display:none}
+ .prop-splits{padding:.5rem 0 0;border-top:1px solid var(--hair)}
 }
 </style></head><body>
 <header id="pulse-masthead" class="pulse-masthead">
@@ -1118,15 +1121,21 @@ function historicalPropFooter(row){
   const {over,under,push}=record,total=over+under;
   const lowSample=posted&&total+push<3;
   const exact=total?100*over/total:null,pct=exact===null?null:Math.round(exact);
-  const nums=el("span",over+"–"+under+(push?"–"+push:""),"split-record");
-  nums.setAttribute("aria-label",over+" Over, "+under+" Under"+(push?", "+push+" Push":""));
+  const nums=el("div",undefined,"split-record");
+  function count(n,side){
+   const item=el("span",undefined,"split-count");
+   item.append(el("strong",String(n)), " "+side);
+   return item;
+  }
+  nums.append(count(over,"Over"),count(under,"Under"));
+  if(push)nums.append(count(push,push===1?"Push":"Pushes"));
   line.append(nums);
   if(pct!==null){
    if(!lowSample&&pct>=60)line.classList.add("is-high");
    else if(!lowSample&&pct<=35)line.classList.add("is-low");
    const bar=el("div",undefined,"split-bar-track"),fill=el("div",undefined,"split-bar-fill");
    bar.setAttribute("aria-hidden","true");fill.style.width=exact+"%";bar.append(fill);
-   const badge=el("span",pct+"% O","split-pct");
+   const badge=el("span",pct+"% Over","split-pct");
    badge.setAttribute("aria-label",pct+" percent Over");
    line.append(bar,badge);
   }else line.append(el("span","All pushes","split-empty split-no-decision"));
@@ -1166,7 +1175,7 @@ function props(g,p){
   const filtered=view.filter(x=>(!state.kind||x.market===state.kind)&&(!f||(x.player+" "+x.team+" "+(names[x.team]||"")).toLowerCase().includes(f)));
   results.append(el("p",filtered.length+" of "+view.length+" lines"+(priced&&!include.checked?" · Two-way lines only · "+(rows.length-view.length)+" one-way hidden":""),"desc"));
   if(!filtered.length){empty(results,priced&&!include.checked&&rows.length&&!view.length?"No two-way prices. Turn on Show one-way quotes to see available prices.":"No props match this filter.");return;}
-  table(results,priced?["Player","Market","Line","Over","Under",...(dk?["History"]:[]),"Quote basis","Source / time"]:["Player","Market","Threshold"],
+  table(results,priced?["Player","Market","Line","Over","Under",...(dk?["Over / Under History"]:[]),"Quote basis","Source / time"]:["Player","Market","Threshold"],
    sortSimProps(filtered,"player").map(x=>priced?
     [PulseMedia.player(x.player,x.team,true),x.market+(x.variant==="alternate"?" (alt)":""),x.line,propPriceText(x,"O"),propPriceText(x,"U"),...(dk?[historicalPropFooter(x)]:[]),
      x.is_two_way?"Two-way · no-vig":"One-way · raw only",x.seen?"Drop Coverage · Observed "+ts(x.seen):ts(x.quote)]:[PulseMedia.player(x.player,x.team,true),x.market,x.line]));
