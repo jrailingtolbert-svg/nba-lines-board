@@ -122,7 +122,27 @@ function linePane(g,host,archive){
  if(!archive){const seen=new Set();rows=rows.filter(x=>{const k=JSON.stringify([x.market,x.side]);if(seen.has(k))return false;seen.add(k);return true;});}
  const f=archive?null:packetRows(model,g.id);
  table(host,["Market","Side","Line","Odds",archive?"Observed":"Quote time",...(f?["EPA Ridge chance"]:[])],rows.map(x=>[pretty(x.market),pretty(x.side),x.line!==null?amt(x.line):"—",amt(x.price),time(archive?x.observed_at:x.quote_at),...(f?[p(projectedSide(f,x,g))]:[])]));
- if(archive)disclosure(host,"How to read this archive","This is observed history, not an official open or close. The first published build may have only one snapshot. The sharp-close benchmark is scored separately and requires verified closing tags and timestamps.");
+ if(archive){
+  const groups=new Map();
+  for(const r of rows){
+   const id=JSON.stringify([r.market,r.quote_at,r.observed_at]);
+   if(!groups.has(id))groups.set(id,[]);
+   groups.get(id).push(r);
+  }
+  const two=[...groups.values()].filter(v=>v.length===2&&new Set(v.map(r=>r.side)).size===2);
+  const paired=two.sort((a,b)=>Date.parse(a[0].observed_at)-Date.parse(b[0].observed_at)||Date.parse(a[0].quote_at)-Date.parse(b[0].quote_at));
+  if(paired.length){
+   host.append(el("h3","First and last observed pairs","nfl-sub"));
+   const fields=(v)=>v.map(r=>pretty(r.side)+(Number.isFinite(r.line)?" "+amt(r.line):"")+" ("+amt(r.price)+")").join(" · ");
+   table(host,["Market","First observed","Latest pregame","Distinct pairs"],["h2h","spreads","totals"].flatMap(m=>{
+    const x=paired.filter(v=>v[0].market===m);
+    if(!x.length)return [];
+    const a=x[0],b=x.at(-1);
+    return [[pretty(m),fields(a)+" · "+time(a[0].observed_at),x.length===1?"Same observation":fields(b)+" · "+time(b[0].observed_at),x.length]];
+   }));
+  }
+  disclosure(host,"How to read this archive","First observed and latest pregame are collector checkpoints, not official opening or closing prices. The independent archive uses a two-minute pre-kickoff guard, and commit time never substitutes for the feed timestamp. Different thresholds are not a same-line CLV comparison. Sharp-close scores require separate official-close provenance.");
+ }
  else host.append(el("p","Captured pregame quotes, not official closing lines. The model does not use these prices.","nfl-faint"));
 }
 function arrowMeter(host,f){if(!Number.isFinite(f.p_home))return;const d=el("div",undefined,"nfl-meter"),a=el("span");a.style.width=Math.max(0,Math.min(100,100*f.p_home))+"%";d.append(a);host.append(d)}

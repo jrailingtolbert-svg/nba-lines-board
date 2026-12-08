@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import shutil
 
+from collect_quotes import exact_pairs, stamp
+
 def build(site, root):
     source = root.parent / 'index.template.html'
     nba = source.read_text(encoding='utf-8')
@@ -25,6 +27,25 @@ def build(site, root):
         parsed = json.loads(data)
         if not isinstance(parsed,dict):
             raise ValueError(f"Malformed NFL snapshot: {name}")
+        if name=='history':
+            observations=parsed.get('market_quotes',[])
+            keys=('event_id','book','market','side','line','price','quote_at')
+            identity=lambda r:tuple(r.get(k) for k in keys)
+            by_key={identity(r):i for i,r in enumerate(observations)}
+            for f in sorted((root/'quote-history').glob('*.json')):
+                raw=json.loads(f.read_text(encoding='utf-8'))
+                for pair in exact_pairs(raw.get('quotes',[])):
+                    for r in pair:
+                        k=identity(r)
+                        # Preserve the earliest authenticated observation, including SHA, on a duplicate price.
+                        match=by_key.get(k)
+                        if match is None:
+                            by_key[k]=len(observations);observations.append(r)
+                        elif stamp(r['observed_at'])<=stamp(observations[match]['observed_at']):
+                            observations[match]=r
+            parsed['market_quotes']=observations
+            parsed['coverage']['archived_market_quote_rows']=len(observations)
+            data=json.dumps(parsed,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
         if name=='sim':
             full=root/'sim'/'holdout_2024_2025.json'
             if full.is_file():

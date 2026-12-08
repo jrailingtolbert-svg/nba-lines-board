@@ -10,3 +10,7 @@ A separate research section at `/nfl/`. Its datasets and calculations are not NB
 Raw data: [nflverse](https://github.com/nflverse), CC BY 4.0 for the used releases; [Odds Fetcher](https://github.com/kevbowl/odds-fetcher) for pregame game-line snapshots. Exact provenance is in the snapshots and pipeline READMEs.
 
 The Pages pipeline assembles `nfl/index.html` from the template and four validated snapshots. Compressed text files in `snapshots/` are transport only; the browser reads normal JSON. Rebuild scripts and tests sit below `model/`, `history/`, `props/`, and `sim/`.
+
+## Pregame quote capture
+
+An independent game-line collector records paired DraftKings and Circa prices with source and observation timestamps. It preserves distinct quote changes without counting repeated polls and stops two minutes before the earlier schedule/relay start. **First observed** and **latest pregame** are not official opens or closes. There is no verified NFL prop feed in this collector; it does not change the sharp-close benchmark or wager.
