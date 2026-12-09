@@ -3656,14 +3656,14 @@
   "2026-12-08:BOS@ATL": {
     "id": "401937079",
     "start": "2026-12-09T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "ATL",
     "away": "BOS",
-    "hp": 89.0,
-    "ap": 107.0,
+    "hp": 97.0,
+    "ap": 111.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:DET@PHI": {
     "id": "401938680",
@@ -3680,11 +3680,11 @@
   "2026-12-08:SAS@MEM": {
     "id": "401937080",
     "start": "2026-12-09T02:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "MEM",
     "away": "SAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 18.0,
+    "ap": 28.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

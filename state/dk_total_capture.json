@@ -447,7 +447,8 @@
       "quote_age_seconds": 29.366,
       "role": "near_close_proxy",
       "is_opener": false,
-      "is_closer": false
-    }
+      "is_closer": true
+    },
+    "near_close_status": "captured"
   }
 }
