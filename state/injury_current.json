@@ -1,18 +1,75 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_01_45PM.pdf",
-  "published_at": "2026-12-09T18:45:00+00:00",
-  "checked_at": "2026-12-09T18:57:53.637020+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_02_45PM.pdf",
+  "published_at": "2026-12-09T19:45:00+00:00",
+  "checked_at": "2026-12-09T19:48:42.938391+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
     "2026-12-10:CHI@ORL": {
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Josh Giddey",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Dailyn Swain",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       },
       "ORL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Paolo Banchero",
+            "status": "Out",
+            "reason": "Injury/Illness - Right High Ankle Sprain"
+          },
+          {
+            "player": "Goga Bitadze",
+            "status": "Available",
+            "reason": "Injury/Illness - Face mask"
+          },
+          {
+            "player": "Colin Castleton",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jonathan Isaac",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Izaiyah Nelson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle injury recovery"
+          },
+          {
+            "player": "Noah Penda",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Partially torn hamstring"
+          }
+        ]
       }
     },
     "2026-12-10:DET@PHI": {
