@@ -1,0 +1,13 @@
+.nfl-prop-history {color:inherit;border-block-start:1px solid rgba(255,255,255,.11);font-size:.83rem;padding:.65rem 0;line-height:1.45}
+.nfl-prop-history>summary {cursor:pointer;display:flex;flex-wrap:wrap;gap:.3rem .65rem;align-items:baseline}
+.nfl-prop-history>summary::before {content:"▸";font-size:.75rem}
+.nfl-prop-history[open]>summary::before {content:"▾"}
+.nfl-prop-history>summary>strong {font-size:.98rem;font-variant-numeric:tabular-nums}
+.nfl-prop-history>summary>small {margin-inline-start:auto}
+.nfl-prop-history>p {margin:.5rem 0}
+.nfl-prop-history ul {list-style:none;margin:.25rem 0;padding:0}
+.nfl-prop-history-row {display:flex;gap:.3rem .8rem;flex-wrap:wrap;justify-content:space-between;padding:.35rem 0;border-block-start:1px solid rgba(255,255,255,.09);font-variant-numeric:tabular-nums}
+.nfl-prop-history-row>small {flex-basis:100%}
+.nfl-prop-history-picker {display:flex;flex-wrap:wrap;gap:.65rem}
+.nfl-prop-history-picker label {display:grid;gap:.18rem;min-width:min(100%,10rem);flex:1;font-size:.82rem}
+.nfl-prop-history-picker select {max-width:100%;min-height:2.6rem;font:inherit}

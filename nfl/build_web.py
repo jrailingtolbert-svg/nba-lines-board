@@ -20,7 +20,7 @@ def build(site, root):
     out = site/'nfl'
     (out/'data').mkdir(parents=True,exist_ok=True)
     (out/'index.html').write_text(page,encoding='utf-8')
-    for name in ('nfl.css','board.js'):
+    for name in ('nfl.css','board.js','live-tracker.js','live-tracker.css','team-player.js','team-player.css','prop-history.js','prop-history.css'):
         shutil.copyfile(root/name,out/name)
     context = root/'snapshots'/'venue-weather.json.gz.b64'
     if context.is_file():
@@ -28,6 +28,12 @@ def build(site, root):
     prop_archive = root/'snapshots'/'prop-archive.json.gz.b64'
     if prop_archive.is_file():
         (out/'data'/'prop-archive.json').write_bytes(gzip.decompress(base64.b64decode(prop_archive.read_bytes())))
+    for name in ('nfl-rosters','nfl-profile-stats','prop-history'):
+        source_file = root/'snapshots'/f'{name}.json.gz.b64'
+        data = gzip.decompress(base64.b64decode(source_file.read_bytes().strip(), validate=True))
+        if not isinstance(json.loads(data), dict):
+            raise ValueError(f'Malformed NFL directory: {name}')
+        (out/'data'/f'{name}.json').write_bytes(data)
     for name in ('history','model','props','sim'):
         data = gzip.decompress(base64.b64decode((root/'snapshots'/f'{name}.json.gz.b64').read_bytes()))
         parsed = json.loads(data)

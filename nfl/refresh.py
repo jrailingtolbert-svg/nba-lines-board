@@ -1,5 +1,6 @@
 """Refresh NFL-only public snapshots. Nothing touches the NBA state directory."""
 from pathlib import Path
+import shutil
 from datetime import datetime, timezone
 import argparse, base64, gzip, json, os, subprocess, sys
 from pack_snapshots import pack
@@ -112,6 +113,23 @@ def main():
         doc=retain_pregame_history(read_snapshot(k),doc,now)
         outputs[k].write_text(json.dumps(doc))
     pack(outputs,ROOT/'snapshots')
+
+    # A display feed failure must not block the archive/forecast refresh.
+    profiles=cache/'profile-output'
+    try:
+        subprocess.run([sys.executable,str(ROOT/'build_team_player_data.py'),
+                        '--fetch-rosters',str(cache/'profile-rosters'),'--season',str(m['season']),
+                        '--stats',*map(str,players),'--history',str(outputs['history']),
+                        '--out',str(profiles)],check=True,cwd=ROOT,timeout=85)
+        names=('nfl-rosters.json.gz.b64','nfl-profile-stats.json.gz.b64')
+        for name in names:
+            with (profiles/name).open('rb') as f:
+                if not f.read(1):
+                    raise ValueError(f'Empty profile archive: {name}')
+        for name in names:
+            shutil.copyfile(profiles/name,ROOT/'snapshots'/name)
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        print(f'Profile archive refresh unavailable; retaining published profiles: {exc}',file=sys.stderr)
 
 if __name__=='__main__':
     main()

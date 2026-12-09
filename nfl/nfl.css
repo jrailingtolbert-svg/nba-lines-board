@@ -24,3 +24,10 @@
 .nfl-view #status:empty{display:none}
 .nfl-view [hidden]{display:none!important}
 @media(max-width:760px){.nfl-view .nfl-table td{padding:.45rem .35rem}.nfl-view #pane{padding-bottom:.65rem}.nfl-view .nfl-team{padding:.5rem .6rem}}
+
+.nfl-view a.nfl-team{display:grid;text-decoration:none;color:inherit}
+.nfl-view .nfl-profile-link{color:inherit;text-decoration:underline;text-underline-offset:.19em}
+.nfl-view .nfl-profile-link:focus-visible,.nfl-view a.nfl-team:focus-visible{outline:2px solid var(--accent,#ffcfae);outline-offset:2px}
+@media(max-width:760px){.nfl-view .mobile-nav{gap:3px;grid-template-columns:repeat(6,minmax(0,1fr))}.nfl-view .mobile-nav .nfl-navitem{min-width:0;min-height:44px;padding-inline:4px;font-size:.73rem}}
+.nfl-view.nfl-profile-page .grid{grid-template-columns:minmax(0,1fr)}
+.nfl-view.nfl-profile-page .rail,.nfl-view.nfl-profile-page #header{display:none}

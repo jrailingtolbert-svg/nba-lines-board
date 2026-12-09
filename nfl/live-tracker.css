@@ -1,0 +1,28 @@
+/* Dark PULSE surfaces, independent of NFL board layout. */
+.pulse-nfl-live{border:1px solid rgba(205,182,219,.16);background:linear-gradient(140deg,rgba(31,24,45,.92),rgba(16,18,33,.96));border-radius:16px;padding:clamp(12px,3vw,20px);margin:0 0 18px;color:#f7edf8}
+.pulse-nfl-live-head,.pulse-nfl-live-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pulse-nfl-live-head h2{margin:0;font-size:clamp(1.05rem,3vw,1.34rem);line-height:1.2}
+.pulse-nfl-live-status{font-size:.8rem;font-weight:800;line-height:1.25;background:rgba(199,183,213,.12);color:#ecdbea;border-radius:999px;padding:.38rem .65rem}
+.pulse-nfl-live-status[data-state='running']{background:#123833;color:#a9f2dd}
+.pulse-nfl-live-status[data-state='running']::before{content:"";width:.46rem;height:.46rem;border-radius:50%;background:#80e6c8;display:inline-block;margin-right:.38rem;vertical-align:middle}
+.pulse-nfl-live-status[data-state='stale'],.pulse-nfl-live-status[data-state='interrupted']{background:#4a3320;color:#ffd5a4}
+.pulse-nfl-live-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:.8rem}
+.pulse-nfl-live-team{display:flex;align-items:baseline;justify-content:space-between;min-width:0;gap:6px;padding:.62rem .75rem;border-radius:10px;background:rgba(200,174,217,.1)}
+.pulse-nfl-live-name{color:#e5d4eb;font-weight:750;letter-spacing:.04em}
+.pulse-nfl-live-number{font-size:clamp(1.6rem,6vw,2.3rem);font-variant-numeric:tabular-nums;color:#fffafc;line-height:1}
+.pulse-nfl-live-line{margin:.55rem 0 .3rem;font-size:.94rem;font-weight:700;line-height:1.35}
+.pulse-nfl-live-feed{margin:.16rem 0 .4rem;color:#d9c6dd;font-size:.79rem;line-height:1.45}
+.pulse-nfl-live-controls{justify-content:flex-start;gap:.75rem;margin:.35rem 0 .15rem}
+.pulse-nfl-live-refresh{border:1px solid rgba(232,203,233,.2);border-radius:999px;padding:.4rem .8rem;border-color:#6e576e;color:#f7ebf8;background:#282337;min-height:40px;cursor:pointer;font:inherit;font-size:.81rem}
+.pulse-nfl-live-refresh:disabled{opacity:.58;cursor:wait}
+.pulse-nfl-live-link{font-size:.81rem;color:#ffbfd7;text-decoration:underline;text-underline-offset:.16em}
+.pulse-nfl-live-drawer{background:rgba(220,194,236,.05);border-radius:10px;margin:.55rem 0 0;padding:0 .65rem .05rem}
+.pulse-nfl-live-drawer summary{cursor:pointer;min-height:42px;padding:.65rem 0 .35rem;font-size:.88rem;font-weight:760;color:#fff0f8}
+.pulse-nfl-live-drawer>.pulse-nfl-live-refresh{margin-bottom:.55rem}
+.pulse-nfl-live-plays{display:grid;gap:0;list-style:none;padding:0;margin:0}
+.pulse-nfl-live-plays li{display:grid;grid-template-columns:minmax(65px,auto) 1fr auto;gap:7px;padding:.46rem 0;border-top:1px solid rgba(237,218,246,.1);font-size:.82rem;line-height:1.38}
+.pulse-nfl-live-plays li small{color:#dac2dc;font-variant-numeric:tabular-nums}
+.pulse-nfl-live-plays li b{color:#ffd1de;font-variant-numeric:tabular-nums}
+.pulse-nfl-live :focus-visible{outline:2px solid #ffcba8;outline-offset:2px}
+@media(max-width:420px){.pulse-nfl-live-plays li{grid-template-columns:1fr auto;column-gap:7px;row-gap:2px}.pulse-nfl-live-plays li small{grid-column:1/-1}.pulse-nfl-live-team{padding:.6rem}.pulse-nfl-live-status{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.pulse-nfl-live *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
