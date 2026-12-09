@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_45PM.pdf",
-  "published_at": "2026-12-09T21:45:00+00:00",
-  "checked_at": "2026-12-09T21:47:58.461535+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_15PM.pdf",
+  "published_at": "2026-12-09T22:15:00+00:00",
+  "checked_at": "2026-12-09T22:21:47.987225+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -74,18 +74,86 @@
     },
     "2026-12-10:DET@PHI": {
       "DET": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Cade Cunningham",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Tendinopathy"
+          },
+          {
+            "player": "Jalen Duren",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain; Left Ankle Sprain"
+          },
+          {
+            "player": "Javonte Green",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Adductor Strain"
+          },
+          {
+            "player": "Ugonna Onyenso",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Taurean Prince",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Arthroscopy"
+          },
+          {
+            "player": "Paul Reed",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          }
+        ]
       },
       "PHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Adem Bona",
+            "status": "Probable",
+            "reason": "Injury/Illness - Cervical Spine Soreness"
+          },
+          {
+            "player": "Jaylen Brown",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Ariel Hukporti",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+          },
+          {
+            "player": "Dean Wade",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Injury Management; Illness Return to Competition"
+          }
+        ]
       }
     },
     "2026-12-10:IND@WAS": {
       "IND": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Johnny Furphy",
+            "status": "Out",
+            "reason": ""
+          },
+          {
+            "player": "Quenton Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+          },
+          {
+            "player": "Ben Sheppard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Meniscus Surgery"
+          }
+        ]
       },
       "WAS": {
         "status": "submitted",
@@ -130,8 +198,39 @@
         ]
       },
       "CHA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Michael Ajayi",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kylan Boswell",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "PJ Hall",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kon Knueppel",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Strain"
+          },
+          {
+            "player": "Liam McNeeley",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Hannes Steinbach",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          }
+        ]
       }
     },
     "2026-12-10:CLE@MIA": {
@@ -269,8 +368,39 @@
         "players": []
       },
       "DAL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tarik Biberovic",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Heel Bursitis"
+          },
+          {
+            "player": "Walter Clayton Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Sprain"
+          },
+          {
+            "player": "Sergio de Larrea",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Sprain"
+          },
+          {
+            "player": "Dereck Lively II",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Caleb Martin",
+            "status": "Available",
+            "reason": "Injury/Illness - Right Thumb Splint"
+          },
+          {
+            "player": "P.J. Washington",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          }
+        ]
       }
     },
     "2026-12-10:TOR@MIL": {
@@ -279,8 +409,14 @@
         "players": []
       },
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       }
     },
     "2026-12-10:OKC@PHX": {
