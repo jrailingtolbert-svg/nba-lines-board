@@ -515,9 +515,13 @@ function propArchive(g,host){
  if(!rows.length&&!archived.length)empty(pane,"No verified historical player-prop quotes captured for this game.");
  if(rows.length)table(pane,["Player","Market","Book","Line","Result"],rows.map(x=>[x.player||x.player_name||x.player_id,marketName(x),pretty(x.book),n(x.line),x.result||"—"]));
  if(archived.length){
-  const attribution=el("a","PropLine archive · CC BY 4.0");attribution.href="https://huggingface.co/datasets/propline/graded-player-props-sample";attribution.rel="noopener noreferrer";pane.append(attribution);
+  const origin=sourcedPropArchive?.source_by_game?.[g.id];
+  if(origin?.source==="DraftKings screen recording")pane.append(el("p","Source: DraftKings screen recording. Times reflect when the prices appeared in the recording, not when the book updated them.","nfl-faint"));
+  if(archived.some(x=>x.source!=="DraftKings screen recording")){
+   const attribution=el("a","PropLine archive · CC BY 4.0");attribution.href="https://huggingface.co/datasets/propline/graded-player-props-sample";attribution.rel="noopener noreferrer";pane.append(attribution);
+  }
   pane.append(el("p","First and last pregame captures in this archive. Includes alternate thresholds; these are not paper picks or official bookmaker closes.","nfl-faint"));
-  for(const [phase,label] of [["opening","Opening · first observed"],["closing","Closing · last observed"]]){
+  for(const [phase,label] of [["first_observed","First observed · screen recording"],["opening","Opening · first observed"],["closing","Closing · last observed"]]){
    const list=archived.filter(x=>x.phase===phase);
    if(!list.length)continue;
    const d=el("details",undefined,"methodology-drawer");d.append(el("summary",label+" · "+list.length+" paired lines"));pane.append(d);
