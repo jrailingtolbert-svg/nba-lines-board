@@ -144,7 +144,7 @@ def overlay(game,reports, mem,identity,fit):
     base={k:game[k] for k in BASE_FIELDS}
     data=dict(status='missing_verified_team_report',baseline=base, reports={
         t:[dict(known_at_utc=when.isoformat(),source=url) for when,url,_ in records] for t,records in reports.items()},
-        delta_margin=0.,delta_total=0.,method=fit['id'])
+        delta_margin=0.,delta_total=0.,method=fit['id'],scope='moneyline_and_spread_only')
     game['injury']=data
     by_team=injury_rows(reports,mem,identity,game['season'])
     data['players']=[r for p in by_team.values() for r in p]
@@ -163,15 +163,14 @@ def overlay(game,reports, mem,identity,fit):
     shares={(t,g):sum(r['remaining_snap_share'] for r in mapped if r['team']==t and r['role']==g)
             for t in (h,a) for g in GROUPS}
     x=[value for g in GROUPS for value in (shares[a,g]-shares[h,g],shares[a,g]+shares[h,g])]
-    dm,dt=np.clip(np.asarray(fit['coefficients'])@x,-fit['clip'],fit['clip'])
-    m=base['projected_margin']+float(dm); t=base['projected_total']+float(dt)
+    dm=float(np.clip(np.asarray(fit['coefficients'][0])@x,-fit['clip'],fit['clip']))
+    m=base['projected_margin']+dm; t=base['projected_total']
     ph=float(ndtr(m/base['margin_sd']))*(1-base['p_tie'])
     game.update(projected_margin=m,projected_total=t,projected_home=(m+t)/2,projected_away=(t-m)/2,
                 p_home=ph,p_away=1-ph-base['p_tie'],
-                margin_p10=base['margin_p10']+float(dm),margin_p90=base['margin_p90']+float(dm),
-                total_p10=base['total_p10']+float(dt),total_p90=base['total_p90']+float(dt))
+                margin_p10=base['margin_p10']+dm,margin_p90=base['margin_p90']+dm)
     data.update(status='applied',mapped_confirmed_out=len(mapped),unmapped_confirmed_out=len(out)-len(mapped),
-                delta_margin=float(dm),delta_total=float(dt))
+                delta_margin=dm,delta_total=0.)
 
 def apply_slate(games,schedule,asof,week,cache,fetch_live,manifest,fetch,canon):
     fit=json.loads(Path(__file__).with_name('injury_remaining_fit.json').read_text())

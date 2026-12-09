@@ -173,11 +173,11 @@ function modelPane(g,host,f){
  if(wind?.status==="applied")host.append(el("p","Outdoor wind adjustment · total only · "+(wind.delta_total_points>=0?"+":"")+n(wind.delta_total_points,2)+" points. Win and spread projections are unchanged.","nfl-faint"));
  const inj=f.injury;
  if(inj){
-  const labels=inj.status==="applied"?"Confirmed injuries included":"Baseline forecast · no verified injury adjustment";
+  const labels=inj.status==="applied"?(inj.scope==="moneyline_and_spread_only"?"Confirmed injuries included in moneyline and spread only":"Confirmed injuries included"):"Baseline forecast · no verified injury adjustment";
   host.append(el("p",labels,"nfl-faint"));
   if(inj.players?.length){const d=el("details",undefined,"methodology-drawer");d.append(el("summary","Pregame injury evidence"));host.append(d);
    table(d,["Player","Team","Status","Prior healthy snap share","Share still in recent team ratings"],inj.players.map(r=>[r.player,r.team,r.confirmed_out?"Confirmed out":String(r.status).toLowerCase()==="dnp"?"Did not practice · game status unconfirmed":pretty(r.status),p(r.healthy_snap_share),p(r.remaining_snap_share)]));
-   if(inj.status==="applied")d.append(el("p","Compared with the unchanged Ridge baseline: margin "+n(inj.delta_margin,2)+" points; total "+n(inj.delta_total,2)+" points.","nfl-faint"));
+   if(inj.status==="applied")d.append(el("p","Compared with the unchanged Ridge baseline: margin "+n(inj.delta_margin,2)+" points. "+(inj.scope==="moneyline_and_spread_only"?"No injury adjustment to the total.":"Total adjustment: "+n(inj.delta_total,2)+" points."),"nfl-faint"));
   }
  }
  if(f.features)disclosure(host,"What the model used","The model compares offense and defense using team dropback and rushing EPA, success rates, venue and rest. Features only use completed earlier games. Current lines and final scores for the selected game are not inputs.");

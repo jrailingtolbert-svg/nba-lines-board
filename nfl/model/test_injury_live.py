@@ -34,6 +34,11 @@ class TestInjuryLive(unittest.TestCase):
         self.assertEqual(g['injury']['mapped_confirmed_out'],1)
         self.assertEqual(g['injury']['baseline']['projected_margin'],3.)
         self.assertGreater(g['projected_margin'],3.)
+        self.assertEqual(g['injury']['scope'],'moneyline_and_spread_only')
+        self.assertEqual(g['injury']['delta_total'],0.)
+        for k in ('projected_total','total_p10','total_p90'):
+            self.assertEqual(g[k],game()[k])
+        self.assertAlmostEqual(g['projected_home']+g['projected_away'],game()['projected_total'])
         self.assertFalse(next(p for p in g['injury']['players'] if p['team']=='NE')['confirmed_out'])
         self.assertAlmostEqual(g['p_home']+g['p_tie']+g['p_away'],1.)
     def test_out_absorbed_and_no_phantom_adjustment(self):

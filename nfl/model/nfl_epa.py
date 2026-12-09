@@ -347,7 +347,7 @@ def main():
                            "Model intervals are Gaussian estimates. The ridge model scenario bootstraps the model’s paired historical errors and can overproduce exact ties; its outcomes are not a separate calibrated model."])
     if injury_coverage is not None:
         info["injury_coverage"]=injury_coverage
-        info["limitations"][0]=("Injury overlay only changes the active slate when both official reports are available and at least one confirmed absence maps to prior snaps; unresolved roles, weather, and injured-QB strength are not separately estimated. Frozen Ridge results remain nested under injury.baseline.")
+        info["limitations"][0]=("Injury overlay adjusts moneyline and spread only, when both official reports are available and at least one confirmed absence maps to prior snaps. It does not adjust totals. A separate outdoor wind-only totals forecast may apply. Frozen Ridge results remain nested under injury.baseline.")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(info,allow_nan=False,separators=(",",":"))+"\n")
     if a.replay:
