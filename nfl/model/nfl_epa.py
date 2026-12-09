@@ -287,6 +287,7 @@ def main():
     p.add_argument("--out",type=Path,default=Path("forecasts.json"))
     p.add_argument("--replay",type=Path)
     p.add_argument("--sharp-closes",type=Path)
+    p.add_argument("--injuries",type=Path,help="Official timestamped event-scoped availability manifest for the active slate")
     p.add_argument("--asof")
     p.add_argument("--fetch",action="store_true")
     a=p.parse_args()
@@ -322,6 +323,10 @@ def main():
     future=[r for r in upcoming if r["season"]==last]
     next_week=min((r["week"] for r in future),default=None)
     slates=forecast(future,active,keys,sd,tie)
+    injury_coverage=None
+    if a.injuries is not None:
+        from injury_live import apply_slate
+        injury_coverage=apply_slate(slates,schedule,at,next_week,a.cache,a.fetch,a.injuries,fetch,canon)
     for game in slates: game["model_scenarios"]=simulate_scores(game,residuals)
     history=[{"id":r["id"],"season":r["season"],"week":r["week"],"kickoff_utc":r["kickoff_utc"],
         "home":r["home"],"away":r["away"],"home_score":int((r["total"]+r["margin"])/2),
@@ -340,6 +345,9 @@ def main():
                            "Future weeks reuse today’s team ratings; they are provisional, not locked forecasts.",
                            "No odds in features. Sharp lines are an evaluation-only input.",
                            "Model intervals are Gaussian estimates. The ridge model scenario bootstraps the model’s paired historical errors and can overproduce exact ties; its outcomes are not a separate calibrated model."])
+    if injury_coverage is not None:
+        info["injury_coverage"]=injury_coverage
+        info["limitations"][0]=("Injury overlay only changes the active slate when both official reports are available and at least one confirmed absence maps to prior snaps; unresolved roles, weather, and injured-QB strength are not separately estimated. Frozen Ridge results remain nested under injury.baseline.")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(info,allow_nan=False,separators=(",",":"))+"\n")
     if a.replay:

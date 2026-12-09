@@ -1,0 +1,35 @@
+{
+  "games": {
+    "2026_14_MIN_NE": {
+      "reports": [
+        {
+          "team": "MIN",
+          "known_at_utc": "2026-12-08T17:38:00Z",
+          "source": "https://www.vikings.com/news/andrew-van-ginkel-outside-linebacker-injured-reserve-2026-nfl-season",
+          "statuses": [
+            {
+              "player": "Andrew Van Ginkel",
+              "gsis_id": "00-0035272",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "NE",
+          "known_at_utc": "2026-12-09T15:50:48.960338+00:00",
+          "source": "https://www.patriots.com/team/injury-report/week/14",
+          "statuses": [
+            {
+              "player": "Drake Maye",
+              "status": "DNP"
+            },
+            {
+              "player": "Tommy DeVito",
+              "status": "Full"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

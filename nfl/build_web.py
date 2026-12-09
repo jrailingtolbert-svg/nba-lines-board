@@ -22,6 +22,9 @@ def build(site, root):
     (out/'index.html').write_text(page,encoding='utf-8')
     for name in ('nfl.css','board.js'):
         shutil.copyfile(root/name,out/name)
+    context = root/'snapshots'/'venue-weather.json.gz.b64'
+    if context.is_file():
+        (out/'data'/'venue-weather.json').write_bytes(gzip.decompress(base64.b64decode(context.read_bytes())))
     for name in ('history','model','props','sim'):
         data = gzip.decompress(base64.b64decode((root/'snapshots'/f'{name}.json.gz.b64').read_bytes()))
         parsed = json.loads(data)

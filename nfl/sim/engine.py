@@ -6,6 +6,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+from availability import load_file, safe_weights, revise, independent
 
 COLS='game_id week posteam season_type qtr down ydstogo yardline_100 score_differential half_seconds_remaining game_seconds_remaining play_type qb_dropback rush_attempt pass_attempt sack interception fumble_lost complete_pass air_yards yards_after_catch yards_gained punt_attempt field_goal_attempt field_goal_result kick_distance touchback kickoff_attempt drive home_score away_score home_team away_team no_huddle out_of_bounds fixed_drive pass_oe penalty extra_point_result'.split()
 MARKETS=('Passing Attempts','Passing Yards','Targets','Receptions','Receiving Yards','Carries','Rushing Yards')
@@ -49,7 +50,7 @@ def fit(x):
 def player_profiles(h, clubs, season, week):
     out=[]
     for c in clubs:
-        eligible=[r for r in h if team(r.get('team'))==c and (r['season'],r['week'])<(season,week)]
+        eligible=[r for r in h if team(r.get('team'))==team(c) and (r['season'],r['week'])<(season,week)]
         cur=set(sorted({(r['season'],r['week']) for r in eligible},reverse=True)[:6])
         rs=[r for r in eligible if (r['season'],r['week']) in cur]
         gs=defaultdict(lambda:[0.,0.,0.])
@@ -63,7 +64,7 @@ def player_profiles(h, clubs, season, week):
             selected.update(k for k,a in sorted(gs.items(),key=lambda v:-v[1][j])[:(3 if j==0 else 8)] if a[j]>2)
         keys=sorted(selected,key=lambda k:names[k]); mat=np.array([gs[k] for k in keys]+[[0.,0.,0.]])
         dropped=np.sum([gs[k] for k in gs if k not in selected],axis=0) if len(gs)>len(selected) else np.zeros(3);mat[-1]=dropped+.05
-        out.append(([names[k] for k in keys]+['Other / unassigned'],mat))
+        out.append(([names[k] for k in keys]+['Other / unassigned'],mat,keys+['__other__']))
     return out
 def ended_periods(q, finish):
     # Capture before any mutation: a Q1 -> Q2 transition cannot also be halftime.
@@ -75,7 +76,9 @@ def game(m,g,history,draws,seed,proe=None,keep_players=True):
     rnd=np.random.default_rng(seed); n=draws; idx=np.arange(n);clubs=[g['away'],g['home']]
     prof=player_profiles(history,clubs,g['season'],g['week']) if keep_players else None
     player_stats=[np.zeros((n,len(a[0]),7),dtype=np.int16) for a in prof] if prof else None
-    weights=[np.cumsum((w:=rnd.gamma(np.maximum(a[1]*.38,.012),1,size=(n,*a[1].shape)))/w.sum(axis=1,keepdims=True),axis=1) for a in prof] if prof else None
+    weights=[np.cumsum(safe_weights(rnd.gamma(np.maximum(a[1]*.38,.012),1,size=(n,*a[1].shape))),axis=1) for a in prof] if prof else None
+    if prof and g.get('availability_controls'):
+        weights=revise(prof,weights,g,seed)
     def credit(i,poss,channel,stat,val=1, secondary=None):
         if len(i)==0 or weights is None:return
         for c in (0,1):
@@ -208,13 +211,13 @@ def game(m,g,history,draws,seed,proe=None,keep_players=True):
     result=dict(id=g['id'],home=g['home'],away=g['away'],kickoff_utc=g['kickoff_utc'],
       projected_home=float(home.mean()),projected_away=float(away.mean()),projected_margin=float(margin.mean()),projected_total=float(total.mean()),p_home=float((margin>0).mean()),p_away=float((margin<0).mean()),p_tie=float((margin==0).mean()),p_overtime=float(overtime.mean()),margin_sd=float(margin.std()),total_sd=float(total.std()),metrics=dict(plays=float(plays.mean()),drives=float(drives.mean()),turnovers=float(turnovers.mean()),points_per_drive=float(total.mean()/drives.mean())),ranges=dict(home=quant(home),away=quant(away),total=quant(total),margin=quant(margin)),players=[])
     if prof:
-        for c,(names,_) in enumerate(prof):
+        for c,(names,_,ids) in enumerate(prof):
             for j,name in enumerate(names[:-1]):
                 for k,market in enumerate(MARKETS):
                     a=player_stats[c][:,j,k]
                     if a.mean()<=.035:continue
                     v=quant(a)
-                    result['players'].append(dict(player=name,team=clubs[c],market=market,mean=round(float(a.mean()),2),p10=v[0],p50=v[1],p90=v[2]))
+                    result['players'].append(dict(player=name,player_id=ids[j],team=clubs[c],market=market,mean=round(float(a.mean()),2),p10=v[0],p50=v[1],p90=v[2]))
     return result
 
 def actual_aggregate(raw,ids):
@@ -272,6 +275,7 @@ def main():
     a.add_argument('--model',type=Path,default=Path('../model/forecasts.json'))
     a.add_argument('--replay',type=Path,default=Path('../model/replay.json'))
     a.add_argument('--history',type=Path,default=Path('../history/data.json'))
+    a.add_argument('--injuries',type=Path,help='Same official pregame injuries manifest as the NFL game model')
     a.add_argument('--out',type=Path,default=Path('forecasts.json'))
     a.add_argument('--draws',type=int,default=10000);a.add_argument('--holdout-games',type=int,default=12)
     a.add_argument('--seed',type=int,default=6819); p=a.parse_args()
@@ -282,8 +286,13 @@ def main():
     live=read_pbp(p.cache,[season]); tg=tendencies(live,season,week,{x[k] for x in fore['games'] for k in ('home','away')})
     current=[g for g in fore['games'] if g['season']==season and g['week']==week]
     preds={}
+    source=load_file(p.injuries) if p.injuries else {}
+    shares=np.array(json.loads((Path(__file__).parent/'qb_starter_share_v1.json').read_text())['shares']) if p.injuries else None
+    now=datetime.now(timezone.utc)
     for j,g in enumerate(current):
-        preds[g['id']]=game(rates,g,h,p.draws,p.seed+j,tg)
+        if p.injuries:
+            preds[g['id']]=independent(game,rates,g,h,p.draws,p.seed+j,tg,source.get(g['id'],{}),now,shares)
+        else:preds[g['id']]=game(rates,g,h,p.draws,p.seed+j,tg)
     cv=None
     if p.holdout_games:
         replay=json.loads(p.replay.read_text())['games']
@@ -297,10 +306,10 @@ def main():
             proe=tendencies(year_frame,g['season'],g['week'],[g['home'],g['away']])
             res[g['id']]=game(rates,g,[],p.draws,p.seed+31000+j,proe,keep_players=False)
         cv=summarize_sample(res,actual_aggregate(hold,set(res)))
-    version='NFL Snap Simulator v0.1'
+    version='NFL Snap Simulator v0.1 + availability' if p.injuries else 'NFL Snap Simulator v0.1'
     payload=dict(version=version,asof_utc=datetime.now(timezone.utc).isoformat(),season=season,week=week,draws=p.draws,games=preds,
       validation=dict(label='Chronological evenly spaced historical sample, diagnostic only',training_seasons=[2020,2021,2022,2023],holdout_seasons=history_years if cv else [],draws_per_game=p.draws,aggregate=cv,training_calibration=calibration,verified_sharp_benchmark=False),
-      coverage=dict(league_fit_games=rates['n_games'],league_fit_snaps=rates['n_plays'],league_fit_fourth=rates['fit_fourth'],league_fit_fg=rates['fit_fg'],weather='not used; no verified point-in-time inputs',altitude='not used',roster='last six prior club games, no confirmed active roster adjustment',
+      coverage=dict(league_fit_games=rates['n_games'],league_fit_snaps=rates['n_plays'],league_fit_fourth=rates['fit_fourth'],league_fit_fg=rates['fit_fg'],weather='not used; no verified point-in-time inputs',altitude='not used',roster='timestamped official pregames only; player availability and conditional QB workload' if p.injuries else 'last six prior club games, no confirmed active roster adjustment',
         source='https://github.com/nflverse/nflverse-data',rules='https://operations.nfl.com/rules-officiating/2026-nfl-rulebook',
         notes=['Fitted logistic dropback calls, empirical completed-pass air/YAC and rush outcomes, fourth-down go rates and kick-distance logistic model.',
                'Team EPA adjusts play outcomes, historical team PROE shifts pass calling, and player opportunities share possessions and a game-level Dirichlet draw.',

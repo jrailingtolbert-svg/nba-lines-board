@@ -55,18 +55,36 @@ def main():
     a=p.parse_args()
     cache=a.cache.resolve();cache.mkdir(parents=True,exist_ok=True)
     outputs={k:cache/f'{k}.json' for k in ('history','model','props','sim')}
-    run('model/nfl_epa.py','--fetch','--cache',cache/'model','--out',outputs['model'],'--replay',cache/'replay.json')
+    injuries=ROOT/'injury_status.json'
+    injury_args=('--injuries',injuries) if injuries.is_file() else ()
+    run('model/nfl_epa.py','--fetch','--cache',cache/'model','--out',outputs['model'],'--replay',cache/'replay.json',*injury_args)
     m=json.loads(outputs['model'].read_text())
     run('history/build_history.py','--refresh','--cache',cache/'history','--season',m['season'],'--output',outputs['history'])
     raw=json.loads(outputs['history'].read_text())
     history=merge_observations(read_snapshot('history'),raw)
     outputs['history'].write_text(json.dumps(history))
+    # Display-only: refresh venue and kickoff weather independently of forecasts.
+    venue_snapshot=ROOT/'snapshots'/'venue-weather.json.gz.b64'
+    venue=cache/'venue-weather.json'
+    try:
+        if venue_snapshot.is_file():
+            venue.write_bytes(gzip.decompress(base64.b64decode(venue_snapshot.read_bytes())))
+        venue_script=ROOT/'history'/'venue_weather.py'
+        subprocess.run([sys.executable,str(venue_script),'--schedule',str(cache/'history'/'games.csv'),
+                        '--out',str(venue),'--season',str(m['season'])],check=True,cwd=ROOT,timeout=85)
+        parsed=json.loads(venue.read_text())
+        if not isinstance(parsed.get('games'),dict) or not parsed['games']:
+            raise ValueError('empty NFL venue feed')
+        venue_snapshot.write_bytes(base64.b64encode(gzip.compress(venue.read_bytes(),mtime=0))+b'\n')
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        print(f'Venue/weather refresh unavailable; retaining published archive: {exc}',file=sys.stderr)
+
     # Preserve sharp quote validation as opt-in and do not substitute game prices for props.
     players=sorted((cache/'history').glob('players*.csv'))
     run('props/nfl_props.py','--games',cache/'history'/'games.csv','--players',*players,
         '--season',m['season'],'--week',m['week'],'--output',outputs['props'])
     run('sim/engine.py','--cache',cache/'model','--model',outputs['model'],'--replay',cache/'replay.json',
-        '--history',outputs['history'],'--out',outputs['sim'],'--draws',10000,'--holdout-games',12)
+        '--history',outputs['history'],'--out',outputs['sim'],'--draws',10000,'--holdout-games',12,*injury_args)
     for k in ('props','sim'):
         x=json.loads(outputs[k].read_text())
         if (x['season'],x['week'])!=(m['season'],m['week']):

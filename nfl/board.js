@@ -48,10 +48,27 @@ function count(rows,team){
  return rows.reduce((o,g)=>{const home=g.home===team;const a=home?g.home_score:g.away_score,b=home?g.away_score:g.home_score;if(Number.isFinite(a)&&Number.isFinite(b))o[a>b?"wins":a<b?"losses":"ties"]++;return o},{wins:0,losses:0,ties:0});
 }
 function prior(g,code){return games.filter(x=>x.season===g.season&&x.status==="final"&&(x.home===code||x.away===code)&&Date.parse(x.kickoff)<Date.parse(g.kickoff)).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff))}
+let venueWeather=null;
+function venueContext(host,g){
+ const v=venueWeather?.games?.[g.id];
+ const roof=({fixed_dome:"Fixed dome",open_air:"Open-air",retractable:"Retractable roof",fixed_indoor:"Fixed dome"}[v?.roof_type])??({dome:"Fixed dome",outdoors:"Open-air",open:"Retractable roof",closed:"Retractable roof"}[g.roof]);
+ const roofState=(v?.roof_status==="unknown"?null:v?.roof_status)||(g.status==="final"&&["open","closed"].includes(g.roof)?g.roof:null);
+ const location=[v?.city,v?.region,["United States","USA"].includes(v?.country)?null:v?.country].filter(Boolean).join(", ");
+ const detail=[location||null,roof?roof+(roofState&&roof==="Retractable roof"?" · "+roofState:""):null].filter(Boolean);
+ if(detail.length)host.append(el("p",detail.join(" · "),"nfl-faint"));
+ const w=Date.parse(v?.kickoff_utc)===Date.parse(g.kickoff)?v?.weather:null;
+ if(["shielded","indoors"].includes(w?.kind)||g.roof==="dome"||roofState==="closed"){
+  host.append(el("p","Indoor game conditions; outside weather is not applied.","nfl-faint"));
+ }else if(w&&(Number.isFinite(w.temperature_f)||Number.isFinite(w.wind_speed_mph)||Number.isFinite(w.wind_gust_mph)||w.condition)){
+  const text=[Number.isFinite(w.temperature_f)?Math.round(w.temperature_f)+"°F":null,Number.isFinite(w.wind_speed_mph)?"Wind "+Math.round(w.wind_speed_mph)+" mph":null,Number.isFinite(w.wind_gust_mph)?"Gusts "+Math.round(w.wind_gust_mph)+" mph":null,w.condition||null,Number.isFinite(w.precipitation_probability)?Math.round(w.precipitation_probability)+"% precipitation":null].filter(Boolean);
+  host.append(el("p",(["forecast","kickoff_forecast"].includes(w.kind)?"Kickoff forecast":"Recorded game weather")+": "+text.join(" · ")+(roof==="Retractable roof"&&!roofState?" · Roof status unconfirmed":""),"nfl-faint"));
+ }else if(v)host.append(el("p",g.status==="final"?"Game weather not recorded.":"Kickoff forecast not available yet.","nfl-faint"));
+}
 function addMatch(g){
  const host=$("header");host.replaceChildren();
  if(!g){empty(host,"No games for this week.");return}
  host.append(el("p",time(g.kickoff)+" · "+status(g)+(g.stadium?" · "+g.stadium:""),"nfl-faint"));
+ venueContext(host,g);
  const row=el("div",undefined,"nfl-match");
  for(const [v,team] of [["away",g.away],["home",g.home]]){
   const r=prior(g,team);
@@ -152,6 +169,15 @@ function modelPane(g,host,f){
  cards(host,[[g.away+" points",n(f.projected_away)],[g.home+" points",n(f.projected_home)],["Total",n(f.projected_total)],[g.home+" win",p(f.p_home)],[g.away+" win",p(f.p_away)]]);
  arrowMeter(host,f);host.append(el("p","Forecast as of "+time(f.snapshot_asof_utc||model.asof_utc)+(g.week>model.week?" · Provisional beyond current week":"")+(Number.isFinite(f.p_tie)?" · Tie "+p(f.p_tie):""),"nfl-faint"));
  if(f.home_efficiency&&f.away_efficiency)table(host,["EPA per play",g.away,g.home],[["Dropback offense",n(f.away_efficiency.off_pass_epa,3),n(f.home_efficiency.off_pass_epa,3)],["Rush offense",n(f.away_efficiency.off_rush_epa,3),n(f.home_efficiency.off_rush_epa,3)],["Dropback allowed",n(f.away_efficiency.def_pass_epa,3),n(f.home_efficiency.def_pass_epa,3)],["Rush allowed",n(f.away_efficiency.def_rush_epa,3),n(f.home_efficiency.def_rush_epa,3)]]);
+ const inj=f.injury;
+ if(inj){
+  const labels=inj.status==="applied"?"Confirmed injuries included":"Baseline forecast · no verified injury adjustment";
+  host.append(el("p",labels,"nfl-faint"));
+  if(inj.players?.length){const d=el("details",undefined,"methodology-drawer");d.append(el("summary","Pregame injury evidence"));host.append(d);
+   table(d,["Player","Team","Status","Prior healthy snap share","Share still in recent team ratings"],inj.players.map(r=>[r.player,r.team,r.confirmed_out?"Confirmed out":String(r.status).toLowerCase()==="dnp"?"Did not practice · game status unconfirmed":pretty(r.status),p(r.healthy_snap_share),p(r.remaining_snap_share)]));
+   if(inj.status==="applied")d.append(el("p","Compared with the unchanged Ridge baseline: margin "+n(inj.delta_margin,2)+" points; total "+n(inj.delta_total,2)+" points.","nfl-faint"));
+  }
+ }
  if(f.features)disclosure(host,"What the model used","The model compares offense and defense using team dropback and rushing EPA, success rates, venue and rest. Features only use completed earlier games. Current lines and final scores for the selected game are not inputs.");
 }
 function simPane(g,host,f){
@@ -161,9 +187,19 @@ function simPane(g,host,f){
  arrowMeter(host,f);
  if(f.ranges)table(host,["Outcome","10th","Median","90th"],Object.entries(f.ranges).filter(([,v])=>Array.isArray(v)&&v.length===3).map(([k,v])=>[pretty(k),...v.map(x=>n(x))]));
  if(f.metrics)table(host,["Game metric","Simulation"],Object.entries(f.metrics).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>[pretty(k),n(v,2)]));
- const pl=f.players||[];
+ const avail=f.availability;
+ if(avail){
+  if(avail.verified_out_player_ids?.length||avail.scenarios?.length)host.append(el("p","Availability applied to player workload. Team score path is unchanged by this workload adjustment.","nfl-faint"));
+  else host.append(el("p","No verified lineup adjustment. Player workloads use prior roles.","nfl-faint"));
+  for(const branch of avail.scenarios||[]){
+   const d=el("details",undefined,"methodology-drawer");d.append(el("summary",branch.team+" · "+(branch.condition==="if_cleared_and_starts"?"If "+branch.watched_player+" is cleared and starts":"If "+branch.replacement_player+" starts in place of "+branch.watched_player)));host.append(d);
+   d.append(el("p","Conditional only; no probability assigned to this starting-QB scenario.","nfl-faint"));
+   table(d,["Player","Market","P10 / P50 / P90","Mean"],(branch.player_rows||[]).map(x=>[x.player,marketName(x),range(x),n(x.mean)]));
+  }
+ }
+ const pl=(f.players||[]).filter(r=>!avail?.unconditional_players_hidden?.includes(r.player_id));
  if(pl.length){host.append(el("h3","Simulated player outcomes","nfl-sub"));table(host,["Player","Team","Market","P10 / P50 / P90","Mean"],pl.slice(0,40).map(x=>[x.player,x.team,marketName(x),range(x),n(x.mean)]))}
- disclosure(host,"Engine and limitations",`${(f.draws||sim.draws||0).toLocaleString()} snap-level simulations. This is a research engine, separate from EPA Ridge and the Player Prop Challenger. Player outcomes are conditional on estimated usage, not verified active rosters.`);
+ disclosure(host,"Engine and limitations",`${(f.draws||sim.draws||0).toLocaleString()} snap-level simulations. This is a research engine, separate from EPA Ridge and the Player Prop Challenger. Only published official availability is used; a listed roster scenario does not confirm a starter.`);
 }
 function filterControls(host,options,defaults=""){
  const bar=el("div",undefined,"nfl-actions"),sel=el("select"),inp=el("input");
@@ -240,7 +276,7 @@ function research(host){
 document.addEventListener("DOMContentLoaded",async()=>{
  const motion=$("scenery-motion");motion.onclick=()=>{const h=$("pulse-masthead"),pause=h.dataset.sceneryPaused!=="true";h.dataset.sceneryPaused=String(pause);motion.textContent=pause?"▶":"Ⅱ";motion.setAttribute("aria-pressed",String(pause));motion.setAttribute("aria-label",pause?"Play scenery":"Pause scenery")};
  try{
-  [hist,model,props,sim]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null)]);
+  [hist,model,props,sim,venueWeather]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null)]);
   games=hist.game_history||[];if(!games.length)throw Error("schedule unavailable");
   st.season=st.season||model.season||Math.max(...games.map(x=>x.season));st.week=st.week||model.week||1;
   $("coverage").textContent=(hist.coverage?.props_status||"Prop history coverage unavailable")+" · "+(hist.coverage?.sharp_close_status||"Sharp-close coverage unavailable")+" · Updated "+time(hist.coverage?.updated_at)+".";
