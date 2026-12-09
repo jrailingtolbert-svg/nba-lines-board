@@ -361,28 +361,28 @@
       "market": "totals",
       "phase": "prematch",
       "is_main_line": true,
-      "line": 217.5,
+      "line": 218.5,
       "sides": [
         {
           "side": "over",
-          "line": 217.5,
+          "line": 218.5,
           "american": -112.0
         },
         {
           "side": "under",
-          "line": 217.5,
+          "line": 218.5,
           "american": -108.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-09T01:45:17Z",
-      "observed_at_utc": "2026-12-09T01:45:46.258739Z",
+      "quote_time_utc": "2026-12-09T02:20:14Z",
+      "observed_at_utc": "2026-12-09T02:20:43.365763Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-09T02:30:00Z",
       "cutoff_utc": "2026-12-09T02:28:00Z",
-      "minutes_before_tip": 44.229,
-      "quote_age_seconds": 29.259,
+      "minutes_before_tip": 9.2772,
+      "quote_age_seconds": 29.366,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -415,6 +415,37 @@
       "minutes_before_tip": 909.9452,
       "quote_age_seconds": 273.29,
       "role": "first_observed_morning",
+      "is_opener": false,
+      "is_closer": false
+    },
+    "near_close": {
+      "book": "draftkings",
+      "market": "totals",
+      "phase": "prematch",
+      "is_main_line": true,
+      "line": 218.5,
+      "sides": [
+        {
+          "side": "over",
+          "line": 218.5,
+          "american": -112.0
+        },
+        {
+          "side": "under",
+          "line": 218.5,
+          "american": -108.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "quote_time_utc": "2026-12-09T02:20:14Z",
+      "observed_at_utc": "2026-12-09T02:20:43.365763Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null,
+      "start_utc": "2026-12-09T02:30:00Z",
+      "cutoff_utc": "2026-12-09T02:28:00Z",
+      "minutes_before_tip": 9.2772,
+      "quote_age_seconds": 29.366,
+      "role": "near_close_proxy",
       "is_opener": false,
       "is_closer": false
     }
