@@ -94,12 +94,22 @@
     const dd=clean(s.downDistanceText||s.shortDownDistanceText||s.possessionText);
     return possession||dd?{possession,dd}:null;
   }
+  const STAT_ROWS=[["totalYards","Total yards"],["yardsPerPlay","Yards / play"],["netPassingYards","Net pass yards"],["rushingYards","Rush yards"],["firstDowns","First downs"],["thirdDownEff","3rd downs"],["fourthDownEff","4th downs"],["turnovers","Turnovers"],["possessionTime","Possession time"]];
+  function teamStats(sum,g){
+    const src=arr(sum?.boxscore?.teams);
+    const stats=side=>{
+      const matching=src.filter(t=>code(t?.team?.abbreviation)===code(g[side]));
+      return matching.length===1?Object.fromEntries(arr(matching[0].statistics).map(x=>[x?.name,clean(x?.displayValue)])):{};
+    };
+    const a=stats("away"),h=stats("home");
+    return STAT_ROWS.map(([k,name])=>[name,a[k]||"—",h[k]||"—"]).filter(([,a,h])=>a!=="—"||h!=="—");
+  }
   function stateOf(match,sum,g) {
     const comp=match.c, st=status(comp.status||match.e.status,g);const p=summaryPlays(sum,comp);
     const current=arr(comp.competitors);
     const h=current.find(x=>x.homeAway==="home"),a=current.find(x=>x.homeAway==="away");
     const base={home:st.state!=="pregame"?score(h?.score):null,away:st.state!=="pregame"?score(a?.score):null};
-    return {...st,...base,...p,situation:situation(comp,sum,st),provider:match.id};
+    return {...st,...base,...p,situation:situation(comp,sum,st),provider:match.id,stats:teamStats(sum,g)};
   }
   function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n;}
   function label(x){return x==null?"—":String(x);}
@@ -115,27 +125,39 @@
     if(!host||!g||typeof document==="undefined")return ()=>{};
     const cfg=options||{},now=typeof cfg.now==="function"?cfg.now:()=>Date.now();
     const network=typeof cfg.fetch==="function"?cfg.fetch:(...x)=>root.fetch(...x);
-    const panel=node("section",null,"pulse-nfl-live");panel.setAttribute("aria-label","NFL game tracker");
-    const head=node("div",null,"pulse-nfl-live-head");
-    const h=node("h2","Game tracker"), badge=node("span","Loading","pulse-nfl-live-status");
-    badge.setAttribute("role","status");head.append(h,badge);
-    const card=node("div",null,"pulse-nfl-live-score"), line=node("p",null,"pulse-nfl-live-line");
-    const squads={};
+    const panel=node("section",null,"pulse pulse-nfl-live");panel.setAttribute("aria-label","NFL game tracker");
+    const badge=node("span","Pregame","pill pulse-nfl-live-status");
+    badge.setAttribute("role","status");
+    const card=node("div",null,"live-scoreboard pulse-nfl-live-score"),line=node("small",null,"pulse-nfl-live-line");
+    card.setAttribute("aria-label","Score, game clock and point differential");
+    const center=node("div",null,"live-center"), lead=node("div",null,"lead-copy");
+    center.append(badge,line,lead);
+    const squads={}, margins={};
     for(const side of ["away","home"]){
-      const item=node("div",null,"pulse-nfl-live-team");
-      const name=node("span",code(g[side])||"Unknown team","pulse-nfl-live-name");
-      const points=node("strong","—","pulse-nfl-live-number");
-      item.append(name,points);card.append(item);squads[side]=points;
+      const item=node("div",null,side==="home"?"pulse-home":"pulse-away");
+      const team=code(g[side])||"Unknown team";
+      const name=cfg.teamLink?.(side,team,g)||node("span",team,"team-text");
+      const points=node("strong","—","pulse-nfl-live-number"), diff=node("small","","team-name");
+      item.append(name,points,diff);
+      const rec=cfg.teamRecord?.(side,team,g);if(rec)item.append(rec);
+      card.append(item);squads[side]=points;margins[side]=diff;
+      if(side==="away")card.append(center);
     }
-    const feed=node("p","Checking the public scoreboard…","pulse-nfl-live-feed");
+    const bar=node("div",null,"lead-line");bar.setAttribute("aria-hidden","true");
+    bar.title="Score margin, not win probability";bar.append(node("i"),node("i"));card.append(bar);
+    const latest=node("div",null,"latest-play");latest.hidden=true;
+    const latestText=node("span");latest.append(node("b","Latest play"),latestText);
+    const feed=node("strong","Checking the public scoreboard…","pulse-nfl-live-feed");
     const retry=node("button","Refresh tracker","pulse-nfl-live-refresh");retry.type="button";
-    const buttons=node("div",null,"pulse-nfl-live-controls");
-    buttons.append(retry);const addedLink=node("span");buttons.append(addedLink);
-    const live=node("div",null,"pulse-nfl-live-details");panel.append(head,card,line,feed,buttons,live);host.append(panel);
+    const buttons=node("div",null,"freshness pulse-nfl-live-controls");
+    const addedLink=node("span");buttons.append(feed,retry,addedLink);
+    const live=node("div",null,"pulse-nfl-live-details");panel.append(card,latest,buttons,live);host.append(panel);
+    const animate=(n,k)=>{n.classList.remove(k);if(root.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;void n.offsetWidth;n.classList.add(k);};
+    let priorPlay="",publication="";
     let dead=false,timer,controller,busy=false,matched=null,lookupAt=0,last=null,lastScoreAt=0,lastDetailsAt=0,detailsCache=null,err="",detailErr="";
     let latestSignature="",latestUpdate=0,detailsSignature="";
     let shown={scoring:6,plays:10};
-    const open={scoring:false,plays:true};
+    const open={scoring:false,plays:false,stats:false};
     function stop(){
       dead=true;clearTimeout(timer);controller?.abort();
       document.removeEventListener("visibilitychange",visible);retry.removeEventListener("click",manual);
@@ -160,12 +182,12 @@
     }
     function renderDetails(data){
       const sig=JSON.stringify([data.provider,data.scoring.slice(0,shown.scoring),data.plays.slice(0,shown.plays),
-        data.scoring.length,data.plays.length,!!detailErr,shown.scoring,shown.plays]);
+        data.scoring.length,data.plays.length,data.stats,!!detailErr,shown.scoring,shown.plays]);
       if(sig===detailsSignature)return;
       detailsSignature=sig;live.replaceChildren();
-      for(const [id,title,records] of [["scoring","Scoring plays",data.scoring],["plays","Play-by-play",data.plays]]){
+      for(const [id,title,records] of [["scoring","Scoring plays",data.scoring],["plays","Recent plays",data.plays]]){
         if(!records.length)continue;
-        const d=node("details",null,"pulse-nfl-live-drawer");d.open=open[id];d.ontoggle=()=>{open[id]=d.open;};
+        const d=node("details",null,"pulse-plays pulse-nfl-live-drawer");d.open=open[id];d.ontoggle=()=>{open[id]=d.open;};
         d.append(node("summary",title+" ("+records.length+")"));
         const list=node("ol",null,"pulse-nfl-live-plays");
         for(const x of records.slice(0,shown[id])){
@@ -183,6 +205,17 @@
         }
         live.append(d);
       }
+      if(data.stats?.length){
+        const d=node("details",null,"pulse-plays pulse-nfl-live-drawer");d.open=open.stats;d.ontoggle=()=>{open.stats=d.open;};
+        d.append(node("summary","Team stats"));
+        const table=node("table",null,"pulse-nfl-live-stats");
+        const head=node("thead"),h=node("tr");
+        for(const x of ["Metric",code(g.away),code(g.home)]){const n=node("th",x);n.scope="col";h.append(n);}
+        head.append(h);table.append(head);
+        const body=node("tbody");
+        for(const [key,a,b] of data.stats){const row=node("tr");const th=node("th",key);th.scope="row";row.append(th,node("td",a),node("td",b));body.append(row);}
+        table.append(body);d.append(table);live.append(d);
+      }
       if(!data.scoring.length&&!data.plays.length&&["running","final","archive"].includes(data.state)){
         live.append(node("p",detailErr?"Play details temporarily unavailable.":"No verified plays available for this game yet.","pulse-nfl-live-feed"));
       }
@@ -197,17 +230,37 @@
       // An unchanged live clock may also be a replay review/timeout. Never call it current.
       let tag=d.label;
       if(stale)tag="Live feed may be delayed";
-      else if(d.state==="running"&&d.label!=="Halftime")tag="Live";
+      else if(d.state==="running"&&d.label!=="Halftime")tag="LIVE";
       else if(err&&d.state==="archive")tag="Recorded final";
       else if(err&&d.state!=="pregame")tag="Live feed unavailable";
       else if(d.state==="pregame")tag="Pregame";
       if(badge.textContent!==tag)badge.textContent=tag;
       badge.dataset.state=stale?"stale":d.state;
+      badge.classList.toggle("true-live",tag==="LIVE");
+      badge.classList.toggle("true-final",["final","archive"].includes(d.state));
+      badge.classList.toggle("warn",stale||d.state==="interrupted");
+      card.dataset.stage=["pregame","unknown"].includes(d.state)?"pregame":"other";
+      const diff=d.home==null||d.away==null?null:d.home-d.away;
+      bar.dataset.hasScore=String(diff!==null);
+      bar.dataset.lead=diff===null?"":diff===0?"tie":diff>0?"home":"away";
+      bar.style.setProperty("--away-share",Math.max(16,Math.min(84,50-2*(diff??0)))+"%");
+      lead.textContent=diff===null?"":diff===0?"Tied":code(g[diff>0?"home":"away"])+(["final","archive"].includes(d.state)?" won by ":" leads by ")+Math.abs(diff);
+      const play=d.plays[0];
+      if(play&&play.id!==priorPlay){
+        latestText.textContent=[phase(play.period),play.clock,play.team,play.text].filter(Boolean).join(" · ");
+        latest.hidden=false;if(priorPlay)animate(latest,"play-arrive");priorPlay=play.id;
+      }
       for(const side of ["away","home"]){
-        if(squads[side].textContent!==label(d[side]))squads[side].textContent=label(d[side]);
+        if(squads[side].textContent!==label(d[side])){
+          const had=squads[side].textContent!=="—";squads[side].textContent=label(d[side]);
+          if(had)animate(squads[side],"score-pop");
+        }
+        const gap=diff===null?null:side==="home"?diff:-diff;
+        margins[side].textContent=gap===null?"":gap>0?"+"+gap:String(gap);
       }
       const playState=d.state==="running"?[phase(d.period),d.clock,d.situation?.possession?"Possession: "+d.situation.possession:"",d.situation?.dd].filter(Boolean).join(" · "):"";
-      line.textContent=(playState?((stale?"Last known · ":"")+playState):Number.isFinite(kickoff(g))?kickoffFmt.format(new Date(kickoff(g)))+" CT":"Kickoff time unverifiable");
+      line.textContent=(["final","archive"].includes(d.state)?"Game complete":playState?((stale?"Last known · ":"")+playState):Number.isFinite(kickoff(g))?kickoffFmt.format(new Date(kickoff(g)))+" CT":"Kickoff time unverifiable");
+      buttons.dataset.state=err||stale?"error":last?"fresh":"pending";
       const a=last?.provider;
       if(a&&addedLink.dataset.provider!==a){addedLink.replaceChildren(gameLink(a));addedLink.dataset.provider=a;}
       if(err)feed.textContent=(last?"Feed unavailable · last successful scoreboard check "+stamp(lastScoreAt):g.status==="final"?"Showing PULSE's recorded result; live archive unavailable.":"Could not verify this matchup on the public score feed.")+".";
@@ -220,6 +273,14 @@
       else if(kickoff(g)-ts>preWindow)feed.textContent="Live scoreboard checks begin shortly before kickoff.";
       else feed.textContent="Checking the public scoreboard…";
       renderDetails(d);
+      const packetKey=[lastScoreAt,lastDetailsAt,d.state,d.provider,tag,stale,!!err,!!detailErr].join("|");
+      if(packetKey!==publication && typeof cfg.onUpdate==="function"){
+        publication=packetKey;
+        try{
+          cfg.onUpdate({...d,gameId:g.id,statusLabel:tag,stale,liveFresh:!!last&&d.state==="running"&&!stale,
+            verified:!!last,scoreCheckedAt:lastScoreAt,playsCheckedAt:lastDetailsAt});
+        }catch(_){/* optional consumer */}
+      }
     }
     async function tick(force=false){
       if(!still()||document.hidden||busy)return;
@@ -250,7 +311,6 @@
         const sig=[d.state,d.home,d.away,d.period,d.clock,d.plays[0]?.id,d.scoring[0]?.id].join("|");
         if(sig!==latestSignature){latestSignature=sig;latestUpdate=now();}
         last=d;
-        if(typeof cfg.onUpdate==="function")try{cfg.onUpdate({...d,gameId:g.id,scoreCheckedAt:lastScoreAt,playsCheckedAt:lastDetailsAt});}catch(_){/* consumer optional */}
       }catch(e){if(!still()||document.hidden)return;err="score unavailable";}
       finally{
         clearTimeout(deadline);busy=false;retry.disabled=false;

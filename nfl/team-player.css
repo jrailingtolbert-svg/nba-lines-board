@@ -1,30 +1,83 @@
-.nfl-profiles{--profile-accent:#9ec7ff;display:grid;gap:.8rem;min-width:0;font-variant-numeric:tabular-nums}
+/* Scoped adaptation of the NBA PULSE team.template.html profile, not the game-card skin. */
+.nfl-profiles{--profile-accent:#c899ed;--profile-ink:#fff3fb;--profile-muted:#c8b9d3;--profile-panel:#191525;--profile-card:#211b2f;--profile-line:#52415a;--profile-deep:color-mix(in srgb,var(--profile-accent) 20%,#211328);display:grid;gap:14px;min-width:0;color:var(--profile-ink);font-variant-numeric:tabular-nums}
+.nfl-profiles *{box-sizing:border-box}
 .nfl-profiles h2,.nfl-profiles h3,.nfl-profiles p{margin:0}
-.nfl-profiles h2{font-size:clamp(1.4rem,4vw,2.2rem)}
-.nfl-profiles h3{font-size:clamp(1rem,3.5vw,1.24rem)}
-.nfl-profiles-nav{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-a.nfl-profiles-link{display:inline-flex;gap:.55rem;align-items:center;min-height:2.75rem;padding:.28rem .65rem;max-width:100%;color:inherit;line-height:1.22;text-decoration:none;border:1px solid #b5bfdd33;border-radius:.7rem;background:#ffffff07;font-weight:650;overflow-wrap:anywhere}
-a.nfl-profiles-link:focus-visible,.nfl-profiles summary:focus-visible,.nfl-profiles-scroll:focus-visible{outline:2px solid var(--profile-accent,#9ec7ff);outline-offset:2px}
-a.nfl-profiles-link:hover,a.nfl-profiles-link[aria-current]{background:#ffffff12;border-color:var(--profile-accent,#9ec7ff)}
-.nfl-profiles-logo,.nfl-profiles-face{position:relative;display:inline-grid;flex:none;place-items:center;overflow:hidden;border-radius:.55rem;width:2.1rem;height:2.1rem;background:#ffffff16;color:inherit;font-size:.66rem;font-weight:750}
-.nfl-profiles-face{width:2.4rem;height:2.4rem;border-radius:.65rem}
-.nfl-profiles-logo.has-logo,.nfl-profiles-face.has-portrait{font-size:0}
+.nfl-profiles .nfl-profiles-hero h2{font-size:clamp(29px,6vw,56px);line-height:1.05;letter-spacing:-.044em}
+.nfl-profiles .nfl-profiles-panel h3{font-size:clamp(20px,4vw,27px);line-height:1.2;letter-spacing:-.025em}
+.nfl-profiles-nav,.nfl-profile-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.nfl-profiles-nav a,.nfl-profile-jumps button{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--profile-line);border-radius:8px;background:var(--profile-panel);padding:5px 10px;text-decoration:none;color:var(--profile-ink);font-size:12px;font-weight:730;cursor:pointer}
+.nfl-profile-jumps button:hover{border-color:var(--profile-accent)}
+.nfl-profiles :is(a,button,select,summary,[tabindex]):focus-visible{outline:2px solid var(--profile-accent);outline-offset:3px}
+a.nfl-profiles-link{display:inline-flex;gap:7px;align-items:center;max-width:100%;color:inherit;line-height:1.22;text-decoration:none;font-weight:730;overflow-wrap:anywhere}
+a.nfl-profiles-link:hover{text-decoration:underline;text-underline-offset:3px}
+.nfl-profiles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:9px}
+.nfl-profiles-grid>a{background:var(--profile-card);border:1px solid var(--profile-line);border-radius:9px;min-height:48px;padding:7px 10px;border-left:2px solid var(--profile-accent)}
+.nfl-profiles-logo,.nfl-profiles-face{position:relative;display:inline-grid;flex:none;place-items:center;overflow:hidden;border-radius:7px;width:32px;height:32px;background:#2a2037;color:inherit;font-size:10px;font-weight:750}
+.nfl-profiles-logo.has-logo,.nfl-profiles-face.has-portrait{font-size:0;background:none}
 .nfl-profiles-logo img,.nfl-profiles-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .nfl-profiles-face img{object-fit:cover;object-position:top}
-.nfl-profiles-hero{display:grid;justify-items:start;gap:.55rem;border-left:3px solid var(--profile-accent);background:linear-gradient(120deg,color-mix(in srgb,var(--profile-accent) 13%,transparent),transparent 60%);padding:.8rem 1rem;border-radius:.4rem}
-.nfl-profiles-hero>.nfl-profiles-face,.nfl-profiles-hero>.nfl-profiles-logo{width:3.5rem;height:3.5rem}
-.nfl-profiles-note{color:var(--muted,#c4c9da);font-size:.86rem;line-height:1.45}
-.nfl-profiles-panel{display:grid;min-width:0;gap:.62rem;padding:.85rem;border:1px solid #b5bfdd26;border-radius:.9rem;background:#ffffff05}
-.nfl-profiles-tiles,.nfl-profiles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
-.nfl-profiles-kpi,.nfl-profiles-person{background:#ffffff08;border-radius:.65rem;padding:.5rem .65rem;display:grid;gap:.24rem}
-.nfl-profiles-person{padding:.35rem;min-width:0}
-.nfl-profiles-person small{padding-inline:.3rem}
-.nfl-profiles-kpi span{font-size:.76rem;color:var(--muted,#c4c9da)}
-.nfl-profiles-kpi strong{font-size:1.24rem}
-.nfl-profiles-scroll{max-width:100%;overflow:auto;border:1px solid #b5bfdd1e;border-radius:.55rem}
-.nfl-profiles-scroll table{width:100%;border-collapse:collapse;white-space:nowrap}
-.nfl-profiles-scroll th,.nfl-profiles-scroll td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #b5bfdd26}
-.nfl-profiles-scroll td:nth-child(n+3),.nfl-profiles-scroll th:nth-child(n+3){text-align:right}
-.nfl-profiles-scroll tr:last-child td{border-bottom:0}
-.nfl-profiles-roster summary{min-height:2.75rem;padding:.64rem .45rem;cursor:pointer;font-weight:650}
-@media(max-width:480px){.nfl-profiles-panel{padding:.62rem}.nfl-profiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nfl-profiles-grid .nfl-profiles-link{padding:.25rem .35rem;gap:.32rem}.nfl-profiles-grid .nfl-profiles-face{width:1.8rem;height:1.8rem}}
+.nfl-profiles .nfl-profiles-hero,.nfl-profiles .nfl-profiles-panel{background:var(--profile-panel);border:1px solid var(--profile-line);border-radius:16px;box-shadow:0 4px 13px #0a071170;min-width:0;scroll-margin-top:14px}
+.nfl-profiles .nfl-profiles-hero{position:relative;isolation:isolate;overflow:hidden;border-top:2px solid var(--profile-accent);padding:clamp(14px,3.3vw,27px);background:radial-gradient(ellipse at 90% 12%,var(--profile-deep) 0%,transparent 73%),var(--profile-panel)}
+.nfl-profiles-hero::after{content:"";position:absolute;z-index:-1;right:-3%;top:-75%;width:58%;height:245%;background:repeating-linear-gradient(130deg,transparent 0 22px,var(--profile-accent) 23px 24px);opacity:.09;pointer-events:none}
+.nfl-profile-lead-first{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:13px 22px}
+.nfl-profile-identity{display:grid;justify-items:start;min-width:0;gap:3px}
+.nfl-profile-identity :is(.nfl-profiles-face,.nfl-profiles-logo){width:62px;height:62px}
+.nfl-profile-kicker{font-size:11px;color:#d9bace;text-transform:uppercase;font-weight:770;letter-spacing:.10em}
+.nfl-profile-status{margin-block-start:10px!important;color:var(--profile-muted);font-size:12px}
+.nfl-profile-picker{min-width:min(100%,210px);display:grid;gap:4px;font-size:12px;color:var(--profile-muted);font-weight:730}
+.nfl-profile-picker select{min-height:44px;max-width:100%;border:1px solid #795d80;border-radius:9px;background:#2c223b;color:var(--profile-ink);padding:7px 10px;font:inherit;font-size:16px}
+.nfl-profile-options{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.nfl-profiles-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:17px}
+.nfl-profiles-kpi{display:grid;gap:4px;background:var(--profile-card);border:1px solid #4b3959;border-radius:10px;min-width:0;padding:10px 13px}
+.nfl-profiles-kpi:first-child{border-color:var(--profile-accent);background:var(--profile-deep)}
+.nfl-profiles-kpi strong{grid-row:1;font-size:clamp(23px,5vw,36px);line-height:1.08;letter-spacing:-.045em}
+.nfl-profiles-kpi span{font-size:12px;color:var(--profile-muted);font-weight:730}
+.nfl-profiles-note,.nfl-profile-help{color:var(--profile-muted);font-size:12px;line-height:1.45}
+.nfl-profile-help{margin-top:9px!important}
+.nfl-profiles .nfl-profiles-panel{padding:clamp(13px,2.4vw,22px)}
+.nfl-profiles .nfl-profiles-panel>.nfl-profiles-panel{box-shadow:none;border:0;background:none;padding:12px 0 0}
+.nfl-profile-panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0 0 10px}
+.nfl-profile-watch{border-top:2px solid var(--profile-accent)!important;background:radial-gradient(ellipse at top right,var(--profile-deep) 0%,transparent 63%),var(--profile-panel)!important}
+.nfl-profile-watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.nfl-profile-watch-card{padding:11px 10px;border:1px solid var(--profile-line);border-radius:10px;background:var(--profile-card);min-width:0}
+.nfl-profile-watch-card:first-child{border-color:var(--profile-accent)}
+.nfl-profile-watch-head{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.nfl-profile-watch-head a{font-size:16px}
+.nfl-profile-watch-head .nfl-profiles-face{width:42px;height:42px}
+.nfl-profile-badge{display:grid;place-items:center;min-width:24px;height:24px;border:1px solid var(--profile-accent);border-radius:7px;background:var(--profile-deep);font-size:12px;font-weight:830}
+.nfl-profile-watch-card>.nfl-profiles-note{margin-left:31px}
+.nfl-profile-watch-card .nfl-profiles-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px;text-align:center}
+.nfl-profile-watch-card .nfl-profiles-kpi{background:#191423;border:0;border-radius:6px;padding:5px 2px}
+.nfl-profile-watch-card .nfl-profiles-kpi span{font-size:10px;font-weight:700;grid-row:1}
+.nfl-profile-watch-card .nfl-profiles-kpi strong{font-size:13px;grid-row:auto;letter-spacing:0}
+.nfl-profile-watch-help{color:var(--profile-muted);margin-top:8px;font-size:12px}
+.nfl-profile-watch-help summary{min-height:42px;display:list-item;align-content:center;cursor:pointer;color:var(--profile-ink);font-weight:700}
+.nfl-profile-watch-help p{padding:5px 0;max-width:76ch}
+.nfl-profile-empty{padding:14px 12px;border:1px dashed #785c84;border-radius:9px;background:#241a2d;color:#e4cce3}
+.nfl-profiles-scroll{max-width:100%;overflow:auto;border:1px solid var(--profile-line);border-radius:9px;background:#211a2b}
+.nfl-profiles-scroll table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.nfl-profiles-scroll .nfl-profile-stats-table{min-width:670px}
+.nfl-profiles-scroll :is(th,td){padding:9px 11px;line-height:1.25;border-bottom:1px solid #483950;text-align:right}
+.nfl-profiles-scroll :is(th,td):first-child{text-align:left}
+.nfl-profiles-scroll thead th{color:#eed0e5;font-size:12px;background:#30243d;font-weight:750}
+.nfl-profiles-scroll td{color:var(--profile-muted);font-size:13px}
+.nfl-profile-stats-table tbody tr:nth-child(even){background:#261e33}
+.nfl-profile-stats-table tbody tr:hover{background:#30263e}
+.nfl-profile-stats-table th:first-child{position:sticky;left:0;z-index:1;background:#2a2037}
+.nfl-profile-stats-table thead th:first-child{background:#30243d}
+.nfl-profiles-scroll tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.nfl-profile-result{display:inline-flex;justify-content:center;min-width:28px;padding:3px 6px;border-radius:5px;font-weight:800;background:#3b2d46;color:#f6d7e8}
+.nfl-profile-result.W{background:#22453b;color:#a2f0d9}.nfl-profile-result.L{background:#492937;color:#ffc0cb}
+.nfl-profile-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--profile-muted);font-size:12px}
+@media(max-width:685px){.nfl-profile-watch-grid{grid-template-columns:minmax(0,1fr)}.nfl-profile-watch-card{padding:9px 10px}.nfl-profile-jumps button{min-height:44px}}
+@media(max-width:640px){.nfl-profiles .nfl-profiles-hero,.nfl-profiles .nfl-profiles-panel{border-radius:12px}.nfl-profile-identity :is(.nfl-profiles-logo,.nfl-profiles-face){width:49px;height:49px}.nfl-profile-picker{flex:1 1 100%}.nfl-profiles-tiles{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px;gap:7px}.nfl-profiles-kpi{padding:8px 10px}.nfl-profile-watch-head .nfl-profiles-face{width:36px;height:36px}.nfl-profiles-scroll :is(th,td){padding:8px}}
+@media(prefers-reduced-motion:no-preference){
+ .nfl-profile-watch-card{animation:nfl-profile-watch-appear .35s ease-out both}.nfl-profile-watch-card:nth-child(2){animation-delay:.07s}.nfl-profile-watch-card:nth-child(3){animation-delay:.14s}.nfl-profiles-hero::after{animation:nfl-profile-stripes .6s ease-out both}
+ .nfl-profile-jumps button{transition:scale .13s ease-out,background-color .15s}.nfl-profile-jumps button:active{scale:.98}
+ @keyframes nfl-profile-watch-appear{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes nfl-profile-stripes{from{opacity:0;transform:translateX(5%)}to{opacity:.09;transform:none}}
+ @supports selector(details::details-content) and (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) and (overflow:clip){
+  .nfl-profile-watch-help::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size 200ms cubic-bezier(.22,.72,.24,1),opacity 145ms ease-out,content-visibility 200ms allow-discrete}
+  .nfl-profile-watch-help[open]::details-content{block-size:auto;opacity:1}
+ }
+}
+@media(forced-colors:active){.nfl-profiles-hero::after{display:none}.nfl-profile-watch,.nfl-profile-watch-card:first-child{border-color:Highlight}}

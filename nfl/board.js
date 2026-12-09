@@ -10,52 +10,85 @@ const labels={h2h:"Moneyline",moneyline:"Moneyline",spreads:"Spread",totals:"Tot
 const pretty=k=>labels[k]||String(k??"").replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase());
 const read=async src=>{const r=await fetch(src,{cache:"no-cache"});if(!r.ok)throw Error(src);return r.json();};
 function empty(host,s){host.append(el("p",s,"nfl-empty"))}
+// Same data-deck anatomy as the NBA board: compact grouped cards or wide tables.
+let wideTables=false;
+try{wideTables=localStorage.getItem("nfl-table-view")==="wide"}catch{}
+const valueText=v=>v?.nodeType?v.textContent:String(v??"—");
+function put(target,v){if(v?.nodeType)target.append(v.cloneNode(true));else target.textContent=valueText(v);return target}
+function dataValue(v,label){
+ const tone=label?.includes("chance")&&valueText(v).includes("%");
+ const node=put(el("span",undefined,tone?"quote-pill":"shared-primary"),v);
+ if(tone)node.dataset.tone="neutral";
+ return node
+}
 function table(host,head,rows){
  if(!rows.length)return;
- const wrap=el("div",undefined,"tablewrap nfl-table"),t=el("table"),h=el("thead"),hr=el("tr"),b=el("tbody");
+ const deck=el("div",undefined,"pulse data-deck"),control=el("div",undefined,"deck-control"),toggle=el("button",undefined,"deck-toggle");
+ const grid=el("div",undefined,"pulse-markets shared-cards"),wrap=el("div",undefined,"tablewrap wide-view nfl-table");
+ const sync=()=>{grid.hidden=wideTables;wrap.hidden=!wideTables;toggle.textContent=wideTables?"Use cards":"Use wide table";toggle.setAttribute("aria-pressed",String(wideTables));};
+ deck.syncLayout=sync;toggle.type="button";toggle.onclick=()=>{wideTables=!wideTables;try{localStorage.setItem("nfl-table-view",wideTables?"wide":"cards")}catch{}for(const d of document.querySelectorAll(".data-deck"))d.syncLayout?.()};
+ control.append(toggle);deck.append(control,grid,wrap);sync();host.append(deck);
+ const t=el("table"),h=el("thead"),hr=el("tr"),b=el("tbody");
  for(const label of head){const th=el("th",label);th.scope="col";hr.append(th)}
  h.append(hr);
- for(const row of rows){const tr=el("tr");row.forEach((v,i)=>{const td=el("td");if(v&&typeof v==="object"&&v.nodeType)td.append(v);else td.textContent=v??"—";td.dataset.label=head[i];tr.append(td)});b.append(tr)}
- t.append(h,b);wrap.append(t);host.append(wrap);
+ const groups=[];
+ for(const row of rows){
+  const tr=el("tr");row.forEach((v,i)=>{const td=put(el("td"),v);td.dataset.label=head[i];tr.append(td)});b.append(tr);
+  const key=valueText(row[0]),last=groups.at(-1);
+  if(last?.key===key&&last.items.length<6)last.items.push(row);else groups.push({key,value:row[0],items:[row]});
+ }
+ t.append(h,b);wrap.append(t);
+ let cols=head.slice(1).map((label,i)=>[label,i+1]);
+ // Odds and projection ranges are always visible; the rest stay in Details.
+ if(head[0]==="Market"&&head.includes("Odds"))cols=["Side","Line","Odds"].map(k=>[k,head.indexOf(k)]);
+ if(head[0]==="Player"&&head.includes("P10 / P50 / P90"))cols=cols.filter(([k])=>k!=="Team").slice(0,3);
+ cols=cols.slice(0,3);
+ const cls=cols.length===1?" nfl-one-col":cols.length===2?" cols-two":" cols-three";
+ const makeRow=(klass,nodes)=>{const d=el("div",undefined,klass+cls);d.append(...nodes);return d};
+ for(const group of groups){
+  const card=el("section",undefined,"market-group shared-card");
+  const title=put(el("h3",undefined,"market-heading"),group.value);
+  title.append(el("small",group.items.length+" "+(group.items.length===1?"row":"rows")));card.append(title);
+  card.append(makeRow("market-grid market-columns shared-grid",cols.map(([k])=>el("span",k))));
+  for(const r of group.items)card.append(makeRow("market-grid shared-grid",cols.map(([k,j],i)=>{const x=el("div",undefined,"shared-cell"+(i===0?" shared-lead":""));x.append(dataValue(r[j],k));return x})));
+  const d=el("details",undefined,"market-details"),meta=el("div",undefined,"market-meta shared-meta");d.append(el("summary","Details"),meta);
+  d.addEventListener("toggle",()=>{if(!d.open||meta.firstChild)return;for(const r of group.items){const dl=el("dl");head.forEach((k,i)=>dl.append(el("dt",k),put(el("dd"),r[i])));meta.append(dl)}});
+  card.append(d);grid.append(card);
+ }
 }
 function cards(host,items){
  const row=el("div",undefined,"nfl-pair");
  for(const [label,value] of items){const c=el("div",undefined,"nfl-kpi");c.append(el("small",label),el("b",value));row.append(c)}
  host.append(row);
 }
-function disclosure(host,label,body){const d=el("details",undefined,"methodology-drawer");d.append(el("summary",label),el("p",body,"note"));host.append(d)}
+function disclosure(host,label,body){const d=el("details",undefined,"methodology-drawer"),summary=el("summary"),inner=el("div",undefined,"methodology-body"),icon=el("span","ⓘ","methodology-icon");icon.setAttribute("aria-hidden","true");summary.append(icon," "+label);inner.append(el("p",body,"desc"));d.append(summary,inner);host.append(d);return d}
 function range(row){return [row?.p10,row?.p50,row?.p90].map(x=>n(x)).join(" / ")}
 function keyText(k){return String(k??"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function records(rec){return rec?[rec.wins,rec.losses,...(rec.ties?[rec.ties]:[])].join("–"):"—"}
 const marketName=x=>pretty(x.market??x.stat??"");
 function packetRows(packet,id){const g=packet?.games?.[id]||(Array.isArray(packet?.games)?packet.games.find(x=>x.id===id):null);return g||null}
-const controls=[["live","Scoreboard"],["lines","Game Lines"],["props","Player Props"],["history","Line History"],["sim","Simulator"],["model","Model"],["stats","Teams & Players"],["research","Research"]];
+const controls=[["live","Scoreboard"],["lines","Game Lines"],["props","Player Props"],["history","Line History"],["model","Model"],["sim","Simulator"],["injury","Injuries"],["stats","Teams & Players"],["research","Research"]];
 const validTab=tab=>controls.some(([id])=>id===tab)?tab:"live";
-const route=()=>{const q=new URLSearchParams(location.hash.slice(1));return {season:Number(q.get("season"))||null,week:Number(q.get("week"))||null,id:q.get("game")||"",tab:validTab(q.get("tab")),profileTeam:q.get("team")||"",profilePlayer:q.get("player")||""}};
+const route=()=>{const q=new URLSearchParams(location.hash.slice(1));return {season:Number(q.get("season"))||null,week:Number(q.get("week"))||null,id:q.get("game")||"",tab:validTab(q.get("tab")),profileTeam:q.get("team")||"",profilePlayer:q.get("player")||"",simView:q.get("view")==="box"?"box":q.get("view")==="props"?"props":"game"}};
 const st={...route(),book:"",search:"",market:"",team:"",sort:"",allPlayers:false};
 let hist,model,props,sim, games=[], current=null, directory=null, directoryLoad=null;
 function href(params={}){
  const q={season:st.season,week:st.week,game:st.id,tab:"stats",...params};
  return "#"+new URLSearchParams(Object.entries(q).filter(([,v])=>v!=null&&v!=="")).toString();
 }
-function url(push=false){const next=href({tab:st.tab,team:st.tab==="stats"?st.profileTeam:"",player:st.tab==="stats"?st.profilePlayer:""});if(location.hash!==next)history[push?"pushState":"replaceState"](null,"",next)}
-function reset(){st.search="";st.market="";st.sort="";st.team="";st.allPlayers=false}
+function url(push=false){const next=href({tab:st.tab,team:st.tab==="stats"?st.profileTeam:"",player:st.tab==="stats"?st.profilePlayer:"",view:st.tab==="sim"&&st.simView!=="game"?st.simView:""});if(location.hash!==next)history[push?"pushState":"replaceState"](null,"",next)}
+function reset(){st.search="";st.market="";st.sort="";st.team="";st.allPlayers=false;st.propFilters=null}
 function profileLink(player,team,name){
  const a=el("a",name,"nfl-profile-link");a.href=href({player,team});
  return a;
 }
 function btn(label,active,action,css=""){const b=el("button",label,css);b.type="button";b.setAttribute("aria-pressed",String(active));if(active)b.classList.add("active");b.onclick=action;return b}
-function onTab(id){st.tab=id;st.profileTeam="";st.profilePlayer="";reset();render(true);if(matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start"})}
+function onTab(id){researchOpen=false;st.tab=id;st.profileTeam="";st.profilePlayer="";reset();render(true);if(matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start"})}
 function status(g){return g.status==="final"?"Final":Number.isFinite(Date.parse(g.kickoff))&&Date.parse(g.kickoff)<=Date.now()?"Awaiting final":"Pregame"}
-function venueRecord(g,club,venue){
- if(!g||g.neutral)return "Neutral site";
- const all=games.filter(x=>x.season===g.season&&x.status==="final"&&x[venue]===club&&Date.parse(x.kickoff)<Date.parse(g.kickoff));
- return venue[0].toUpperCase()+venue.slice(1)+" "+records(count(all,club));
-}
 function count(rows,team){
  return rows.reduce((o,g)=>{const home=g.home===team;const a=home?g.home_score:g.away_score,b=home?g.away_score:g.home_score;if(Number.isFinite(a)&&Number.isFinite(b))o[a>b?"wins":a<b?"losses":"ties"]++;return o},{wins:0,losses:0,ties:0});
 }
-function prior(g,code){return games.filter(x=>x.season===g.season&&x.status==="final"&&(x.home===code||x.away===code)&&Date.parse(x.kickoff)<Date.parse(g.kickoff)).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff))}
+function prior(g,code){return games.filter(x=>x.season===g.season&&(!x.type||x.type==="REG")&&x.status==="final"&&(x.home===code||x.away===code)&&Date.parse(x.kickoff)<Date.parse(g.kickoff)).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff))}
 let venueWeather=null, sourcedPropArchive=null;
 function venueContext(host,g){
  const v=venueWeather?.games?.[g.id];
@@ -72,53 +105,153 @@ function venueContext(host,g){
   host.append(el("p",(["forecast","kickoff_forecast"].includes(w.kind)?"Kickoff forecast":"Recorded game weather")+": "+text.join(" · ")+(roof==="Retractable roof"&&!roofState?" · Roof status unconfirmed":""),"nfl-faint"));
  }else if(v)host.append(el("p",g.status==="final"?"Game weather not recorded.":"Kickoff forecast not available yet.","nfl-faint"));
 }
+const shortDay=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"});
+const tipClock=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"});
+const boardTabs=["live","lines","props"],researchTabs=[["lines","Game lines"],["props","Player props"],["history","Line history"],["sim","Simulator"],["injury","Injuries"],["research","Benchmarks"]];
+let researchOpen=false;
+const sidebarLive=new Map();
+const teamName=team=>hist.teams?.[team]?.name||team;
+const logo=team=>window.PulseNFLProfiles?.logo?.(team)||el("span",team,"team-logo");
+function teamLink(team,cls){const link=el("a",undefined,"team-name-link "+cls);link.href=href({team});link.append(logo(team),el("span",teamName(team)));link.title="View "+teamName(team)+" team page";return link}
+function matchupRecord(g,side,team){
+ const r=prior(g,team),dl=el("dl",undefined,"match-record");
+ const splits=[["Season",r],["Last 5",r.slice(0,5)],[g.neutral?"Neutral":side==="home"?"Home":"Away",r.filter(x=>g.neutral?x.neutral:!x.neutral&&x[side]===team)]];
+ for(const [label,rows] of splits){const d=el("div");d.append(el("dt",label),el("dd",records(count(rows,team))));dl.append(d)}
+ return dl
+}
 function addMatch(g){
  const host=$("header");host.replaceChildren();
  if(!g){empty(host,"No games for this week.");return}
- host.append(el("p",time(g.kickoff)+" · "+status(g)+(g.stadium?" · "+g.stadium:""),"nfl-faint"));
- venueContext(host,g);
- const row=el("div",undefined,"nfl-match");
- for(const [v,team] of [["away",g.away],["home",g.home]]){
-  const r=prior(g,team);
-  const b=el("a",undefined,"nfl-team");b.href=href({team});
-  b.append(el("strong",(hist.teams?.[team]?.name||team)+(g.status==="final"?" "+g[v+"_score"]:"")),el("span",team+" · "+records(count(r,team))+" entering game · Last 5 "+records(count(r.slice(0,5),team))),el("span",venueRecord(g,team,v)));
-  row.append(b)
+ const sub=el("div",undefined,"sub"),left=el("div"),title=el("h2"),actions=el("div",undefined,"matchup-actions");
+ title.append(teamLink(g.away,"matchup-team-link")," at ",teamLink(g.home,"matchup-team-link"));
+ left.append(el("div",g.away+" AT "+g.home,"eyebrow"),title,el("p",time(g.kickoff)+(g.stadium?" · "+g.stadium:""),"muted"));
+ const live=freshSlate(g),badge=el("span",live?.label||status(g),"pill"+(live?.running?" warn":""));badge.id="matchup-status";actions.append(badge);
+ if(st.tab!=="live"&&st.tab!=="sim"&&packetRows(sim,g.id)?.players?.length){const jump=btn("Projected Box Score",false,()=>{st.simView="box";onTab("sim")},"box-score-jump");actions.append(jump)}
+ sub.append(left,actions);host.append(sub);
+ const v=el("div",undefined,"nfl-venue-context");venueContext(v,g);if(v.childNodes.length)host.append(v);
+ if(st.tab!=="live"){
+  host.append(el("span","Regular season W–L–T entering this game","match-record-caption"));
+  const grid=el("div",undefined,"team-record-grid");
+  for(const [side,team] of [["away",g.away],["home",g.home]]){const group=el("div",undefined,"team-record-group"),h=el("h3");h.append(teamLink(team,"")," · "+(g.neutral?"Neutral":side==="away"?"Away":"Home"));group.append(h,matchupRecord(g,side,team));grid.append(group)}
+  host.append(grid)
  }
- host.append(row);
+}
+function reveal(container,target){
+ if(!target||!container?.getBoundingClientRect)return;
+ const row=container.getBoundingClientRect(),b=target.getBoundingClientRect();
+ if(container.scrollWidth>container.clientWidth){if(b.left<row.left)container.scrollLeft+=b.left-row.left-4;else if(b.right>row.right)container.scrollLeft+=b.right-row.right+4}
+ if(container.scrollHeight>container.clientHeight){if(b.top<row.top)container.scrollTop+=b.top-row.top-4;else if(b.bottom>row.bottom)container.scrollTop+=b.bottom-row.bottom+4}
+}
+function tabBtn(label,active,action,cls="tab"){
+ const b=btn(label,active,action,cls);b.removeAttribute("aria-pressed");b.setAttribute("role","tab");b.setAttribute("aria-selected",String(active));b.setAttribute("aria-controls","pane");return b
+}
+function arrows(row){
+ row.onkeydown=e=>{
+  if(e.target?.getAttribute("role")!=="tab")return;
+  const d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key],tabs=[...row.querySelectorAll('[role="tab"]')],i=tabs.indexOf(e.target);
+  if(!tabs.length||i<0||(!d&&e.key!=="Home"&&e.key!=="End"))return;
+  e.preventDefault();const j=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+d+tabs.length)%tabs.length;tabs[j].focus({preventScroll:true});reveal(row,tabs[j])
+ };
+}
+function spreadPreview(g){
+ const row=(hist.market_quotes||[]).filter(q=>q.event_id===g.id&&q.book==="draftkings"&&q.market==="spreads"&&[g.home,g.away].includes(q.side)&&q.line<0)
+   .sort((a,b)=>Date.parse(b.observed_at)-Date.parse(a.observed_at))[0];
+ return row?row.side+" "+amt(row.line):""
+}
+function freshSlate(g){
+ const item=sidebarLive.get(g.id);
+ return item?.running&&Date.now()-item.checkedAt>=90000?{...item,label:"Last known score"+item.score,running:false}:item
+}
+function railSignal(g,host){
+ const live=freshSlate(g),running=live?.running===true;
+ const tag=live?.label||(g.status==="final"?"Final · "+g.away_score+"–"+g.home_score:spreadPreview(g)||status(g));
+ host.replaceChildren();
+ if(running){const dot=el("span",undefined,"slate-live-dot");dot.setAttribute("aria-hidden","true");host.append(dot)}
+ host.append(el("span",tag));return tag
+}
+function applyTracker(g,packet){
+ if(!packet||packet.gameId!==g.id||!["running","final","interrupted","pregame"].includes(packet.state))return;
+ if(!packet.verified)return;
+ const running=packet.liveFresh===true;
+ const both=Number.isFinite(packet.away)&&Number.isFinite(packet.home),score=both?" · "+packet.away+"–"+packet.home:"";
+ const label=running?(packet.statusLabel==="Halftime"?"Halftime":"Live")+score:packet.stale?"Last known score"+score:packet.state==="final"?"Final"+score:packet.state==="interrupted"?(packet.statusLabel||"Delayed"):"Pregame";
+ sidebarLive.set(g.id,{label,running,checkedAt:packet.scoreCheckedAt,score});
+ const signal=[...$("games").querySelectorAll(".game")].find(b=>b.dataset.event===g.id)?.querySelector(".slate-game-note");
+ if(signal){const label=railSignal(g,signal);signal.closest("button")?.setAttribute("aria-label",teamName(g.away)+" at "+teamName(g.home)+", "+label)}
+ if(current?.id===g.id){const b=$("matchup-status");if(b){b.textContent=label;b.classList.toggle("warn",running)}}
+}
+function renderRail(gs){
+ const rail=$("games"),pos=[rail.scrollLeft,rail.scrollTop],focus=rail.contains(document.activeElement)?document.activeElement.dataset.event:null;
+ rail.replaceChildren();$("slate").textContent="Week "+st.week+" slate";
+ let active;
+ for(const g of gs){
+  const selected=current?.id===g.id,b=tabBtn("",selected,()=>{if(selected)return;st.id=g.id;st.book="draftkings";reset();render(true)},"game");
+  b.dataset.event=g.id;if(selected)active=b;
+  const teams=el("span",undefined,"slate-teams");[g.away,g.home].forEach((team,i)=>{if(i)teams.append(el("span","@","slate-at"));const club=el("span",undefined,"slate-team");club.dataset.team=team;club.append(logo(team),team);teams.append(club)});
+  const d=Date.parse(g.kickoff),when=Number.isFinite(d)?shortDay.format(d)+" · "+tipClock.format(d)+" CT":"Kickoff TBD";
+  const sig=el("span",undefined,"slate-game-note"),label=railSignal(g,sig);
+  b.append(teams,el("small",when,"slate-date"),sig);
+  b.setAttribute("aria-label",teamName(g.away)+" at "+teamName(g.home)+", "+when+", "+label);b.tabIndex=selected?0:-1;rail.append(b)
+ }
+ rail.scrollLeft=pos[0];rail.scrollTop=pos[1];reveal(rail,active);arrows(rail);
+ if(focus)[...rail.children].find(b=>b.dataset.event===focus)?.focus({preventScroll:true})
+}
+function renderMobile(){
+ const nav=$("mobile-nav"),menu=$("mobile-research-menu"),research=nav?.querySelector('[data-nav="research"]');if(!research||!menu)return;
+ for(const b of nav.querySelectorAll(".mobile-nav-action")){
+  const key=b.dataset.nav,current=key==="board"?boardTabs.includes(st.tab):key==="research"?!["model","stats",...boardTabs].includes(st.tab):st.tab===key;
+  if(current)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  b.onclick=()=>{if(key==="research"){researchOpen=!researchOpen;renderMobile();if(researchOpen)menu.querySelector("button")?.focus({preventScroll:true});return}
+   researchOpen=false;onTab(key==="board"?"live":key)};
+ }
+ research.setAttribute("aria-expanded",String(researchOpen));menu.hidden=!researchOpen;menu.replaceChildren();
+ if(researchOpen)for(const [id,label] of researchTabs){const b=btn(label,id===st.tab,()=>{researchOpen=false;onTab(id);research.focus({preventScroll:true})},"mobile-research-item");if(id===st.tab)b.setAttribute("aria-current","page");menu.append(b)}
 }
 function render(push=false){
  document.body.classList.toggle("nfl-profile-page",st.tab==="stats"&&!!window.PulseNFLProfiles);
+ const detail=$("detail");
+ detail.classList.toggle("scoreboard-selected",st.tab==="live");detail.classList.toggle("board-section",boardTabs.includes(st.tab));
  const seasons=[...new Set(games.map(g=>g.season))].sort((a,b)=>b-a);
  if(!seasons.includes(st.season))st.season=model?.season||seasons[0];
  const weekList=games.filter(g=>g.season===st.season&&(!g.type||g.type==="REG"));
  const weeks=[...new Set(weekList.map(g=>g.week))].sort((a,b)=>a-b);
  if(!weeks.includes(st.week))st.week=weeks.at(-1);
  const gs=weekList.filter(g=>g.week===st.week).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
- current=gs.find(g=>g.id===st.id)||gs[0]||null;st.id=current?.id||"";url(push);
- $("season-label").textContent=st.season+" NFL season · Week "+st.week+" · Research";
+ current=gs.find(g=>g.id===st.id)||gs.find(g=>sidebarLive.get(g.id)?.running)||gs.find(g=>g.status!=="final")||gs[0]||null;st.id=current?.id||"";url(push);
+ const dates=gs.map(g=>Date.parse(g.kickoff)).filter(Number.isFinite);
+ $("season-label").textContent=st.season+" NFL season"+(dates.length?" / "+shortDay.format(Math.min(...dates))+"–"+shortDay.format(Math.max(...dates)):"");
  const seasonMenu=el("select");seasonMenu.setAttribute("aria-label","Season");for(const yr of seasons)seasonMenu.add(new Option(yr,yr));seasonMenu.value=st.season;
- seasonMenu.onchange=()=>{st.season=Number(seasonMenu.value);st.week=st.season===model?.season?model.week:null;st.id="";reset();render()};
- const weekNodes=weeks.map(w=>btn("Week "+w,w===st.week,()=>{st.week=w;st.id="";reset();render()},"week"));$("weeks").replaceChildren(seasonMenu,...weekNodes);
- $("slate").textContent="Week "+st.week+" Games";
- $("games").replaceChildren(...gs.map(g=>{const b=btn(g.away+" @ "+g.home+" · "+(g.status==="final"?g.away_score+"–"+g.home_score:time(g.kickoff)),g.id===st.id,()=>{st.id=g.id;reset();render()},"game");b.title=status(g);return b}));
- $("tabs").replaceChildren(...controls.map(([id,name])=>{const b=btn(name,id===st.tab,()=>onTab(id),"tab");b.setAttribute("role","tab");b.setAttribute("aria-selected",String(id===st.tab));return b}));
- $("mobile-nav").replaceChildren(...[["live","Board"],["props","Props"],["sim","Sim"],["model","Model"],["stats","Teams"],["research","Research"]].map(([id,name])=>btn(name,id===st.tab,()=>onTab(id),"nfl-navitem")));
- addMatch(current);renderPane();
+ seasonMenu.onchange=()=>{st.season=Number(seasonMenu.value);st.week=st.season===model?.season?model.week:null;st.id="";reset();render(true)};
+ const weeksEl=$("weeks"),weekScroll=weeksEl.scrollLeft;
+ const weekNodes=weeks.map(w=>tabBtn("Week "+w,w===st.week,()=>{st.week=w;st.id="";reset();if(st.tab!=="stats")st.tab="live";render(true)},"week"));
+ weeksEl.replaceChildren(seasonMenu,...weekNodes);weeksEl.scrollLeft=weekScroll;reveal(weeksEl,weekNodes.find(b=>b.getAttribute("aria-selected")==="true"));arrows(weeksEl);
+ renderRail(gs);
+ const tabs=$("tabs"),pos=tabs.scrollLeft;
+ tabs.replaceChildren(...controls.map(([id,name])=>{const b=tabBtn(name,id===st.tab,()=>onTab(id));b.dataset.pane=id;return b}));
+ tabs.scrollLeft=pos;reveal(tabs,tabs.querySelector('[aria-selected="true"]'));arrows(tabs);
+ $("team-directory").href=href();renderMobile();addMatch(current);
+ const pane=$("pane"),scene=st.id+"|"+st.tab+"|"+st.simView;
+ const changed=pane.dataset.scene&&pane.dataset.scene!==scene;renderPane();pane.dataset.scene=scene;
+ if(changed&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  for(const [i,card] of [...pane.querySelectorAll(".market-group")].slice(0,15).entries()){card.style.setProperty("--card-enter-delay",Math.min(i*28,224)+"ms");card.classList.add("card-enter")}
+ }
 }
-let clearPropPicker=null;
+let clearPropPicker=null,clearPropView=null;
+function fetchDirectory(){
+ return directoryLoad||=(Promise.allSettled([read("./data/nfl-rosters.json"),read("./data/nfl-profile-stats.json")]).then(([rosters,stats])=>{
+  directory={...(rosters.value||{}),rows:stats.value?.rows||[]};
+  if(st.tab==="stats"||st.tab==="props")renderPane();
+ }))
+}
 function renderPane(){
  window.PulseNFLTracker?.unmount();
  if(clearPropPicker){clearPropPicker();clearPropPicker=null}
+ if(clearPropView){clearPropView();clearPropView=null}
  const host=$("pane");host.replaceChildren();const g=current;
  if(st.tab==="research"){research(host);return}
  if(st.tab==="stats"){
   if(window.PulseNFLProfiles){
-   if(!directoryLoad){
-    directoryLoad=Promise.allSettled([read("./data/nfl-rosters.json"),read("./data/nfl-profile-stats.json")]).then(([rosters,stats])=>{
-     directory={...(rosters.value||{}),rows:stats.value?.rows||[]};
-     if(st.tab==="stats")renderPane();
-    });
-   }
+   fetchDirectory();
    if(!directory&&st.profilePlayer){empty(host,"Loading player profile…");return}
    window.PulseNFLProfiles.render(host,{history:hist,season:st.season,team:st.profileTeam,player:st.profilePlayer,href,directory});
    return
@@ -128,17 +261,81 @@ function renderPane(){
  if(!g){empty(host,"Select a game.");return}
  const f=packetRows(model,g.id);
  if(st.tab==="model"){modelPane(g,host,f);return}
+ if(st.tab==="injury"){injuryPane(g,host,f,packetRows(sim,g.id));return}
  if(st.tab==="sim"){simPane(g,host,packetRows(sim,g.id));return}
  if(st.tab==="props"){propsPane(g,host,packetRows(props,g.id));return}
  if(st.tab==="lines"||st.tab==="history"){linePane(g,host,st.tab==="history");return}
- if(window.PulseNFLTracker){const live=el("div");host.append(live);window.PulseNFLTracker.mount(live,g)}
- host.append(el("h2","Matchup overview"));
- if(g.status==="final")cards(host,[[g.away+" final",n(g.away_score,0)],[g.home+" final",n(g.home_score,0)],["Total",n(g.away_score+g.home_score,0)]]);
- else if(f)cards(host,[[g.away+" projected",n(f.projected_away)],[g.home+" projected",n(f.projected_home)],["Projected total",n(f.projected_total)]]);
- else empty(host,"No pregame forecast published for this matchup.");
- const tool=el("div",undefined,"nfl-actions");for(const [id,label] of [["lines","See captured lines"],["props","Player Prop Challenger"],["sim","Play-by-play simulator"]])tool.append(btn(label,false,()=>onTab(id)));host.append(tool);
- const all=(hist.market_quotes||[]).filter(q=>q.event_id===g.id&&q.book==="draftkings").length;
- host.append(el("p",all?all+" DraftKings game-side quotes captured for this matchup.":"No DraftKings game lines captured for this matchup.","nfl-faint"));
+ if(window.PulseNFLTracker){
+  const live=el("div");host.append(live);
+  window.PulseNFLTracker.mount(live,g,{onUpdate:data=>applyTracker(g,data),teamLink:(side,team)=>teamLink(team||g[side],"scorebox-team-link"),teamRecord:(side,team)=>matchupRecord(g,side,team||g[side])});
+  scoreboardMarkets(g,host);
+  const info=el("details",undefined,"methodology-drawer nfl-game-context"),body=el("div",undefined,"methodology-body");
+  info.append(el("summary","Venue and game conditions"),body);if(g.stadium)body.append(el("p",g.stadium,"desc"));venueContext(body,g);if(body.childNodes.length)host.append(info);
+ }else{
+  host.append(el("h2","Matchup overview"));
+  if(g.status==="final")cards(host,[[g.away+" final",n(g.away_score,0)],[g.home+" final",n(g.home_score,0)]]);
+  else empty(host,"The live tracker is unavailable. Recorded lines and model views are still available.");
+ }
+
+}
+function controlIcon(kind){
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");
+ svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.setAttribute("fill","none");
+ svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");
+ path.setAttribute("d",kind==="search"?"M10.8 17.2a6.4 6.4 0 1 1 0-12.8 6.4 6.4 0 0 1 0 12.8ZM15.4 15.4 20 20":"m6 6 12 12M18 6 6 18");
+ svg.append(path);return svg;
+}
+function searchControl(placeholder,label=placeholder,initial=""){
+ const field=el("div",undefined,"search-field"),icon=controlIcon("search"),input=el("input"),clear=el("button",undefined,"search-clear");
+ input.type="search";input.placeholder=placeholder;input.setAttribute("aria-label",label);input.value=initial;
+ icon.classList.add("search-icon");clear.type="button";clear.setAttribute("aria-label","Clear search");
+ clear.append(controlIcon("clear"));field.append(icon,input,clear);
+ function sync(){clear.hidden=input.value==="";}
+ function reset(){input.focus({preventScroll:true});input.value="";input.dispatchEvent(new Event("input",{bubbles:true}));}
+ input.addEventListener("input",sync);input.addEventListener("keydown",e=>{if(e.key==="Escape"&&input.value){e.preventDefault();e.stopPropagation();reset();}});
+ clear.onclick=reset;sync();return {field,input};
+}
+function scoreboardMarkets(g,host){
+ const root=el("section",undefined,"pulse nfl-score-markets"),quick=el("div",undefined,"matchup-actions box-score-quick quick-utilities");
+ const forecasts=packetRows(sim,g.id);
+ if(forecasts?.players?.length)quick.append(btn("Projected Box Score",false,()=>{st.simView="box";onTab("sim")},"box-score-jump"));
+ if(quick.children.length)root.append(quick);
+ const gameRows=(hist.market_quotes||[]).filter(r=>r.event_id===g.id&&r.phase==="pregame");
+ const propRows=(sourcedPropArchive?.games?.[g.id]||[]).filter(r=>Number.isFinite(r.line)&&Number.isFinite(r.over)&&Number.isFinite(r.under));
+ const books=["draftkings",...new Set(gameRows.map(q=>q.book).filter(k=>k!=="draftkings"))];
+ const filters=el("div",undefined,"pulse-filters");filters.setAttribute("aria-label","Scoreboard markets");
+ const fields=[["all","All"],["h2h","Moneyline"],["spreads","Spread"],["totals","Total"],["player","Props"]];
+ const controls=el("div",undefined,"toolbar"),book=el("select");
+ book.setAttribute("aria-label","Scoreboard sportsbook");books.forEach(k=>book.add(new Option(pretty(k),k)));book.value=books.includes(st.book)?st.book:"draftkings";
+ const {field,input}=searchControl("Search markets","Search scoreboard markets");
+ const meta=el("div",undefined,"freshness");meta.append(el("strong","Captured pregame prices"),el("small","Not live sportsbook odds"));
+ controls.append(book,field);const result=el("div");root.append(meta,filters,controls,result);host.append(root);
+ let filter="all";
+ for(const [id,label] of fields){
+  const b=btn(label,id==="all",()=>{filter=id;for(const k of filters.children)k.setAttribute("aria-pressed",String(k===b));paint()});
+  b.dataset.filter=id;filters.append(b)
+ }
+ function selected(list,key){
+  const m=new Map();for(const r of list){const k=key(r),prev=m.get(k);if(!prev||Date.parse(prev.observed_at)<Date.parse(r.observed_at))m.set(k,r)}return [...m.values()]
+ }
+ function paint(){
+  result.replaceChildren();const q=keyText(input.value),isProp=filter==="player";
+  const matches=(...v)=>!q||keyText(v.join(" ")).includes(q);
+  const latest=selected(gameRows.filter(x=>x.book===book.value),r=>r.market+"|"+r.side);
+  const rows=latest.filter(r=>!isProp&&(filter==="all"||filter===r.market)&&matches(pretty(r.market),r.side,pretty(r.side),teamName(r.side)));
+  rows.sort((a,b)=>["h2h","spreads","totals"].indexOf(a.market)-["h2h","spreads","totals"].indexOf(b.market));
+  if(rows.length)table(result,["Market","Side","Line","Odds","Quote time"],rows.map(r=>[pretty(r.market),pretty(r.side),Number.isFinite(r.line)?(r.market==="spreads"?amt(r.line):n(r.line,1)):"—",amt(r.price),time(r.quote_at)]));
+  const names={player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_receptions:"Receptions"};
+  const pl=book.value==="draftkings"&&(filter==="all"||isProp)?selected(propRows,r=>[r.player,r.market,r.line].join("|")).filter(r=>matches(r.player,names[r.market]||r.market)):[];
+  if(pl.length){
+   const d=el("details",undefined,"methodology-drawer");d.open=isProp;d.append(el("summary","DraftKings player props · "+pl.length+" archived lines"));result.append(d);
+   table(d,["Player","Market","Line","Over / Under","Observed"],pl.slice(0,18).map(r=>[r.player,names[r.market]||pretty(r.market),n(r.line),amt(r.over)+" / "+amt(r.under),time(r.observed_at)]));
+   d.append(btn("Open Player Props",false,()=>onTab("props"),"deck-toggle"));
+  }
+  if(!rows.length&&!pl.length)empty(result,isProp?"No captured player prop lines match this selection.":"No captured prices match this selection.");
+ }
+ input.oninput=paint;book.onchange=()=>{st.book=book.value;paint()};paint();
 }
 function cdf(x){
  const s=x<0?-1:1,t=1/(1+.3275911*Math.abs(x)/Math.SQRT2);
@@ -155,13 +352,20 @@ function projectedSide(f,r,g){
  const loss=over?cdf((Math.ceil(line)-.5-m)/sd):1-cdf((Math.floor(line)+.5-m)/sd);
  return win+loss>0?win/(win+loss):null;
 }
+function segments(title,choices,value,onChange){
+ const f=el("fieldset",undefined,"segment-group"),o=el("div",undefined,"segment-options");f.dataset.control=title;
+ o.setAttribute("role","radiogroup");o.setAttribute("aria-label",title);f.append(el("legend",title,"segment-label"),o);
+ choices.forEach(([k,name],i)=>{const b=el("button",name,"segment-option");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===value));b.tabIndex=k===value?0:-1;b.onclick=()=>onChange(k);
+  b.onkeydown=e=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!d&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();onChange(choices[e.key==="Home"?0:e.key==="End"?choices.length-1:(i+d+choices.length)%choices.length][0])};o.append(b)});
+ return f
+}
 function linePane(g,host,archive){
  host.append(el("h2",archive?"Captured line history":"Game Lines"));
  const all=(hist.market_quotes||[]).filter(x=>x.event_id===g.id);
  if(!all.length){empty(host,"No captured sportsbook quotes for this game.");return}
  const books=[...new Set(all.map(x=>x.book))].sort((a,b)=>a==="draftkings"?-1:b==="draftkings"?1:a.localeCompare(b));
  if(!books.includes(st.book))st.book=books[0];
- const picker=el("div",undefined,"nfl-actions");for(const b of books)picker.append(btn(pretty(b),b===st.book,()=>{st.book=b;renderPane()}));host.append(picker);
+ const picker=el("div",undefined,"toolbar");picker.append(segments("Sportsbook",books.map(k=>[k,pretty(k)]),st.book,k=>{st.book=k;renderPane();$( "pane").querySelector('[data-control="Sportsbook"] [aria-checked="true"]')?.focus({preventScroll:true})}));host.append(picker);
  let rows=all.filter(x=>x.book===st.book).sort((a,b)=>Date.parse(b.observed_at)-Date.parse(a.observed_at)||String(a.market).localeCompare(String(b.market)));
  if(!archive){const seen=new Set();rows=rows.filter(x=>{const k=JSON.stringify([x.market,x.side]);if(seen.has(k))return false;seen.add(k);return true;});}
  const f=archive?null:packetRows(model,g.id);
@@ -187,7 +391,7 @@ function linePane(g,host,archive){
   }
   disclosure(host,"How to read this archive","First observed and latest pregame are collector checkpoints, not official opening or closing prices. The independent archive uses a two-minute pre-kickoff guard, and commit time never substitutes for the feed timestamp. Different thresholds are not a same-line CLV comparison. Sharp-close scores require separate official-close provenance.");
  }
- else host.append(el("p","Captured pregame quotes, not official closing lines. The model does not use these prices.","nfl-faint"));
+ else disclosure(host,"Methodology & quote rules","Captured pregame quotes, not official closing lines. The model does not use these prices.");
 }
 function arrowMeter(host,f){if(!Number.isFinite(f.p_home))return;const d=el("div",undefined,"nfl-meter"),a=el("span");a.style.width=Math.max(0,Math.min(100,100*f.p_home))+"%";d.append(a);host.append(d)}
 function modelPane(g,host,f){
@@ -209,9 +413,42 @@ function modelPane(g,host,f){
  }
  if(f.features)disclosure(host,"What the model used","The model compares offense and defense using team dropback and rushing EPA, success rates, venue and rest. Features only use completed earlier games. Current lines and final scores for the selected game are not inputs.");
 }
+function injuryPane(g,host,f,simulation){
+ host.append(el("h2","Pregame injury evidence"));
+ const list=f?.injury?.players||[];
+ if(!list.length)empty(host,"No verified pregame injury evidence is published for this matchup.");
+ else table(host,["Player","Team","Status","Prior healthy snap share","Share still in recent team ratings"],list.map(r=>[r.player,r.team,r.confirmed_out?"Confirmed out":String(r.status).toLowerCase()==="dnp"?"Did not practice · game status unconfirmed":pretty(r.status),p(r.healthy_snap_share),p(r.remaining_snap_share)]));
+ if(simulation?.availability?.scenarios?.length)host.append(btn("View Simulator workload scenarios",false,()=>{st.simView="game";onTab("sim")},"box-score-jump"));
+ disclosure(host,"Methodology","Practice status isn't a confirmed starter or absence. EPA Ridge applies injuries to moneyline and spread only. The Simulator applies verified availability to player workload.");
+}
+function simPlayerRows(f){return (f.players||[]).filter(r=>!f.availability?.unconditional_players_hidden?.includes(r.player_id))}
+const simMarkets=[["Passing Yards","Pass yds"],["Pass Attempts","Pass att"],["Completions","Comp"],["Rushing Yards","Rush yds"],["Carries","Carries"],["Receiving Yards","Rec yds"],["Receptions","Catches"],["Targets","Targets"]];
+function simBox(host,g,rows){
+ host.append(el("h3","Projected Box Score","nfl-sub"));
+ if(!rows.length){empty(host,"No projected player box score is available for this matchup.");return}
+ for(const t of [g.away,g.home]){
+  const group=el("section",undefined,"nfl-box-score");group.append(el("h3",teamName(t),"nfl-sub"));host.append(group);
+  const players=new Map(),cols=simMarkets.filter(([key])=>rows.some(r=>r.team===t&&keyText(r.market)===keyText(key)));
+  for(const r of rows)if(r.team===t&&r.player_id){const x=players.get(r.player_id)||{id:r.player_id,name:r.player,stats:new Map()};x.stats.set(keyText(r.market),r.mean);players.set(r.player_id,x)}
+  if(players.size)table(group,["Player",...cols.map(([,label])=>label)],[...players.values()].map(x=>[profileLink(x.id,t,x.name),...cols.map(([key])=>n(x.stats.get(keyText(key))))]));
+ }
+ disclosure(host,"Methodology","Each number is the average of published snap simulations, not a live box score or sportsbook line. A dash means no player projection was published for that stat.");
+}
+function simProps(host,rows){
+ if(!rows.length){empty(host,"No simulated player outcome ranges are available.");return}
+ const markets=[...new Set(rows.map(r=>r.market))].sort();filterControls(host,markets);
+ const q=keyText(st.search),filtered=rows.filter(r=>(!st.market||r.market===st.market)&&(!q||keyText(r.player+" "+r.team).includes(q)));
+ if(!filtered.length){empty(host,"No players match this filter.");return}
+ table(host,["Player","Team","Market","P10 / P50 / P90","Mean"],filtered.slice(0,st.allPlayers?1000:36).map(r=>[r.player_id?profileLink(r.player_id,r.team,r.player):r.player,r.team,marketName(r),range(r),n(r.mean)]));
+ if(!st.allPlayers&&filtered.length>36)host.append(btn("Show all matching players",false,()=>{st.allPlayers=true;renderPane()},"deck-toggle"));
+}
 function simPane(g,host,f){
  host.append(el("h2","Play-by-play Simulator"));
  if(!f){empty(host,"No validated play-by-play simulation available for this matchup.");return}
+ const bar=el("div",undefined,"toolbar");bar.append(segments("Simulator view",[["game","Game lines"],["box","Projected Box Score"],["props","Player props"]],st.simView,k=>{st.simView=k;reset();render(true);$("pane").querySelector('[data-control="Simulator view"] [aria-checked="true"]')?.focus({preventScroll:true})}));host.append(bar);
+ const playerRows=simPlayerRows(f);
+ if(st.simView==="box"){simBox(host,g,playerRows);return}
+ if(st.simView==="props"){simProps(host,playerRows);return}
  cards(host,[[g.away+" points",n(f.projected_away)],[g.home+" points",n(f.projected_home)],[g.home+" win",p(f.p_home)],["Overtime",p(f.p_overtime)]]);
  arrowMeter(host,f);
  if(f.ranges)table(host,["Outcome","10th","Median","90th"],Object.entries(f.ranges).filter(([,v])=>Array.isArray(v)&&v.length===3).map(([k,v])=>[pretty(k),...v.map(x=>n(x))]));
@@ -228,8 +465,7 @@ function simPane(g,host,f){
    table(d,["Player","Market","P10 / P50 / P90","Mean"],(branch.player_rows||[]).map(x=>[x.player,marketName(x),range(x),n(x.mean)]));
   }
  }
- const pl=(f.players||[]).filter(r=>!avail?.unconditional_players_hidden?.includes(r.player_id));
- if(pl.length){host.append(el("h3","Simulated player outcomes","nfl-sub"));table(host,["Player","Team","Market","P10 / P50 / P90","Mean"],pl.slice(0,40).map(x=>[x.player,x.team,marketName(x),range(x),n(x.mean)]))}
+
  disclosure(host,"Engine and limitations",`${(f.draws||sim.draws||0).toLocaleString()} snap-level simulations. This is a research engine, separate from EPA Ridge and the Player Prop Challenger. Only published official availability is used; a listed roster scenario does not confirm a starter.`);
 }
 function filterControls(host,options,defaults=""){
@@ -249,6 +485,13 @@ function propsPane(g,host,f){
   details.addEventListener("toggle",()=>{
    if(details.open&&!clearPropPicker)clearPropPicker=window.NflPropHistory.mountPicker(panel,{season:st.season});
   });
+ }
+ if(window.NflPropView){
+  fetchDirectory();
+  clearPropView=window.NflPropView.render(host,{game:g,forecast:f,history:hist,directory,archive:sourcedPropArchive,
+    filters:st.propFilters,profileHref:(id)=>href({player:id}),onFiltersChange:filters=>{st.propFilters=filters},
+    archivePanel:(where,game)=>propArchive(game,where)});
+  return
  }
  host.append(el("h2","NFL Player Prop Challenger"));
  const all=f?.rows||[];
@@ -327,11 +570,17 @@ function research(host){
  disclosure(host,"Coverage",`Game archive: ${c.game_archive_rows??"—"} games since ${c.game_archive_from??"—"}. Player logs: ${c.player_rows??0}. Verified prop odds: ${c.props_rows??0}. Live game quote rows: ${c.market_quote_rows??0}.`);
 }
 document.addEventListener("DOMContentLoaded",async()=>{
- const motion=$("scenery-motion");motion.onclick=()=>{const h=$("pulse-masthead"),pause=h.dataset.sceneryPaused!=="true";h.dataset.sceneryPaused=String(pause);motion.textContent=pause?"▶":"Ⅱ";motion.setAttribute("aria-pressed",String(pause));motion.setAttribute("aria-label",pause?"Play scenery":"Pause scenery")};
+ const motion=$("scenery-motion"),mast=$("pulse-masthead"),motionMode=matchMedia("(prefers-reduced-motion: reduce)");let pause=false;
+ try{pause=localStorage.getItem("pulse-scenery-paused")==="1"}catch{}
+ const sync=()=>{mast.dataset.sceneryPaused=String(pause||motionMode.matches);motion.hidden=motionMode.matches;motion.setAttribute("aria-pressed",String(pause));motion.setAttribute("aria-label",pause?"Play scenery":"Pause scenery")};
+ motion.onclick=()=>{pause=!pause;try{localStorage.setItem("pulse-scenery-paused",pause?"1":"0")}catch{}sync()};motionMode.addEventListener?.("change",sync);sync();
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&researchOpen){researchOpen=false;renderMobile();$("mobile-nav").querySelector('[data-nav="research"]')?.focus()}});
+ document.addEventListener("click",e=>{if(researchOpen&&!$("mobile-nav").contains(e.target)){researchOpen=false;renderMobile()}});
  try{
   [hist,model,props,sim,venueWeather,sourcedPropArchive]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null),read("./data/prop-archive.json").catch(()=>null)]);
   games=hist.game_history||[];if(!games.length)throw Error("schedule unavailable");
   st.season=st.season||model.season||Math.max(...games.map(x=>x.season));st.week=st.week||model.week||1;
+  $("built").textContent="Board checked "+time(hist.coverage?.updated_at);
   $("coverage").textContent=(hist.coverage?.props_status||"Prop history coverage unavailable")+" · "+(hist.coverage?.sharp_close_status||"Sharp-close coverage unavailable")+" · Updated "+time(hist.coverage?.updated_at)+".";
   render();
   window.addEventListener("hashchange",()=>{const next=route();Object.assign(st,next);reset();render();if(next.tab==="stats"&&matchMedia("(max-width:760px)").matches)$("detail").scrollIntoView({block:"start"})});

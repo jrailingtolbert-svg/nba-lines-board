@@ -1,0 +1,29 @@
+/* PULSE NFL props: references the shared NBA surface and split primitives. */
+.nfl-prop-view {display:grid;gap:.75rem;min-width:0}
+.nfl-pp-tools,.nfl-pp-results {display:grid;gap:.65rem;min-width:0}
+.nfl-pp-source,.nfl-pp-controls,.nfl-pp-segments {display:flex;flex-wrap:wrap;align-items:center;gap:.42rem;min-width:0}
+.nfl-pp-controls>input,.nfl-pp-controls>select,.nfl-pp-exact>select {min-height:44px;max-width:100%}
+.nfl-pp-pill {min-height:44px;border-radius:999px;padding:.42rem .7rem;font:inherit}
+.nfl-pp-pill[aria-pressed=true]{border-color:var(--lav,#caacff);background:rgba(172,116,244,.16);color:var(--text,#f4f2fd)}
+.nfl-pp-group {min-width:0}
+.nfl-pp-group>h3 {margin:.2rem 0 .45rem}
+.nfl-pp-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem;min-width:0}
+.nfl-pp-card {min-width:0;align-self:start;overflow:hidden}
+.nfl-pp-card-head {display:flex;align-items:center;gap:.42rem;justify-content:space-between;padding:.55rem .7rem .3rem}
+.nfl-pp-player {display:flex;align-items:center;gap:.38rem;min-width:0;color:inherit}
+.nfl-pp-player strong {overflow-wrap:anywhere}
+.nfl-pp-initials {display:inline-grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:rgba(155,109,204,.22);border-radius:50%;font-size:.75rem;color:var(--text,#f4f2fd)}
+.nfl-pp-initials img {display:block;width:36px;height:36px;object-fit:cover;border-radius:50%}
+.nfl-pp-team,.nfl-pp-data small,.nfl-pp-exact small {color:var(--muted,#b9b1c5);font-size:.73rem}
+.nfl-pp-data {display:grid;gap:.28rem;padding:0 .7rem .55rem;min-width:0;font-variant-numeric:tabular-nums}
+.nfl-pp-market {font-weight:700}
+.nfl-pp-kpi {font-size:1.08rem;font-weight:780}
+.nfl-pp-range {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.nfl-pp-range>div {display:grid;border:1px solid var(--hair,rgba(255,255,255,.12));border-radius:.55rem;padding:.24rem .36rem}
+.nfl-pp-range span {font-size:.67rem;color:var(--muted,#b9b1c5)}
+.nfl-pp-range strong {font-size:1rem}
+.nfl-pp-exact summary {min-height:44px;display:list-item;align-content:center;cursor:pointer}
+.nfl-pp-list {list-style:none;padding:0;margin:.25rem 0}
+.nfl-pp-grading {display:flex;gap:.25rem .55rem;flex-wrap:wrap;justify-content:space-between;padding:.25rem 0;border-block-start:1px solid var(--hair,rgba(255,255,255,.12));font-size:.76rem}
+.nfl-prop-view [hidden] {display:none!important}
+@media(max-width:440px){.nfl-pp-controls>input,.nfl-pp-controls>select{width:100%}.nfl-pp-grid{grid-template-columns:minmax(0,1fr)}}

@@ -12,15 +12,18 @@ from collect_quotes import exact_pairs, stamp
 def build(site, root):
     source = root.parent / 'index.template.html'
     nba = source.read_text(encoding='utf-8')
-    styles = re.search(r'<style>(.*?)</style>', nba, re.S)
+    styles = re.findall(r'<style[^>]*>(.*?)</style>', nba, re.S)
+    shared = next((css for css in styles if '--sunset:' in css and '.mobile-nav-action' in css and '.slate-team' in css), None)
+    if shared is None:
+        raise ValueError('PULSE shared NBA stylesheet not found')
     scene_start = nba.index(' <div class="sunset-scene"')
     scene_stop = nba.index(' <div class="frame">\n  <div class="mast">', scene_start)
     page = (root/'index.template.html').read_text(encoding='utf-8')
-    page = page.replace('/*__PULSE_STYLES__*/', styles[1]).replace('<!--__PULSE_SCENE__-->', nba[scene_start:scene_stop])
+    page = page.replace('/*__PULSE_STYLES__*/', shared).replace('<!--__PULSE_SCENE__-->', nba[scene_start:scene_stop])
     out = site/'nfl'
     (out/'data').mkdir(parents=True,exist_ok=True)
     (out/'index.html').write_text(page,encoding='utf-8')
-    for name in ('nfl.css','board.js','live-tracker.js','live-tracker.css','team-player.js','team-player.css','prop-history.js','prop-history.css'):
+    for name in ('nfl.css','board.js','live-tracker.js','live-tracker.css','team-player.js','team-player.css','prop-history.js','prop-history.css','prop-view.js','prop-view.css'):
         shutil.copyfile(root/name,out/name)
     context = root/'snapshots'/'venue-weather.json.gz.b64'
     if context.is_file():
