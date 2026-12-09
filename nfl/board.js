@@ -169,6 +169,8 @@ function modelPane(g,host,f){
  cards(host,[[g.away+" points",n(f.projected_away)],[g.home+" points",n(f.projected_home)],["Total",n(f.projected_total)],[g.home+" win",p(f.p_home)],[g.away+" win",p(f.p_away)]]);
  arrowMeter(host,f);host.append(el("p","Forecast as of "+time(f.snapshot_asof_utc||model.asof_utc)+(g.week>model.week?" · Provisional beyond current week":"")+(Number.isFinite(f.p_tie)?" · Tie "+p(f.p_tie):""),"nfl-faint"));
  if(f.home_efficiency&&f.away_efficiency)table(host,["EPA per play",g.away,g.home],[["Dropback offense",n(f.away_efficiency.off_pass_epa,3),n(f.home_efficiency.off_pass_epa,3)],["Rush offense",n(f.away_efficiency.off_rush_epa,3),n(f.home_efficiency.off_rush_epa,3)],["Dropback allowed",n(f.away_efficiency.def_pass_epa,3),n(f.home_efficiency.def_pass_epa,3)],["Rush allowed",n(f.away_efficiency.def_rush_epa,3),n(f.home_efficiency.def_rush_epa,3)]]);
+ const wind=f.weather_totals;
+ if(wind?.status==="applied")host.append(el("p","Outdoor wind adjustment · total only · "+(wind.delta_total_points>=0?"+":"")+n(wind.delta_total_points,2)+" points. Win and spread projections are unchanged.","nfl-faint"));
  const inj=f.injury;
  if(inj){
   const labels=inj.status==="applied"?"Confirmed injuries included":"Baseline forecast · no verified injury adjustment";

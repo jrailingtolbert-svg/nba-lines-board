@@ -1,0 +1,11 @@
+{
+  "version": "epa-2026-outdoor-total-wind-2024-25-v1",
+  "fitted_through_season": 2025,
+  "training_games": 425,
+  "tested_clip_points": 7.0,
+  "wind_center_mph": 8.0,
+  "wind_cap_mph": 35.0,
+  "exposed_total_offset_points": -0.26328524453703583,
+  "total_slope_per_mph": -0.18620735827137158,
+  "training_source": "Open-Meteo ECMWF IFS 24h prior forecast; NWS point wind is a distinct live source"
+}

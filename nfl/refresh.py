@@ -85,6 +85,15 @@ def main():
         '--season',m['season'],'--week',m['week'],'--output',outputs['props'])
     run('sim/engine.py','--cache',cache/'model','--model',outputs['model'],'--replay',cache/'replay.json',
         '--history',outputs['history'],'--out',outputs['sim'],'--draws',10000,'--holdout-games',12,*injury_args)
+    # Only after Snap and Props finish: update Ridge outdoor totals forecast, never other markets.
+    weather=ROOT/'model'/'weather_totals_live.py'
+    if weather.is_file():
+        try:
+            subprocess.run([sys.executable,str(weather),'--model',str(outputs['model']),
+                            '--schedule',str(cache/'model'/'games.csv'),'--fetch',
+                            '--out',str(outputs['model'])],check=True,cwd=ROOT,timeout=90)
+        except (OSError,subprocess.SubprocessError) as exc:
+            print(f'Ridge wind input unavailable; keeping baseline totals: {exc}',file=sys.stderr)
     for k in ('props','sim'):
         x=json.loads(outputs[k].read_text())
         if (x['season'],x['week'])!=(m['season'],m['week']):
