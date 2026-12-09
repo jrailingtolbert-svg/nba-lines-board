@@ -1,112 +1,138 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_11_45PM.pdf",
-  "published_at": "2026-12-09T04:45:00+00:00",
-  "checked_at": "2026-12-09T04:52:18.105371+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_12_00AM.pdf",
+  "published_at": "2026-12-09T05:00:00+00:00",
+  "checked_at": "2026-12-09T05:10:49.387317+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2026-12-08:BOS@ATL": {
-      "ATL": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Rafael Castro",
-            "status": "Out",
-            "reason": "Coach's Decision"
-          },
-          {
-            "player": "Luguentz Dort",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Shoulder AC Joint Sprain"
-          },
-          {
-            "player": "Mouhamed Gueye",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Foot Fracture"
-          },
-          {
-            "player": "CJ McCollum",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Calf Strain"
-          },
-          {
-            "player": "Asa Newell",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Great Toe Surgery"
-          },
-          {
-            "player": "Henri Veesaar",
-            "status": "Out",
-            "reason": "Injury/Illness - Right ACL Repair / Surgery"
-          }
-        ]
+    "2026-12-10:CHI@ORL": {
+      "CHI": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "ORL": {
+        "status": "not_submitted",
+        "players": []
       }
     },
-    "2026-12-08:SAS@MEM": {
-      "SAS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Tobias Harris",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Calf Strain"
-          },
-          {
-            "player": "Luke Kornet",
-            "status": "Out",
-            "reason": "Personal Reasons"
-          },
-          {
-            "player": "Jayden Quaintance",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          }
-        ]
+    "2026-12-10:DET@PHI": {
+      "DET": {
+        "status": "not_submitted",
+        "players": []
       },
-      "MEM": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Cameron Boozer",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Medial Ankle Sprain"
-          },
-          {
-            "player": "Cedric Coward",
-            "status": "Available",
-            "reason": "Injury/Illness - Right Calf Soreness"
-          },
-          {
-            "player": "Jerami Grant",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Calf Strain"
-          },
-          {
-            "player": "GG Jackson",
-            "status": "Out",
-            "reason": "Injury/Illness - Left 5th Metatarsal Fracture"
-          },
-          {
-            "player": "Ty Jerome",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Karim Lopez",
-            "status": "Out",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Scotty Pippen Jr.",
-            "status": "Available",
-            "reason": "Injury/Illness - Lumbar Disc Herniation"
-          },
-          {
-            "player": "Richie Saunders",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          }
-        ]
+      "PHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:IND@WAS": {
+      "IND": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "WAS": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:NYK@CHA": {
+      "NYK": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "CHA": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:CLE@MIA": {
+      "CLE": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MIA": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:NOP@BKN": {
+      "NOP": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "BKN": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:POR@DAL": {
+      "POR": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "DAL": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:TOR@MIL": {
+      "TOR": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MIL": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:OKC@PHX": {
+      "OKC": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "PHX": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:DEN@GSW": {
+      "DEN": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "GSW": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:MIN@SAC": {
+      "MIN": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "SAC": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:UTA@LAL": {
+      "UTA": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "LAL": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-10:HOU@LAC": {
+      "HOU": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "LAC": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }
