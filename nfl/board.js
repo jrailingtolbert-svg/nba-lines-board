@@ -48,7 +48,7 @@ function count(rows,team){
  return rows.reduce((o,g)=>{const home=g.home===team;const a=home?g.home_score:g.away_score,b=home?g.away_score:g.home_score;if(Number.isFinite(a)&&Number.isFinite(b))o[a>b?"wins":a<b?"losses":"ties"]++;return o},{wins:0,losses:0,ties:0});
 }
 function prior(g,code){return games.filter(x=>x.season===g.season&&x.status==="final"&&(x.home===code||x.away===code)&&Date.parse(x.kickoff)<Date.parse(g.kickoff)).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff))}
-let venueWeather=null;
+let venueWeather=null, sourcedPropArchive=null;
 function venueContext(host,g){
  const v=venueWeather?.games?.[g.id];
  const roof=({fixed_dome:"Fixed dome",open_air:"Open-air",retractable:"Retractable roof",fixed_indoor:"Fixed dome"}[v?.roof_type])??({dome:"Fixed dome",outdoors:"Open-air",open:"Retractable roof",closed:"Retractable roof"}[g.roof]);
@@ -229,8 +229,20 @@ function propsPane(g,host,f){
 function propArchive(g,host){
  const pane=el("details",undefined,"methodology-drawer");pane.append(el("summary","Posted prop history"));
  const rows=(hist.props||[]).filter(x=>(x.event_id??x.game_id)===g.id);
- if(!rows.length)empty(pane,"No verified historical player-prop quotes captured for this game.");
- else table(pane,["Player","Market","Book","Line","Result"],rows.map(x=>[x.player||x.player_name||x.player_id,marketName(x),pretty(x.book),n(x.line),x.result||"—"]));
+ const archived=sourcedPropArchive?.games?.[g.id]||[];
+ if(!rows.length&&!archived.length)empty(pane,"No verified historical player-prop quotes captured for this game.");
+ if(rows.length)table(pane,["Player","Market","Book","Line","Result"],rows.map(x=>[x.player||x.player_name||x.player_id,marketName(x),pretty(x.book),n(x.line),x.result||"—"]));
+ if(archived.length){
+  const attribution=el("a","PropLine archive · CC BY 4.0");attribution.href="https://huggingface.co/datasets/propline/graded-player-props-sample";attribution.rel="noopener noreferrer";pane.append(attribution);
+  pane.append(el("p","First and last pregame captures in this archive. Includes alternate thresholds; these are not paper picks or official bookmaker closes.","nfl-faint"));
+  for(const [phase,label] of [["opening","Opening · first observed"],["closing","Closing · last observed"]]){
+   const list=archived.filter(x=>x.phase===phase);
+   if(!list.length)continue;
+   const d=el("details",undefined,"methodology-drawer");d.append(el("summary",label+" · "+list.length+" paired lines"));pane.append(d);
+   const names={player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_receptions:"Receptions"};
+   table(d,["Player","Market","Line","Over","Under","Seen"],list.map(x=>[x.player,names[x.market]||pretty(x.market),n(x.line),x.over>0?"+"+x.over:String(x.over),x.under>0?"+"+x.under:String(x.under),time(x.observed_at)]));
+  }
+ }
  host.append(pane);
 }
 function statsPane(g,host){
@@ -278,7 +290,7 @@ function research(host){
 document.addEventListener("DOMContentLoaded",async()=>{
  const motion=$("scenery-motion");motion.onclick=()=>{const h=$("pulse-masthead"),pause=h.dataset.sceneryPaused!=="true";h.dataset.sceneryPaused=String(pause);motion.textContent=pause?"▶":"Ⅱ";motion.setAttribute("aria-pressed",String(pause));motion.setAttribute("aria-label",pause?"Play scenery":"Pause scenery")};
  try{
-  [hist,model,props,sim,venueWeather]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null)]);
+  [hist,model,props,sim,venueWeather,sourcedPropArchive]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null),read("./data/prop-archive.json").catch(()=>null)]);
   games=hist.game_history||[];if(!games.length)throw Error("schedule unavailable");
   st.season=st.season||model.season||Math.max(...games.map(x=>x.season));st.week=st.week||model.week||1;
   $("coverage").textContent=(hist.coverage?.props_status||"Prop history coverage unavailable")+" · "+(hist.coverage?.sharp_close_status||"Sharp-close coverage unavailable")+" · Updated "+time(hist.coverage?.updated_at)+".";

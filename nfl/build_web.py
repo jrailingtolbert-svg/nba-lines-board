@@ -25,6 +25,9 @@ def build(site, root):
     context = root/'snapshots'/'venue-weather.json.gz.b64'
     if context.is_file():
         (out/'data'/'venue-weather.json').write_bytes(gzip.decompress(base64.b64decode(context.read_bytes())))
+    prop_archive = root/'snapshots'/'prop-archive.json.gz.b64'
+    if prop_archive.is_file():
+        (out/'data'/'prop-archive.json').write_bytes(gzip.decompress(base64.b64decode(prop_archive.read_bytes())))
     for name in ('history','model','props','sim'):
         data = gzip.decompress(base64.b64decode((root/'snapshots'/f'{name}.json.gz.b64').read_bytes()))
         parsed = json.loads(data)
