@@ -260,7 +260,16 @@ def crps(draws, actual):
     return float(np.mean(np.abs(s-actual))-np.dot(s,2*np.arange(len(s))-len(s)+1)/(len(s)**2))
 
 
-def run(games,players,volume,asof,season,week,draws,odds,validate=True):
+def receiving_history_profile(histories, player_id, upcoming, enabled):
+    """Empirical distribution: one equal-weight observation per prior same-team game."""
+    if not (upcoming and enabled):return None
+    hist=histories.get(player_id)
+    if hist is None or len(hist)<5:return None
+    ratings=hist.tail(12)["receiving_yards"].to_numpy(float)
+    return ratings if np.isfinite(ratings).all() else None
+
+
+def run(games,players,volume,asof,season,week,draws,odds,validate=True,receiving_history=False):
     out={}; evalrows=defaultdict(list); close_eval=defaultdict(list); blend_eval=defaultdict(list)
     odds_key=defaultdict(list)
     for q in odds:
@@ -276,6 +285,13 @@ def run(games,players,volume,asof,season,week,draws,odds,validate=True):
         cutoff=(weekstart-timedelta(minutes=10) if holdout else min(asof,g.tip-timedelta(minutes=1)))
         p=players[players.tip+daylags<=cutoff].sort_values("tip")
         v=volume[volume.tip+daylags<=cutoff].sort_values("tip")
+        rx_p=rx_v=None
+        if receiving_history and not holdout:
+            # Exactly the researched quote-time constraints: strictly past Eastern dates
+            # and at least five hours since historic kickoff (original availability buffer).
+            quote_day_start=pd.Timestamp(cutoff).tz_convert(EAST).normalize()
+            rx_p=p[p.tip<quote_day_start]
+            rx_v=v[v.tip<quote_day_start]
         snap=dict(home=g.home_team,away=g.away_team,kickoff_utc=g.tip.isoformat(),rows=[])
         completed=players[players.game_id==g.game_id].set_index("player_id") if holdout else None
         n=1200 if holdout else draws
@@ -288,6 +304,12 @@ def run(games,players,volume,asof,season,week,draws,odds,validate=True):
             team_draw=team_trials(teamhist,opphist,n,rng)
             candidates=list(active_candidates(p[p.team==team],teamhist))
             opportunities=team_opportunities(candidates,teamhist,team_draw,rng)
+            rx_hist={}
+            if rx_p is not None:
+                rx_team=rx_v[rx_v.team==team].tail(12)
+                if len(rx_team)>=5:
+                    rx_hist={h.iloc[-1].player_id:h for h in active_candidates(rx_p[rx_p.team==team],rx_team)
+                             if eligible_volume(h)["targets"]}
             for hist in candidates:
                 row=hist.iloc[-1]
                 pid=row.player_id
@@ -316,10 +338,18 @@ def run(games,players,volume,asof,season,week,draws,odds,validate=True):
                                         b=selection_probabilities(draws_sample,line,prior)["blend_p_over"]
                                         blend_eval[market].append((y,pr["p_over"]/no_push,sharp["p_over"],b/no_push))
                         continue
+                    basis="volume_efficiency_monte_carlo"
+                    sample_games=len(hist)
+                    if col=="receiving_yards":
+                        sample=receiving_history_profile(rx_hist,pid,not holdout,receiving_history)
+                        if sample is not None:
+                            draws_sample=sample
+                            sample_games=len(sample)
+                            basis="unweighted_receiving_yards_history_v1"
                     low,mid,high=np.quantile(draws_sample,[.1,.5,.9])
                     rr=dict(player_id=pid,player=row.player_display_name,team=team,position=row.position,
                       market=market,p10=float(low),p50=float(mid),p90=float(high),mean=round(float(np.mean(draws_sample)),3),
-                      history_games=len(hist),availability="unverified_conditional_on_play",basis="volume_efficiency_monte_carlo",
+                      history_games=sample_games,availability="unverified_conditional_on_play",basis=basis,
                       line=None,p_over=None,p_under=None,p_push=None,market_p_over=None,blend_p_over=None,blend_p_under=None,
                       sharp_books=[],odds_status="projection_only_no_verified_sharp_prop")
                     valid=panels("input",cutoff)
@@ -368,12 +398,14 @@ def main():
     p.add_argument("--week",type=int,default=14)
     p.add_argument("--draws",type=int,default=10000)
     p.add_argument("--no-validation",action="store_true")
+    p.add_argument("--receiving-history",action="store_true",
+                   help="Opt in to empirical same-team receiving yards for eligible upcoming forecasts only")
     a=p.parse_args()
     asof=timestamp(a.asof) if a.asof else datetime.now(timezone.utc)
     if not asof or a.draws<1000: p.error("timezone-qualified asof and at least 1000 trials required")
     quotes=json.loads(a.odds.read_text()) if a.odds else []
     if not isinstance(quotes,list):p.error("odds input must be a list")
-    result=run(*load(a.games,a.players),asof,a.season,a.week,a.draws,quotes,not a.no_validation)
+    result=run(*load(a.games,a.players),asof,a.season,a.week,a.draws,quotes,not a.no_validation,receiving_history=a.receiving_history)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,allow_nan=False,separators=(",",":"))+"\n")
     print(result["coverage"]["projection_rows"],"projections;",len(result["games"]),"games;",result["coverage"]["sharp_blended_rows"],"sharp blends")

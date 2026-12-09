@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from availability import load_file, safe_weights, revise, independent
+from snap_weather_totals import config, display
+from scipy.special import expit, logit
 
 COLS='game_id week posteam season_type qtr down ydstogo yardline_100 score_differential half_seconds_remaining game_seconds_remaining play_type qb_dropback rush_attempt pass_attempt sack interception fumble_lost complete_pass air_yards yards_after_catch yards_gained punt_attempt field_goal_attempt field_goal_result kick_distance touchback kickoff_attempt drive home_score away_score home_team away_team no_huddle out_of_bounds fixed_drive pass_oe penalty extra_point_result'.split()
 MARKETS=('Passing Attempts','Passing Yards','Targets','Receptions','Receiving Yards','Carries','Rushing Yards')
@@ -108,6 +110,7 @@ def game(m,g,history,draws,seed,proe=None,keep_players=True):
             else:complete=(home[io]!=away[io])&(ot_ended[io].sum(axis=1)+~ot_ended[io,po]>=2)
             ot_ended[io,po]=True;done[io[complete]]=True
         poss[i]=p if retain else 1-p;yard[i]=np.clip(yy,1,99);down[i]=1;dist[i]=np.minimum(yard[i],10);drives[i]+=1;pend[i]=kick
+    weather=g.get('weather_delta_total_overlay',{})
     for step in range(450):
         i=idx[~done]
         if not len(i):break
@@ -125,7 +128,7 @@ def game(m,g,history,draws,seed,proe=None,keep_players=True):
         kneel=(q[i]==4)&(diff>0)&(Y<99)&(clock[i]<=np.maximum(0,(4-D-to[i,1-p])*40+2))
         spike=(half<45)&(diff<=0)&(diff>=-3)&(Y<=58)&(to[i,p]==0)&(D<4)&(rnd.random(len(i))<.22)
         fg_dist=Y+17
-        pfg=sig(m['fg'][0]+m['fg'][1]*(fg_dist-45)/10)
+        pfg=sig(m['fg'][0]+m['fg'][1]*(fg_dist-45)/10+weather.get('fg',0))
         fourth=D==4; go=m['go'][np.digitize(L,[2,4,7]),np.digitize(Y,[29,44,61])]
         go=np.clip(go+.08*(remain<600)*(diff<0)+.58*(remain<200)*(diff<-3)+.12*(remain<130)*(diff<0),.02,.99)
         endkick=(half<23)&(Y<45)&((q[i]==2)|((diff<=0)&(diff>=-3)))&~kneel
@@ -135,13 +138,15 @@ def game(m,g,history,draws,seed,proe=None,keep_players=True):
         play=~(fg|punt|kneel|spike)
         xf=design(D,L,Y,diff,remain,half)
         teamproe=np.array([(proe or {}).get(c,0) for c in clubs])
-        pas=play&(rnd.random(len(i))<sig(m['inter']+xf@m['coeff']+teamproe[p]*.022))
+        pas=play&(rnd.random(len(i))<sig(m['inter']+xf@m['coeff']+teamproe[p]*.022+weather.get('pass',0)))
         run=play&~pas; sack=pas&(rnd.random(len(i))<np.clip(m['sack']-adj[p,0]*.05,.025,.16))
         intr=pas&~sack&(rnd.random(len(i))<np.clip(m['int_rate']-adj[p,0]*.022,.008,.06))
         att=pas&~sack; targets=att&~intr&(rnd.random(len(i))>.055)
-        caught=targets&(rnd.random(len(i))<np.clip(m['catch']+.035+adj[p,0]*.17+form[i,p]*.017,.42,.83))
-        yr=rnd.integers(0,len(m['air']),len(i)); pr=np.rint(m['air'][yr]+m['yac'][yr]+adj[p,0]*5+m.get('cal_gain',0)+form[i,p]+(.38 if not g.get('neutral',False) else 0)*p)
-        rr=np.rint(m['rush'][rnd.integers(0,len(m['rush']),len(i))]+adj[p,1]*5+m.get('cal_gain',0)*.55+form[i,p]*.45)
+        catch_base=np.clip(m['catch']+.035+adj[p,0]*.17+form[i,p]*.017,.42,.83)
+        catch_p=expit(logit(catch_base)+weather['catch']) if weather.get('catch') else catch_base
+        caught=targets&(rnd.random(len(i))<catch_p)
+        yr=rnd.integers(0,len(m['air']),len(i)); pr=np.rint(m['air'][yr]+m['yac'][yr]+adj[p,0]*5+m.get('cal_gain',0)+form[i,p]+(.38 if not g.get('neutral',False) else 0)*p+weather.get('comp_gain',0))
+        rr=np.rint(m['rush'][rnd.integers(0,len(m['rush']),len(i))]+adj[p,1]*5+m.get('cal_gain',0)*.55+form[i,p]*.45+weather.get('rush_gain',0))
         gain=np.select([caught,run,sack,kneel],[pr,rr,-rnd.integers(3,12,len(i)),-1],0).astype(np.int16)
         rawgain=gain.copy()
         # Accepted penalty mechanisms: pre-snap replay; offensive holding; DPI/automatic first.
@@ -275,6 +280,8 @@ def main():
     a.add_argument('--model',type=Path,default=Path('../model/forecasts.json'))
     a.add_argument('--replay',type=Path,default=Path('../model/replay.json'))
     a.add_argument('--history',type=Path,default=Path('../history/data.json'))
+    a.add_argument('--weather',type=Path,help='Verified hourly NWS source, default disabled')
+    a.add_argument('--weather-venues',type=Path,help='Shared allowlisted fixed-outdoor stadium registry')
     a.add_argument('--injuries',type=Path,help='Same official pregame injuries manifest as the NFL game model')
     a.add_argument('--out',type=Path,default=Path('forecasts.json'))
     a.add_argument('--draws',type=int,default=10000);a.add_argument('--holdout-games',type=int,default=12)
@@ -289,10 +296,12 @@ def main():
     source=load_file(p.injuries) if p.injuries else {}
     shares=np.array(json.loads((Path(__file__).parent/'qb_starter_share_v1.json').read_text())['shares']) if p.injuries else None
     now=datetime.now(timezone.utc)
+    wx=config(p.cache/'games.csv',p.weather_venues,p.weather) if p.weather and p.weather_venues else None
     for j,g in enumerate(current):
         if p.injuries:
             preds[g['id']]=independent(game,rates,g,h,p.draws,p.seed+j,tg,source.get(g['id'],{}),now,shares)
         else:preds[g['id']]=game(rates,g,h,p.draws,p.seed+j,tg)
+        if wx is not None:display(preds[g['id']],game,rates,g,h,p.draws,p.seed+j,tg,now,wx)
     cv=None
     if p.holdout_games:
         replay=json.loads(p.replay.read_text())['games']

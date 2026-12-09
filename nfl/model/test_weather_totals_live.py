@@ -9,8 +9,8 @@ GID='2026_14_MIN_NE'
 K=clock('2026-12-11T01:15:00Z');NOW=clock('2026-12-09T16:00:00Z')
 PT='https://api.weather.gov/points/42.0909,-71.2643'; HR='https://api.weather.gov/gridpoints/BOX/67,88/forecast/hourly'
 S={GID:dict(gameday='2026-12-10',gametime='20:15',season='2026',week='14',stadium_id='BOS00',
-             stadium='Gillette Stadium',roof='outdoors',home_score='',away_score='')}
-BASE={'season':2026,'week':14,'games':[dict(season=2026,week=14,id=GID,kickoff_utc=K.isoformat(),
+             stadium='Gillette Stadium',roof='outdoors',home_team='NE',away_team='MIN',home_score='',away_score='')}
+BASE={'season':2026,'week':14,'games':[dict(season=2026,week=14,id=GID,home='NE',away='MIN',kickoff_utc=K.isoformat(),
         projected_home=24.,projected_away=20.,projected_total=44.,total_p10=32.,total_p90=56.,
         projected_margin=4,p_home=.65,p_away=.346,p_tie=.004,margin_sd=11.2,
         model_scenarios={'total_p50':44,'p_home':.63,'margin_p50':4},

@@ -189,6 +189,8 @@ function simPane(g,host,f){
  arrowMeter(host,f);
  if(f.ranges)table(host,["Outcome","10th","Median","90th"],Object.entries(f.ranges).filter(([,v])=>Array.isArray(v)&&v.length===3).map(([k,v])=>[pretty(k),...v.map(x=>n(x))]));
  if(f.metrics)table(host,["Game metric","Simulation"],Object.entries(f.metrics).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>[pretty(k),n(v,2)]));
+ const wx=f.weather_total_projection;
+ if(Number.isFinite(wx?.projected_total))host.append(el("p","Weather-adjusted total: "+n(wx.projected_total)+" · Outdoor forecast only. Base scores, win probability, and player projections stay unchanged.","nfl-faint"));
  const avail=f.availability;
  if(avail){
   if(avail.verified_out_player_ids?.length||avail.scenarios?.length)host.append(el("p","Availability applied to player workload. Team score path is unchanged by this workload adjustment.","nfl-faint"));
@@ -216,6 +218,8 @@ function propsPane(g,host,f){
  host.append(el("h2","NFL Player Prop Challenger"));
  const all=f?.rows||[];
  if(!all.length){empty(host,"No Player Prop Challenger predictions are published for this game.");propArchive(g,host);return}
+ if(all.some(r=>r.basis==="unweighted_receiving_yards_history_v1"))host.append(el("p","Eligible receiving-yards ranges use up to 12 prior same-team games. Other prop markets use the original forecast. Projection only; no paper picks.","nfl-faint"));
+
  const markets=[...new Set(all.map(x=>x.market))].sort();filterControls(host,markets);
  const search=keyText(st.search);
  const rows=all.filter(x=>(!st.market||x.market===st.market)&&(!search||keyText(x.player+" "+x.team).includes(search))).slice(0,st.allPlayers?1000:36);

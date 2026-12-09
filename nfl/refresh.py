@@ -82,18 +82,26 @@ def main():
     # Preserve sharp quote validation as opt-in and do not substitute game prices for props.
     players=sorted((cache/'history').glob('players*.csv'))
     run('props/nfl_props.py','--games',cache/'history'/'games.csv','--players',*players,
-        '--season',m['season'],'--week',m['week'],'--output',outputs['props'])
-    run('sim/engine.py','--cache',cache/'model','--model',outputs['model'],'--replay',cache/'replay.json',
-        '--history',outputs['history'],'--out',outputs['sim'],'--draws',10000,'--holdout-games',12,*injury_args)
-    # Only after Snap and Props finish: update Ridge outdoor totals forecast, never other markets.
+        '--season',m['season'],'--week',m['week'],'--receiving-history','--output',outputs['props'])
+    # Reuse one verified forecast; Snap sees baseline Ridge and exposes a separate total only.
     weather=ROOT/'model'/'weather_totals_live.py'
+    model_wx=cache/'model-with-wind.json'
+    wx_manifest=cache/'verified-kickoff-weather.json'
+    weather_args=()
     if weather.is_file():
         try:
             subprocess.run([sys.executable,str(weather),'--model',str(outputs['model']),
                             '--schedule',str(cache/'model'/'games.csv'),'--fetch',
-                            '--out',str(outputs['model'])],check=True,cwd=ROOT,timeout=90)
+                            '--save-manifest',str(wx_manifest),'--out',str(model_wx)],
+                           check=True,cwd=ROOT,timeout=90)
+            if wx_manifest.is_file() and model_wx.is_file():
+                weather_args=('--weather',wx_manifest,'--weather-venues',ROOT/'model'/'weather_venues.json')
         except (OSError,subprocess.SubprocessError) as exc:
-            print(f'Ridge wind input unavailable; keeping baseline totals: {exc}',file=sys.stderr)
+            print(f'Kickoff weather unavailable; keeping baseline forecasts: {exc}',file=sys.stderr)
+    run('sim/engine.py','--cache',cache/'model','--model',outputs['model'],'--replay',cache/'replay.json',
+        '--history',outputs['history'],'--out',outputs['sim'],'--draws',10000,'--holdout-games',12,*injury_args,*weather_args)
+    if weather_args:
+        model_wx.replace(outputs['model'])
     for k in ('props','sim'):
         x=json.loads(outputs[k].read_text())
         if (x['season'],x['week'])!=(m['season'],m['week']):

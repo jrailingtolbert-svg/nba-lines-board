@@ -18,6 +18,7 @@ ISSUE_AGE=timedelta(hours=24)
 FETCH_AGE=timedelta(hours=6)
 ET=ZoneInfo('America/New_York')
 UA='PULSE NFL (public data research; https://jrailingtolbert-svg.github.io/nba-lines-board/nfl/)'
+TEAM_ALIASES={'OAK':'LV','SD':'LAC','STL':'LA','LAR':'LA','JAC':'JAX','WSH':'WAS','WFT':'WAS'}
 FIELDS=('projected_home','projected_away','projected_total','total_p10','total_p90')
 
 def clock(v):
@@ -63,7 +64,9 @@ def matches(game,row):
     try:
         tip=datetime.fromisoformat(row['gameday']+'T'+row['gametime']).replace(tzinfo=ET).astimezone(UTC)
         return (tip==clock(game['kickoff_utc']) and int(row['season'])==int(game['season'])
-            and int(row['week'])==int(game['week']) and str(row['away_score']).strip()=='' and str(row['home_score']).strip()=='')
+            and int(row['week'])==int(game['week'])
+            and all(TEAM_ALIASES.get(row[f'{side}_team'],row[f'{side}_team'])==game[side] for side in ('home','away'))
+            and str(row['away_score']).strip()=='' and str(row['home_score']).strip()=='')
     except (ValueError,TypeError,KeyError):return False
 
 def extract(artifact,k,observed,nws_point,nws_hourly,game_id,venue_id):
@@ -82,7 +85,14 @@ def extract(artifact,k,observed,nws_point,nws_hourly,game_id,venue_id):
     val=z.get('windSpeed')
     hit=re.fullmatch(r'(\d+(?:\.\d+)?) mph',val.strip()) if isinstance(val,str) else None
     if not hit or not 0<=float(hit[1])<=60:return None
+    # Optional same-hour temperature for independent consumers; never read it for Ridge.
+    value=z.get('temperature'); unit=z.get('temperatureUnit')
+    temp=None
+    if isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value):
+        normalized=value if unit=='F' else value*9/5+32 if unit=='C' else None
+        if normalized is not None and -75<=normalized<=150:temp=float(normalized)
     return dict(kind='kickoff_forecast',metric='sustained_wind_mph',provider=SOURCE,
+                temperature_f=temp,venue_exposure='fixed_outdoor',
                 event_id=game_id,stadium_id=venue_id,kickoff_utc=k.isoformat(),wind_speed_mph=float(hit[1]),
                 valid_from_utc=a.isoformat(),valid_until_utc=b.isoformat(),issued_at_utc=issued.isoformat(),
                 generated_at_utc=generated.isoformat(),observed_at_utc=observed.isoformat(),source=nws_hourly,point_source=nws_point)
