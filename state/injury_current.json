@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_15PM.pdf",
-  "published_at": "2026-12-09T22:15:00+00:00",
-  "checked_at": "2026-12-09T22:25:49.466624+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_15PM.pdf",
+  "published_at": "2026-12-09T23:15:00+00:00",
+  "checked_at": "2026-12-09T23:21:47.597577+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -364,8 +364,34 @@
     },
     "2026-12-10:POR@DAL": {
       "POR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jrue Holiday",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Inflammation / Soreness"
+          },
+          {
+            "player": "Vit Krejci",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Fracture"
+          },
+          {
+            "player": "Damian Lillard",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Calf Injury Management"
+          },
+          {
+            "player": "Shaedon Sharpe",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Meniscus Surgery"
+          },
+          {
+            "player": "Hansen Yang",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          }
+        ]
       },
       "DAL": {
         "status": "submitted",
@@ -398,15 +424,46 @@
           {
             "player": "P.J. Washington",
             "status": "Questionable",
-            "reason": "Injury/Illness - Illness"
+            "reason": "Injury/Illness - Illness Return to Competition"
           }
         ]
       }
     },
     "2026-12-10:TOR@MIL": {
       "TOR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "RJ Barrett",
+            "status": "Questionable",
+            "reason": ""
+          },
+          {
+            "player": "Jaden Bradley",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Trayce Jackson-Davis",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Kawhi Leonard",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Kevin McCullar Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Malachi Smith",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "MIL": {
         "status": "submitted",
