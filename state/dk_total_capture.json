@@ -450,5 +450,38 @@
       "is_closer": true
     },
     "near_close_status": "captured"
+  },
+  "2026-12-11:SAS@BOS": {
+    "last_pregame": {
+      "book": "draftkings",
+      "market": "totals",
+      "phase": "prematch",
+      "is_main_line": true,
+      "line": 210.5,
+      "sides": [
+        {
+          "side": "over",
+          "line": 210.5,
+          "american": -115.0
+        },
+        {
+          "side": "under",
+          "line": 210.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "quote_time_utc": "2026-12-09T05:39:23Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null,
+      "start_utc": "2026-12-12T01:00:00Z",
+      "cutoff_utc": "2026-12-12T00:58:00Z",
+      "minutes_before_tip": 4036.5058,
+      "quote_age_seconds": 246.65,
+      "role": "last_observed_pregame",
+      "is_opener": false,
+      "is_closer": false
+    }
   }
 }

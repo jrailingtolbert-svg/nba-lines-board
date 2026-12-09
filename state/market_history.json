@@ -709649,5 +709649,163 @@
       ],
       "source": "PUBLIC_DK_RELAY"
     }
+  ],
+  "2026-12-11:SAS@BOS": [
+    {
+      "book": "fanduel",
+      "market": "h2h",
+      "quote": "2026-12-09T05:40:19Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "BOS",
+          "line": null,
+          "american": 118.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -138.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:40:19Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "spreads",
+      "quote": "2026-12-09T05:40:19Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "BOS",
+          "line": 2.5,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -2.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:40:19Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "totals",
+      "quote": "2026-12-09T05:40:19Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 211.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 211.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:40:19Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "h2h",
+      "quote": "2026-12-09T05:39:23Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "BOS",
+          "line": null,
+          "american": 121.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -144.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:39:23Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "spreads",
+      "quote": "2026-12-09T05:39:23Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "BOS",
+          "line": 2.5,
+          "american": -108.0
+        },
+        {
+          "side": "SAS",
+          "line": -2.5,
+          "american": -112.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:39:23Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "totals",
+      "quote": "2026-12-09T05:39:23Z",
+      "observed_at": "2026-12-09T05:43:29.650242+00:00",
+      "phase": "prematch",
+      "start": "2026-12-12T01:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 210.5,
+          "american": -115.0
+        },
+        {
+          "side": "under",
+          "line": 210.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-09T05:39:23Z",
+      "observed_at_utc": "2026-12-09T05:43:29.650242Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    }
   ]
 }

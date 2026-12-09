@@ -3680,14 +3680,14 @@
   "2026-12-08:SAS@MEM": {
     "id": "401937080",
     "start": "2026-12-09T02:30Z",
-    "state": "in",
+    "state": "post",
     "home": "MEM",
     "away": "SAS",
-    "hp": 89.0,
-    "ap": 101.0,
+    "hp": 91.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:POR@DAL": {
     "id": "401938765",
@@ -4083,6 +4083,18 @@
     "ap": 0.0,
     "cancelled": false,
     "neutral_site": false,
+    "final": false
+  },
+  "2026-12-11:SAS@BOS": {
+    "id": "401909456",
+    "start": "2026-12-12T01:00Z",
+    "state": "pre",
+    "home": "BOS",
+    "away": "SAS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": true,
     "final": false
   }
 }
