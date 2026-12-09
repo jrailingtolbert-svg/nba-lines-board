@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_30PM.pdf",
-  "published_at": "2026-12-09T20:30:00+00:00",
-  "checked_at": "2026-12-09T20:44:57.660929+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_15PM.pdf",
+  "published_at": "2026-12-09T21:15:00+00:00",
+  "checked_at": "2026-12-09T21:16:38.741419+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -108,8 +108,29 @@
         "players": []
       },
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Giannis Antetokounmpo",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Toe Soreness"
+          },
+          {
+            "player": "Tre Donaldson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Vladislav Goldin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Klay Thompson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       }
     },
     "2026-12-10:NOP@BKN": {
