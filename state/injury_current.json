@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_04_15PM.pdf",
-  "published_at": "2026-12-10T21:15:00+00:00",
-  "checked_at": "2026-12-10T21:17:40.189288+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_04_45PM.pdf",
+  "published_at": "2026-12-10T21:45:00+00:00",
+  "checked_at": "2026-12-10T21:46:29.023585+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -192,7 +192,7 @@
         "players": [
           {
             "player": "OG Anunoby",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Hamstring Tightness"
           },
           {
@@ -776,10 +776,6 @@
             "reason": "Injury/Illness - Left Knee Contusion"
           }
         ]
-      },
-      "BOS": {
-        "status": "not_submitted",
-        "players": []
       }
     }
   }
