@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_02_45PM.pdf",
-  "published_at": "2026-12-10T19:45:00+00:00",
-  "checked_at": "2026-12-10T19:49:03.083248+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_03_45PM.pdf",
+  "published_at": "2026-12-10T20:45:00+00:00",
+  "checked_at": "2026-12-10T20:45:45.125314+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -479,6 +479,11 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Gary Trent Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Adductor soreness"
+          },
+          {
             "player": "Myles Turner",
             "status": "Out",
             "reason": "Injury/Illness - Right MCL Sprain"
@@ -520,6 +525,11 @@
       "PHX": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Luke Kennard",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Cervical Thoracic Soreness"
+          },
           {
             "player": "Mark Williams",
             "status": "Out",
@@ -703,7 +713,7 @@
           },
           {
             "player": "Adou Thiero",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           }
         ]
