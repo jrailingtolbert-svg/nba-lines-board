@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_45PM.pdf",
-  "published_at": "2026-12-09T23:45:00+00:00",
-  "checked_at": "2026-12-09T23:50:54.567261+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_07_15PM.pdf",
+  "published_at": "2026-12-10T00:15:00+00:00",
+  "checked_at": "2026-12-10T00:22:00.350189+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -478,18 +478,71 @@
     },
     "2026-12-10:OKC@PHX": {
       "OKC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Chet Holmgren",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee/ Injury Recovery"
+          },
+          {
+            "player": "Thomas Sorber",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          },
+          {
+            "player": "Cason Wallace",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          },
+          {
+            "player": "Jalen Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Surgery"
+          },
+          {
+            "player": "Jaylin Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back Spasms"
+          }
+        ]
       },
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       }
     },
     "2026-12-10:DEN@GSW": {
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "DaRon Holmes II",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Bryce Hopkins",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Spencer Jones",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Thumb Sprain"
+          },
+          {
+            "player": "Cam Whitmore",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "GSW": {
         "status": "submitted",
@@ -538,10 +591,6 @@
       }
     },
     "2026-12-10:HOU@LAC": {
-      "HOU": {
-        "status": "not_submitted",
-        "players": []
-      },
       "LAC": {
         "status": "not_submitted",
         "players": []
