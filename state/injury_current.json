@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_11_15AM.pdf",
-  "published_at": "2026-12-10T16:15:00+00:00",
-  "checked_at": "2026-12-10T16:21:17.818816+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_15PM.pdf",
+  "published_at": "2026-12-10T17:15:00+00:00",
+  "checked_at": "2026-12-10T17:15:13.579505+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -16,8 +16,8 @@
           },
           {
             "player": "Josh Giddey",
-            "status": "Probable",
-            "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Jaylin Sellers",
@@ -728,8 +728,39 @@
     },
     "2026-12-11:SAS@BOS": {
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dylan Harper",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Tobias Harris",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Luke Kornet",
+            "status": "Out",
+            "reason": "Personal Reasons"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          },
+          {
+            "player": "Victor Wembanyama",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Contusion"
+          }
+        ]
       },
       "BOS": {
         "status": "not_submitted",
