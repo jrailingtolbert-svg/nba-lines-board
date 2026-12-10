@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_15AM.pdf",
-  "published_at": "2026-12-10T15:15:00+00:00",
-  "checked_at": "2026-12-10T15:16:42.148232+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_45AM.pdf",
+  "published_at": "2026-12-10T15:45:00+00:00",
+  "checked_at": "2026-12-10T15:50:21.279525+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -305,13 +305,18 @@
             "reason": "G League - On Assignment"
           },
           {
+            "player": "DeAndre Jordan",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
             "player": "Bennedict Mathurin",
             "status": "Questionable",
             "reason": "Injury/Illness - Left Plantar Fasciitis"
           },
           {
             "player": "Karlo Matkovic",
-            "status": "Probable",
+            "status": "Questionable",
             "reason": "Injury/Illness - Left Achilles Soreness"
           },
           {
