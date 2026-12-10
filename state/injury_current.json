@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_05_15PM.pdf",
-  "published_at": "2026-12-10T22:15:00+00:00",
-  "checked_at": "2026-12-10T22:19:04.655989+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_06_15PM.pdf",
+  "published_at": "2026-12-10T23:15:00+00:00",
+  "checked_at": "2026-12-10T23:22:30.112946+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -113,7 +113,7 @@
         "players": [
           {
             "player": "Adem Bona",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Cervical Spine Soreness"
           },
           {
@@ -129,7 +129,7 @@
           {
             "player": "Dean Wade",
             "status": "Out",
-            "reason": "Injury/Illness - Left Hamstring Injury Management; Illness Return to Competition"
+            "reason": "Injury/Illness - Left Hamstring Injury Management; Illness"
           }
         ]
       }
@@ -138,6 +138,11 @@
       "IND": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Kobe Brown",
+            "status": "Out",
+            "reason": "G League - Two-Way Return to Competition"
+          },
           {
             "player": "Johnny Furphy",
             "status": "Out",
@@ -165,7 +170,7 @@
           },
           {
             "player": "AJ Dybantsa",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           },
           {
