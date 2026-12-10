@@ -4096,5 +4096,41 @@
     "cancelled": false,
     "neutral_site": true,
     "final": false
+  },
+  "2026-12-17:POR@IND": {
+    "id": "401910130",
+    "start": "2026-12-18T00:00Z",
+    "state": "pre",
+    "home": "IND",
+    "away": "POR",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-17:DAL@PHI": {
+    "id": "401910131",
+    "start": "2026-12-18T00:00Z",
+    "state": "pre",
+    "home": "PHI",
+    "away": "DAL",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-17:ATL@DEN": {
+    "id": "401910132",
+    "start": "2026-12-18T02:00Z",
+    "state": "pre",
+    "home": "DEN",
+    "away": "ATL",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
   }
 }
