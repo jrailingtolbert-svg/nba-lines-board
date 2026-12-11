@@ -12,7 +12,7 @@ const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const mkey=x=>K[x]||norm(x);
 const market=x=>MARKETS[mkey(x)]||[String(x||'Player Prop'),'Other',null];
 const num=x=>typeof x==='number'&&Number.isFinite(x);
-const fmt=x=>num(x)?x.toLocaleString('en-US',{maximumFractionDigits:1}):'—';
+const fmt=x=>num(x)?x.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
 const quote=x=>num(x)&&Math.abs(x)>=100;
 const price=x=>quote(x)?(x>0?'+':'')+x:'—';
 const stamp=(s)=>Date.parse(s||'');

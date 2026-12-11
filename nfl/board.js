@@ -362,7 +362,15 @@ function segments(title,choices,value,onChange){
 function linePane(g,host,archive){
  host.append(el("h2",archive?"Captured line history":"Game Lines"));
  const all=(hist.market_quotes||[]).filter(x=>x.event_id===g.id);
- if(!all.length){empty(host,"No captured sportsbook quotes for this game.");return}
+ const manual=sourcedPropArchive?.manual_game_lines?.[g.id];
+ if(manual?.rows?.length&&(!archive||!all.length)){
+  const pane=el("details",undefined,"methodology-drawer");
+  pane.append(el("summary","DraftKings app · 6 p.m. pregame snapshot"));
+  pane.append(el("p","Recorded from the app, separately from the automated feed. Times are approximate capture times, not bookmaker updates or official closing prices.","nfl-faint"));
+  table(pane,["Market","Side","Line","Odds","Seen"],manual.rows.map(x=>[x.market,pretty(x.side),x.line===null?"—":x.market==="Spread"?amt(x.line):String(x.line),amt(x.price),time(x.observed_at)]));
+  host.append(pane);
+ }
+ if(!all.length){empty(host,"No automated sportsbook quotes for this game.");propArchive(g,host);return}
  const books=[...new Set(all.map(x=>x.book))].sort((a,b)=>a==="draftkings"?-1:b==="draftkings"?1:a.localeCompare(b));
  if(!books.includes(st.book))st.book=books[0];
  const picker=el("div",undefined,"toolbar");picker.append(segments("Sportsbook",books.map(k=>[k,pretty(k)]),st.book,k=>{st.book=k;renderPane();$( "pane").querySelector('[data-control="Sportsbook"] [aria-checked="true"]')?.focus({preventScroll:true})}));host.append(picker);
@@ -521,12 +529,12 @@ function propArchive(g,host){
    const attribution=el("a","PropLine archive · CC BY 4.0");attribution.href="https://huggingface.co/datasets/propline/graded-player-props-sample";attribution.rel="noopener noreferrer";pane.append(attribution);
   }
   pane.append(el("p","First and last pregame captures in this archive. Includes alternate thresholds; these are not paper picks or official bookmaker closes.","nfl-faint"));
-  for(const [phase,label] of [["first_observed","First observed · screen recording"],["opening","Opening · first observed"],["closing","Closing · last observed"]]){
+  for(const [phase,label] of [["first_observed","First observed · screen recording"],["pregame_followup","6 p.m. pregame · screen recording"],["opening","Opening · first observed"],["closing","Closing · last observed"]]){
    const list=archived.filter(x=>x.phase===phase);
    if(!list.length)continue;
    const d=el("details",undefined,"methodology-drawer");d.append(el("summary",label+" · "+list.length+" paired lines"));pane.append(d);
    const names={player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_receptions:"Receptions"};
-   table(d,["Player","Market","Line","Over","Under","Seen"],list.map(x=>{const ids=[...new Set((hist.players||[]).filter(r=>r.event_id===g.id&&keyText(r.name)===keyText(x.player)).map(r=>r.id))];return [ids.length===1?profileLink(ids[0],x.team,x.player):x.player,names[x.market]||pretty(x.market),n(x.line),x.over>0?"+"+x.over:String(x.over),x.under>0?"+"+x.under:String(x.under),time(x.observed_at)]}));
+   table(d,["Player","Market","Line","Over","Under","Seen"],list.map(x=>{const ids=[...new Set((hist.players||[]).filter(r=>r.event_id===g.id&&keyText(r.name)===keyText(x.player)).map(r=>r.id))];return [ids.length===1?profileLink(ids[0],x.team,x.player):x.player,names[x.market]||pretty(x.market),(Number.isFinite(x.line)?String(x.line):"—"),x.over>0?"+"+x.over:String(x.over),x.under>0?"+"+x.under:String(x.under),time(x.observed_at)]}));
   }
  }
  host.append(pane);
