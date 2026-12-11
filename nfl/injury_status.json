@@ -28,6 +28,82 @@
               "status": "Full"
             }
           ]
+        },
+        {
+          "team": "NE",
+          "known_at_utc": "2026-12-10T23:45:00Z",
+          "observed_at_utc": "2026-12-11T00:44:30.778Z",
+          "source": "https://www.patriots.com/news/week-14-inactives-vikings-at-patriots",
+          "statuses": [
+            {
+              "player": "Drake Maye",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyle Williams",
+              "status": "Inactive"
+            },
+            {
+              "player": "Channing Canada",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marcus Bryant",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dametrius Crownover",
+              "status": "Inactive"
+            },
+            {
+              "player": "Eric Gregory",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "MIN",
+          "known_at_utc": "2026-12-10T23:45:00Z",
+          "observed_at_utc": "2026-12-11T00:44:30.778Z",
+          "source": "https://www.patriots.com/news/week-14-inactives-vikings-at-patriots",
+          "statuses": [
+            {
+              "player": "Isaiah Rodgers",
+              "status": "Inactive"
+            },
+            {
+              "player": "Myles Price",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jakobe Thomas",
+              "status": "Inactive"
+            },
+            {
+              "player": "Max Brosmer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Andrew Van Ginkel",
+              "status": "Inactive",
+              "gsis_id": "00-0035272"
+            },
+            {
+              "player": "Carson Wentz",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "NE",
+          "known_at_utc": "2026-12-11T00:44:30.778Z",
+          "source": "https://www.patriots.com/news/injury-report-analysis-cb-carlton-davis-iii-dt-christian-barmore-expected-to-return-for-thursday-night-football-vs-the-vikings",
+          "statuses": [
+            {
+              "player": "Tommy DeVito",
+              "status": "Confirmed starter"
+            }
+          ]
         }
       ]
     }
