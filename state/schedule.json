@@ -3500,14 +3500,14 @@
   "2026-12-10:OKC@PHX": {
     "id": "401937113",
     "start": "2026-12-11T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "PHX",
     "away": "OKC",
-    "hp": 96.0,
-    "ap": 115.0,
+    "hp": 104.0,
+    "ap": 123.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:DEN@GSW": {
     "id": "401937114",
@@ -3515,8 +3515,8 @@
     "state": "in",
     "home": "GSW",
     "away": "DEN",
-    "hp": 61.0,
-    "ap": 55.0,
+    "hp": 84.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3527,8 +3527,8 @@
     "state": "in",
     "home": "LAL",
     "away": "UTA",
-    "hp": 62.0,
-    "ap": 64.0,
+    "hp": 71.0,
+    "ap": 67.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3539,8 +3539,8 @@
     "state": "in",
     "home": "SAC",
     "away": "MIN",
-    "hp": 50.0,
-    "ap": 52.0,
+    "hp": 61.0,
+    "ap": 58.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3551,8 +3551,8 @@
     "state": "in",
     "home": "LAC",
     "away": "HOU",
-    "hp": 38.0,
-    "ap": 51.0,
+    "hp": 53.0,
+    "ap": 68.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
