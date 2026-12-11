@@ -3464,14 +3464,14 @@
   "2026-12-10:NOP@BKN": {
     "id": "401937110",
     "start": "2026-12-11T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "BKN",
     "away": "NOP",
-    "hp": 108.0,
-    "ap": 106.0,
+    "hp": 121.0,
+    "ap": 116.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:CLE@MIA": {
     "id": "401937111",
@@ -3488,14 +3488,14 @@
   "2026-12-10:TOR@MIL": {
     "id": "401937112",
     "start": "2026-12-11T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIL",
     "away": "TOR",
-    "hp": 88.0,
-    "ap": 97.0,
+    "hp": 119.0,
+    "ap": 130.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-10:OKC@PHX": {
     "id": "401937113",
@@ -3503,8 +3503,8 @@
     "state": "in",
     "home": "PHX",
     "away": "OKC",
-    "hp": 35.0,
-    "ap": 43.0,
+    "hp": 74.0,
+    "ap": 85.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3512,11 +3512,11 @@
   "2026-12-10:DEN@GSW": {
     "id": "401937114",
     "start": "2026-12-11T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "GSW",
     "away": "DEN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 38.0,
+    "ap": 36.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3524,11 +3524,11 @@
   "2026-12-10:UTA@LAL": {
     "id": "401937115",
     "start": "2026-12-11T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "LAL",
     "away": "UTA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 45.0,
+    "ap": 35.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3536,11 +3536,11 @@
   "2026-12-10:MIN@SAC": {
     "id": "401937116",
     "start": "2026-12-11T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "SAC",
     "away": "MIN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 37.0,
+    "ap": 38.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3548,11 +3548,11 @@
   "2026-12-10:HOU@LAC": {
     "id": "401937117",
     "start": "2026-12-11T03:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "LAC",
     "away": "HOU",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 13.0,
+    "ap": 18.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3692,14 +3692,14 @@
   "2026-12-10:POR@DAL": {
     "id": "401938765",
     "start": "2026-12-11T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DAL",
     "away": "POR",
-    "hp": 88.0,
-    "ap": 67.0,
+    "hp": 129.0,
+    "ap": 95.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:BOS@BKN": {
     "id": "401910098",

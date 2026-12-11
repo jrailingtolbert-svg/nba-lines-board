@@ -48759,6 +48759,18 @@
         "history_n": 16
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-11T02:45:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-08",
+      "eligible": 7557
+    },
     "box_score": {
       "UTA": [
         {
@@ -49571,23 +49583,11 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-11T02:45:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-08",
-      "eligible": 7557
-    }
+    ]
   },
   "2026-12-10:HOU@LAC": {
     "version": "Market Scenario Simulator v1",
@@ -53145,6 +53145,18 @@
         "history_n": 16
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-11T02:45:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-08",
+      "eligible": 7557
+    },
     "box_score": {
       "HOU": [
         {
@@ -54165,23 +54177,11 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-11T02:45:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-08",
-      "eligible": 7557
-    }
+    ]
   },
   "2026-12-10:DET@PHI": {
     "version": "Market Scenario Simulator v1",
@@ -68335,6 +68335,18 @@
         "history_n": 0
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-11T02:45:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-08",
+      "eligible": 7557
+    },
     "box_score": {
       "DEN": [
         {
@@ -69329,23 +69341,11 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-11T02:45:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-08",
-      "eligible": 7557
-    }
+    ]
   },
   "2026-12-10:MIN@SAC": {
     "version": "Market Scenario Simulator v1",
@@ -75160,6 +75160,18 @@
         "conditional_on_play": true
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-11T02:45:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-08",
+      "eligible": 7557
+    },
     "box_score": {
       "MIN": [
         {
@@ -75950,22 +75962,10 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-11T02:45:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_45PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-11T02:51:51.960637+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-08",
-      "eligible": 7557
-    }
+    ]
   }
 }
