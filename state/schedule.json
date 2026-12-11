@@ -3548,14 +3548,14 @@
   "2026-12-10:HOU@LAC": {
     "id": "401937117",
     "start": "2026-12-11T03:30Z",
-    "state": "in",
+    "state": "post",
     "home": "LAC",
     "away": "HOU",
-    "hp": 98.0,
-    "ap": 114.0,
+    "hp": 113.0,
+    "ap": 127.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-12:MIL@MEM": {
     "id": "401910090",
