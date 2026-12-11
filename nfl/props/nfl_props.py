@@ -269,7 +269,7 @@ def receiving_history_profile(histories, player_id, upcoming, enabled):
     return ratings if np.isfinite(ratings).all() else None
 
 
-def run(games,players,volume,asof,season,week,draws,odds,validate=True,receiving_history=False):
+def run(games,players,volume,asof,season,week,draws,odds,validate=True,receiving_history=False,price_observer=None):
     out={}; evalrows=defaultdict(list); close_eval=defaultdict(list); blend_eval=defaultdict(list)
     odds_key=defaultdict(list)
     for q in odds:
@@ -356,6 +356,8 @@ def run(games,players,volume,asof,season,week,draws,odds,validate=True,receiving
                     if len(valid)==1:
                         line,px=valid[0]
                         rr.update(line=line,sharp_books=px["books"],sharp_observed_at=px["observed_at"],odds_status="paired_sharp_consensus",**selection_probabilities(draws_sample,line,px))
+                    if price_observer is not None:
+                        price_observer(g,rr,draws_sample)
                     snap["rows"].append(rr)
         if not holdout:out[g.game_id]=snap
     metrics={m:dict(n=len(v),**dict(zip(("crps","baseline_crps","median_mae","baseline_median_mae"),np.round(np.mean(v,axis=0),3).tolist()))) for m,v in sorted(evalrows.items())}

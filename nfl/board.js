@@ -89,7 +89,7 @@ function count(rows,team){
  return rows.reduce((o,g)=>{const home=g.home===team;const a=home?g.home_score:g.away_score,b=home?g.away_score:g.home_score;if(Number.isFinite(a)&&Number.isFinite(b))o[a>b?"wins":a<b?"losses":"ties"]++;return o},{wins:0,losses:0,ties:0});
 }
 function prior(g,code){return games.filter(x=>x.season===g.season&&(!x.type||x.type==="REG")&&x.status==="final"&&(x.home===code||x.away===code)&&Date.parse(x.kickoff)<Date.parse(g.kickoff)).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff))}
-let venueWeather=null, sourcedPropArchive=null;
+let venueWeather=null, sourcedPropArchive=null, paperProps=null;
 function venueContext(host,g){
  const v=venueWeather?.games?.[g.id];
  const roof=({fixed_dome:"Fixed dome",open_air:"Open-air",retractable:"Retractable roof",fixed_indoor:"Fixed dome"}[v?.roof_type])??({dome:"Fixed dome",outdoors:"Open-air",open:"Retractable roof",closed:"Retractable roof"}[g.roof]);
@@ -498,6 +498,7 @@ function propsPane(g,host,f){
    if(details.open&&!clearPropPicker)clearPropPicker=window.NflPropHistory.mountPicker(panel,{season:st.season});
   });
  }
+ paperPropsPane(g,host);
  if(window.NflPropView){
   fetchDirectory();
   clearPropView=window.NflPropView.render(host,{game:g,forecast:f,history:hist,directory,archive:sourcedPropArchive,
@@ -508,7 +509,7 @@ function propsPane(g,host,f){
  host.append(el("h2","NFL Player Prop Challenger"));
  const all=f?.rows||[];
  if(!all.length){empty(host,"No Player Prop Challenger predictions are published for this game.");propArchive(g,host);return}
- if(all.some(r=>r.basis==="unweighted_receiving_yards_history_v1"))host.append(el("p","Eligible receiving-yards ranges use up to 12 prior same-team games. Other prop markets use the original forecast. Projection only; no paper picks.","nfl-faint"));
+ if(all.some(r=>r.basis==="unweighted_receiving_yards_history_v1"))host.append(el("p","Eligible receiving-yards ranges use up to 12 prior same-team games. Other prop markets use the original forecast. Projection view; paper picks are tracked separately above.","nfl-faint"));
 
  const markets=[...new Set(all.map(x=>x.market))].sort();filterControls(host,markets);
  const search=keyText(st.search);
@@ -519,6 +520,33 @@ function propsPane(g,host,f){
  table(host,["Player","Market","P10 / P50 / P90","Mean",...(verified?["Line","Raw Over","Market Over","Blend Over"]:[])],rows.map(x=>[x.player_id?profileLink(x.player_id,x.team,x.player+" · "+x.team):x.player+" · "+x.team,marketName(x),range(x),n(x.mean),...(verified?[n(x.line),p(x.p_over),p(x.market_p_over),p(x.blend_p_over)]:[])]));
  if(!st.allPlayers&&rows.length===36)host.append(btn("Show all matching forecasts",false,()=>{st.allPlayers=true;renderPane()}));
  propArchive(g,host);
+}
+function paperPropsPane(g,host){
+ if(paperProps?.policy!=="nfl-props-paper-v1")return;
+ const section=el("details",undefined,"methodology-drawer");
+ section.append(el("summary","NFL Challenger · Paper Props"));
+ section.append(el("p","Simulated only. Exact DraftKings pregame Over/Under prices are locked with one paper unit per qualifying prop. No bets are placed.","nfl-faint"));
+ const current=(paperProps.entries||[]).filter(x=>x.event_id===g.id&&x.real_wager===false);
+ if(current.length){
+  table(section,["Player","Market","Pick","Price","Result","Paper units"],current.map(x=>[x.player,x.market,x.side+" "+x.line,amt(x.price),x.result,x.units==null?"—":amt(Number(x.units.toFixed(2)))]));
+ } else {
+  section.append(el("p","No qualifying paper picks for this matchup. Picks are not backdated, and need a matched two-way quote and verified game-day reports.","nfl-faint"));
+ }
+ const rankings=(paperProps.rankings||[]).filter(x=>x.season===g.season);
+ if(rankings.length){
+  section.append(el("h3","Paper units by market","nfl-sub"));
+  const sel=el("select"), report=el("div");sel.setAttribute("aria-label","Paper props week");
+  const all=el("option","Season to date");all.value="";sel.append(all);
+  const weeks=[...new Set(rankings.map(x=>x.week).filter(Number.isFinite))].sort((a,b)=>b-a);
+  for(const w of weeks){const o=el("option","Week "+w);o.value=String(w);sel.append(o)}
+  const show=()=>{
+   report.replaceChildren();
+   const rows=rankings.filter(x=>sel.value?String(x.week)===sel.value:x.week==null).sort((a,b)=>b.units-a.units||a.market.localeCompare(b.market));
+   table(report,["Market","W–L","Push / Void","Pending","Unmatched","Paper units"],rows.map(x=>[x.market,x.wins+"–"+x.losses,x.pushes+" / "+x.voids,x.pending,x.unmatched,amt(Number(x.units.toFixed(2)))]));
+  };
+  sel.addEventListener("change",show);section.append(sel,report);show();
+ }
+ host.append(section);
 }
 function propArchive(g,host){
  const pane=el("details",undefined,"methodology-drawer");pane.append(el("summary","Posted prop history"));
@@ -593,7 +621,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&researchOpen){researchOpen=false;renderMobile();$("mobile-nav").querySelector('[data-nav="research"]')?.focus()}});
  document.addEventListener("click",e=>{if(researchOpen&&!$("mobile-nav").contains(e.target)){researchOpen=false;renderMobile()}});
  try{
-  [hist,model,props,sim,venueWeather,sourcedPropArchive]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null),read("./data/prop-archive.json").catch(()=>null)]);
+  [hist,model,props,sim,venueWeather,sourcedPropArchive,paperProps]=await Promise.all([read("./data/history.json"),read("./data/model.json"),read("./data/props.json").catch(()=>null),read("./data/sim.json").catch(()=>null),read("./data/venue-weather.json").catch(()=>null),read("./data/prop-archive.json").catch(()=>null),read("./data/paper-props.json").catch(()=>null)]);
   games=hist.game_history||[];if(!games.length)throw Error("schedule unavailable");
   st.season=st.season||model.season||Math.max(...games.map(x=>x.season));st.week=st.week||model.week||1;
   $("built").textContent="Board checked "+time(hist.coverage?.updated_at);

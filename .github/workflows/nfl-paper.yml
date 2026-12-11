@@ -1,0 +1,55 @@
+name: Track NFL Challenger paper props
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'nfl/snapshots/prop-archive.json.gz.b64'
+      - 'nfl/injury_status.json'
+      - 'nfl/props/paper_ledger.py'
+      - 'nfl/props/test_paper_ledger.py'
+      - '.github/workflows/nfl-paper.yml'
+  schedule:
+    - cron: '37 6,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pulse-nfl-paper-props
+  cancel-in-progress: false
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r nfl/props/requirements.txt
+      - run: python -m unittest discover -s nfl/props -p 'test_*.py' -q
+      - name: Load official schedule and public final player stats
+        run: |
+          dir="$RUNNER_TEMP/paper-props"
+          mkdir -p "$dir"
+          curl -fsSL --retry 2 --max-time 45 https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o "$dir/games.csv"
+          year="$(date -u +%Y)"
+          if [ "$(date -u +%-m)" -lt 8 ]; then year=$((year-1)); fi
+          for year in "$((year-1))" "$year"; do
+            curl -fsSL --retry 2 --max-time 45 "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${year}.csv" -o "$dir/players${year}.csv"
+          done
+      - name: Lock eligible simulated props and settle finals
+        run: |
+          dir="$RUNNER_TEMP/paper-props"
+          python nfl/props/paper_ledger.py --games "$dir/games.csv" --players "$dir"/players*.csv \
+            --archive nfl/snapshots/prop-archive.json.gz.b64 --injuries nfl/injury_status.json --ledger nfl/snapshots/paper-props.json
+      - name: Save only the paper ledger
+        run: |
+          git diff --quiet -- nfl/snapshots/paper-props.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add nfl/snapshots/paper-props.json
+          git commit -m 'Track NFL Challenger paper props'
+          git pull --rebase origin main
+          git push origin HEAD:main

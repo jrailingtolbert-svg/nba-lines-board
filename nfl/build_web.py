@@ -28,6 +28,9 @@ def build(site, root):
     context = root/'snapshots'/'venue-weather.json.gz.b64'
     if context.is_file():
         (out/'data'/'venue-weather.json').write_bytes(gzip.decompress(base64.b64decode(context.read_bytes())))
+    paper_ledger = root/'snapshots'/'paper-props.json'
+    if paper_ledger.is_file():
+        (out/'data'/'paper-props.json').write_bytes(paper_ledger.read_bytes())
     prop_archive = root/'snapshots'/'prop-archive.json.gz.b64'
     if prop_archive.is_file():
         (out/'data'/'prop-archive.json').write_bytes(gzip.decompress(base64.b64decode(prop_archive.read_bytes())))

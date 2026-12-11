@@ -8,7 +8,7 @@ on:
     - cron: '8,38 * * * *'
   workflow_dispatch:
   workflow_run:
-    workflows: ['Refresh NFL PULSE data']
+    workflows: ['Refresh NFL PULSE data', 'Track NFL Challenger paper props']
     types: [completed]
 concurrency:
   group: nba-market-pages
