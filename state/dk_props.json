@@ -36079,7 +36079,7 @@
   },
   "2026-12-11:SAS@BOS": {
     "source": "https://moonshotparlays.com/props/nba/spurs-vs-celtics/",
-    "quote": "2026-12-11T02:52:00-08:00",
+    "quote": "2026-12-11T03:37:00-08:00",
     "tip": "2026-12-11T17:10:00-08:00",
     "rows": [
       {
@@ -36498,25 +36498,6 @@
       {
         "player": "Mitchell Robinson",
         "team": "BOS",
-        "market": "Rebounds",
-        "line": 7.5,
-        "prices": {
-          "O": 109,
-          "U": -144
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4784688995215311,
-          "U": 0.5901639344262295
-        },
-        "no_vig": {
-          "O": 0.4477392836171462,
-          "U": 0.5522607163828538
-        }
-      },
-      {
-        "player": "Mitchell Robinson",
-        "team": "BOS",
         "market": "Pts + Reb",
         "line": 12.5,
         "prices": {
@@ -36532,6 +36513,20 @@
           "O": 0.5071288903372982,
           "U": 0.4928711096627016
         }
+      },
+      {
+        "player": "Mitchell Robinson",
+        "team": "BOS",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -143
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.588477366255144
+        },
+        "no_vig": null
       },
       {
         "player": "Neemias Queta",
@@ -36593,25 +36588,6 @@
       {
         "player": "Neemias Queta",
         "team": "BOS",
-        "market": "Rebounds",
-        "line": 6.5,
-        "prices": {
-          "O": -135,
-          "U": 102
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.574468085106383,
-          "U": 0.49504950495049505
-        },
-        "no_vig": {
-          "O": 0.5371282253299192,
-          "U": 0.4628717746700807
-        }
-      },
-      {
-        "player": "Neemias Queta",
-        "team": "BOS",
         "market": "Pts + Ast",
         "line": 11.5,
         "prices": {
@@ -36664,6 +36640,25 @@
         "no_vig": {
           "O": 0.5534407027818449,
           "U": 0.44655929721815524
+        }
+      },
+      {
+        "player": "Neemias Queta",
+        "team": "BOS",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -135,
+          "U": 102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.574468085106383,
+          "U": 0.49504950495049505
+        },
+        "no_vig": {
+          "O": 0.5371282253299192,
+          "U": 0.4628717746700807
         }
       },
       {
@@ -36783,25 +36778,6 @@
       {
         "player": "Payton Pritchard",
         "team": "BOS",
-        "market": "Pts + Reb",
-        "line": 16.5,
-        "prices": {
-          "O": -110,
-          "U": -120
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5238095238095238,
-          "U": 0.5454545454545454
-        },
-        "no_vig": {
-          "O": 0.48987854251012153,
-          "U": 0.5101214574898786
-        }
-      },
-      {
-        "player": "Payton Pritchard",
-        "team": "BOS",
         "market": "Threes",
         "line": 2.5,
         "prices": {
@@ -36816,6 +36792,25 @@
         "no_vig": {
           "O": 0.3972758229284903,
           "U": 0.6027241770715096
+        }
+      },
+      {
+        "player": "Payton Pritchard",
+        "team": "BOS",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -110,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5238095238095238,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.48987854251012153,
+          "U": 0.5101214574898786
         }
       },
       {
@@ -37286,25 +37281,6 @@
       {
         "player": "Dylan Harper",
         "team": "SAS",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -137,
-          "U": 104
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5780590717299579,
-          "U": 0.49019607843137253
-        },
-        "no_vig": {
-          "O": 0.5411245353159851,
-          "U": 0.4588754646840148
-        }
-      },
-      {
-        "player": "Dylan Harper",
-        "team": "SAS",
         "market": "Pts + Reb",
         "line": 23.5,
         "prices": {
@@ -37319,6 +37295,25 @@
         "no_vig": {
           "O": 0.5091687041564792,
           "U": 0.49083129584352075
+        }
+      },
+      {
+        "player": "Dylan Harper",
+        "team": "SAS",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -137,
+          "U": 104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5780590717299579,
+          "U": 0.49019607843137253
+        },
+        "no_vig": {
+          "O": 0.5411245353159851,
+          "U": 0.4588754646840148
         }
       },
       {
@@ -37400,6 +37395,25 @@
       {
         "player": "Stephon Castle",
         "team": "SAS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 131,
+          "U": -174
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4329004329004329,
+          "U": 0.635036496350365
+        },
+        "no_vig": {
+          "O": 0.4053614226114744,
+          "U": 0.5946385773885257
+        }
+      },
+      {
+        "player": "Stephon Castle",
+        "team": "SAS",
         "market": "Reb + Ast",
         "line": 12.5,
         "prices": {
@@ -37433,25 +37447,6 @@
         "no_vig": {
           "O": 0.5080942166821806,
           "U": 0.4919057833178194
-        }
-      },
-      {
-        "player": "Stephon Castle",
-        "team": "SAS",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 131,
-          "U": -174
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4329004329004329,
-          "U": 0.635036496350365
-        },
-        "no_vig": {
-          "O": 0.4053614226114744,
-          "U": 0.5946385773885257
         }
       },
       {
@@ -37533,25 +37528,6 @@
       {
         "player": "Victor Wembanyama",
         "team": "SAS",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 125,
-          "U": -166
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4444444444444444,
-          "U": 0.6240601503759399
-        },
-        "no_vig": {
-          "O": 0.4159499609069585,
-          "U": 0.5840500390930414
-        }
-      },
-      {
-        "player": "Victor Wembanyama",
-        "team": "SAS",
         "market": "Reb + Ast",
         "line": 15.5,
         "prices": {
@@ -37566,6 +37542,25 @@
         "no_vig": {
           "O": 0.49083129584352075,
           "U": 0.5091687041564792
+        }
+      },
+      {
+        "player": "Victor Wembanyama",
+        "team": "SAS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 125,
+          "U": -166
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4444444444444444,
+          "U": 0.6240601503759399
+        },
+        "no_vig": {
+          "O": 0.4159499609069585,
+          "U": 0.5840500390930414
         }
       },
       {
@@ -37640,6 +37635,6 @@
         "no_vig": null
       }
     ],
-    "seen": "2026-12-11T11:17:57.850854+00:00"
+    "seen": "2026-12-11T11:46:36.555346+00:00"
   }
 }
