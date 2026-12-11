@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_15PM.pdf",
-  "published_at": "2026-12-11T21:15:00+00:00",
-  "checked_at": "2026-12-11T21:23:49.082634+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_04_30PM.pdf",
+  "published_at": "2026-12-11T21:30:00+00:00",
+  "checked_at": "2026-12-11T21:40:09.526845+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -44,8 +44,39 @@
     },
     "2026-12-12:MIL@MEM": {
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Kasparas Jakucionis",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Kam Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kyle Kuzma",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Adductor soreness"
+          },
+          {
+            "player": "Bogoljub Markovic",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Gary Trent Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Adductor soreness"
+          },
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       },
       "MEM": {
         "status": "not_submitted",
@@ -58,8 +89,24 @@
         "players": []
       },
       "WAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Justin Champagnie",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Tristan Vukcevic",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hip Impingement"
+          },
+          {
+            "player": "Jamir Watkins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ACL Repair / Surgery"
+          }
+        ]
       }
     },
     "2026-12-12:ORL@PHI": {
