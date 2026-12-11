@@ -364,11 +364,15 @@ function linePane(g,host,archive){
  const all=(hist.market_quotes||[]).filter(x=>x.event_id===g.id);
  const manual=sourcedPropArchive?.manual_game_lines?.[g.id];
  if(manual?.rows?.length&&(!archive||!all.length)){
-  const pane=el("details",undefined,"methodology-drawer");
-  pane.append(el("summary","DraftKings app · 6 p.m. pregame snapshot"));
-  pane.append(el("p","Recorded from the app, separately from the automated feed. Times are approximate capture times, not bookmaker updates or official closing prices.","nfl-faint"));
-  table(pane,["Market","Side","Line","Odds","Seen"],manual.rows.map(x=>[x.market,pretty(x.side),x.line===null?"—":x.market==="Spread"?amt(x.line):String(x.line),amt(x.price),time(x.observed_at)]));
-  host.append(pane);
+  const snapshots=[...(manual.followups||[]),{...manual,label:"6 p.m. pregame snapshot"}];
+  for(const capture of snapshots){
+   if(!capture.rows?.length)continue;
+   const pane=el("details",undefined,"methodology-drawer");
+   pane.append(el("summary","DraftKings app · "+capture.label));
+   pane.append(el("p","Recorded from the app, separately from the automated feed. Times are approximate capture times, not bookmaker updates or official closing prices.","nfl-faint"));
+   table(pane,["Market","Side","Line","Odds","Seen"],capture.rows.map(x=>[x.market,pretty(x.side),x.line===null?"—":x.market==="Spread"?amt(x.line):String(x.line),amt(x.price),time(x.observed_at)]));
+   host.append(pane);
+  }
  }
  if(!all.length){empty(host,"No automated sportsbook quotes for this game.");propArchive(g,host);return}
  const books=[...new Set(all.map(x=>x.book))].sort((a,b)=>a==="draftkings"?-1:b==="draftkings"?1:a.localeCompare(b));
@@ -529,7 +533,7 @@ function propArchive(g,host){
    const attribution=el("a","PropLine archive · CC BY 4.0");attribution.href="https://huggingface.co/datasets/propline/graded-player-props-sample";attribution.rel="noopener noreferrer";pane.append(attribution);
   }
   pane.append(el("p","First and last pregame captures in this archive. Includes alternate thresholds; these are not paper picks or official bookmaker closes.","nfl-faint"));
-  for(const [phase,label] of [["first_observed","First observed · screen recording"],["pregame_followup","6 p.m. pregame · screen recording"],["opening","Opening · first observed"],["closing","Closing · last observed"]]){
+  for(const [phase,label] of [["first_observed","First observed · screen recording"],["pregame_followup","6 p.m. pregame · screen recording"],["pregame_645","6:45 p.m. pregame · screen recording"],["opening","Opening · first observed"],["closing","Closing · last observed"]]){
    const list=archived.filter(x=>x.phase===phase);
    if(!list.length)continue;
    const d=el("details",undefined,"methodology-drawer");d.append(el("summary",label+" · "+list.length+" paired lines"));pane.append(d);
