@@ -1917,9 +1917,9 @@
     }
   },
   "2026-12-11:SAS@BOS": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_11_30PM.pdf",
-    "published_at": "2026-12-11T04:30:00+00:00",
-    "checked_at": "2026-12-11T04:40:07.756861+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -1961,6 +1961,150 @@
       },
       "BOS": {
         "status": "not_listed",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:MIL@MEM": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "MIL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MEM": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:CHA@WAS": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "CHA": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "WAS": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:ORL@PHI": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "ORL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "PHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:GSW@CLE": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "GSW": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "CLE": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:NYK@MIA": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "NYK": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MIA": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:MIN@PHX": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "MIN": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "PHX": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:DEN@UTA": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "DEN": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "UTA": {
+        "status": "not_submitted",
+        "players": []
+      }
+    }
+  },
+  "2026-12-12:ATL@POR": {
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf",
+    "published_at": "2026-12-11T05:00:00+00:00",
+    "checked_at": "2026-12-11T05:13:37.849925+00:00",
+    "status": "available",
+    "freshness": "fresh",
+    "unavailable_reason": null,
+    "teams": {
+      "ATL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "POR": {
+        "status": "not_submitted",
         "players": []
       }
     }
