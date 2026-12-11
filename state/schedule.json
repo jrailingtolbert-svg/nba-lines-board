@@ -3431,8 +3431,8 @@
     "state": "in",
     "home": "CHA",
     "away": "NYK",
-    "hp": 51.0,
-    "ap": 43.0,
+    "hp": 56.0,
+    "ap": 49.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3455,8 +3455,8 @@
     "state": "in",
     "home": "WAS",
     "away": "IND",
-    "hp": 46.0,
-    "ap": 45.0,
+    "hp": 54.0,
+    "ap": 54.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3467,8 +3467,8 @@
     "state": "in",
     "home": "BKN",
     "away": "NOP",
-    "hp": 25.0,
-    "ap": 25.0,
+    "hp": 28.0,
+    "ap": 29.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3479,8 +3479,8 @@
     "state": "in",
     "home": "MIA",
     "away": "CLE",
-    "hp": 39.0,
-    "ap": 15.0,
+    "hp": 49.0,
+    "ap": 18.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3488,11 +3488,11 @@
   "2026-12-10:TOR@MIL": {
     "id": "401937112",
     "start": "2026-12-11T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIL",
     "away": "TOR",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 6.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3672,7 +3672,7 @@
     "home": "PHI",
     "away": "DET",
     "hp": 43.0,
-    "ap": 63.0,
+    "ap": 65.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3692,11 +3692,11 @@
   "2026-12-10:POR@DAL": {
     "id": "401938765",
     "start": "2026-12-11T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DAL",
     "away": "POR",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 13.0,
+    "ap": 6.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
