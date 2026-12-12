@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_12_45PM.pdf",
-  "published_at": "2026-12-12T17:45:00+00:00",
-  "checked_at": "2026-12-12T17:51:37.498704+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_01_45PM.pdf",
+  "published_at": "2026-12-12T18:45:00+00:00",
+  "checked_at": "2026-12-12T18:49:03.754070+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -333,6 +333,11 @@
             "player": "Anthony Edwards",
             "status": "Out",
             "reason": "Injury/Illness - Right Knee Arthroscopy"
+          },
+          {
+            "player": "Terrence Shannon Jr",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Wrist Contusion"
           },
           {
             "player": "Rocco Zikarsky",
