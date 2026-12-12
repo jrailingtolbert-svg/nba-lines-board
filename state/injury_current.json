@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_05_30PM.pdf",
-  "published_at": "2026-12-12T22:30:00+00:00",
-  "checked_at": "2026-12-12T22:43:57.751882+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_06_15PM.pdf",
+  "published_at": "2026-12-12T23:15:00+00:00",
+  "checked_at": "2026-12-12T23:18:11.216827+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -113,7 +113,7 @@
         "players": [
           {
             "player": "Deandre Ayton",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -155,7 +155,7 @@
           },
           {
             "player": "Alex Morales",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Thumb Sprain"
           },
           {
@@ -191,7 +191,7 @@
           {
             "player": "Dean Wade",
             "status": "Out",
-            "reason": "Injury/Illness - Left Hamstring Injury Management; Illness"
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
           }
         ]
       }
@@ -700,12 +700,69 @@
     },
     "2026-12-13:LAC@SAS": {
       "LAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Bradley Beal",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management"
+          },
+          {
+            "player": "Cam Christie",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Nick Martinelli",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jordan Miller",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+          },
+          {
+            "player": "Yanic Konan Niederhauser",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          }
+        ]
       },
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "De'Aaron Fox",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Soreness"
+          },
+          {
+            "player": "Dylan Harper",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Soreness"
+          },
+          {
+            "player": "Tobias Harris",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          },
+          {
+            "player": "Victor Wembanyama",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hip Contusion"
+          }
+        ]
       }
     },
     "2026-12-13:NOP@SAC": {
