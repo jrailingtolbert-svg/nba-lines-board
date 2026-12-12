@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_07_45PM.pdf",
-  "published_at": "2026-12-12T00:45:00+00:00",
-  "checked_at": "2026-12-12T00:49:18.049445+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_15PM.pdf",
+  "published_at": "2026-12-12T01:15:00+00:00",
+  "checked_at": "2026-12-12T01:15:38.099276+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -458,12 +458,74 @@
     },
     "2026-12-12:ATL@POR": {
       "ATL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Rafael Castro",
+            "status": "Doubtful",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Luguentz Dort",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder AC joint sprain"
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Foot Fracture"
+          },
+          {
+            "player": "CJ McCollum",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Asa Newell",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Great toe surgery"
+          },
+          {
+            "player": "Henri Veesaar",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Jalen Wilson",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "POR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jrue Holiday",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Strain"
+          },
+          {
+            "player": "Vit Krejci",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Fracture"
+          },
+          {
+            "player": "Damian Lillard",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Right Calf Injury Management"
+          },
+          {
+            "player": "Shaedon Sharpe",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Meniscus Surgery"
+          },
+          {
+            "player": "Hansen Yang",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       }
     }
   }

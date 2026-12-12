@@ -4088,11 +4088,11 @@
   "2026-12-11:SAS@BOS": {
     "id": "401909456",
     "start": "2026-12-12T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "BOS",
     "away": "SAS",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 3.0,
     "cancelled": false,
     "neutral_site": true,
     "final": false
