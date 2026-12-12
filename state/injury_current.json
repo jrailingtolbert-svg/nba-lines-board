@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_02_45PM.pdf",
-  "published_at": "2026-12-12T19:45:00+00:00",
-  "checked_at": "2026-12-12T19:47:41.864475+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_15PM.pdf",
+  "published_at": "2026-12-12T20:15:00+00:00",
+  "checked_at": "2026-12-12T20:17:01.993005+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -465,7 +465,7 @@
           },
           {
             "player": "Jalen Wilson",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "G League - Two-Way"
           }
         ]
@@ -532,10 +532,6 @@
       }
     },
     "2026-12-13:HOU@CHI": {
-      "HOU": {
-        "status": "not_submitted",
-        "players": []
-      },
       "CHI": {
         "status": "not_submitted",
         "players": []
