@@ -1,47 +1,10 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_11_45PM.pdf",
-  "published_at": "2026-12-12T04:45:00+00:00",
-  "checked_at": "2026-12-12T04:50:30.512048+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_12_15AM.pdf",
+  "published_at": "2026-12-12T05:15:00+00:00",
+  "checked_at": "2026-12-12T05:16:25.823382+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2026-12-11:SAS@BOS": {
-      "SAS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Dylan Harper",
-            "status": "Available",
-            "reason": "-"
-          },
-          {
-            "player": "Tobias Harris",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Calf Strain"
-          },
-          {
-            "player": "Keldon Johnson",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Luke Kornet",
-            "status": "Out",
-            "reason": "Personal Reasons"
-          },
-          {
-            "player": "Jayden Quaintance",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          },
-          {
-            "player": "Victor Wembanyama",
-            "status": "Available",
-            "reason": "-"
-          }
-        ]
-      }
-    },
     "2026-12-12:MIL@MEM": {
       "MIL": {
         "status": "submitted",
@@ -526,6 +489,66 @@
             "reason": "Injury/Illness - Left Ankle Sprain"
           }
         ]
+      }
+    },
+    "2026-12-13:BOS@BKN": {
+      "BOS": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "BKN": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-13:TOR@OKC": {
+      "TOR": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "OKC": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-13:DET@IND": {
+      "DET": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "IND": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-13:HOU@CHI": {
+      "HOU": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "CHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-13:LAC@SAS": {
+      "LAC": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "SAS": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-13:NOP@SAC": {
+      "NOP": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "SAC": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }
