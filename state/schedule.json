@@ -3560,11 +3560,11 @@
   "2026-12-12:MIL@MEM": {
     "id": "401910090",
     "start": "2026-12-12T22:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MEM",
     "away": "MIL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 12.0,
+    "ap": 8.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

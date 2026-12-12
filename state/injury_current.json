@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_45PM.pdf",
-  "published_at": "2026-12-12T21:45:00+00:00",
-  "checked_at": "2026-12-12T21:46:36.196085+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_05_15PM.pdf",
+  "published_at": "2026-12-12T22:15:00+00:00",
+  "checked_at": "2026-12-12T22:18:03.215558+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -565,8 +565,39 @@
     },
     "2026-12-13:TOR@OKC": {
       "TOR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jaden Bradley",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Trayce Jackson-Davis",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Kawhi Leonard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Kevin McCullar Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Collin Murray-Boyles",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Shin / Tibia Contusion"
+          },
+          {
+            "player": "Malachi Smith",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "OKC": {
         "status": "not_submitted",
@@ -605,13 +636,34 @@
           {
             "player": "Paul Reed",
             "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Sprain"
+            "reason": "Injury/Illness - Right Ankle Sprain Return to Competition"
           }
         ]
       },
       "IND": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Johnny Furphy",
+            "status": "Out",
+            "reason": ""
+          },
+          {
+            "player": "Tyrese Haliburton",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Calf Tightness / Soreness"
+          },
+          {
+            "player": "Quenton Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+          },
+          {
+            "player": "Ben Sheppard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Meniscus Surgery"
+          }
+        ]
       }
     },
     "2026-12-13:HOU@CHI": {
