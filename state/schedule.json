@@ -4088,14 +4088,14 @@
   "2026-12-11:SAS@BOS": {
     "id": "401909456",
     "start": "2026-12-12T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "BOS",
     "away": "SAS",
-    "hp": 77.0,
-    "ap": 72.0,
+    "hp": 94.0,
+    "ap": 84.0,
     "cancelled": false,
     "neutral_site": true,
-    "final": false
+    "final": true
   },
   "2026-12-17:POR@IND": {
     "id": "401910130",
