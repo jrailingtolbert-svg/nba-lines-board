@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_15PM.pdf",
-  "published_at": "2026-12-12T20:15:00+00:00",
-  "checked_at": "2026-12-12T20:17:01.993005+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45PM.pdf",
+  "published_at": "2026-12-12T20:45:00+00:00",
+  "checked_at": "2026-12-12T20:47:14.105220+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -533,8 +533,34 @@
     },
     "2026-12-13:HOU@CHI": {
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Leonard Miller",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Norman Powell",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Injury Management"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       }
     },
     "2026-12-13:LAC@SAS": {
