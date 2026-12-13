@@ -226,6 +226,82 @@
           ]
         }
       ]
+    },
+    "2026_14_LAC_LV": {
+      "reports": [
+        {
+          "team": "LAC",
+          "known_at_utc": "2026-12-13T20:05:23.513Z",
+          "observed_at_utc": "2026-12-13T20:05:23.513Z",
+          "source": "https://static.clubs.nfl.com/image/upload/chargers/vrxn29kbmpssl1rkccuj",
+          "statuses": [
+            {
+              "player": "Daiyan Henley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tre' Harris",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jake Browning",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kimani Vidal",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaleel McLaughlin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bud Dupree",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alex Harkey",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "LV",
+          "known_at_utc": "2026-12-13T20:05:23.513Z",
+          "observed_at_utc": "2026-12-13T20:05:23.513Z",
+          "source": "https://static.clubs.nfl.com/image/upload/chargers/vrxn29kbmpssl1rkccuj",
+          "statuses": [
+            {
+              "player": "Dont'e Thornton Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Malik Benson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darrell Luter Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dalton Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Carter Runyon",
+              "status": "Inactive"
+            },
+            {
+              "player": "JJ Pegues",
+              "status": "Inactive"
+            },
+            {
+              "player": "Thomas Booker IV",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
