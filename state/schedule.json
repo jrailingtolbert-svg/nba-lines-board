@@ -3575,8 +3575,8 @@
     "state": "in",
     "home": "WAS",
     "away": "CHA",
-    "hp": 72.0,
-    "ap": 70.0,
+    "hp": 90.0,
+    "ap": 87.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3587,8 +3587,8 @@
     "state": "in",
     "home": "PHI",
     "away": "ORL",
-    "hp": 52.0,
-    "ap": 68.0,
+    "hp": 65.0,
+    "ap": 80.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3599,8 +3599,8 @@
     "state": "in",
     "home": "CLE",
     "away": "GSW",
-    "hp": 34.0,
-    "ap": 23.0,
+    "hp": 57.0,
+    "ap": 51.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3611,8 +3611,8 @@
     "state": "in",
     "home": "MIA",
     "away": "NYK",
-    "hp": 6.0,
-    "ap": 7.0,
+    "hp": 27.0,
+    "ap": 27.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3620,11 +3620,11 @@
   "2026-12-12:MIN@PHX": {
     "id": "401910095",
     "start": "2026-12-13T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "PHX",
     "away": "MIN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 8.0,
+    "ap": 20.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
