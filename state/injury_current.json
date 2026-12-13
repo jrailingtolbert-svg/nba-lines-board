@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_01_30PM.pdf",
-  "published_at": "2026-12-13T18:30:00+00:00",
-  "checked_at": "2026-12-13T18:40:14.035782+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_02_15PM.pdf",
+  "published_at": "2026-12-13T19:15:00+00:00",
+  "checked_at": "2026-12-13T19:22:25.257411+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -11,7 +11,7 @@
         "players": [
           {
             "player": "Paul George",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Rest"
           },
           {
@@ -21,7 +21,7 @@
           },
           {
             "player": "Neemias Queta",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Rest"
           }
         ]
@@ -98,7 +98,7 @@
           },
           {
             "player": "Collin Murray-Boyles",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "Injury/Illness - Left Shin / Tibia Contusion"
           },
           {
@@ -115,6 +115,11 @@
             "player": "Josh Dix",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Isaiah Hartenstein",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back Spasms"
           },
           {
             "player": "Chet Holmgren",
