@@ -3575,8 +3575,8 @@
     "state": "in",
     "home": "WAS",
     "away": "CHA",
-    "hp": 38.0,
-    "ap": 22.0,
+    "hp": 58.0,
+    "ap": 43.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3587,8 +3587,8 @@
     "state": "in",
     "home": "PHI",
     "away": "ORL",
-    "hp": 2.0,
-    "ap": 12.0,
+    "hp": 33.0,
+    "ap": 45.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3596,11 +3596,11 @@
   "2026-12-12:GSW@CLE": {
     "id": "401910093",
     "start": "2026-12-13T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CLE",
     "away": "GSW",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 9.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
