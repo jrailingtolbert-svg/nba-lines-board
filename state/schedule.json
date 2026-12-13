@@ -3644,14 +3644,14 @@
   "2026-12-12:ATL@POR": {
     "id": "401910097",
     "start": "2026-12-13T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "POR",
     "away": "ATL",
-    "hp": 108.0,
-    "ap": 115.0,
+    "hp": 114.0,
+    "ap": 121.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-08:BOS@ATL": {
     "id": "401937079",
