@@ -3704,14 +3704,14 @@
   "2026-12-13:BOS@BKN": {
     "id": "401910098",
     "start": "2026-12-13T20:00Z",
-    "state": "in",
+    "state": "post",
     "home": "BKN",
     "away": "BOS",
-    "hp": 88.0,
-    "ap": 101.0,
+    "hp": 105.0,
+    "ap": 115.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:TOR@OKC": {
     "id": "401910099",
@@ -3719,8 +3719,8 @@
     "state": "in",
     "home": "OKC",
     "away": "TOR",
-    "hp": 75.0,
-    "ap": 75.0,
+    "hp": 102.0,
+    "ap": 101.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3731,8 +3731,8 @@
     "state": "in",
     "home": "IND",
     "away": "DET",
-    "hp": 7.0,
-    "ap": 11.0,
+    "hp": 37.0,
+    "ap": 33.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
