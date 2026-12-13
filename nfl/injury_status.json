@@ -106,6 +106,126 @@
           ]
         }
       ]
+    },
+    "2026_14_TEN_DET": {
+      "reports": [
+        {
+          "team": "TEN",
+          "known_at_utc": "2026-12-13T16:30:00Z",
+          "observed_at_utc": "2026-12-13T17:01:39.860Z",
+          "source": "https://www.tennesseetitans.com/news/game-inactives-week-14-titans-at-lions",
+          "statuses": [
+            {
+              "player": "Erick Hallett II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaylon Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Corey Thornton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dorian Mausi",
+              "status": "Inactive"
+            },
+            {
+              "player": "Truman Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Garrett Dellinger",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dan Moore Jr.",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_14_HOU_WAS": {
+      "reports": [
+        {
+          "team": "HOU",
+          "known_at_utc": "2026-12-13T16:30:00Z",
+          "observed_at_utc": "2026-12-13T17:01:39.860Z",
+          "source": "https://www.houstontexans.com/news/texans-inactives-week-14-at-washington-commanders",
+          "statuses": [
+            {
+              "player": "Brevin Jordan",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kayshon Boutte",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jake Hansen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wyatt Teller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Trent Brown",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aireontae Ersery",
+              "status": "Inactive"
+            },
+            {
+              "player": "Josh Kelly",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_14_IND_PHI": {
+      "reports": [
+        {
+          "team": "IND",
+          "known_at_utc": "2026-12-13T16:32:00Z",
+          "observed_at_utc": "2026-12-13T17:01:39.860Z",
+          "source": "https://www.colts.com/news/colts-announce-7-inactive-players-for-week-14-game-vs-philadelphia-eagles",
+          "statuses": [
+            {
+              "player": "Shane Buechele",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kapena Gushiken",
+              "status": "Inactive"
+            },
+            {
+              "player": "Arden Key",
+              "status": "Inactive"
+            },
+            {
+              "player": "Easton Kilty",
+              "status": "Inactive"
+            },
+            {
+              "player": "Will Mallory",
+              "status": "Inactive"
+            },
+            {
+              "player": "Seth McGowan",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wayna Morris",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
