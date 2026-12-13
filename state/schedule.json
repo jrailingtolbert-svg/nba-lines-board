@@ -3704,11 +3704,11 @@
   "2026-12-13:BOS@BKN": {
     "id": "401910098",
     "start": "2026-12-13T20:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "BKN",
     "away": "BOS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 13.0,
+    "ap": 6.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
