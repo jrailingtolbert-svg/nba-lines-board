@@ -3707,8 +3707,8 @@
     "state": "in",
     "home": "BKN",
     "away": "BOS",
-    "hp": 73.0,
-    "ap": 80.0,
+    "hp": 88.0,
+    "ap": 99.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3719,8 +3719,8 @@
     "state": "in",
     "home": "OKC",
     "away": "TOR",
-    "hp": 59.0,
-    "ap": 54.0,
+    "hp": 75.0,
+    "ap": 73.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3728,11 +3728,11 @@
   "2026-12-13:DET@IND": {
     "id": "401910100",
     "start": "2026-12-13T22:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "IND",
     "away": "DET",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 4.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

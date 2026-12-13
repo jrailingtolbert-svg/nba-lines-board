@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_45PM.pdf",
-  "published_at": "2026-12-13T21:45:00+00:00",
-  "checked_at": "2026-12-13T21:45:35.248698+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_05_00PM.pdf",
+  "published_at": "2026-12-13T22:00:00+00:00",
+  "checked_at": "2026-12-13T22:13:13.852538+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -384,8 +384,29 @@
     },
     "2026-12-14:PHI@ORL": {
       "PHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dominick Barlow",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Knee Sprain"
+          },
+          {
+            "player": "Jaylen Brown",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Ariel Hukporti",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+          },
+          {
+            "player": "Dean Wade",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          }
+        ]
       },
       "ORL": {
         "status": "submitted",
@@ -476,8 +497,19 @@
     },
     "2026-12-14:MIA@CHI": {
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Giannis Antetokounmpo",
+            "status": "Available",
+            "reason": "Injury/Illness - Left Toe soreness"
+          },
+          {
+            "player": "Pelle Larsson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       },
       "CHI": {
         "status": "not_submitted",

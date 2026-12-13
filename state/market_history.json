@@ -1950060,6 +1950060,1020 @@
     {
       "book": "polymarket",
       "market": "h2h",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -344.0
+        },
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 344.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": 106.0
+        },
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -102.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": 102.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 350.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -450.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -110.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -106.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -114.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 319.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -406.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -115.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -107.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -113.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 307.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -382.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -110.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 333.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -425.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -110.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 228.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 228.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 295.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -385.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 9.5,
+          "american": -106.0
+        },
+        {
+          "side": "HOU",
+          "line": -9.5,
+          "american": -117.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -113.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -109.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 310.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -400.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -115.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 334.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -425.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -111.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -109.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 340.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -420.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -107.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -107.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 305.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -370.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.0,
+          "american": -115.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.0,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 228.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 228.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 333.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -425.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -115.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -108.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "h2h",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 300.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -400.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "spreads",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.0,
+          "american": -110.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "totals",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "h2h",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": null,
+          "american": 320.0
+        },
+        {
+          "side": "HOU",
+          "line": null,
+          "american": -420.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "spreads",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "CHI",
+          "line": 10.5,
+          "american": -109.0
+        },
+        {
+          "side": "HOU",
+          "line": -10.5,
+          "american": -109.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "totals",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-13T23:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -106.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -114.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "h2h",
       "quote": "2026-12-13T21:40:38Z",
       "observed_at": "2026-12-13T21:45:37.034927+00:00",
       "phase": "prematch",
@@ -1986644,6 +1987658,994 @@
     {
       "book": "polymarket",
       "market": "h2h",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 217.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -217.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": 106.0
+        },
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -102.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": 102.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -245.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -243.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -117.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": -104.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -109.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 191.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -230.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -235.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -250.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -112.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": -112.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 221.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 221.5,
+          "american": -113.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 190.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -235.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -115.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 221.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 221.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -240.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 202.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -238.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -106.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -107.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -235.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 195.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -235.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -108.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "h2h",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 190.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -230.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "spreads",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "totals",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 221.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 221.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "h2h",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": null,
+          "american": 200.0
+        },
+        {
+          "side": "SAS",
+          "line": null,
+          "american": -250.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "spreads",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "LAC",
+          "line": 6.5,
+          "american": -107.0
+        },
+        {
+          "side": "SAS",
+          "line": -6.5,
+          "american": -112.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "totals",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T00:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 220.5,
+          "american": -108.0
+        },
+        {
+          "side": "under",
+          "line": 220.5,
+          "american": -111.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "h2h",
       "quote": "2026-12-13T21:40:38Z",
       "observed_at": "2026-12-13T21:45:37.034927+00:00",
       "phase": "prematch",
@@ -2022757,6 +2024759,1020 @@
     }
   ],
   "2026-12-13:NOP@SAC": [
+    {
+      "book": "polymarket",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -167.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 167.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -106.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": 106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "polymarket",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:38Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.5,
+          "american": 102.0
+        },
+        {
+          "side": "under",
+          "line": 230.5,
+          "american": -102.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:38Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -188.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 158.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -115.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanduel",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:25Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 229.5,
+          "american": -114.0
+        },
+        {
+          "side": "under",
+          "line": 229.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:25Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -185.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 155.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -115.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "draftkings",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 229.5,
+          "american": -114.0
+        },
+        {
+          "side": "under",
+          "line": 229.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -188.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 152.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "mybookieag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:24Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:24Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -185.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 159.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betus",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:17Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:17Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -190.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 155.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -113.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -109.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betrivers",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:12Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.5,
+          "american": -115.0
+        },
+        {
+          "side": "under",
+          "line": 230.5,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:12Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -190.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 155.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -115.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "fanatics",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:11Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:11Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -180.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 158.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -105.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "lowvig",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -106.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -108.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -180.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 157.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -109.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -111.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betonlineag",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -109.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -111.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -185.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 160.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -110.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "circasports",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:10Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 230.0,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 230.0,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:10Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "h2h",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -190.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 155.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "spreads",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -115.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -102.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "betmgm",
+      "market": "totals",
+      "quote": "2026-12-13T22:10:09Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 229.5,
+          "american": -112.0
+        },
+        {
+          "side": "under",
+          "line": 229.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:10:09Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "h2h",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -185.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 160.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "spreads",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -5.0,
+          "american": -105.0
+        },
+        {
+          "side": "SAC",
+          "line": 5.0,
+          "american": -115.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "bovada",
+      "market": "totals",
+      "quote": "2026-12-13T22:09:31Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 229.5,
+          "american": -110.0
+        },
+        {
+          "side": "under",
+          "line": 229.5,
+          "american": -110.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:09:31Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "h2h",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": null,
+          "american": -182.0
+        },
+        {
+          "side": "SAC",
+          "line": null,
+          "american": 152.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "spreads",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "NOP",
+          "line": -4.5,
+          "american": -110.0
+        },
+        {
+          "side": "SAC",
+          "line": 4.5,
+          "american": -108.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
+    {
+      "book": "williamhill_us",
+      "market": "totals",
+      "quote": "2026-12-13T22:07:30Z",
+      "observed_at": "2026-12-13T22:13:15.086482+00:00",
+      "phase": "prematch",
+      "start": "2026-12-14T02:00Z",
+      "sides": [
+        {
+          "side": "over",
+          "line": 229.5,
+          "american": -114.0
+        },
+        {
+          "side": "under",
+          "line": 229.5,
+          "american": -105.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "is_main_line": true,
+      "quote_time_utc": "2026-12-13T22:07:30Z",
+      "observed_at_utc": "2026-12-13T22:13:15.086482Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null
+    },
     {
       "book": "polymarket",
       "market": "h2h",
