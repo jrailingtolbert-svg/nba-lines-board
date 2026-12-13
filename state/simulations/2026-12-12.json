@@ -45144,6 +45144,18 @@
         "history_n": 13
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-13T02:45:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_45PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-13T02:51:22.523960+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-10",
+      "eligible": 7843
+    },
     "box_score": {
       "ATL": [
         {
@@ -45958,23 +45970,11 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-13T02:45:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_45PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-13T02:51:22.523960+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-10",
-      "eligible": 7843
-    }
+    ]
   },
   "2026-12-12:GSW@CLE": {
     "version": "Market Scenario Simulator v1",

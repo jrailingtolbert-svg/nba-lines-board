@@ -3584,14 +3584,14 @@
   "2026-12-12:ORL@PHI": {
     "id": "401910092",
     "start": "2026-12-13T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "PHI",
     "away": "ORL",
-    "hp": 87.0,
-    "ap": 102.0,
+    "hp": 100.0,
+    "ap": 118.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-12:GSW@CLE": {
     "id": "401910093",
@@ -3599,8 +3599,8 @@
     "state": "in",
     "home": "CLE",
     "away": "GSW",
-    "hp": 77.0,
-    "ap": 76.0,
+    "hp": 91.0,
+    "ap": 101.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3611,8 +3611,8 @@
     "state": "in",
     "home": "MIA",
     "away": "NYK",
-    "hp": 54.0,
-    "ap": 44.0,
+    "hp": 69.0,
+    "ap": 61.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3623,8 +3623,8 @@
     "state": "in",
     "home": "PHX",
     "away": "MIN",
-    "hp": 36.0,
-    "ap": 55.0,
+    "hp": 48.0,
+    "ap": 71.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3635,8 +3635,8 @@
     "state": "in",
     "home": "UTA",
     "away": "DEN",
-    "hp": 6.0,
-    "ap": 19.0,
+    "hp": 33.0,
+    "ap": 40.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3644,11 +3644,11 @@
   "2026-12-12:ATL@POR": {
     "id": "401910097",
     "start": "2026-12-13T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "POR",
     "away": "ATL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 13.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
