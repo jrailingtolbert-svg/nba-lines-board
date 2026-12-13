@@ -3575,8 +3575,8 @@
     "state": "in",
     "home": "WAS",
     "away": "CHA",
-    "hp": 58.0,
-    "ap": 43.0,
+    "hp": 72.0,
+    "ap": 70.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3587,8 +3587,8 @@
     "state": "in",
     "home": "PHI",
     "away": "ORL",
-    "hp": 33.0,
-    "ap": 45.0,
+    "hp": 52.0,
+    "ap": 68.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3599,8 +3599,8 @@
     "state": "in",
     "home": "CLE",
     "away": "GSW",
-    "hp": 9.0,
-    "ap": 2.0,
+    "hp": 34.0,
+    "ap": 23.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3608,11 +3608,11 @@
   "2026-12-12:NYK@MIA": {
     "id": "401910094",
     "start": "2026-12-13T01:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIA",
     "away": "NYK",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 6.0,
+    "ap": 7.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
