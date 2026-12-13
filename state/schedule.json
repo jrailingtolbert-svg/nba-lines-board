@@ -3563,8 +3563,8 @@
     "state": "in",
     "home": "MEM",
     "away": "MIL",
-    "hp": 100.0,
-    "ap": 83.0,
+    "hp": 136.0,
+    "ap": 101.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3572,11 +3572,11 @@
   "2026-12-12:CHA@WAS": {
     "id": "401910091",
     "start": "2026-12-13T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "WAS",
     "away": "CHA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 8.0,
+    "ap": 8.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
