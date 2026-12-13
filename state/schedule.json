@@ -3572,14 +3572,14 @@
   "2026-12-12:CHA@WAS": {
     "id": "401910091",
     "start": "2026-12-13T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "WAS",
     "away": "CHA",
     "hp": 90.0,
-    "ap": 87.0,
+    "ap": 96.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-12:ORL@PHI": {
     "id": "401910092",
@@ -3587,8 +3587,8 @@
     "state": "in",
     "home": "PHI",
     "away": "ORL",
-    "hp": 65.0,
-    "ap": 80.0,
+    "hp": 87.0,
+    "ap": 102.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3599,8 +3599,8 @@
     "state": "in",
     "home": "CLE",
     "away": "GSW",
-    "hp": 57.0,
-    "ap": 51.0,
+    "hp": 77.0,
+    "ap": 76.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3611,8 +3611,8 @@
     "state": "in",
     "home": "MIA",
     "away": "NYK",
-    "hp": 27.0,
-    "ap": 27.0,
+    "hp": 54.0,
+    "ap": 44.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3623,8 +3623,8 @@
     "state": "in",
     "home": "PHX",
     "away": "MIN",
-    "hp": 8.0,
-    "ap": 20.0,
+    "hp": 36.0,
+    "ap": 55.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3632,11 +3632,11 @@
   "2026-12-12:DEN@UTA": {
     "id": "401910096",
     "start": "2026-12-13T02:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "UTA",
     "away": "DEN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 6.0,
+    "ap": 19.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
