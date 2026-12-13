@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_45PM.pdf",
-  "published_at": "2026-12-13T20:45:00+00:00",
-  "checked_at": "2026-12-13T20:51:03.629084+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_45PM.pdf",
+  "published_at": "2026-12-13T21:45:00+00:00",
+  "checked_at": "2026-12-13T21:45:35.248698+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -356,7 +356,7 @@
           },
           {
             "player": "Keegan Murray",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Ankle Injury Management"
           },
           {
@@ -388,8 +388,39 @@
         "players": []
       },
       "ORL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Paolo Banchero",
+            "status": "Out",
+            "reason": "Injury/Illness - Right High Ankle Sprain"
+          },
+          {
+            "player": "Goga Bitadze",
+            "status": "Available",
+            "reason": "Injury/Illness - Face mask"
+          },
+          {
+            "player": "Jonathan Isaac",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Izaiyah Nelson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle injury recovery"
+          },
+          {
+            "player": "Noah Penda",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring"
+          },
+          {
+            "player": "Franz Wagner",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       }
     },
     "2026-12-14:TOR@CHA": {
@@ -404,8 +435,29 @@
     },
     "2026-12-14:WAS@BOS": {
       "WAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Justin Champagnie",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Kyshawn George",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Wrist Contusion"
+          },
+          {
+            "player": "Tristan Vukcevic",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hip Impingement"
+          },
+          {
+            "player": "Jamir Watkins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ACL Repair / Surgery"
+          }
+        ]
       },
       "BOS": {
         "status": "not_submitted",
