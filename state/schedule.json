@@ -3716,14 +3716,14 @@
   "2026-12-13:TOR@OKC": {
     "id": "401910099",
     "start": "2026-12-13T20:30Z",
-    "state": "in",
+    "state": "post",
     "home": "OKC",
     "away": "TOR",
-    "hp": 102.0,
-    "ap": 101.0,
+    "hp": 116.0,
+    "ap": 110.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:DET@IND": {
     "id": "401910100",
@@ -3731,8 +3731,8 @@
     "state": "in",
     "home": "IND",
     "away": "DET",
-    "hp": 37.0,
-    "ap": 33.0,
+    "hp": 64.0,
+    "ap": 53.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3740,11 +3740,11 @@
   "2026-12-13:HOU@CHI": {
     "id": "401910101",
     "start": "2026-12-13T23:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHI",
     "away": "HOU",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 5.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
