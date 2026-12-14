@@ -3752,14 +3752,14 @@
   "2026-12-13:LAC@SAS": {
     "id": "401910102",
     "start": "2026-12-14T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "SAS",
     "away": "LAC",
     "hp": 111.0,
     "ap": 106.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:NOP@SAC": {
     "id": "401910103",
@@ -3767,8 +3767,8 @@
     "state": "in",
     "home": "SAC",
     "away": "NOP",
-    "hp": 30.0,
-    "ap": 35.0,
+    "hp": 54.0,
+    "ap": 68.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

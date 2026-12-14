@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_09_30PM.pdf",
-  "published_at": "2026-12-14T02:30:00+00:00",
-  "checked_at": "2026-12-14T02:43:20.939146+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_10_15PM.pdf",
+  "published_at": "2026-12-14T03:15:00+00:00",
+  "checked_at": "2026-12-14T03:22:45.062281+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -439,7 +439,7 @@
           {
             "player": "Noah Penda",
             "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring"
+            "reason": "Injury/Illness - Right Partially torn hamstring"
           },
           {
             "player": "Franz Wagner",
@@ -690,6 +690,11 @@
       "NYK": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Jalen Brunson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Wrist Soreness"
+          },
           {
             "player": "Jordan Clarkson",
             "status": "Out",
