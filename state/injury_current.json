@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_15PM.pdf",
-  "published_at": "2026-12-14T22:15:00+00:00",
-  "checked_at": "2026-12-14T22:20:35.163193+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45PM.pdf",
+  "published_at": "2026-12-14T22:45:00+00:00",
+  "checked_at": "2026-12-14T22:50:50.906786+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -51,7 +51,7 @@
           },
           {
             "player": "Jalen Duren",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain"
           },
           {
@@ -170,7 +170,7 @@
           },
           {
             "player": "Collin Murray-Boyles",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Shin / Tibia Contusion"
           }
         ]
@@ -694,8 +694,34 @@
     },
     "2026-12-15:SAS@CLE": {
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "De'Aaron Fox",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Dylan Harper",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Soreness"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Luke Kornet",
+            "status": "Out",
+            "reason": "Personal Reasons"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          }
+        ]
       },
       "CLE": {
         "status": "submitted",
