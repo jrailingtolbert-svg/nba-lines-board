@@ -52816,6 +52816,25 @@
       {
         "player": "Ajay Mitchell",
         "team": "OKC",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": -141,
+          "U": 107
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5850622406639004,
+          "U": 0.4830917874396135
+        },
+        "no_vig": {
+          "O": 0.5477320922551466,
+          "U": 0.4522679077448533
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
         "market": "Points",
         "line": 17.5,
         "prices": {
@@ -52830,82 +52849,6 @@
         "no_vig": {
           "O": 0.4937655860349127,
           "U": 0.5062344139650873
-        }
-      },
-      {
-        "player": "Ajay Mitchell",
-        "team": "OKC",
-        "market": "Reb + Ast",
-        "line": 7.5,
-        "prices": {
-          "O": -120,
-          "U": -109
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5454545454545454,
-          "U": 0.5215311004784688
-        },
-        "no_vig": {
-          "O": 0.5112107623318386,
-          "U": 0.4887892376681614
-        }
-      },
-      {
-        "player": "Ajay Mitchell",
-        "team": "OKC",
-        "market": "Pts + Reb",
-        "line": 21.5,
-        "prices": {
-          "O": -111,
-          "U": -119
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5260663507109005,
-          "U": 0.54337899543379
-        },
-        "no_vig": {
-          "O": 0.4919057833178194,
-          "U": 0.5080942166821806
-        }
-      },
-      {
-        "player": "Ajay Mitchell",
-        "team": "OKC",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": -129,
-          "U": -102
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5633187772925764,
-          "U": 0.504950495049505
-        },
-        "no_vig": {
-          "O": 0.5273190869354056,
-          "U": 0.47268091306459453
-        }
-      },
-      {
-        "player": "Ajay Mitchell",
-        "team": "OKC",
-        "market": "Pts + Ast",
-        "line": 21.5,
-        "prices": {
-          "O": -111,
-          "U": -119
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5260663507109005,
-          "U": 0.54337899543379
-        },
-        "no_vig": {
-          "O": 0.4919057833178194,
-          "U": 0.5080942166821806
         }
       },
       {
@@ -52930,20 +52873,77 @@
       {
         "player": "Ajay Mitchell",
         "team": "OKC",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Pts + Ast",
+        "line": 21.5,
         "prices": {
-          "O": -141,
-          "U": 107
+          "O": -111,
+          "U": -119
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5850622406639004,
-          "U": 0.4830917874396135
+          "O": 0.5260663507109005,
+          "U": 0.54337899543379
         },
         "no_vig": {
-          "O": 0.5477320922551466,
-          "U": 0.4522679077448533
+          "O": 0.4919057833178194,
+          "U": 0.5080942166821806
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Reb + Ast",
+        "line": 7.5,
+        "prices": {
+          "O": -120,
+          "U": -109
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5215311004784688
+        },
+        "no_vig": {
+          "O": 0.5112107623318386,
+          "U": 0.4887892376681614
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -129,
+          "U": -102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5633187772925764,
+          "U": 0.504950495049505
+        },
+        "no_vig": {
+          "O": 0.5273190869354056,
+          "U": 0.47268091306459453
+        }
+      },
+      {
+        "player": "Ajay Mitchell",
+        "team": "OKC",
+        "market": "Pts + Reb",
+        "line": 21.5,
+        "prices": {
+          "O": -111,
+          "U": -119
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.54337899543379
+        },
+        "no_vig": {
+          "O": 0.4919057833178194,
+          "U": 0.5080942166821806
         }
       },
       {
@@ -53120,25 +53120,6 @@
       {
         "player": "Isaiah Hartenstein",
         "team": "OKC",
-        "market": "Pts + Ast",
-        "line": 11.5,
-        "prices": {
-          "O": -103,
-          "U": -128
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5073891625615764,
-          "U": 0.5614035087719298
-        },
-        "no_vig": {
-          "O": 0.4747311393223902,
-          "U": 0.5252688606776097
-        }
-      },
-      {
-        "player": "Isaiah Hartenstein",
-        "team": "OKC",
         "market": "Assists",
         "line": 3.5,
         "prices": {
@@ -53153,25 +53134,6 @@
         "no_vig": {
           "O": 0.4090010413679651,
           "U": 0.5909989586320349
-        }
-      },
-      {
-        "player": "Isaiah Hartenstein",
-        "team": "OKC",
-        "market": "Pts + Reb + Ast",
-        "line": 21.5,
-        "prices": {
-          "O": -128,
-          "U": -103
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5614035087719298,
-          "U": 0.5073891625615764
-        },
-        "no_vig": {
-          "O": 0.5252688606776097,
-          "U": 0.4747311393223902
         }
       },
       {
@@ -53210,6 +53172,44 @@
         "no_vig": {
           "O": 0.5141838223374939,
           "U": 0.48581617766250607
+        }
+      },
+      {
+        "player": "Isaiah Hartenstein",
+        "team": "OKC",
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -128,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5614035087719298,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5252688606776097,
+          "U": 0.4747311393223902
+        }
+      },
+      {
+        "player": "Isaiah Hartenstein",
+        "team": "OKC",
+        "market": "Pts + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -103,
+          "U": -128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5073891625615764,
+          "U": 0.5614035087719298
+        },
+        "no_vig": {
+          "O": 0.4747311393223902,
+          "U": 0.5252688606776097
         }
       },
       {
@@ -54176,7 +54176,7 @@
         }
       }
     ],
-    "seen": "2026-12-13T15:17:34.820991+00:00"
+    "seen": "2026-12-14T00:47:45.061262+00:00"
   },
   "2026-12-13:HOU@CHI": {
     "source": "https://moonshotparlays.com/props/nba/rockets-vs-bulls/",

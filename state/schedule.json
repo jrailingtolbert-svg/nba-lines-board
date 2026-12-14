@@ -3728,14 +3728,14 @@
   "2026-12-13:DET@IND": {
     "id": "401910100",
     "start": "2026-12-13T22:00Z",
-    "state": "in",
+    "state": "post",
     "home": "IND",
     "away": "DET",
-    "hp": 112.0,
-    "ap": 99.0,
+    "hp": 122.0,
+    "ap": 108.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:HOU@CHI": {
     "id": "401910101",
@@ -3743,8 +3743,8 @@
     "state": "in",
     "home": "CHI",
     "away": "HOU",
-    "hp": 58.0,
-    "ap": 53.0,
+    "hp": 90.0,
+    "ap": 89.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3755,8 +3755,8 @@
     "state": "in",
     "home": "SAS",
     "away": "LAC",
-    "hp": 2.0,
-    "ap": 9.0,
+    "hp": 27.0,
+    "ap": 39.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
