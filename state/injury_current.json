@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_03_15PM.pdf",
-  "published_at": "2026-12-14T20:15:00+00:00",
-  "checked_at": "2026-12-14T20:23:20.434310+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_04_15PM.pdf",
+  "published_at": "2026-12-14T21:15:00+00:00",
+  "checked_at": "2026-12-14T21:17:54.010345+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -346,7 +346,7 @@
           },
           {
             "player": "Leonard Miller",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -637,8 +637,39 @@
     },
     "2026-12-14:NOP@LAL": {
       "NOP": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Malik Dia",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "AJ Johnson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Bennedict Mathurin",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Plantar Fasciitis"
+          },
+          {
+            "player": "Karlo Matkovic",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Achilles Tendinitis"
+          },
+          {
+            "player": "Jaron Pierre Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Julian Reese",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "LAL": {
         "status": "submitted",
@@ -652,6 +683,11 @@
             "player": "Quentin Grimes",
             "status": "Available",
             "reason": "Injury/Illness - Right Finger Splint"
+          },
+          {
+            "player": "Bronny James",
+            "status": "Out",
+            "reason": "Injury/Illness - Illness"
           }
         ]
       }
