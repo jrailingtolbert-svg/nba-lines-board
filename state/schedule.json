@@ -3755,8 +3755,8 @@
     "state": "in",
     "home": "SAS",
     "away": "LAC",
-    "hp": 65.0,
-    "ap": 75.0,
+    "hp": 90.0,
+    "ap": 92.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3764,10 +3764,10 @@
   "2026-12-13:NOP@SAC": {
     "id": "401910103",
     "start": "2026-12-14T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "SAC",
     "away": "NOP",
-    "hp": 0.0,
+    "hp": 10.0,
     "ap": 0.0,
     "cancelled": false,
     "neutral_site": false,
