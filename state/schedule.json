@@ -3764,14 +3764,14 @@
   "2026-12-13:NOP@SAC": {
     "id": "401910103",
     "start": "2026-12-14T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "SAC",
     "away": "NOP",
-    "hp": 94.0,
-    "ap": 106.0,
+    "hp": 110.0,
+    "ap": 122.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-14:TOR@CHA": {
     "id": "401910104",
