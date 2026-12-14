@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_01_45PM.pdf",
-  "published_at": "2026-12-14T18:45:00+00:00",
-  "checked_at": "2026-12-14T18:51:20.156000+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_02_15PM.pdf",
+  "published_at": "2026-12-14T19:15:00+00:00",
+  "checked_at": "2026-12-14T19:20:23.052315+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -372,13 +372,18 @@
             "reason": "G League - On Assignment"
           },
           {
+            "player": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Inflammation"
+          },
+          {
             "player": "Kam Jones",
             "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
             "player": "Kyle Kuzma",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Adductor soreness"
           },
           {
@@ -388,7 +393,7 @@
           },
           {
             "player": "Gary Trent Jr.",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Adductor injury management"
           },
           {
@@ -408,7 +413,7 @@
           },
           {
             "player": "Moussa Cisse",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Right Shoulder Sprain"
           },
           {
@@ -418,7 +423,7 @@
           },
           {
             "player": "Jett Howard",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "G League - Two-Way"
           },
           {
@@ -428,7 +433,7 @@
           },
           {
             "player": "Tobi Lawal",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "G League - Two-Way"
           },
           {
@@ -471,8 +476,29 @@
         ]
       },
       "HOU": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Quadir Copeland",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Julian Phillips",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Alperen Sengun",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Fred VanVleet",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management"
+          }
+        ]
       }
     },
     "2026-12-14:ATL@PHX": {
