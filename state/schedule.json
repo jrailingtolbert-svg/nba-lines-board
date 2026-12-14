@@ -3731,8 +3731,8 @@
     "state": "in",
     "home": "IND",
     "away": "DET",
-    "hp": 91.0,
-    "ap": 81.0,
+    "hp": 112.0,
+    "ap": 99.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3743,8 +3743,8 @@
     "state": "in",
     "home": "CHI",
     "away": "HOU",
-    "hp": 39.0,
-    "ap": 39.0,
+    "hp": 58.0,
+    "ap": 53.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3752,11 +3752,11 @@
   "2026-12-13:LAC@SAS": {
     "id": "401910102",
     "start": "2026-12-14T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "SAS",
     "away": "LAC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 2.0,
+    "ap": 9.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
