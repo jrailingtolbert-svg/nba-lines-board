@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_11_15AM.pdf",
-  "published_at": "2026-12-14T16:15:00+00:00",
-  "checked_at": "2026-12-14T16:18:56.677274+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_11_45AM.pdf",
+  "published_at": "2026-12-14T16:45:00+00:00",
+  "checked_at": "2026-12-14T16:51:26.096023+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -228,8 +228,29 @@
         ]
       },
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Leonard Miller",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       }
     },
     "2026-12-14:MIL@DAL": {
@@ -327,6 +348,11 @@
             "player": "Jordan Clarkson",
             "status": "Out",
             "reason": "Injury/Illness - Right Plantar Fasciitis"
+          },
+          {
+            "player": "Andre Drummond",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           },
           {
             "player": "Miles McBride",
