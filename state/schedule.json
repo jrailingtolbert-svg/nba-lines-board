@@ -3740,14 +3740,14 @@
   "2026-12-13:HOU@CHI": {
     "id": "401910101",
     "start": "2026-12-13T23:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CHI",
     "away": "HOU",
-    "hp": 92.0,
-    "ap": 91.0,
+    "hp": 115.0,
+    "ap": 107.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-13:LAC@SAS": {
     "id": "401910102",
@@ -3755,8 +3755,8 @@
     "state": "in",
     "home": "SAS",
     "away": "LAC",
-    "hp": 29.0,
-    "ap": 45.0,
+    "hp": 65.0,
+    "ap": 75.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
