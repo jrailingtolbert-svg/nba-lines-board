@@ -302,6 +302,74 @@
           ]
         }
       ]
+    },
+    "2026_14_BUF_GB": {
+      "reports": [
+        {
+          "team": "BUF",
+          "known_at_utc": "2026-12-14T00:47:16.645Z",
+          "observed_at_utc": "2026-12-14T00:47:16.645Z",
+          "source": "https://www.nfl.com/news/nfl-week-14-inactives-players-ruled-out-sunday-2026-season",
+          "statuses": [
+            {
+              "player": "Greg Rousseau",
+              "status": "Inactive"
+            },
+            {
+              "player": "Skyler Bell",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalon Kilgore",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jude Bowry",
+              "status": "Inactive"
+            },
+            {
+              "player": "Landon Jackson",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "GB",
+          "known_at_utc": "2026-12-14T00:47:16.645Z",
+          "observed_at_utc": "2026-12-14T00:47:16.645Z",
+          "source": "https://www.nfl.com/news/nfl-week-14-inactives-players-ruled-out-sunday-2026-season",
+          "statuses": [
+            {
+              "player": "Benjamin St-Juste",
+              "status": "Inactive"
+            },
+            {
+              "player": "Skyy Moore",
+              "status": "Inactive"
+            },
+            {
+              "player": "MarShawn Lloyd",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jager Burton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aaron Banks",
+              "status": "Inactive"
+            },
+            {
+              "player": "Donovan Jennings",
+              "status": "Inactive"
+            },
+            {
+              "player": "Anthony Campbell",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
