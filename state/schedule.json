@@ -3860,14 +3860,14 @@
   "2026-12-14:NYK@HOU": {
     "id": "401910111",
     "start": "2026-12-15T01:30Z",
-    "state": "in",
+    "state": "post",
     "home": "HOU",
     "away": "NYK",
-    "hp": 97.0,
-    "ap": 102.0,
+    "hp": 107.0,
+    "ap": 113.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-14:ATL@PHX": {
     "id": "401910112",
@@ -3875,8 +3875,8 @@
     "state": "in",
     "home": "PHX",
     "away": "ATL",
-    "hp": 99.0,
-    "ap": 79.0,
+    "hp": 117.0,
+    "ap": 100.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3887,8 +3887,8 @@
     "state": "in",
     "home": "UTA",
     "away": "MIN",
-    "hp": 79.0,
-    "ap": 88.0,
+    "hp": 110.0,
+    "ap": 115.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3899,8 +3899,8 @@
     "state": "in",
     "home": "LAL",
     "away": "NOP",
-    "hp": 40.0,
-    "ap": 37.0,
+    "hp": 57.0,
+    "ap": 55.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

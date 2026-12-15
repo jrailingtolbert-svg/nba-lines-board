@@ -3812,14 +3812,14 @@
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-15T03:49:18Z",
-      "observed_at_utc": "2026-12-15T03:51:35.376103Z",
+      "quote_time_utc": "2026-12-15T04:14:59Z",
+      "observed_at_utc": "2026-12-15T04:19:02.209170Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-16T01:00:00Z",
       "cutoff_utc": "2026-12-16T00:58:00Z",
-      "minutes_before_tip": 1268.4104,
-      "quote_age_seconds": 137.376,
+      "minutes_before_tip": 1240.9632,
+      "quote_age_seconds": 243.209,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -3836,23 +3836,23 @@
         {
           "side": "over",
           "line": 230.5,
-          "american": -113.0
+          "american": -109.0
         },
         {
           "side": "under",
           "line": 230.5,
-          "american": -107.0
+          "american": -111.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-15T03:49:18Z",
-      "observed_at_utc": "2026-12-15T03:51:35.376103Z",
+      "quote_time_utc": "2026-12-15T04:14:59Z",
+      "observed_at_utc": "2026-12-15T04:19:02.209170Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-16T04:00:00Z",
       "cutoff_utc": "2026-12-16T03:58:00Z",
-      "minutes_before_tip": 1448.4104,
-      "quote_age_seconds": 137.376,
+      "minutes_before_tip": 1420.9632,
+      "quote_age_seconds": 243.209,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
