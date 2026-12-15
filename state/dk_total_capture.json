@@ -3789,7 +3789,8 @@
       "role": "first_observed_morning",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-15:SAS@CLE": {
     "last_pregame": {
@@ -3797,28 +3798,28 @@
       "market": "totals",
       "phase": "prematch",
       "is_main_line": true,
-      "line": 227.5,
+      "line": 226.5,
       "sides": [
         {
           "side": "over",
-          "line": 227.5,
+          "line": 226.5,
           "american": -110.0
         },
         {
           "side": "under",
-          "line": 227.5,
+          "line": 226.5,
           "american": -110.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-15T02:35:01Z",
-      "observed_at_utc": "2026-12-15T02:39:40.458513Z",
+      "quote_time_utc": "2026-12-15T03:10:36Z",
+      "observed_at_utc": "2026-12-15T03:14:51.893328Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-16T01:00:00Z",
       "cutoff_utc": "2026-12-16T00:58:00Z",
-      "minutes_before_tip": 1340.3257,
-      "quote_age_seconds": 279.459,
+      "minutes_before_tip": 1305.1351,
+      "quote_age_seconds": 255.893,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
