@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_15PM.pdf",
-  "published_at": "2026-12-15T00:15:00+00:00",
-  "checked_at": "2026-12-15T00:18:45.671610+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_45PM.pdf",
+  "published_at": "2026-12-15T00:45:00+00:00",
+  "checked_at": "2026-12-15T00:51:08.232896+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -269,7 +269,7 @@
           },
           {
             "player": "Draymond Green",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Shoulder Impingement"
           },
           {
@@ -490,7 +490,7 @@
           },
           {
             "player": "Alperen Sengun",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -512,7 +512,7 @@
           },
           {
             "player": "Luguentz Dort",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Shoulder AC joint sprain"
           },
           {
@@ -552,12 +552,12 @@
           },
           {
             "player": "Khaman Maluach",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
             "player": "Koa Peat",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Ankle Soreness"
           },
           {
@@ -574,12 +574,12 @@
         "players": [
           {
             "player": "LaMelo Ball",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
             "player": "Joan Beringer",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Knee Sprain"
           },
           {
@@ -751,8 +751,29 @@
     },
     "2026-12-15:DEN@POR": {
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "DaRon Holmes II",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Bryce Hopkins",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Spencer Jones",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Thumb Sprain"
+          },
+          {
+            "player": "Cam Whitmore",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "POR": {
         "status": "not_submitted",

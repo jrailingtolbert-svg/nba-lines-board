@@ -3779,8 +3779,8 @@
     "state": "in",
     "home": "CHA",
     "away": "TOR",
-    "hp": 7.0,
-    "ap": 10.0,
+    "hp": 31.0,
+    "ap": 34.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3791,8 +3791,8 @@
     "state": "in",
     "home": "DET",
     "away": "BKN",
-    "hp": 3.0,
-    "ap": 4.0,
+    "hp": 32.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3803,8 +3803,8 @@
     "state": "in",
     "home": "ORL",
     "away": "PHI",
-    "hp": 16.0,
-    "ap": 9.0,
+    "hp": 50.0,
+    "ap": 41.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3812,11 +3812,11 @@
   "2026-12-14:WAS@BOS": {
     "id": "401910107",
     "start": "2026-12-15T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "BOS",
     "away": "WAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 11.0,
+    "ap": 10.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
