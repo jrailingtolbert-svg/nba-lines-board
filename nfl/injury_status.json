@@ -370,6 +370,78 @@
           ]
         }
       ]
+    },
+    "2026_14_PIT_JAX": {
+      "reports": [
+        {
+          "team": "PIT",
+          "known_at_utc": "2026-12-14T23:47:00Z",
+          "observed_at_utc": "2026-12-15T00:50:37.776Z",
+          "source": "https://www.steelers.com/news/steelers-inactives-for-week-14-at-jacksonville",
+          "statuses": [
+            {
+              "player": "Kaden Wetjen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Drew Allar",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brandin Echols",
+              "status": "Inactive"
+            },
+            {
+              "player": "Eli Heidenreich",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jack Sawyer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Gabe Rubio",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "JAX",
+          "known_at_utc": "2026-12-14T23:45:00Z",
+          "observed_at_utc": "2026-12-15T00:50:37.776Z",
+          "source": "https://www.jaguars.com/news/in-and-out-2026-week-14-tuten-active-washington-inactive-for-jaguars-vs-steelers",
+          "statuses": [
+            {
+              "player": "Parker Washington",
+              "status": "Inactive"
+            },
+            {
+              "player": "C.J. Williams",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Huskey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Chris Rodriguez Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kaevon Merriweather",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryan Thomas Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Albert Regis",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
