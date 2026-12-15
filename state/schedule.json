@@ -3776,11 +3776,11 @@
   "2026-12-14:TOR@CHA": {
     "id": "401910104",
     "start": "2026-12-15T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHA",
     "away": "TOR",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 7.0,
+    "ap": 10.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3788,11 +3788,11 @@
   "2026-12-14:BKN@DET": {
     "id": "401910105",
     "start": "2026-12-15T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DET",
     "away": "BKN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3800,11 +3800,11 @@
   "2026-12-14:PHI@ORL": {
     "id": "401910106",
     "start": "2026-12-15T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "ORL",
     "away": "PHI",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 16.0,
+    "ap": 9.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

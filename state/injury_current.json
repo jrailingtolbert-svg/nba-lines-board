@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_06_30PM.pdf",
-  "published_at": "2026-12-14T23:30:00+00:00",
-  "checked_at": "2026-12-14T23:45:03.730063+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_15PM.pdf",
+  "published_at": "2026-12-15T00:15:00+00:00",
+  "checked_at": "2026-12-15T00:18:45.671610+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -279,7 +279,7 @@
           },
           {
             "player": "Gary Payton II",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Knee Effusion / Swelling"
           },
           {
@@ -413,7 +413,7 @@
           },
           {
             "player": "Moussa Cisse",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Shoulder Sprain"
           },
           {
@@ -423,17 +423,17 @@
           },
           {
             "player": "Jett Howard",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
             "player": "Kyrie Irving",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Thumb Splint"
           },
           {
             "player": "Tobi Lawal",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -455,7 +455,7 @@
         "players": [
           {
             "player": "Jalen Brunson",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Wrist Soreness"
           },
           {
@@ -465,7 +465,7 @@
           },
           {
             "player": "Andre Drummond",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -507,7 +507,7 @@
         "players": [
           {
             "player": "Rafael Castro",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -554,6 +554,11 @@
             "player": "Khaman Maluach",
             "status": "Questionable",
             "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Koa Peat",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Soreness"
           },
           {
             "player": "Mark Williams",
