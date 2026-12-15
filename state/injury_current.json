@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_02_15PM.pdf",
-  "published_at": "2026-12-15T19:15:00+00:00",
-  "checked_at": "2026-12-15T19:18:46.938925+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_15PM.pdf",
+  "published_at": "2026-12-15T20:15:00+00:00",
+  "checked_at": "2026-12-15T20:22:46.065989+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -170,8 +170,29 @@
         "players": []
       },
       "BOS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dillon Mitchell",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Payton Pritchard",
+            "status": "Probable",
+            "reason": "Personal Reasons"
+          },
+          {
+            "player": "Derrick White",
+            "status": "Doubtful",
+            "reason": "Rest"
+          },
+          {
+            "player": "Amari Williams",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     },
     "2026-12-16:DAL@BKN": {
@@ -230,8 +251,29 @@
         "players": []
       },
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Leonard Miller",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       }
     },
     "2026-12-16:MIL@HOU": {
