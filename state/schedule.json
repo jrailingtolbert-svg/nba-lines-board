@@ -3896,14 +3896,14 @@
   "2026-12-14:NOP@LAL": {
     "id": "401910114",
     "start": "2026-12-15T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "LAL",
     "away": "NOP",
-    "hp": 82.0,
-    "ap": 81.0,
+    "hp": 111.0,
+    "ap": 103.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-15:SAS@CLE": {
     "id": "401910115",
@@ -4559,6 +4559,42 @@
     "state": "pre",
     "home": "LAC",
     "away": "DEN",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-22:TOR@WAS": {
+    "id": "401910169",
+    "start": "2026-12-23T00:00Z",
+    "state": "pre",
+    "home": "WAS",
+    "away": "TOR",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-22:DET@OKC": {
+    "id": "401910170",
+    "start": "2026-12-23T01:00Z",
+    "state": "pre",
+    "home": "OKC",
+    "away": "DET",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-22:DAL@GSW": {
+    "id": "401910171",
+    "start": "2026-12-23T03:30Z",
+    "state": "pre",
+    "home": "GSW",
+    "away": "DAL",
     "hp": 0.0,
     "ap": 0.0,
     "cancelled": false,
