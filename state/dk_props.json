@@ -72459,80 +72459,9 @@
   },
   "2026-12-15:DEN@POR": {
     "source": "https://moonshotparlays.com/props/nba/nuggets-vs-trail-blazers/",
-    "quote": "2026-12-15T08:46:00-08:00",
+    "quote": "2026-12-15T12:52:00-08:00",
     "tip": "2026-12-15T20:00:00-08:00",
     "rows": [
-      {
-        "player": "Aaron Gordon",
-        "team": "DEN",
-        "market": "Pts + Reb",
-        "line": 14.5,
-        "prices": {
-          "O": 102
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.49504950495049505
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Aaron Gordon",
-        "team": "DEN",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": 110,
-          "U": -144
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.47619047619047616,
-          "U": 0.5901639344262295
-        },
-        "no_vig": {
-          "O": 0.44655929721815524,
-          "U": 0.5534407027818449
-        }
-      },
-      {
-        "player": "Aaron Gordon",
-        "team": "DEN",
-        "market": "Pts + Reb + Ast",
-        "line": 16.5,
-        "prices": {
-          "O": -113,
-          "U": -117
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5391705069124424
-        },
-        "no_vig": {
-          "O": 0.4959548561951377,
-          "U": 0.5040451438048622
-        }
-      },
-      {
-        "player": "Aaron Gordon",
-        "team": "DEN",
-        "market": "Points",
-        "line": 9.5,
-        "prices": {
-          "O": -106,
-          "U": -120
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5145631067961165,
-          "U": 0.5454545454545454
-        },
-        "no_vig": {
-          "O": 0.48542880932556204,
-          "U": 0.5145711906744379
-        }
-      },
       {
         "player": "Aaron Gordon",
         "team": "DEN",
@@ -72555,20 +72484,39 @@
       {
         "player": "Aaron Gordon",
         "team": "DEN",
-        "market": "Threes",
-        "line": 0.5,
+        "market": "Pts + Reb + Ast",
+        "line": 16.5,
         "prices": {
-          "O": -222,
-          "U": 166
+          "O": -107,
+          "U": -123
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.6894409937888198,
-          "U": 0.37593984962406013
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
         },
         "no_vig": {
-          "O": 0.6471310217858238,
-          "U": 0.3528689782141761
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 13.5,
+        "prices": {
+          "O": -126,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.521186440677966,
+          "U": 0.4788135593220339
         }
       },
       {
@@ -72577,484 +72525,133 @@
         "market": "Reb + Ast",
         "line": 6.5,
         "prices": {
-          "O": -138,
-          "U": 104
+          "O": -129,
+          "U": -102
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5798319327731093,
-          "U": 0.49019607843137253
+          "O": 0.5633187772925764,
+          "U": 0.504950495049505
         },
         "no_vig": {
-          "O": 0.5418848167539267,
-          "U": 0.4581151832460733
+          "O": 0.5273190869354056,
+          "U": 0.47268091306459453
         }
       },
       {
-        "player": "Cameron Johnson",
+        "player": "Aaron Gordon",
         "team": "DEN",
-        "market": "Pts + Reb",
-        "line": 14.5,
+        "market": "Points",
+        "line": 9.5,
         "prices": {
-          "O": -126,
-          "U": -104
+          "O": -103,
+          "U": -124
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5575221238938053,
-          "U": 0.5098039215686274
+          "O": 0.5073891625615764,
+          "U": 0.5535714285714286
         },
         "no_vig": {
-          "O": 0.5223540887660543,
-          "U": 0.4776459112339457
+          "O": 0.47823563551944287,
+          "U": 0.5217643644805572
         }
       },
       {
-        "player": "Cameron Johnson",
+        "player": "Aaron Gordon",
+        "team": "DEN",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 127,
+          "U": -168
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.44052863436123346,
+          "U": 0.6268656716417911
+        },
+        "no_vig": {
+          "O": 0.4127140569175804,
+          "U": 0.5872859430824197
+        }
+      },
+      {
+        "player": "Aaron Gordon",
         "team": "DEN",
         "market": "Threes",
-        "line": 1.5,
+        "line": 0.5,
         "prices": {
-          "O": -147,
-          "U": 111
+          "O": -230,
+          "U": 172
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5951417004048583,
-          "U": 0.47393364928909953
+          "O": 0.696969696969697,
+          "U": 0.36764705882352944
         },
         "no_vig": {
-          "O": 0.5566882639050917,
-          "U": 0.4433117360949082
+          "O": 0.6546672247802428,
+          "U": 0.34533277521975725
         }
       },
       {
-        "player": "Cameron Johnson",
-        "team": "DEN",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": 139,
-          "U": -184
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.41841004184100417,
-          "U": 0.647887323943662
-        },
-        "no_vig": {
-          "O": 0.39239526914999445,
-          "U": 0.6076047308500055
-        }
-      },
-      {
-        "player": "Cameron Johnson",
+        "player": "Aaron Gordon",
         "team": "DEN",
         "market": "Pts + Ast",
-        "line": 13.5,
-        "prices": {
-          "O": -122,
-          "U": -108
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5495495495495496,
-          "U": 0.5192307692307693
-        },
-        "no_vig": {
-          "O": 0.5141838223374939,
-          "U": 0.48581617766250607
-        }
-      },
-      {
-        "player": "Cameron Johnson",
-        "team": "DEN",
-        "market": "Reb + Ast",
-        "line": 5.5,
-        "prices": {
-          "O": 105,
-          "U": -139
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4878048780487805,
-          "U": 0.5815899581589958
-        },
-        "no_vig": {
-          "O": 0.45615039603015556,
-          "U": 0.5438496039698445
-        }
-      },
-      {
-        "player": "Cameron Johnson",
-        "team": "DEN",
-        "market": "Points",
-        "line": 11.5,
-        "prices": {
-          "O": -113,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5305164319248826
-        },
-        "no_vig": {
-          "O": 0.5,
-          "U": 0.5
-        }
-      },
-      {
-        "player": "Cameron Johnson",
-        "team": "DEN",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": -174,
-          "U": 131
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.635036496350365,
-          "U": 0.4329004329004329
-        },
-        "no_vig": {
-          "O": 0.5946385773885257,
-          "U": 0.4053614226114744
-        }
-      },
-      {
-        "player": "Cameron Johnson",
-        "team": "DEN",
-        "market": "Pts + Reb + Ast",
-        "line": 16.5,
-        "prices": {
-          "O": -129
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.5633187772925764
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": 113,
-          "U": -149
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4694835680751174,
-          "U": 0.5983935742971888
-        },
-        "no_vig": {
-          "O": 0.4396419301869802,
-          "U": 0.5603580698130197
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": 100,
-          "U": -131
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5,
-          "U": 0.5670995670995671
-        },
-        "no_vig": {
-          "O": 0.4685598377281947,
-          "U": 0.5314401622718052
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Points",
         "line": 11.5,
         "prices": {
           "O": -117,
-          "U": -109
+          "U": -113
         },
         "is_two_way": true,
         "raw_implied": {
           "O": 0.5391705069124424,
-          "U": 0.5215311004784688
-        },
-        "no_vig": {
-          "O": 0.5083149711054754,
-          "U": 0.4916850288945246
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Pts + Ast",
-        "line": 14.5,
-        "prices": {
-          "O": -102,
-          "U": -128
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.504950495049505,
-          "U": 0.5614035087719298
-        },
-        "no_vig": {
-          "O": 0.4735298908617039,
-          "U": 0.5264701091382962
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Pts + Reb + Ast",
-        "line": 18.5,
-        "prices": {
-          "O": -121,
-          "U": -108
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5475113122171946,
-          "U": 0.5192307692307693
-        },
-        "no_vig": {
-          "O": 0.513255567338282,
-          "U": 0.48674443266171785
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": 137,
-          "U": -181
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4219409282700422,
-          "U": 0.6441281138790036
-        },
-        "no_vig": {
-          "O": 0.3957913714664,
-          "U": 0.6042086285336
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Reb + Ast",
-        "line": 6.5,
-        "prices": {
-          "O": -130,
-          "U": -101
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5652173913043478,
-          "U": 0.5024875621890548
-        },
-        "no_vig": {
-          "O": 0.5293760129659644,
-          "U": 0.47062398703403574
-        }
-      },
-      {
-        "player": "Christian Braun",
-        "team": "DEN",
-        "market": "Pts + Reb",
-        "line": 16.5,
-        "prices": {
-          "O": -108,
-          "U": -122
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5192307692307693,
-          "U": 0.5495495495495496
-        },
-        "no_vig": {
-          "O": 0.48581617766250607,
-          "U": 0.5141838223374939
-        }
-      },
-      {
-        "player": "DeMar DeRozan",
-        "team": "DEN",
-        "market": "Points",
-        "line": 10.5,
-        "prices": {
-          "O": -113,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
           "U": 0.5305164319248826
         },
         "no_vig": {
-          "O": 0.5,
-          "U": 0.5
+          "O": 0.5040451438048622,
+          "U": 0.4959548561951377
         }
       },
       {
-        "player": "Jamal Murray",
+        "player": "Cameron Johnson",
         "team": "DEN",
         "market": "Assists",
-        "line": 5.5,
-        "prices": {
-          "O": 108,
-          "U": -142
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4807692307692308,
-          "U": 0.5867768595041323
-        },
-        "no_vig": {
-          "O": 0.45034985856781296,
-          "U": 0.5496501414321869
-        }
-      },
-      {
-        "player": "Jamal Murray",
-        "team": "DEN",
-        "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": -140,
-          "U": 106
+          "O": 153
         },
-        "is_two_way": true,
+        "is_two_way": false,
         "raw_implied": {
-          "O": 0.5833333333333334,
-          "U": 0.4854368932038835
+          "O": 0.3952569169960474
         },
-        "no_vig": {
-          "O": 0.5457986373959123,
-          "U": 0.45420136260408783
-        }
+        "no_vig": null
       },
       {
-        "player": "Jamal Murray",
+        "player": "Cameron Johnson",
         "team": "DEN",
         "market": "Pts + Reb",
-        "line": 29.5,
+        "line": 14.5,
         "prices": {
-          "O": -122,
-          "U": -108
+          "O": -125,
+          "U": -105
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5495495495495496,
-          "U": 0.5192307692307693
+          "O": 0.5555555555555556,
+          "U": 0.5121951219512195
         },
         "no_vig": {
-          "O": 0.5141838223374939,
-          "U": 0.48581617766250607
+          "O": 0.5203045685279188,
+          "U": 0.4796954314720812
         }
       },
       {
-        "player": "Jamal Murray",
-        "team": "DEN",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": 113,
-          "U": -149
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4694835680751174,
-          "U": 0.5983935742971888
-        },
-        "no_vig": {
-          "O": 0.4396419301869802,
-          "U": 0.5603580698130197
-        }
-      },
-      {
-        "player": "Jamal Murray",
-        "team": "DEN",
-        "market": "Pts + Ast",
-        "line": 30.5,
-        "prices": {
-          "O": -120,
-          "U": -109
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5454545454545454,
-          "U": 0.5215311004784688
-        },
-        "no_vig": {
-          "O": 0.5112107623318386,
-          "U": 0.4887892376681614
-        }
-      },
-      {
-        "player": "Jamal Murray",
-        "team": "DEN",
-        "market": "Reb + Ast",
-        "line": 9.5,
-        "prices": {
-          "O": -114,
-          "U": -116
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5327102803738317,
-          "U": 0.5370370370370371
-        },
-        "no_vig": {
-          "O": 0.49797767351561234,
-          "U": 0.5020223264843877
-        }
-      },
-      {
-        "player": "Jamal Murray",
+        "player": "Cameron Johnson",
         "team": "DEN",
         "market": "Points",
-        "line": 24.5,
-        "prices": {
-          "O": -131
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.5670995670995671
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Jamal Murray",
-        "team": "DEN",
-        "market": "Pts + Reb + Ast",
-        "line": 34.5,
-        "prices": {
-          "O": -131
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.5670995670995671
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Julian Strawther",
-        "team": "DEN",
-        "market": "Points",
-        "line": 8.5,
+        "line": 11.5,
         "prices": {
           "O": -118,
           "U": -108
@@ -73070,10 +72667,48 @@
         }
       },
       {
-        "player": "Julian Strawther",
+        "player": "Cameron Johnson",
         "team": "DEN",
         "market": "Threes",
         "line": 1.5,
+        "prices": {
+          "O": -158,
+          "U": 120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6124031007751938,
+          "U": 0.45454545454545453
+        },
+        "no_vig": {
+          "O": 0.5739762219286657,
+          "U": 0.4260237780713342
+        }
+      },
+      {
+        "player": "Cameron Johnson",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
+        }
+      },
+      {
+        "player": "Cameron Johnson",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 5.5,
         "prices": {
           "O": 110,
           "U": -145
@@ -73089,138 +72724,76 @@
         }
       },
       {
-        "player": "Julian Strawther",
-        "team": "DEN",
-        "market": "Pts + Reb",
-        "line": 11.5,
-        "prices": {
-          "O": -116,
-          "U": -114
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5370370370370371,
-          "U": 0.5327102803738317
-        },
-        "no_vig": {
-          "O": 0.5020223264843877,
-          "U": 0.49797767351561234
-        }
-      },
-      {
-        "player": "Julian Strawther",
+        "player": "Cameron Johnson",
         "team": "DEN",
         "market": "Rebounds",
         "line": 2.5,
         "prices": {
-          "O": -130,
-          "U": -102
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5652173913043478,
-          "U": 0.504950495049505
-        },
-        "no_vig": {
-          "O": 0.5281576830249397,
-          "U": 0.4718423169750604
-        }
-      },
-      {
-        "player": "Nikola Jokic",
-        "team": "DEN",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -131,
-          "U": -101
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5670995670995671,
-          "U": 0.5024875621890548
-        },
-        "no_vig": {
-          "O": 0.5302041802585478,
-          "U": 0.46979581974145224
-        }
-      },
-      {
-        "player": "Nikola Jokic",
-        "team": "DEN",
-        "market": "Reb + Ast",
-        "line": 20.5,
-        "prices": {
-          "O": -116,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5370370370370371,
-          "U": 0.5305164319248826
-        },
-        "no_vig": {
-          "O": 0.5030539946249695,
-          "U": 0.49694600537503053
-        }
-      },
-      {
-        "player": "Nikola Jokic",
-        "team": "DEN",
-        "market": "Rebounds",
-        "line": 11.5,
-        "prices": {
-          "O": -109,
-          "U": -121
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5215311004784688,
-          "U": 0.5475113122171946
-        },
-        "no_vig": {
-          "O": 0.48784883956417835,
-          "U": 0.5121511604358217
-        }
-      },
-      {
-        "player": "Nikola Jokic",
-        "team": "DEN",
-        "market": "Assists",
-        "line": 8.5,
-        "prices": {
-          "O": -145,
-          "U": 110
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5918367346938775,
-          "U": 0.47619047619047616
-        },
-        "no_vig": {
-          "O": 0.554140127388535,
-          "U": 0.4458598726114649
-        }
-      },
-      {
-        "player": "Nikola Jokic",
-        "team": "DEN",
-        "market": "Points",
-        "line": 24.5,
-        "prices": {
-          "O": -126
+          "O": -176
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.5575221238938053
+          "O": 0.6376811594202898
         },
         "no_vig": null
       },
       {
-        "player": "Deni Avdija",
-        "team": "POR",
-        "market": "Threes",
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -104,
+          "U": -126
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5575221238938053
+        },
+        "no_vig": {
+          "O": 0.4776459112339457,
+          "U": 0.5223540887660543
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Assists",
         "line": 2.5,
+        "prices": {
+          "O": 128,
+          "U": -170
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.43859649122807015,
+          "U": 0.6296296296296297
+        },
+        "no_vig": {
+          "O": 0.41058394160583944,
+          "U": 0.5894160583941607
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 14.5,
+        "prices": {
+          "O": 100
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.5
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Threes",
+        "line": 1.5,
         "prices": {
           "O": 132,
           "U": -175
@@ -73236,22 +72809,454 @@
         }
       },
       {
-        "player": "Deni Avdija",
-        "team": "POR",
+        "player": "Christian Braun",
+        "team": "DEN",
         "market": "Points",
-        "line": 25.5,
+        "line": 11.5,
         "prices": {
-          "O": -112,
-          "U": -114
+          "O": -118,
+          "U": -108
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5327102803738317
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
         },
         "no_vig": {
-          "O": 0.4979225527671597,
-          "U": 0.5020774472328402
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 6.5,
+        "prices": {
+          "O": -125,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5555555555555556,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5191532258064516,
+          "U": 0.4808467741935484
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Pts + Reb + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -117,
+          "U": -113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5391705069124424,
+          "U": 0.5305164319248826
+        },
+        "no_vig": {
+          "O": 0.5040451438048622,
+          "U": 0.4959548561951377
+        }
+      },
+      {
+        "player": "Christian Braun",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "DeMar DeRozan",
+        "team": "DEN",
+        "market": "Points",
+        "line": 9.5,
+        "prices": {
+          "O": -126,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5259594617046021,
+          "U": 0.47404053829539794
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -146,
+          "U": 111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5934959349593496,
+          "U": 0.47393364928909953
+        },
+        "no_vig": {
+          "O": 0.5560047648269141,
+          "U": 0.4439952351730859
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Reb + Ast",
+        "line": 34.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5101214574898786,
+          "U": 0.48987854251012153
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Points",
+        "line": 25.5,
+        "prices": {
+          "O": -109,
+          "U": -117
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5215311004784688,
+          "U": 0.5391705069124424
+        },
+        "no_vig": {
+          "O": 0.4916850288945246,
+          "U": 0.5083149711054754
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": 133
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.4291845493562232
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 29.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 30.5,
+        "prices": {
+          "O": -115,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5348837209302325,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.5,
+          "U": 0.5
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": 106,
+          "U": -140
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4854368932038835,
+          "U": 0.5833333333333334
+        },
+        "no_vig": {
+          "O": 0.45420136260408783,
+          "U": 0.5457986373959123
+        }
+      },
+      {
+        "player": "Jamal Murray",
+        "team": "DEN",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": 122,
+          "U": -161
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45045045045045046,
+          "U": 0.6168582375478927
+        },
+        "no_vig": {
+          "O": 0.42204327156301547,
+          "U": 0.5779567284369846
+        }
+      },
+      {
+        "player": "Julian Strawther",
+        "team": "DEN",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 120,
+          "U": -159
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45454545454545453,
+          "U": 0.6138996138996139
+        },
+        "no_vig": {
+          "O": 0.4254270696452037,
+          "U": 0.5745729303547964
+        }
+      },
+      {
+        "player": "Julian Strawther",
+        "team": "DEN",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
+        }
+      },
+      {
+        "player": "Julian Strawther",
+        "team": "DEN",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": 100,
+          "U": -128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5,
+          "U": 0.5614035087719298
+        },
+        "no_vig": {
+          "O": 0.4710743801652893,
+          "U": 0.5289256198347108
+        }
+      },
+      {
+        "player": "Julian Strawther",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 10.5,
+        "prices": {
+          "O": -128,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5614035087719298,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5252688606776097,
+          "U": 0.4747311393223902
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Pts + Ast",
+        "line": 34.5,
+        "prices": {
+          "O": -118,
+          "U": -112
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5283018867924528
+        },
+        "no_vig": {
+          "O": 0.5060689431946916,
+          "U": 0.4939310568053083
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Rebounds",
+        "line": 11.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5535714285714286
+        },
+        "no_vig": {
+          "O": 0.48173997727641615,
+          "U": 0.5182600227235838
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Pts + Reb",
+        "line": 36.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5169082125603864
+        },
+        "no_vig": {
+          "O": 0.5162199424192044,
+          "U": 0.4837800575807955
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Assists",
+        "line": 8.5,
+        "prices": {
+          "O": -130,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5652173913043478,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5293760129659644,
+          "U": 0.47062398703403574
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Points",
+        "line": 25.5,
+        "prices": {
+          "O": -111,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4958445875753168,
+          "U": 0.5041554124246831
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Reb + Ast",
+        "line": 20.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "Nikola Jokic",
+        "team": "DEN",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -129,
+          "U": -102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5633187772925764,
+          "U": 0.504950495049505
+        },
+        "no_vig": {
+          "O": 0.5273190869354056,
+          "U": 0.47268091306459453
         }
       },
       {
@@ -73260,23 +73265,80 @@
         "market": "Assists",
         "line": 6.5,
         "prices": {
-          "O": -132,
-          "U": 100
+          "O": -148,
+          "U": 113
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5689655172413793,
-          "U": 0.5
+          "O": 0.5967741935483871,
+          "U": 0.4694835680751174
         },
         "no_vig": {
-          "O": 0.532258064516129,
-          "U": 0.4677419354838709
+          "O": 0.5596903629003622,
+          "U": 0.4403096370996378
+        }
+      },
+      {
+        "player": "Deni Avdija",
+        "team": "POR",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 124,
+          "U": -164
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.44642857142857145,
+          "U": 0.6212121212121212
+        },
+        "no_vig": {
+          "O": 0.41814495691839837,
+          "U": 0.5818550430816016
         }
       },
       {
         "player": "Deni Avdija",
         "team": "POR",
         "market": "Pts + Ast",
+        "line": 32.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Deni Avdija",
+        "team": "POR",
+        "market": "Points",
+        "line": 25.5,
+        "prices": {
+          "O": -104,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.480324745257228,
+          "U": 0.519675254742772
+        }
+      },
+      {
+        "player": "Deni Avdija",
+        "team": "POR",
+        "market": "Pts + Reb",
         "line": 32.5,
         "prices": {
           "O": -113,
@@ -73295,39 +73357,20 @@
       {
         "player": "Deni Avdija",
         "team": "POR",
-        "market": "Pts + Reb",
-        "line": 32.5,
-        "prices": {
-          "O": -117,
-          "U": -112
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5391705069124424,
-          "U": 0.5283018867924528
-        },
-        "no_vig": {
-          "O": 0.5050908202329559,
-          "U": 0.494909179767044
-        }
-      },
-      {
-        "player": "Deni Avdija",
-        "team": "POR",
         "market": "Reb + Ast",
         "line": 14.5,
         "prices": {
-          "O": -102,
-          "U": -128
+          "O": -105,
+          "U": -125
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.504950495049505,
-          "U": 0.5614035087719298
+          "O": 0.5121951219512195,
+          "U": 0.5555555555555556
         },
         "no_vig": {
-          "O": 0.4735298908617039,
-          "U": 0.5264701091382962
+          "O": 0.4796954314720812,
+          "U": 0.5203045685279188
         }
       },
       {
@@ -73336,74 +73379,17 @@
         "market": "Rebounds",
         "line": 7.5,
         "prices": {
-          "O": 103,
-          "U": -135
+          "O": 104,
+          "U": -137
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.49261083743842365,
-          "U": 0.574468085106383
+          "O": 0.49019607843137253,
+          "U": 0.5780590717299579
         },
         "no_vig": {
-          "O": 0.46164423926922693,
-          "U": 0.538355760730773
-        }
-      },
-      {
-        "player": "Donovan Clingan",
-        "team": "POR",
-        "market": "Reb + Ast",
-        "line": 14.5,
-        "prices": {
-          "O": -108,
-          "U": -122
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5192307692307693,
-          "U": 0.5495495495495496
-        },
-        "no_vig": {
-          "O": 0.48581617766250607,
-          "U": 0.5141838223374939
-        }
-      },
-      {
-        "player": "Donovan Clingan",
-        "team": "POR",
-        "market": "Pts + Reb",
-        "line": 24.5,
-        "prices": {
-          "O": -124,
-          "U": -106
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5535714285714286,
-          "U": 0.5145631067961165
-        },
-        "no_vig": {
-          "O": 0.5182600227235838,
-          "U": 0.48173997727641615
-        }
-      },
-      {
-        "player": "Donovan Clingan",
-        "team": "POR",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -207,
-          "U": 155
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.6742671009771987,
-          "U": 0.39215686274509803
-        },
-        "no_vig": {
-          "O": 0.6322692699287297,
-          "U": 0.3677307300712703
+          "O": 0.4588754646840148,
+          "U": 0.5411245353159851
         }
       },
       {
@@ -73412,17 +73398,17 @@
         "market": "Points",
         "line": 12.5,
         "prices": {
-          "O": -121,
-          "U": -106
+          "O": -111,
+          "U": -115
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5475113122171946,
-          "U": 0.5145631067961165
+          "O": 0.5260663507109005,
+          "U": 0.5348837209302325
         },
         "no_vig": {
-          "O": 0.5155112508272668,
-          "U": 0.48448874917273327
+          "O": 0.4958445875753168,
+          "U": 0.5041554124246831
         }
       },
       {
@@ -73431,17 +73417,55 @@
         "market": "Assists",
         "line": 2.5,
         "prices": {
-          "O": 110,
-          "U": -146
+          "O": -109,
+          "U": -120
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.47619047619047616,
-          "U": 0.5934959349593496
+          "O": 0.5215311004784688,
+          "U": 0.5454545454545454
         },
         "no_vig": {
-          "O": 0.4451682953311618,
-          "U": 0.5548317046688382
+          "O": 0.4887892376681614,
+          "U": 0.5112107623318386
+        }
+      },
+      {
+        "player": "Donovan Clingan",
+        "team": "POR",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -205,
+          "U": 154
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6721311475409836,
+          "U": 0.3937007874015748
+        },
+        "no_vig": {
+          "O": 0.6306164466513261,
+          "U": 0.36938355334867384
+        }
+      },
+      {
+        "player": "Donovan Clingan",
+        "team": "POR",
+        "market": "Pts + Reb",
+        "line": 24.5,
+        "prices": {
+          "O": -121,
+          "U": -109
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5215311004784688
+        },
+        "no_vig": {
+          "O": 0.5121511604358217,
+          "U": 0.48784883956417835
         }
       },
       {
@@ -73450,304 +73474,24 @@
         "market": "Rebounds",
         "line": 11.5,
         "prices": {
-          "O": -128,
-          "U": -103
+          "O": -133,
+          "U": 101
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5614035087719298,
-          "U": 0.5073891625615764
+          "O": 0.5708154506437768,
+          "U": 0.4975124378109453
         },
         "no_vig": {
-          "O": 0.5252688606776097,
-          "U": 0.4747311393223902
+          "O": 0.5343073571442848,
+          "U": 0.46569264285571527
         }
       },
       {
         "player": "Donovan Clingan",
-        "team": "POR",
-        "market": "Pts + Ast",
-        "line": 15.5,
-        "prices": {
-          "O": -107,
-          "U": -123
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5169082125603864,
-          "U": 0.5515695067264574
-        },
-        "no_vig": {
-          "O": 0.4837800575807955,
-          "U": 0.5162199424192044
-        }
-      },
-      {
-        "player": "Donovan Clingan",
-        "team": "POR",
-        "market": "Pts + Reb + Ast",
-        "line": 27.5,
-        "prices": {
-          "O": -113,
-          "U": -117
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5391705069124424
-        },
-        "no_vig": {
-          "O": 0.4959548561951377,
-          "U": 0.5040451438048622
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Assists",
-        "line": 6.5,
-        "prices": {
-          "O": -108,
-          "U": -121
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5192307692307693,
-          "U": 0.5475113122171946
-        },
-        "no_vig": {
-          "O": 0.48674443266171785,
-          "U": 0.513255567338282
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -158,
-          "U": 120
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.6124031007751938,
-          "U": 0.45454545454545453
-        },
-        "no_vig": {
-          "O": 0.5739762219286657,
-          "U": 0.4260237780713342
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Points",
-        "line": 19.5,
-        "prices": {
-          "O": -112,
-          "U": -114
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5327102803738317
-        },
-        "no_vig": {
-          "O": 0.4979225527671597,
-          "U": 0.5020774472328402
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Pts + Ast",
-        "line": 26.5,
-        "prices": {
-          "O": -107,
-          "U": -123
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5169082125603864,
-          "U": 0.5515695067264574
-        },
-        "no_vig": {
-          "O": 0.4837800575807955,
-          "U": 0.5162199424192044
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Pts + Reb",
-        "line": 22.5,
-        "prices": {
-          "O": -117,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5391705069124424,
-          "U": 0.5305164319248826
-        },
-        "no_vig": {
-          "O": 0.5040451438048622,
-          "U": 0.4959548561951377
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Pts + Reb + Ast",
-        "line": 29.5,
-        "prices": {
-          "O": -112,
-          "U": -118
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5412844036697247
-        },
-        "no_vig": {
-          "O": 0.4939310568053083,
-          "U": 0.5060689431946916
-        }
-      },
-      {
-        "player": "Ja Morant",
         "team": "POR",
         "market": "Reb + Ast",
-        "line": 9.5,
-        "prices": {
-          "O": -112,
-          "U": -117
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5391705069124424
-        },
-        "no_vig": {
-          "O": 0.494909179767044,
-          "U": 0.5050908202329559
-        }
-      },
-      {
-        "player": "Ja Morant",
-        "team": "POR",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": 143
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.411522633744856
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 144,
-          "U": -191
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4098360655737705,
-          "U": 0.6563573883161512
-        },
-        "no_vig": {
-          "O": 0.38439184191059916,
-          "U": 0.6156081580894007
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": -135,
-          "U": 102
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.574468085106383,
-          "U": 0.49504950495049505
-        },
-        "no_vig": {
-          "O": 0.5371282253299192,
-          "U": 0.4628717746700807
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Points",
         "line": 14.5,
-        "prices": {
-          "O": -115,
-          "U": -111
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5348837209302325,
-          "U": 0.5260663507109005
-        },
-        "no_vig": {
-          "O": 0.5041554124246831,
-          "U": 0.4958445875753168
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Pts + Reb + Ast",
-        "line": 20.5,
-        "prices": {
-          "O": -111,
-          "U": -118
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5260663507109005,
-          "U": 0.5412844036697247
-        },
-        "no_vig": {
-          "O": 0.4928711096627016,
-          "U": 0.5071288903372982
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": -127,
-          "U": -104
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5594713656387665,
-          "U": 0.5098039215686274
-        },
-        "no_vig": {
-          "O": 0.5232248162210195,
-          "U": 0.4767751837789805
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Pts + Reb",
-        "line": 17.5,
         "prices": {
           "O": -115,
           "U": -115
@@ -73763,29 +73507,10 @@
         }
       },
       {
-        "player": "Scoot Henderson",
+        "player": "Donovan Clingan",
         "team": "POR",
-        "market": "Reb + Ast",
-        "line": 5.5,
-        "prices": {
-          "O": -109,
-          "U": -121
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5215311004784688,
-          "U": 0.5475113122171946
-        },
-        "no_vig": {
-          "O": 0.48784883956417835,
-          "U": 0.5121511604358217
-        }
-      },
-      {
-        "player": "Scoot Henderson",
-        "team": "POR",
-        "market": "Pts + Ast",
-        "line": 17.5,
+        "market": "Pts + Reb + Ast",
+        "line": 27.5,
         "prices": {
           "O": -114,
           "U": -115
@@ -73801,22 +73526,330 @@
         }
       },
       {
-        "player": "Sidy Cissoko",
+        "player": "Donovan Clingan",
+        "team": "POR",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -106,
+          "U": -124
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5535714285714286
+        },
+        "no_vig": {
+          "O": 0.48173997727641615,
+          "U": 0.5182600227235838
+        }
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Assists",
+        "line": 6.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Pts + Ast",
+        "line": 26.5,
+        "prices": {
+          "O": -126,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.5223540887660543,
+          "U": 0.4776459112339457
+        }
+      },
+      {
+        "player": "Ja Morant",
         "team": "POR",
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 105,
-          "U": -138
+          "O": -164,
+          "U": 124
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4878048780487805,
-          "U": 0.5798319327731093
+          "O": 0.6212121212121212,
+          "U": 0.44642857142857145
         },
         "no_vig": {
-          "O": 0.45690151660587436,
-          "U": 0.5430984833941255
+          "O": 0.5818550430816016,
+          "U": 0.41814495691839837
+        }
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Reb + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5101214574898786,
+          "U": 0.48987854251012153
+        }
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Pts + Reb",
+        "line": 23.5,
+        "prices": {
+          "O": -108,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5192307692307693,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48581617766250607,
+          "U": 0.5141838223374939
+        }
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": 139
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.41841004184100417
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Points",
+        "line": 19.5,
+        "prices": {
+          "O": -128
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.5614035087719298
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Ja Morant",
+        "team": "POR",
+        "market": "Pts + Reb + Ast",
+        "line": 29.5,
+        "prices": {
+          "O": -127
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.5594713656387665
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 126,
+          "U": -166
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4424778761061947,
+          "U": 0.6240601503759399
+        },
+        "no_vig": {
+          "O": 0.41487304261026886,
+          "U": 0.5851269573897311
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5169082125603864
+        },
+        "no_vig": {
+          "O": 0.5162199424192044,
+          "U": 0.4837800575807955
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Points",
+        "line": 15.5,
+        "prices": {
+          "O": -116,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5062344139650873,
+          "U": 0.4937655860349127
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": -114,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49797767351561234,
+          "U": 0.5020223264843877
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -112,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4939310568053083,
+          "U": 0.5060689431946916
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Pts + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -113,
+          "U": -117
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5305164319248826,
+          "U": 0.5391705069124424
+        },
+        "no_vig": {
+          "O": 0.4959548561951377,
+          "U": 0.5040451438048622
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -136,
+          "U": 104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.576271186440678,
+          "U": 0.49019607843137253
+        },
+        "no_vig": {
+          "O": 0.5403552508569648,
+          "U": 0.45964474914303516
+        }
+      },
+      {
+        "player": "Scoot Henderson",
+        "team": "POR",
+        "market": "Pts + Reb",
+        "line": 18.5,
+        "prices": {
+          "O": -115,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5348837209302325,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.5010179153094463,
+          "U": 0.4989820846905538
+        }
+      },
+      {
+        "player": "Sidy Cissoko",
+        "team": "POR",
+        "market": "Pts + Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -130,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5652173913043478,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5293760129659644,
+          "U": 0.47062398703403574
         }
       },
       {
@@ -73825,36 +73858,17 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": 108,
-          "U": -143
+          "O": -104,
+          "U": -127
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4807692307692308,
-          "U": 0.588477366255144
+          "O": 0.5098039215686274,
+          "U": 0.5594713656387665
         },
         "no_vig": {
-          "O": 0.4496336318555252,
-          "U": 0.5503663681444749
-        }
-      },
-      {
-        "player": "Sidy Cissoko",
-        "team": "POR",
-        "market": "Pts + Reb",
-        "line": 11.5,
-        "prices": {
-          "O": -117,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5391705069124424,
-          "U": 0.5305164319248826
-        },
-        "no_vig": {
-          "O": 0.5040451438048622,
-          "U": 0.4959548561951377
+          "O": 0.4767751837789805,
+          "U": 0.5232248162210195
         }
       },
       {
@@ -73863,38 +73877,19 @@
         "market": "Points",
         "line": 7.5,
         "prices": {
-          "O": -140
+          "O": -136
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.5833333333333334
+          "O": 0.576271186440678
         },
         "no_vig": null
       },
       {
-        "player": "Toumani Camara",
+        "player": "Sidy Cissoko",
         "team": "POR",
-        "market": "Points",
-        "line": 13.5,
-        "prices": {
-          "O": -127,
-          "U": -101
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5594713656387665,
-          "U": 0.5024875621890548
-        },
-        "no_vig": {
-          "O": 0.5268295703141123,
-          "U": 0.47317042968588763
-        }
-      },
-      {
-        "player": "Toumani Camara",
-        "team": "POR",
-        "market": "Pts + Reb + Ast",
-        "line": 20.5,
+        "market": "Pts + Reb",
+        "line": 11.5,
         "prices": {
           "O": -119,
           "U": -110
@@ -73910,86 +73905,48 @@
         }
       },
       {
+        "player": "Sidy Cissoko",
+        "team": "POR",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 113,
+          "U": -148
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4694835680751174,
+          "U": 0.5967741935483871
+        },
+        "no_vig": {
+          "O": 0.4403096370996378,
+          "U": 0.5596903629003622
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": -120,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5145711906744379,
+          "U": 0.48542880932556204
+        }
+      },
+      {
         "player": "Toumani Camara",
         "team": "POR",
         "market": "Pts + Reb",
         "line": 18.5,
-        "prices": {
-          "O": -125,
-          "U": -106
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5555555555555556,
-          "U": 0.5145631067961165
-        },
-        "no_vig": {
-          "O": 0.5191532258064516,
-          "U": 0.4808467741935484
-        }
-      },
-      {
-        "player": "Toumani Camara",
-        "team": "POR",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -129,
-          "U": -102
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5633187772925764,
-          "U": 0.504950495049505
-        },
-        "no_vig": {
-          "O": 0.5273190869354056,
-          "U": 0.47268091306459453
-        }
-      },
-      {
-        "player": "Toumani Camara",
-        "team": "POR",
-        "market": "Assists",
-        "line": 1.5,
-        "prices": {
-          "O": -124,
-          "U": -106
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5535714285714286,
-          "U": 0.5145631067961165
-        },
-        "no_vig": {
-          "O": 0.5182600227235838,
-          "U": 0.48173997727641615
-        }
-      },
-      {
-        "player": "Toumani Camara",
-        "team": "POR",
-        "market": "Reb + Ast",
-        "line": 6.5,
-        "prices": {
-          "O": -110,
-          "U": -119
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5238095238095238,
-          "U": 0.54337899543379
-        },
-        "no_vig": {
-          "O": 0.49083129584352075,
-          "U": 0.5091687041564792
-        }
-      },
-      {
-        "player": "Toumani Camara",
-        "team": "POR",
-        "market": "Pts + Ast",
-        "line": 15.5,
         "prices": {
           "O": -122,
           "U": -108
@@ -74007,47 +73964,142 @@
       {
         "player": "Toumani Camara",
         "team": "POR",
-        "market": "Threes",
-        "line": 2.5,
+        "market": "Reb + Ast",
+        "line": 6.5,
         "prices": {
-          "O": -133,
-          "U": 101
+          "O": -114,
+          "U": -115
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5708154506437768,
-          "U": 0.4975124378109453
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
         },
         "no_vig": {
-          "O": 0.5343073571442848,
-          "U": 0.46569264285571527
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Pts + Reb + Ast",
+        "line": 20.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5305164319248826
+        },
+        "no_vig": {
+          "O": 0.5030539946249695,
+          "U": 0.49694600537503053
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -125,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5555555555555556,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.5203045685279188,
+          "U": 0.4796954314720812
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -137,
+          "U": 104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5780590717299579,
+          "U": 0.49019607843137253
+        },
+        "no_vig": {
+          "O": 0.5411245353159851,
+          "U": 0.4588754646840148
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -134,
+          "U": 102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5726495726495726,
+          "U": 0.49504950495049505
+        },
+        "no_vig": {
+          "O": 0.5363398589205041,
+          "U": 0.46366014107949594
+        }
+      },
+      {
+        "player": "Toumani Camara",
+        "team": "POR",
+        "market": "Pts + Ast",
+        "line": 15.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5305164319248826
+        },
+        "no_vig": {
+          "O": 0.5030539946249695,
+          "U": 0.49694600537503053
         }
       }
     ],
-    "seen": "2026-12-15T17:19:17.069147+00:00"
+    "seen": "2026-12-15T21:14:58.142944+00:00"
   },
   "2026-12-15:SAS@CLE": {
     "source": "https://moonshotparlays.com/props/nba/spurs-vs-cavaliers/",
-    "quote": "2026-12-15T08:46:00-08:00",
+    "quote": "2026-12-15T12:52:00-08:00",
     "tip": "2026-12-15T17:00:00-08:00",
     "rows": [
       {
         "player": "Donovan Mitchell",
         "team": "CLE",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Threes",
+        "line": 2.5,
         "prices": {
-          "O": 102,
-          "U": -134
+          "O": 116,
+          "U": -152
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.49504950495049505,
-          "U": 0.5726495726495726
+          "O": 0.46296296296296297,
+          "U": 0.6031746031746031
         },
         "no_vig": {
-          "O": 0.46366014107949594,
-          "U": 0.5363398589205041
+          "O": 0.4342431761786601,
+          "U": 0.56575682382134
         }
       },
       {
@@ -74056,24 +74108,24 @@
         "market": "Assists",
         "line": 4.5,
         "prices": {
-          "O": -111,
-          "U": -119
+          "O": -118,
+          "U": -111
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5260663507109005,
-          "U": 0.54337899543379
+          "O": 0.5412844036697247,
+          "U": 0.5260663507109005
         },
         "no_vig": {
-          "O": 0.4919057833178194,
-          "U": 0.5080942166821806
+          "O": 0.5071288903372982,
+          "U": 0.4928711096627016
         }
       },
       {
         "player": "Donovan Mitchell",
         "team": "CLE",
         "market": "Points",
-        "line": 24.5,
+        "line": 25.5,
         "prices": {
           "O": -112,
           "U": -114
@@ -74091,77 +74143,20 @@
       {
         "player": "Donovan Mitchell",
         "team": "CLE",
-        "market": "Pts + Reb",
-        "line": 28.5,
+        "market": "Rebounds",
+        "line": 4.5,
         "prices": {
-          "O": -125,
-          "U": -106
+          "O": -119,
+          "U": -111
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5555555555555556,
-          "U": 0.5145631067961165
+          "O": 0.54337899543379,
+          "U": 0.5260663507109005
         },
         "no_vig": {
-          "O": 0.5191532258064516,
-          "U": 0.4808467741935484
-        }
-      },
-      {
-        "player": "Donovan Mitchell",
-        "team": "CLE",
-        "market": "Pts + Ast",
-        "line": 29.5,
-        "prices": {
-          "O": -107,
-          "U": -122
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5169082125603864,
-          "U": 0.5495495495495496
-        },
-        "no_vig": {
-          "O": 0.4846963761018609,
-          "U": 0.5153036238981391
-        }
-      },
-      {
-        "player": "Donovan Mitchell",
-        "team": "CLE",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 110,
-          "U": -145
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.47619047619047616,
-          "U": 0.5918367346938775
-        },
-        "no_vig": {
-          "O": 0.4458598726114649,
-          "U": 0.554140127388535
-        }
-      },
-      {
-        "player": "Donovan Mitchell",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 33.5,
-        "prices": {
-          "O": -118,
-          "U": -112
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5412844036697247,
-          "U": 0.5283018867924528
-        },
-        "no_vig": {
-          "O": 0.5060689431946916,
-          "U": 0.4939310568053083
+          "O": 0.5080942166821806,
+          "U": 0.4919057833178194
         }
       },
       {
@@ -74170,31 +74165,69 @@
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
-          "O": 115
+          "O": 100,
+          "U": -131
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5,
+          "U": 0.5670995670995671
+        },
+        "no_vig": {
+          "O": 0.4685598377281947,
+          "U": 0.5314401622718052
+        }
+      },
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 30.5,
+        "prices": {
+          "O": -110,
+          "U": -119
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5238095238095238,
+          "U": 0.54337899543379
+        },
+        "no_vig": {
+          "O": 0.49083129584352075,
+          "U": 0.5091687041564792
+        }
+      },
+      {
+        "player": "Donovan Mitchell",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 34.5,
+        "prices": {
+          "O": -128
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.46511627906976744
+          "O": 0.5614035087719298
         },
         "no_vig": null
       },
       {
         "player": "Evan Mobley",
         "team": "CLE",
-        "market": "Assists",
-        "line": 3.5,
+        "market": "Rebounds",
+        "line": 7.5,
         "prices": {
-          "O": 123,
-          "U": -163
+          "O": -140,
+          "U": 107
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4484304932735426,
-          "U": 0.6197718631178707
+          "O": 0.5833333333333334,
+          "U": 0.4830917874396135
         },
         "no_vig": {
-          "O": 0.4197991987102747,
-          "U": 0.5802008012897253
+          "O": 0.5469988674971688,
+          "U": 0.4530011325028312
         }
       },
       {
@@ -74203,17 +74236,36 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 148,
-          "U": -197
+          "O": 154,
+          "U": -205
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4032258064516129,
-          "U": 0.6632996632996633
+          "O": 0.3937007874015748,
+          "U": 0.6721311475409836
         },
         "no_vig": {
-          "O": 0.37807424003258827,
-          "U": 0.6219257599674118
+          "O": 0.36938355334867384,
+          "U": 0.6306164466513261
+        }
+      },
+      {
+        "player": "Evan Mobley",
+        "team": "CLE",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": 130,
+          "U": -172
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.43478260869565216,
+          "U": 0.6323529411764706
+        },
+        "no_vig": {
+          "O": 0.4074295985620132,
+          "U": 0.5925704014379869
         }
       },
       {
@@ -74222,36 +74274,17 @@
         "market": "Reb + Ast",
         "line": 11.5,
         "prices": {
-          "O": 103,
-          "U": -135
+          "O": 101,
+          "U": -133
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.49261083743842365,
-          "U": 0.574468085106383
+          "O": 0.4975124378109453,
+          "U": 0.5708154506437768
         },
         "no_vig": {
-          "O": 0.46164423926922693,
-          "U": 0.538355760730773
-        }
-      },
-      {
-        "player": "Evan Mobley",
-        "team": "CLE",
-        "market": "Rebounds",
-        "line": 7.5,
-        "prices": {
-          "O": -139,
-          "U": 105
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5815899581589958,
-          "U": 0.4878048780487805
-        },
-        "no_vig": {
-          "O": 0.5438496039698445,
-          "U": 0.45615039603015556
+          "O": 0.46569264285571527,
+          "U": 0.5343073571442848
         }
       },
       {
@@ -74260,17 +74293,17 @@
         "market": "Pts + Reb",
         "line": 22.5,
         "prices": {
-          "O": -128,
-          "U": -103
+          "O": -124,
+          "U": -106
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5614035087719298,
-          "U": 0.5073891625615764
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
         },
         "no_vig": {
-          "O": 0.5252688606776097,
-          "U": 0.4747311393223902
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
         }
       },
       {
@@ -74279,17 +74312,17 @@
         "market": "Pts + Reb + Ast",
         "line": 26.5,
         "prices": {
-          "O": -108,
-          "U": -122
+          "O": -107,
+          "U": -123
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5192307692307693,
-          "U": 0.5495495495495496
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
         },
         "no_vig": {
-          "O": 0.48581617766250607,
-          "U": 0.5141838223374939
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
         }
       },
       {
@@ -74315,76 +74348,19 @@
         "player": "Evan Mobley",
         "team": "CLE",
         "market": "Pts + Ast",
-        "line": 18.5,
+        "line": 17.5,
         "prices": {
-          "O": -104,
-          "U": -127
+          "O": -127,
+          "U": -104
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5098039215686274,
-          "U": 0.5594713656387665
+          "O": 0.5594713656387665,
+          "U": 0.5098039215686274
         },
         "no_vig": {
-          "O": 0.4767751837789805,
-          "U": 0.5232248162210195
-        }
-      },
-      {
-        "player": "James Harden",
-        "team": "CLE",
-        "market": "Reb + Ast",
-        "line": 10.5,
-        "prices": {
-          "O": -125,
-          "U": -106
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5555555555555556,
-          "U": 0.5145631067961165
-        },
-        "no_vig": {
-          "O": 0.5191532258064516,
-          "U": 0.4808467741935484
-        }
-      },
-      {
-        "player": "James Harden",
-        "team": "CLE",
-        "market": "Pts + Ast",
-        "line": 23.5,
-        "prices": {
-          "O": -113,
-          "U": -117
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5391705069124424
-        },
-        "no_vig": {
-          "O": 0.4959548561951377,
-          "U": 0.5040451438048622
-        }
-      },
-      {
-        "player": "James Harden",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 28.5,
-        "prices": {
-          "O": -104,
-          "U": -127
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5098039215686274,
-          "U": 0.5594713656387665
-        },
-        "no_vig": {
-          "O": 0.4767751837789805,
-          "U": 0.5232248162210195
+          "O": 0.5232248162210195,
+          "U": 0.4767751837789805
         }
       },
       {
@@ -74393,17 +74369,17 @@
         "market": "Rebounds",
         "line": 4.5,
         "prices": {
-          "O": -109,
-          "U": -120
+          "O": -135,
+          "U": 102
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5215311004784688,
-          "U": 0.5454545454545454
+          "O": 0.574468085106383,
+          "U": 0.49504950495049505
         },
         "no_vig": {
-          "O": 0.4887892376681614,
-          "U": 0.5112107623318386
+          "O": 0.5371282253299192,
+          "U": 0.4628717746700807
         }
       },
       {
@@ -74412,36 +74388,55 @@
         "market": "Assists",
         "line": 6.5,
         "prices": {
-          "O": 114,
-          "U": -151
+          "O": 107,
+          "U": -141
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4672897196261682,
-          "U": 0.601593625498008
+          "O": 0.4830917874396135,
+          "U": 0.5850622406639004
         },
         "no_vig": {
-          "O": 0.43717560176960324,
-          "U": 0.5628243982303968
+          "O": 0.4522679077448533,
+          "U": 0.5477320922551466
+        }
+      },
+      {
+        "player": "James Harden",
+        "team": "CLE",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": -111,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4958445875753168,
+          "U": 0.5041554124246831
         }
       },
       {
         "player": "James Harden",
         "team": "CLE",
         "market": "Pts + Reb",
-        "line": 21.5,
+        "line": 22.5,
         "prices": {
-          "O": -118,
-          "U": -111
+          "O": -114,
+          "U": -116
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5412844036697247,
-          "U": 0.5260663507109005
+          "O": 0.5327102803738317,
+          "U": 0.5370370370370371
         },
         "no_vig": {
-          "O": 0.5071288903372982,
-          "U": 0.4928711096627016
+          "O": 0.49797767351561234,
+          "U": 0.5020223264843877
         }
       },
       {
@@ -74450,74 +74445,131 @@
         "market": "Threes",
         "line": 2.5,
         "prices": {
-          "O": 115,
-          "U": -151
+          "O": 117,
+          "U": -154
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.46511627906976744,
-          "U": 0.601593625498008
+          "O": 0.4608294930875576,
+          "U": 0.6062992125984252
         },
         "no_vig": {
-          "O": 0.4360288369669069,
-          "U": 0.563971163033093
+          "O": 0.43184059301574346,
+          "U": 0.5681594069842565
         }
       },
       {
-        "player": "Jarrett Allen",
+        "player": "James Harden",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 28.5,
+        "prices": {
+          "O": -126,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.521186440677966,
+          "U": 0.4788135593220339
+        }
+      },
+      {
+        "player": "James Harden",
         "team": "CLE",
         "market": "Pts + Ast",
-        "line": 12.5,
+        "line": 23.5,
         "prices": {
-          "O": -122,
-          "U": -108
+          "O": -127,
+          "U": -104
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5495495495495496,
-          "U": 0.5192307692307693
+          "O": 0.5594713656387665,
+          "U": 0.5098039215686274
         },
         "no_vig": {
-          "O": 0.5141838223374939,
-          "U": 0.48581617766250607
+          "O": 0.5232248162210195,
+          "U": 0.4767751837789805
         }
       },
       {
         "player": "Jarrett Allen",
         "team": "CLE",
-        "market": "Points",
-        "line": 11.5,
+        "market": "Assists",
+        "line": 1.5,
         "prices": {
-          "O": -105,
+          "O": -108,
           "U": -121
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5121951219512195,
+          "O": 0.5192307692307693,
           "U": 0.5475113122171946
         },
         "no_vig": {
-          "O": 0.4833368048323266,
-          "U": 0.5166631951676735
+          "O": 0.48674443266171785,
+          "U": 0.513255567338282
         }
       },
       {
         "player": "Jarrett Allen",
         "team": "CLE",
         "market": "Pts + Reb + Ast",
-        "line": 20.5,
+        "line": 22.5,
         "prices": {
-          "O": -118,
-          "U": -111
+          "O": -104,
+          "U": -126
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5412844036697247,
-          "U": 0.5260663507109005
+          "O": 0.5098039215686274,
+          "U": 0.5575221238938053
         },
         "no_vig": {
-          "O": 0.5071288903372982,
-          "U": 0.4928711096627016
+          "O": 0.4776459112339457,
+          "U": 0.5223540887660543
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": 101,
+          "U": -128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4975124378109453,
+          "U": 0.5614035087719298
+        },
+        "no_vig": {
+          "O": 0.46983184965380814,
+          "U": 0.5301681503461919
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -121,
+          "U": -109
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5215311004784688
+        },
+        "no_vig": {
+          "O": 0.5121511604358217,
+          "U": 0.48784883956417835
         }
       },
       {
@@ -74526,36 +74578,55 @@
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
-          "O": 105,
-          "U": -138
+          "O": -126,
+          "U": -105
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4878048780487805,
-          "U": 0.5798319327731093
+          "O": 0.5575221238938053,
+          "U": 0.5121951219512195
         },
         "no_vig": {
-          "O": 0.45690151660587436,
-          "U": 0.5430984833941255
+          "O": 0.521186440677966,
+          "U": 0.4788135593220339
         }
       },
       {
         "player": "Jarrett Allen",
         "team": "CLE",
         "market": "Rebounds",
-        "line": 7.5,
+        "line": 8.5,
         "prices": {
-          "O": -114,
-          "U": -115
+          "O": 108,
+          "U": -142
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5327102803738317,
-          "U": 0.5348837209302325
+          "O": 0.4807692307692308,
+          "U": 0.5867768595041323
         },
         "no_vig": {
-          "O": 0.4989820846905538,
-          "U": 0.5010179153094463
+          "O": 0.45034985856781296,
+          "U": 0.5496501414321869
+        }
+      },
+      {
+        "player": "Jarrett Allen",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 20.5,
+        "prices": {
+          "O": -116,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.5020223264843877,
+          "U": 0.49797767351561234
         }
       },
       {
@@ -74564,17 +74635,17 @@
         "market": "Points",
         "line": 9.5,
         "prices": {
-          "O": 101,
-          "U": -129
+          "O": -116,
+          "U": -110
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4975124378109453,
-          "U": 0.5633187772925764
+          "O": 0.5370370370370371,
+          "U": 0.5238095238095238
         },
         "no_vig": {
-          "O": 0.468983595813963,
-          "U": 0.5310164041860369
+          "O": 0.5062344139650873,
+          "U": 0.4937655860349127
         }
       },
       {
@@ -74599,72 +74670,72 @@
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Points",
+        "line": 11.5,
         "prices": {
-          "O": 120,
-          "U": -158
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.45454545454545453,
-          "U": 0.6124031007751938
-        },
-        "no_vig": {
-          "O": 0.4260237780713342,
-          "U": 0.5739762219286657
-        }
-      },
-      {
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Assists",
-        "line": 1.5,
-        "prices": {
-          "O": -154
+          "O": 110
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.6062992125984252
+          "O": 0.47619047619047616
         },
         "no_vig": null
       },
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 16.5,
+        "market": "Rebounds",
+        "line": 4.5,
         "prices": {
           "O": -105,
-          "U": -126
+          "U": -125
         },
         "is_two_way": true,
         "raw_implied": {
           "O": 0.5121951219512195,
-          "U": 0.5575221238938053
+          "U": 0.5555555555555556
         },
         "no_vig": {
-          "O": 0.4788135593220339,
-          "U": 0.521186440677966
+          "O": 0.4796954314720812,
+          "U": 0.5203045685279188
         }
       },
       {
         "player": "Peyton Watson",
         "team": "CLE",
         "market": "Pts + Reb",
-        "line": 14.5,
+        "line": 15.5,
         "prices": {
-          "O": -106,
-          "U": -124
+          "O": -113,
+          "U": -117
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5145631067961165,
-          "U": 0.5535714285714286
+          "O": 0.5305164319248826,
+          "U": 0.5391705069124424
         },
         "no_vig": {
-          "O": 0.48173997727641615,
-          "U": 0.5182600227235838
+          "O": 0.4959548561951377,
+          "U": 0.5040451438048622
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Pts + Reb + Ast",
+        "line": 17.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
         }
       },
       {
@@ -74673,36 +74744,55 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 140,
-          "U": -186
+          "O": 118,
+          "U": -155
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4166666666666667,
-          "U": 0.6503496503496503
+          "O": 0.45871559633027525,
+          "U": 0.6078431372549019
         },
         "no_vig": {
-          "O": 0.39049699617695255,
-          "U": 0.6095030038230476
+          "O": 0.4300893911283522,
+          "U": 0.5699106088716478
         }
       },
       {
-        "player": "Peyton Watson",
+        "player": "Sam Merrill",
         "team": "CLE",
-        "market": "Reb + Ast",
-        "line": 5.5,
+        "market": "Rebounds",
+        "line": 2.5,
         "prices": {
-          "O": -149,
-          "U": 113
+          "O": 106,
+          "U": -139
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5983935742971888,
-          "U": 0.4694835680751174
+          "O": 0.4854368932038835,
+          "U": 0.5815899581589958
         },
         "no_vig": {
-          "O": 0.5603580698130197,
-          "U": 0.4396419301869802
+          "O": 0.45494346518445195,
+          "U": 0.545056534815548
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 4.5,
+        "prices": {
+          "O": -101,
+          "U": -131
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5024875621890548,
+          "U": 0.5670995670995671
+        },
+        "no_vig": {
+          "O": 0.46979581974145224,
+          "U": 0.5302041802585478
         }
       },
       {
@@ -74711,23 +74801,156 @@
         "market": "Points",
         "line": 7.5,
         "prices": {
-          "O": -103,
-          "U": -124
+          "O": -119,
+          "U": -107
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5073891625615764,
-          "U": 0.5535714285714286
+          "O": 0.54337899543379,
+          "U": 0.5169082125603864
         },
         "no_vig": {
-          "O": 0.47823563551944287,
-          "U": 0.5217643644805572
+          "O": 0.512482836100362,
+          "U": 0.487517163899638
         }
       },
       {
         "player": "Sam Merrill",
         "team": "CLE",
-        "market": "Rebounds",
+        "market": "Pts + Reb + Ast",
+        "line": 12.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5121951219512195,
+          "U": 0.5555555555555556
+        },
+        "no_vig": {
+          "O": 0.4796954314720812,
+          "U": 0.5203045685279188
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Pts + Ast",
+        "line": 9.5,
+        "prices": {
+          "O": -121,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.513255567338282,
+          "U": 0.48674443266171785
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Pts + Reb",
+        "line": 10.5,
+        "prices": {
+          "O": -102,
+          "U": -129
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.504950495049505,
+          "U": 0.5633187772925764
+        },
+        "no_vig": {
+          "O": 0.47268091306459453,
+          "U": 0.5273190869354056
+        }
+      },
+      {
+        "player": "Sam Merrill",
+        "team": "CLE",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Devin Vassell",
+        "team": "SAS",
+        "market": "Pts + Reb",
+        "line": 16.5,
+        "prices": {
+          "O": -126,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.521186440677966,
+          "U": 0.4788135593220339
+        }
+      },
+      {
+        "player": "Devin Vassell",
+        "team": "SAS",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Devin Vassell",
+        "team": "SAS",
+        "market": "Pts + Ast",
+        "line": 16.5,
+        "prices": {
+          "O": -101,
+          "U": -130
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5024875621890548,
+          "U": 0.5652173913043478
+        },
+        "no_vig": {
+          "O": 0.47062398703403574,
+          "U": 0.5293760129659644
+        }
+      },
+      {
+        "player": "Devin Vassell",
+        "team": "SAS",
+        "market": "Threes",
         "line": 2.5,
         "prices": {
           "O": 129,
@@ -74744,117 +74967,22 @@
         }
       },
       {
-        "player": "Sam Merrill",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 11.5,
-        "prices": {
-          "O": -111,
-          "U": -118
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5260663507109005,
-          "U": 0.5412844036697247
-        },
-        "no_vig": {
-          "O": 0.4928711096627016,
-          "U": 0.5071288903372982
-        }
-      },
-      {
-        "player": "Sam Merrill",
-        "team": "CLE",
-        "market": "Pts + Reb",
-        "line": 9.5,
-        "prices": {
-          "O": -112,
-          "U": -117
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5391705069124424
-        },
-        "no_vig": {
-          "O": 0.494909179767044,
-          "U": 0.5050908202329559
-        }
-      },
-      {
-        "player": "Sam Merrill",
-        "team": "CLE",
-        "market": "Pts + Ast",
-        "line": 9.5,
-        "prices": {
-          "O": 100,
-          "U": -131
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5,
-          "U": 0.5670995670995671
-        },
-        "no_vig": {
-          "O": 0.4685598377281947,
-          "U": 0.5314401622718052
-        }
-      },
-      {
-        "player": "Sam Merrill",
-        "team": "CLE",
-        "market": "Threes",
-        "line": 1.5,
-        "prices": {
-          "O": -102,
-          "U": -129
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.504950495049505,
-          "U": 0.5633187772925764
-        },
-        "no_vig": {
-          "O": 0.47268091306459453,
-          "U": 0.5273190869354056
-        }
-      },
-      {
         "player": "Devin Vassell",
         "team": "SAS",
-        "market": "Threes",
-        "line": 2.5,
+        "market": "Rebounds",
+        "line": 4.5,
         "prices": {
-          "O": 124,
-          "U": -164
+          "O": 125,
+          "U": -165
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.44642857142857145,
-          "U": 0.6212121212121212
+          "O": 0.4444444444444444,
+          "U": 0.6226415094339622
         },
         "no_vig": {
-          "O": 0.41814495691839837,
-          "U": 0.5818550430816016
-        }
-      },
-      {
-        "player": "Devin Vassell",
-        "team": "SAS",
-        "market": "Pts + Reb",
-        "line": 16.5,
-        "prices": {
-          "O": -117,
-          "U": -112
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5391705069124424,
-          "U": 0.5283018867924528
-        },
-        "no_vig": {
-          "O": 0.5050908202329559,
-          "U": 0.494909179767044
+          "O": 0.4165029469548134,
+          "U": 0.5834970530451867
         }
       },
       {
@@ -74863,36 +74991,36 @@
         "market": "Reb + Ast",
         "line": 7.5,
         "prices": {
-          "O": 110,
-          "U": -145
+          "O": 103,
+          "U": -136
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.47619047619047616,
-          "U": 0.5918367346938775
+          "O": 0.49261083743842365,
+          "U": 0.576271186440678
         },
         "no_vig": {
-          "O": 0.4458598726114649,
-          "U": 0.554140127388535
+          "O": 0.46086548976722386,
+          "U": 0.5391345102327761
         }
       },
       {
         "player": "Devin Vassell",
         "team": "SAS",
-        "market": "Rebounds",
+        "market": "Assists",
         "line": 3.5,
         "prices": {
-          "O": -162,
-          "U": 122
+          "O": 126,
+          "U": -166
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.6183206106870229,
-          "U": 0.45045045045045046
+          "O": 0.4424778761061947,
+          "U": 0.6240601503759399
         },
         "no_vig": {
-          "O": 0.5785341998584389,
-          "U": 0.421465800141561
+          "O": 0.41487304261026886,
+          "U": 0.5851269573897311
         }
       },
       {
@@ -74901,88 +75029,31 @@
         "market": "Pts + Reb + Ast",
         "line": 19.5,
         "prices": {
-          "O": -122,
-          "U": -108
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5495495495495496,
-          "U": 0.5192307692307693
-        },
-        "no_vig": {
-          "O": 0.5141838223374939,
-          "U": 0.48581617766250607
-        }
-      },
-      {
-        "player": "Devin Vassell",
-        "team": "SAS",
-        "market": "Points",
-        "line": 12.5,
-        "prices": {
-          "O": -110,
-          "U": -115
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5238095238095238,
-          "U": 0.5348837209302325
-        },
-        "no_vig": {
-          "O": 0.4947698744769875,
-          "U": 0.5052301255230125
-        }
-      },
-      {
-        "player": "Devin Vassell",
-        "team": "SAS",
-        "market": "Pts + Ast",
-        "line": 15.5,
-        "prices": {
-          "O": -118,
-          "U": -112
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5412844036697247,
-          "U": 0.5283018867924528
-        },
-        "no_vig": {
-          "O": 0.5060689431946916,
-          "U": 0.4939310568053083
-        }
-      },
-      {
-        "player": "Devin Vassell",
-        "team": "SAS",
-        "market": "Assists",
-        "line": 3.5,
-        "prices": {
-          "O": 140
+          "O": -136
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.4166666666666667
+          "O": 0.576271186440678
         },
         "no_vig": null
       },
       {
         "player": "Dylan Harper",
         "team": "SAS",
-        "market": "Rebounds",
-        "line": 4.5,
+        "market": "Threes",
+        "line": 1.5,
         "prices": {
-          "O": -112,
-          "U": -117
+          "O": 160,
+          "U": -213
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5391705069124424
+          "O": 0.38461538461538464,
+          "U": 0.6805111821086262
         },
         "no_vig": {
-          "O": 0.494909179767044,
-          "U": 0.5050908202329559
+          "O": 0.3610982925703738,
+          "U": 0.6389017074296262
         }
       },
       {
@@ -74991,55 +75062,17 @@
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
-          "O": -103,
-          "U": -127
+          "O": -108,
+          "U": -122
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5073891625615764,
-          "U": 0.5594713656387665
+          "O": 0.5192307692307693,
+          "U": 0.5495495495495496
         },
         "no_vig": {
-          "O": 0.4755909035433872,
-          "U": 0.5244090964566128
-        }
-      },
-      {
-        "player": "Dylan Harper",
-        "team": "SAS",
-        "market": "Assists",
-        "line": 4.5,
-        "prices": {
-          "O": -121,
-          "U": -108
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5475113122171946,
-          "U": 0.5192307692307693
-        },
-        "no_vig": {
-          "O": 0.513255567338282,
-          "U": 0.48674443266171785
-        }
-      },
-      {
-        "player": "Dylan Harper",
-        "team": "SAS",
-        "market": "Pts + Reb",
-        "line": 22.5,
-        "prices": {
-          "O": -113,
-          "U": -116
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5370370370370371
-        },
-        "no_vig": {
-          "O": 0.49694600537503053,
-          "U": 0.5030539946249695
+          "O": 0.48581617766250607,
+          "U": 0.5141838223374939
         }
       },
       {
@@ -75048,50 +75081,112 @@
         "market": "Pts + Reb + Ast",
         "line": 27.5,
         "prices": {
-          "O": -112,
-          "U": -118
+          "O": -123,
+          "U": -107
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5283018867924528,
-          "U": 0.5412844036697247
+          "O": 0.5515695067264574,
+          "U": 0.5169082125603864
         },
         "no_vig": {
-          "O": 0.4939310568053083,
-          "U": 0.5060689431946916
+          "O": 0.5162199424192044,
+          "U": 0.4837800575807955
         }
       },
       {
         "player": "Dylan Harper",
         "team": "SAS",
-        "market": "Threes",
-        "line": 0.5,
+        "market": "Rebounds",
+        "line": 4.5,
         "prices": {
-          "O": -267
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.7275204359673024
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Julian Champagnie",
-        "team": "SAS",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 122,
-          "U": -161
+          "O": -116,
+          "U": -113
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.45045045045045046,
-          "U": 0.6168582375478927
+          "O": 0.5370370370370371,
+          "U": 0.5305164319248826
         },
         "no_vig": {
-          "O": 0.42204327156301547,
-          "U": 0.5779567284369846
+          "O": 0.5030539946249695,
+          "U": 0.49694600537503053
+        }
+      },
+      {
+        "player": "Dylan Harper",
+        "team": "SAS",
+        "market": "Pts + Reb",
+        "line": 22.5,
+        "prices": {
+          "O": -125,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5555555555555556,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.5203045685279188,
+          "U": 0.4796954314720812
+        }
+      },
+      {
+        "player": "Dylan Harper",
+        "team": "SAS",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -105,
+          "U": -121
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5121951219512195,
+          "U": 0.5475113122171946
+        },
+        "no_vig": {
+          "O": 0.4833368048323266,
+          "U": 0.5166631951676735
+        }
+      },
+      {
+        "player": "Dylan Harper",
+        "team": "SAS",
+        "market": "Pts + Ast",
+        "line": 23.5,
+        "prices": {
+          "O": -105,
+          "U": -125
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5121951219512195,
+          "U": 0.5555555555555556
+        },
+        "no_vig": {
+          "O": 0.4796954314720812,
+          "U": 0.5203045685279188
+        }
+      },
+      {
+        "player": "Dylan Harper",
+        "team": "SAS",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -123,
+          "U": -107
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5169082125603864
+        },
+        "no_vig": {
+          "O": 0.5162199424192044,
+          "U": 0.4837800575807955
         }
       },
       {
@@ -75100,51 +75195,13 @@
         "market": "Assists",
         "line": 1.5,
         "prices": {
-          "O": -132
+          "O": -134
         },
         "is_two_way": false,
         "raw_implied": {
-          "O": 0.5689655172413793
+          "O": 0.5726495726495726
         },
         "no_vig": null
-      },
-      {
-        "player": "Julian Champagnie",
-        "team": "SAS",
-        "market": "Pts + Reb + Ast",
-        "line": 17.5,
-        "prices": {
-          "O": -108,
-          "U": -121
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5192307692307693,
-          "U": 0.5475113122171946
-        },
-        "no_vig": {
-          "O": 0.48674443266171785,
-          "U": 0.513255567338282
-        }
-      },
-      {
-        "player": "Julian Champagnie",
-        "team": "SAS",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -155,
-          "U": 118
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.6078431372549019,
-          "U": 0.45871559633027525
-        },
-        "no_vig": {
-          "O": 0.5699106088716478,
-          "U": 0.4300893911283522
-        }
       },
       {
         "player": "Julian Champagnie",
@@ -75169,73 +75226,140 @@
         "player": "Julian Champagnie",
         "team": "SAS",
         "market": "Points",
-        "line": 9.5,
+        "line": 10.5,
         "prices": {
-          "O": -139
+          "O": -118,
+          "U": -108
         },
-        "is_two_way": false,
+        "is_two_way": true,
         "raw_implied": {
-          "O": 0.5815899581589958
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
         },
-        "no_vig": null
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Julian Champagnie",
+        "team": "SAS",
+        "market": "Pts + Ast",
+        "line": 12.5,
+        "prices": {
+          "O": -113,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5305164319248826,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49694600537503053,
+          "U": 0.5030539946249695
+        }
+      },
+      {
+        "player": "Julian Champagnie",
+        "team": "SAS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -102,
+          "U": -128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.504950495049505,
+          "U": 0.5614035087719298
+        },
+        "no_vig": {
+          "O": 0.4735298908617039,
+          "U": 0.5264701091382962
+        }
+      },
+      {
+        "player": "Julian Champagnie",
+        "team": "SAS",
+        "market": "Pts + Reb + Ast",
+        "line": 17.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5101214574898786,
+          "U": 0.48987854251012153
+        }
+      },
+      {
+        "player": "Julian Champagnie",
+        "team": "SAS",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": 119,
+          "U": -157
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45662100456621,
+          "U": 0.6108949416342413
+        },
+        "no_vig": {
+          "O": 0.42774162408668004,
+          "U": 0.57225837591332
+        }
       },
       {
         "player": "Julian Champagnie",
         "team": "SAS",
         "market": "Pts + Reb",
-        "line": 14.5,
+        "line": 15.5,
         "prices": {
-          "O": -144
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.5901639344262295
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Stephon Castle",
-        "team": "SAS",
-        "market": "Rebounds",
-        "line": 5.5,
-        "prices": {
-          "O": -106,
-          "U": -125
+          "O": -124,
+          "U": -106
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5145631067961165,
-          "U": 0.5555555555555556
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
         },
         "no_vig": {
-          "O": 0.4808467741935484,
-          "U": 0.5191532258064516
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
         }
       },
       {
         "player": "Stephon Castle",
         "team": "SAS",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Points",
+        "line": 17.5,
         "prices": {
-          "O": -172,
-          "U": 130
+          "O": -124,
+          "U": -103
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.6323529411764706,
-          "U": 0.43478260869565216
+          "O": 0.5535714285714286,
+          "U": 0.5073891625615764
         },
         "no_vig": {
-          "O": 0.5925704014379869,
-          "U": 0.4074295985620132
+          "O": 0.5217643644805572,
+          "U": 0.47823563551944287
         }
       },
       {
         "player": "Stephon Castle",
         "team": "SAS",
-        "market": "Pts + Reb + Ast",
-        "line": 30.5,
+        "market": "Pts + Reb",
+        "line": 23.5,
         "prices": {
           "O": -122,
           "U": -108
@@ -75253,58 +75377,20 @@
       {
         "player": "Stephon Castle",
         "team": "SAS",
-        "market": "Points",
-        "line": 17.5,
-        "prices": {
-          "O": -113,
-          "U": -113
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5305164319248826,
-          "U": 0.5305164319248826
-        },
-        "no_vig": {
-          "O": 0.5,
-          "U": 0.5
-        }
-      },
-      {
-        "player": "Stephon Castle",
-        "team": "SAS",
         "market": "Assists",
         "line": 7.5,
         "prices": {
-          "O": -102,
-          "U": -128
+          "O": -104,
+          "U": -127
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.504950495049505,
-          "U": 0.5614035087719298
+          "O": 0.5098039215686274,
+          "U": 0.5594713656387665
         },
         "no_vig": {
-          "O": 0.4735298908617039,
-          "U": 0.5264701091382962
-        }
-      },
-      {
-        "player": "Stephon Castle",
-        "team": "SAS",
-        "market": "Pts + Reb",
-        "line": 23.5,
-        "prices": {
-          "O": -109,
-          "U": -121
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5215311004784688,
-          "U": 0.5475113122171946
-        },
-        "no_vig": {
-          "O": 0.48784883956417835,
-          "U": 0.5121511604358217
+          "O": 0.4767751837789805,
+          "U": 0.5232248162210195
         }
       },
       {
@@ -75313,17 +75399,131 @@
         "market": "Pts + Ast",
         "line": 25.5,
         "prices": {
-          "O": -106,
-          "U": -124
+          "O": -117,
+          "U": -112
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5145631067961165,
-          "U": 0.5535714285714286
+          "O": 0.5391705069124424,
+          "U": 0.5283018867924528
         },
         "no_vig": {
-          "O": 0.48173997727641615,
-          "U": 0.5182600227235838
+          "O": 0.5050908202329559,
+          "U": 0.494909179767044
+        }
+      },
+      {
+        "player": "Stephon Castle",
+        "team": "SAS",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": -114,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49797767351561234,
+          "U": 0.5020223264843877
+        }
+      },
+      {
+        "player": "Stephon Castle",
+        "team": "SAS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -186,
+          "U": 140
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6503496503496503,
+          "U": 0.4166666666666667
+        },
+        "no_vig": {
+          "O": 0.6095030038230476,
+          "U": 0.39049699617695255
+        }
+      },
+      {
+        "player": "Stephon Castle",
+        "team": "SAS",
+        "market": "Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": 102,
+          "U": -134
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.49504950495049505,
+          "U": 0.5726495726495726
+        },
+        "no_vig": {
+          "O": 0.46366014107949594,
+          "U": 0.5363398589205041
+        }
+      },
+      {
+        "player": "Victor Wembanyama",
+        "team": "SAS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 115,
+          "U": -152
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.46511627906976744,
+          "U": 0.6031746031746031
+        },
+        "no_vig": {
+          "O": 0.43538355217691777,
+          "U": 0.5646164478230822
+        }
+      },
+      {
+        "player": "Victor Wembanyama",
+        "team": "SAS",
+        "market": "Pts + Reb + Ast",
+        "line": 49.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5305164319248826
+        },
+        "no_vig": {
+          "O": 0.5030539946249695,
+          "U": 0.49694600537503053
+        }
+      },
+      {
+        "player": "Victor Wembanyama",
+        "team": "SAS",
+        "market": "Points",
+        "line": 32.5,
+        "prices": {
+          "O": -114,
+          "U": -112
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5283018867924528
+        },
+        "no_vig": {
+          "O": 0.5020774472328402,
+          "U": 0.4979225527671597
         }
       },
       {
@@ -75351,124 +75551,58 @@
         "market": "Reb + Ast",
         "line": 16.5,
         "prices": {
-          "O": -119,
-          "U": -111
+          "O": -124,
+          "U": -106
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.54337899543379,
-          "U": 0.5260663507109005
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
         },
         "no_vig": {
-          "O": 0.5080942166821806,
-          "U": 0.4919057833178194
-        }
-      },
-      {
-        "player": "Victor Wembanyama",
-        "team": "SAS",
-        "market": "Threes",
-        "line": 2.5,
-        "prices": {
-          "O": 123,
-          "U": -162
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4484304932735426,
-          "U": 0.6183206106870229
-        },
-        "no_vig": {
-          "O": 0.4203703109456728,
-          "U": 0.5796296890543273
-        }
-      },
-      {
-        "player": "Victor Wembanyama",
-        "team": "SAS",
-        "market": "Pts + Reb + Ast",
-        "line": 48.5,
-        "prices": {
-          "O": -116,
-          "U": -114
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5370370370370371,
-          "U": 0.5327102803738317
-        },
-        "no_vig": {
-          "O": 0.5020223264843877,
-          "U": 0.49797767351561234
-        }
-      },
-      {
-        "player": "Victor Wembanyama",
-        "team": "SAS",
-        "market": "Points",
-        "line": 31.5,
-        "prices": {
-          "O": -117,
-          "U": -109
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5391705069124424,
-          "U": 0.5215311004784688
-        },
-        "no_vig": {
-          "O": 0.5083149711054754,
-          "U": 0.4916850288945246
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
         }
       },
       {
         "player": "Victor Wembanyama",
         "team": "SAS",
         "market": "Pts + Ast",
-        "line": 35.5,
+        "line": 36.5,
         "prices": {
-          "O": -109,
-          "U": -121
+          "O": -108,
+          "U": -122
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5215311004784688,
-          "U": 0.5475113122171946
+          "O": 0.5192307692307693,
+          "U": 0.5495495495495496
         },
         "no_vig": {
-          "O": 0.48784883956417835,
-          "U": 0.5121511604358217
+          "O": 0.48581617766250607,
+          "U": 0.5141838223374939
         }
       },
       {
         "player": "Victor Wembanyama",
         "team": "SAS",
-        "market": "Pts + Reb",
-        "line": 44.5,
-        "prices": {
-          "O": -125
-        },
-        "is_two_way": false,
-        "raw_implied": {
-          "O": 0.5555555555555556
-        },
-        "no_vig": null
-      },
-      {
-        "player": "Victor Wembanyama",
-        "team": "SAS",
         "market": "Rebounds",
-        "line": 12.5,
+        "line": 13.5,
         "prices": {
-          "O": -148
+          "O": -101,
+          "U": -131
         },
-        "is_two_way": false,
+        "is_two_way": true,
         "raw_implied": {
-          "O": 0.5967741935483871
+          "O": 0.5024875621890548,
+          "U": 0.5670995670995671
         },
-        "no_vig": null
+        "no_vig": {
+          "O": 0.46979581974145224,
+          "U": 0.5302041802585478
+        }
       }
     ],
-    "seen": "2026-12-15T17:19:17.116864+00:00"
+    "seen": "2026-12-15T21:14:58.158322+00:00"
   }
 }
