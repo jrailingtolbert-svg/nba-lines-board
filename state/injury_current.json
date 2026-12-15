@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_45PM.pdf",
-  "published_at": "2026-12-15T00:45:00+00:00",
-  "checked_at": "2026-12-15T00:53:25.746601+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_45PM.pdf",
+  "published_at": "2026-12-15T01:45:00+00:00",
+  "checked_at": "2026-12-15T01:51:02.079669+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -561,6 +561,16 @@
             "reason": "Injury/Illness - Left Ankle Soreness"
           },
           {
+            "player": "Duop Reath",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Pat Spencer",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Mark Williams",
             "status": "Out",
             "reason": "Injury/Illness - Left Shoulder Surgery"
@@ -634,7 +644,7 @@
           },
           {
             "player": "Jaren Jackson Jr.",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right MCL Tear"
           }
         ]
@@ -776,8 +786,39 @@
         ]
       },
       "POR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Toumani Camara",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Jrue Holiday",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Strain"
+          },
+          {
+            "player": "Vit Krejci",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Fracture"
+          },
+          {
+            "player": "Damian Lillard",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Right Calf Injury Management"
+          },
+          {
+            "player": "Shaedon Sharpe",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Meniscus Surgery"
+          },
+          {
+            "player": "Hansen Yang",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       }
     }
   }

@@ -3779,8 +3779,8 @@
     "state": "in",
     "home": "CHA",
     "away": "TOR",
-    "hp": 37.0,
-    "ap": 36.0,
+    "hp": 79.0,
+    "ap": 73.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3791,8 +3791,8 @@
     "state": "in",
     "home": "DET",
     "away": "BKN",
-    "hp": 34.0,
-    "ap": 26.0,
+    "hp": 65.0,
+    "ap": 68.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3803,8 +3803,8 @@
     "state": "in",
     "home": "ORL",
     "away": "PHI",
-    "hp": 50.0,
-    "ap": 41.0,
+    "hp": 97.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3815,8 +3815,8 @@
     "state": "in",
     "home": "BOS",
     "away": "WAS",
-    "hp": 19.0,
-    "ap": 10.0,
+    "hp": 71.0,
+    "ap": 47.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3824,11 +3824,11 @@
   "2026-12-14:MIA@CHI": {
     "id": "401910108",
     "start": "2026-12-15T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHI",
     "away": "MIA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 41.0,
+    "ap": 41.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3836,11 +3836,11 @@
   "2026-12-14:MIL@DAL": {
     "id": "401910109",
     "start": "2026-12-15T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DAL",
     "away": "MIL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 35.0,
+    "ap": 43.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3848,11 +3848,11 @@
   "2026-12-14:GSW@MEM": {
     "id": "401910110",
     "start": "2026-12-15T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MEM",
     "away": "GSW",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 55.0,
+    "ap": 47.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -3860,11 +3860,11 @@
   "2026-12-14:NYK@HOU": {
     "id": "401910111",
     "start": "2026-12-15T01:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "HOU",
     "away": "NYK",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 10.0,
+    "ap": 14.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
