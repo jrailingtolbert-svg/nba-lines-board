@@ -1,134 +1,10 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_11_15PM.pdf",
-  "published_at": "2026-12-16T04:15:00+00:00",
-  "checked_at": "2026-12-16T04:20:36.223732+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf",
+  "published_at": "2026-12-16T05:00:00+00:00",
+  "checked_at": "2026-12-16T05:13:09.724521+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2026-12-15:SAS@CLE": {
-      "SAS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "De'Aaron Fox",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Dylan Harper",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Soreness"
-          },
-          {
-            "player": "Keldon Johnson",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Luke Kornet",
-            "status": "Out",
-            "reason": "Personal Reasons"
-          },
-          {
-            "player": "Jayden Quaintance",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          }
-        ]
-      },
-      "CLE": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Zack Austin",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Khalifa Diop",
-            "status": "Out",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Evan Mobley",
-            "status": "Available",
-            "reason": "Injury/Illness - Illness"
-          },
-          {
-            "player": "Nae'Qwan Tomlin",
-            "status": "Out",
-            "reason": "Injury/Illness - Low Back Stress Reaction"
-          },
-          {
-            "player": "Ernest Udeh Jr.",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          }
-        ]
-      }
-    },
-    "2026-12-15:DEN@POR": {
-      "DEN": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "DaRon Holmes II",
-            "status": "Out",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Bryce Hopkins",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Spencer Jones",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Thumb Sprain"
-          },
-          {
-            "player": "Cam Whitmore",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          }
-        ]
-      },
-      "POR": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Toumani Camara",
-            "status": "Available",
-            "reason": "Injury/Illness - Illness"
-          },
-          {
-            "player": "Jrue Holiday",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Shoulder Strain"
-          },
-          {
-            "player": "Vit Krejci",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Fracture"
-          },
-          {
-            "player": "Damian Lillard",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Calf Injury Management"
-          },
-          {
-            "player": "Shaedon Sharpe",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Meniscus Surgery"
-          },
-          {
-            "player": "Hansen Yang",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          }
-        ]
-      }
-    },
     "2026-12-16:CLE@ORL": {
       "CLE": {
         "status": "not_submitted",
@@ -187,7 +63,7 @@
           {
             "player": "Kristaps Porzingis",
             "status": "Out",
-            "reason": "Not With Team"
+            "reason": "Not With Team Return to Competition"
           }
         ]
       },
@@ -197,7 +73,7 @@
           {
             "player": "Johnny Furphy",
             "status": "Out",
-            "reason": "Return to Competition Reconditioning"
+            "reason": ""
           },
           {
             "player": "Tyrese Haliburton",
@@ -851,6 +727,36 @@
             "reason": "G League - Two-Way"
           }
         ]
+      }
+    },
+    "2026-12-17:DAL@PHI": {
+      "DAL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "PHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-17:POR@IND": {
+      "POR": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "IND": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-17:ATL@DEN": {
+      "ATL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "DEN": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }
