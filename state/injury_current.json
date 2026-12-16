@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_45PM.pdf",
-  "published_at": "2026-12-16T22:45:00+00:00",
-  "checked_at": "2026-12-16T22:45:51.621697+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_15PM.pdf",
+  "published_at": "2026-12-16T23:15:00+00:00",
+  "checked_at": "2026-12-16T23:15:40.650192+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -82,6 +82,11 @@
             "reason": "Injury/Illness - Right Shoulder Impingement"
           },
           {
+            "player": "De'Anthony Melton",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Soreness"
+          },
+          {
             "player": "Moses Moody",
             "status": "Out",
             "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
@@ -130,12 +135,12 @@
           },
           {
             "player": "Cam Christie",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "G League - Two-Way"
           },
           {
             "player": "Nick Martinelli",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "G League - Two-Way"
           },
           {
@@ -197,13 +202,18 @@
           },
           {
             "player": "Luke Kennard",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Cervical Thoracic Sprain"
           },
           {
             "player": "Koa Peat",
             "status": "Out",
             "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Drew Timme",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Mark Williams",
@@ -222,7 +232,7 @@
           },
           {
             "player": "Jalen Duren",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain"
           },
           {
@@ -232,7 +242,7 @@
           },
           {
             "player": "Isaiah Joe",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -433,7 +443,7 @@
         "players": [
           {
             "player": "Jamison Battle",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Low Back Tightness"
           },
           {
@@ -458,7 +468,7 @@
           },
           {
             "player": "Collin Murray-Boyles",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Shin / Tibia Contusion"
           },
           {
