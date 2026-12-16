@@ -3920,14 +3920,14 @@
   "2026-12-15:DEN@POR": {
     "id": "401910116",
     "start": "2026-12-16T04:00Z",
-    "state": "in",
+    "state": "post",
     "home": "POR",
     "away": "DEN",
-    "hp": 85.0,
-    "ap": 101.0,
+    "hp": 111.0,
+    "ap": 120.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-16:WAS@BOS": {
     "id": "401910117",
