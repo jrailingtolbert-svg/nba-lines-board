@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
-  "published_at": "2026-12-16T22:00:00+00:00",
-  "checked_at": "2026-12-16T22:11:15.123457+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_30PM.pdf",
+  "published_at": "2026-12-16T22:30:00+00:00",
+  "checked_at": "2026-12-16T22:44:04.849229+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -822,8 +822,29 @@
         "players": []
       },
       "PHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jaylen Brown",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Ariel Hukporti",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+          },
+          {
+            "player": "Labaron Philon Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Dean Wade",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          }
+        ]
       }
     },
     "2026-12-17:POR@IND": {
