@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_15PM.pdf",
-  "published_at": "2026-12-16T21:15:00+00:00",
-  "checked_at": "2026-12-16T21:16:22.968541+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45PM.pdf",
+  "published_at": "2026-12-16T21:45:00+00:00",
+  "checked_at": "2026-12-16T21:49:00.508610+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -73,7 +73,7 @@
           },
           {
             "player": "Stephen Curry",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Elbow Inflammation / Soreness"
           },
           {
@@ -823,8 +823,34 @@
     },
     "2026-12-17:POR@IND": {
       "POR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jrue Holiday",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Left Shoulder Strain"
+          },
+          {
+            "player": "Vit Krejci",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Fracture"
+          },
+          {
+            "player": "Damian Lillard",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Calf Injury Management"
+          },
+          {
+            "player": "Shaedon Sharpe",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Meniscus Surgery"
+          },
+          {
+            "player": "Hansen Yang",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       },
       "IND": {
         "status": "not_submitted",
