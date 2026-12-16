@@ -12956,6 +12956,18 @@
         "history_n": 7
       }
     ],
+    "injuries": {
+      "status": "available",
+      "published_at": "2026-12-16T03:30:00+00:00",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_10_30PM.pdf",
+      "freshness": "fresh"
+    },
+    "calculated_at": "2026-12-16T03:44:32.128849+00:00",
+    "player_history": {
+      "source": "https://github.com/llimllib/nba_data",
+      "through": "2026-12-14",
+      "eligible": 8393
+    },
     "box_score": {
       "DEN": [
         {
@@ -13880,22 +13892,10 @@
         }
       ]
     },
-    "injuries": {
-      "status": "available",
-      "published_at": "2026-12-16T03:30:00+00:00",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_10_30PM.pdf",
-      "freshness": "fresh"
-    },
     "notes": [
       "Game scores are anchored to observed market lines (with vig removed), not independently estimated.",
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
-    ],
-    "calculated_at": "2026-12-16T03:44:32.128849+00:00",
-    "player_history": {
-      "source": "https://github.com/llimllib/nba_data",
-      "through": "2026-12-14",
-      "eligible": 8393
-    }
+    ]
   }
 }

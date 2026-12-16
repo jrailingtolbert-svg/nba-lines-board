@@ -3908,23 +3908,23 @@
   "2026-12-15:SAS@CLE": {
     "id": "401910115",
     "start": "2026-12-16T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CLE",
     "away": "SAS",
-    "hp": 111.0,
-    "ap": 116.0,
+    "hp": 113.0,
+    "ap": 117.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-15:DEN@POR": {
     "id": "401910116",
     "start": "2026-12-16T04:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "POR",
     "away": "DEN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 9.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
