@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_15PM.pdf",
-  "published_at": "2026-12-16T23:15:00+00:00",
-  "checked_at": "2026-12-16T23:15:40.650192+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_45PM.pdf",
+  "published_at": "2026-12-16T23:45:00+00:00",
+  "checked_at": "2026-12-16T23:47:10.141752+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -78,12 +78,12 @@
           },
           {
             "player": "Draymond Green",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Shoulder Impingement"
           },
           {
             "player": "De'Anthony Melton",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Knee Soreness"
           },
           {
@@ -94,7 +94,7 @@
           {
             "player": "Kristaps Porzingis",
             "status": "Out",
-            "reason": "Not With Team Return to Competition"
+            "reason": "Not With Team"
           }
         ]
       },
@@ -102,13 +102,18 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Kobe Brown",
+            "status": "Out",
+            "reason": "G League - Two-Way Return to Competition"
+          },
+          {
             "player": "Johnny Furphy",
             "status": "Out",
             "reason": ""
           },
           {
             "player": "Tyrese Haliburton",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Calf Tightness / Soreness"
           },
           {
@@ -120,6 +125,11 @@
             "player": "Ben Sheppard",
             "status": "Out",
             "reason": "Injury/Illness - Left Meniscus Surgery"
+          },
+          {
+            "player": "Braden Smith",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           }
         ]
       }
@@ -292,6 +302,11 @@
       "BOS": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Paul George",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Stiffness"
+          },
           {
             "player": "Dillon Mitchell",
             "status": "Out",
@@ -473,7 +488,7 @@
           },
           {
             "player": "Malachi Smith",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "G League - Two-Way"
           }
         ]
