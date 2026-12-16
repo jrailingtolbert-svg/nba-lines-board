@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45PM.pdf",
-  "published_at": "2026-12-16T21:45:00+00:00",
-  "checked_at": "2026-12-16T21:49:00.508610+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
+  "published_at": "2026-12-16T22:00:00+00:00",
+  "checked_at": "2026-12-16T22:11:15.123457+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -507,6 +507,11 @@
             "player": "Karim Lopez",
             "status": "Out",
             "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Quinten Post",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
             "player": "Richie Saunders",
