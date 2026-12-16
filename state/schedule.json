@@ -3908,11 +3908,11 @@
   "2026-12-15:SAS@CLE": {
     "id": "401910115",
     "start": "2026-12-16T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CLE",
     "away": "SAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
