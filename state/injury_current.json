@@ -1,14 +1,55 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
-  "published_at": "2026-12-17T17:45:00+00:00",
-  "checked_at": "2026-12-17T17:50:33.959839+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_15PM.pdf",
+  "published_at": "2026-12-17T18:15:00+00:00",
+  "checked_at": "2026-12-17T18:18:07.472585+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
     "2026-12-17:DAL@PHI": {
       "DAL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tarik Biberovic",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Heel Bursitis"
+          },
+          {
+            "player": "Sergio de Larrea",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Right Knee Sprain"
+          },
+          {
+            "player": "Jett Howard",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Sprain"
+          },
+          {
+            "player": "Kyrie Irving",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Tobi Lawal",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Dereck Lively II",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Caleb Martin",
+            "status": "Available",
+            "reason": "Injury/Illness - Right Thumb Splint"
+          },
+          {
+            "player": "P.J. Washington",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Fourth Finger Sprain"
+          }
+        ]
       },
       "PHI": {
         "status": "submitted",
@@ -68,13 +109,39 @@
           {
             "player": "Hansen Yang",
             "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
+            "reason": "Injury/Illness - Left Ankle Sprain Return to Competition"
           }
         ]
       },
       "IND": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Johnny Furphy",
+            "status": "Out",
+            "reason": ""
+          },
+          {
+            "player": "Tyrese Haliburton",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Tightness / Soreness"
+          },
+          {
+            "player": "Quenton Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+          },
+          {
+            "player": "T.J. McConnell",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Ben Sheppard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Meniscus Surgery"
+          }
+        ]
       }
     },
     "2026-12-17:ATL@DEN": {
