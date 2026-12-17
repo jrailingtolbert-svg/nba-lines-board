@@ -4040,14 +4040,14 @@
   "2026-12-16:NYK@NOP": {
     "id": "401910126",
     "start": "2026-12-17T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "NOP",
     "away": "NYK",
     "hp": 113.0,
     "ap": 114.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-16:SAC@OKC": {
     "id": "401910127",
@@ -4064,14 +4064,14 @@
   "2026-12-16:MIL@HOU": {
     "id": "401910128",
     "start": "2026-12-17T01:30Z",
-    "state": "in",
+    "state": "post",
     "home": "HOU",
     "away": "MIL",
-    "hp": 107.0,
-    "ap": 85.0,
+    "hp": 122.0,
+    "ap": 111.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-16:LAL@MIN": {
     "id": "401910129",
@@ -4079,8 +4079,8 @@
     "state": "in",
     "home": "MIN",
     "away": "LAL",
-    "hp": 57.0,
-    "ap": 66.0,
+    "hp": 73.0,
+    "ap": 77.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

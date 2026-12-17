@@ -4880,14 +4880,14 @@
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-17T03:44:29Z",
-      "observed_at_utc": "2026-12-17T03:48:52.011543Z",
+      "quote_time_utc": "2026-12-17T04:10:34Z",
+      "observed_at_utc": "2026-12-17T04:15:41.917697Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-18T00:00:00Z",
       "cutoff_utc": "2026-12-17T23:58:00Z",
-      "minutes_before_tip": 1211.1331,
-      "quote_age_seconds": 263.012,
+      "minutes_before_tip": 1184.3014,
+      "quote_age_seconds": 307.918,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -4899,28 +4899,28 @@
       "market": "totals",
       "phase": "prematch",
       "is_main_line": true,
-      "line": 232.5,
+      "line": 233.5,
       "sides": [
         {
           "side": "over",
-          "line": 232.5,
-          "american": -110.0
+          "line": 233.5,
+          "american": -107.0
         },
         {
           "side": "under",
-          "line": 232.5,
-          "american": -110.0
+          "line": 233.5,
+          "american": -113.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-17T03:44:29Z",
-      "observed_at_utc": "2026-12-17T03:48:52.011543Z",
+      "quote_time_utc": "2026-12-17T04:10:34Z",
+      "observed_at_utc": "2026-12-17T04:15:41.917697Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-18T02:00:00Z",
       "cutoff_utc": "2026-12-18T01:58:00Z",
-      "minutes_before_tip": 1331.1331,
-      "quote_age_seconds": 263.012,
+      "minutes_before_tip": 1304.3014,
+      "quote_age_seconds": 307.918,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
