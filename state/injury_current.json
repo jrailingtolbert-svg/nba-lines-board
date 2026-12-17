@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf",
-  "published_at": "2026-12-17T17:00:00+00:00",
-  "checked_at": "2026-12-17T17:14:26.466986+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+  "published_at": "2026-12-17T17:45:00+00:00",
+  "checked_at": "2026-12-17T17:50:33.959839+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -25,13 +25,18 @@
           },
           {
             "player": "Labaron Philon Jr.",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Illness"
           },
           {
             "player": "Dean Wade",
             "status": "Questionable",
             "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Jabari Walker",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           }
         ]
       }
