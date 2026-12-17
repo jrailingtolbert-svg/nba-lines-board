@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_15PM.pdf",
-  "published_at": "2026-12-17T18:15:00+00:00",
-  "checked_at": "2026-12-17T18:18:07.472585+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_45PM.pdf",
+  "published_at": "2026-12-17T18:45:00+00:00",
+  "checked_at": "2026-12-17T18:49:28.157409+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -268,8 +268,39 @@
     },
     "2026-12-18:CHI@SAS": {
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Noa Essengue",
+            "status": "Probable",
+            "reason": "Injury/Illness - Left Neck Stiffness / Soreness"
+          },
+          {
+            "player": "Drew Peterson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Dailyn Swain",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       },
       "SAS": {
         "status": "not_submitted",
