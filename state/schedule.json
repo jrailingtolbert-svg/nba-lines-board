@@ -3992,26 +3992,26 @@
   "2026-12-16:DAL@BKN": {
     "id": "401910122",
     "start": "2026-12-17T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "BKN",
     "away": "DAL",
-    "hp": 100.0,
-    "ap": 110.0,
+    "hp": 118.0,
+    "ap": 124.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-16:SAS@TOR": {
     "id": "401910123",
     "start": "2026-12-17T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "TOR",
     "away": "SAS",
-    "hp": 86.0,
-    "ap": 100.0,
+    "hp": 93.0,
+    "ap": 106.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-16:UTA@CHI": {
     "id": "401910124",
@@ -4019,8 +4019,8 @@
     "state": "in",
     "home": "CHI",
     "away": "UTA",
-    "hp": 96.0,
-    "ap": 67.0,
+    "hp": 123.0,
+    "ap": 88.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4031,8 +4031,8 @@
     "state": "in",
     "home": "MEM",
     "away": "MIA",
-    "hp": 75.0,
-    "ap": 73.0,
+    "hp": 110.0,
+    "ap": 104.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4043,8 +4043,8 @@
     "state": "in",
     "home": "NOP",
     "away": "NYK",
-    "hp": 81.0,
-    "ap": 79.0,
+    "hp": 108.0,
+    "ap": 103.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4055,8 +4055,8 @@
     "state": "in",
     "home": "OKC",
     "away": "SAC",
-    "hp": 75.0,
-    "ap": 64.0,
+    "hp": 113.0,
+    "ap": 94.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4067,8 +4067,8 @@
     "state": "in",
     "home": "HOU",
     "away": "MIL",
-    "hp": 69.0,
-    "ap": 43.0,
+    "hp": 93.0,
+    "ap": 61.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4076,11 +4076,11 @@
   "2026-12-16:LAL@MIN": {
     "id": "401910129",
     "start": "2026-12-17T02:47Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIN",
     "away": "LAL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 33.0,
+    "ap": 49.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
