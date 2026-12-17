@@ -4076,14 +4076,14 @@
   "2026-12-16:LAL@MIN": {
     "id": "401910129",
     "start": "2026-12-17T02:47Z",
-    "state": "in",
+    "state": "post",
     "home": "MIN",
     "away": "LAL",
-    "hp": 103.0,
-    "ap": 107.0,
+    "hp": 118.0,
+    "ap": 121.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-11:SAS@BOS": {
     "id": "401909456",
