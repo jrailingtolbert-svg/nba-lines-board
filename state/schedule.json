@@ -4100,26 +4100,26 @@
   "2026-12-17:POR@IND": {
     "id": "401910130",
     "start": "2026-12-18T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "IND",
     "away": "POR",
-    "hp": 92.0,
-    "ap": 98.0,
+    "hp": 100.0,
+    "ap": 108.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-17:DAL@PHI": {
     "id": "401910131",
     "start": "2026-12-18T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "PHI",
     "away": "DAL",
-    "hp": 108.0,
-    "ap": 104.0,
+    "hp": 111.0,
+    "ap": 108.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-17:ATL@DEN": {
     "id": "401910132",
@@ -4127,8 +4127,8 @@
     "state": "in",
     "home": "DEN",
     "away": "ATL",
-    "hp": 14.0,
-    "ap": 11.0,
+    "hp": 66.0,
+    "ap": 56.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
