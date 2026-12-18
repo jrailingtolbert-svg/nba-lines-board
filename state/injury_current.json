@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_45PM.pdf",
-  "published_at": "2026-12-18T17:45:00+00:00",
-  "checked_at": "2026-12-18T17:52:38.535057+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_45PM.pdf",
+  "published_at": "2026-12-18T18:45:00+00:00",
+  "checked_at": "2026-12-18T18:49:06.480097+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -581,9 +581,29 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Vladislav Goldin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Keshad Johnson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Pelle Larsson",
             "status": "Available",
             "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Davion Mitchell",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Bilateral Hamstring Soreness"
+          },
+          {
+            "player": "Andrew Wiggins",
+            "status": "Out",
+            "reason": "Personal Reasons"
           }
         ]
       }
@@ -778,7 +798,7 @@
           },
           {
             "player": "Bryce McGowens",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Flu-Like Symptoms"
           },
           {
