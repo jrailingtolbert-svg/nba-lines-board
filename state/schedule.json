@@ -4100,11 +4100,11 @@
   "2026-12-17:POR@IND": {
     "id": "401910130",
     "start": "2026-12-18T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "IND",
     "away": "POR",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 2.0,
+    "ap": 6.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4112,11 +4112,11 @@
   "2026-12-17:DAL@PHI": {
     "id": "401910131",
     "start": "2026-12-18T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "PHI",
     "away": "DAL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 5.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

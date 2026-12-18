@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_06_30PM.pdf",
-  "published_at": "2026-12-17T23:30:00+00:00",
-  "checked_at": "2026-12-17T23:40:34.469007+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_07_00PM.pdf",
+  "published_at": "2026-12-18T00:00:00+00:00",
+  "checked_at": "2026-12-18T00:14:13.116025+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -150,7 +150,7 @@
         "players": [
           {
             "player": "Rafael Castro",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -879,6 +879,11 @@
             "player": "Nate Ament",
             "status": "Doubtful",
             "reason": "Injury/Illness - Lumbar Spine Spasm"
+          },
+          {
+            "player": "Tyler Herro",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Foot Soreness"
           },
           {
             "player": "Jaime Jaquez Jr.",
