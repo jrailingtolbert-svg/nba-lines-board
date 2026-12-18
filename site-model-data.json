@@ -10561,6 +10561,64 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 118.4021,
+        "away": 110.2058,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "MIA",
+            "line": -11.5,
+            "p": 0.3989,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "LAC",
+            "line": 11.5,
+            "p": 0.6011,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 230.5,
+            "p": 0.45985,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 230.5,
+            "p": 0.54015,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 118.4021,
+        "away": 110.2058,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 229.5,
+            "p": 0.4796,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 229.5,
+            "p": 0.5204,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -10590,6 +10648,23 @@
         "model": "Challenger v0.1 / open paper v2",
         "asof": "2026-12-18T02:46:30.825612+00:00",
         "p": 0.572,
+        "result": "PENDING",
+        "units": null,
+        "stake": 1,
+        "closing_line": null,
+        "closing_price": null,
+        "clv_points": null,
+        "real_wager": false
+      },
+      {
+        "book": "draftkings",
+        "market": "totals",
+        "side": "under",
+        "line": 230.5,
+        "price": -113,
+        "model": "Challenger v0.1 / open paper v2",
+        "asof": "2026-12-18T15:58:43.328006+00:00",
+        "p": 0.54015,
         "result": "PENDING",
         "units": null,
         "stake": 1,
@@ -10673,6 +10748,42 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 113.9815,
+        "away": 110.7905,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "TOR",
+            "line": 2.5,
+            "p": 0.66985,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "GSW",
+            "line": -2.5,
+            "p": 0.33015,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 224.5,
+            "p": 0.50405,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 224.5,
+            "p": 0.49595,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -10719,6 +10830,23 @@
         "model": "Challenger v0.1 / open paper v2",
         "asof": "2026-12-18T02:46:30.825612+00:00",
         "p": 0.55155,
+        "result": "PENDING",
+        "units": null,
+        "stake": 1,
+        "closing_line": null,
+        "closing_price": null,
+        "clv_points": null,
+        "real_wager": false
+      },
+      {
+        "book": "draftkings",
+        "market": "spreads",
+        "side": "TOR",
+        "line": 2.5,
+        "price": -112,
+        "model": "Challenger v0.1 / paper spread rules v1",
+        "asof": "2026-12-18T20:31:32.499619+00:00",
+        "p": 0.5457098155524767,
         "result": "PENDING",
         "units": null,
         "stake": 1,
@@ -10909,6 +11037,28 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 105.9816,
+        "away": 114.0602,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "WAS",
+            "line": 6.5,
+            "p": 0.45345,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "NYK",
+            "line": -6.5,
+            "p": 0.54655,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -11032,6 +11182,64 @@
             "side": "under",
             "line": 216.5,
             "p": 0.38085,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 109.1214,
+        "away": 112.9877,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "BKN",
+            "line": 4.5,
+            "p": 0.52335,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "ORL",
+            "line": -4.5,
+            "p": 0.47665,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 214.5,
+            "p": 0.65675,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 214.5,
+            "p": 0.34325,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 109.1214,
+        "away": 112.9877,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 213.5,
+            "p": 0.6765,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 213.5,
+            "p": 0.3235,
             "push": 0
           }
         ]
@@ -11402,6 +11610,28 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 114.423,
+        "away": 110.8192,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 224.5,
+            "p": 0.5152,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 224.5,
+            "p": 0.4848,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -11542,6 +11772,50 @@
             "side": "under",
             "line": 224.5,
             "p": 0.4977,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 112.357,
+        "away": 112.248,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 221.5,
+            "p": 0.56565,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 221.5,
+            "p": 0.43435,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 112.357,
+        "away": 112.248,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "MEM",
+            "line": 5.5,
+            "p": 0.66685,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "HOU",
+            "line": -5.5,
+            "p": 0.33315,
             "push": 0
           }
         ]
@@ -11691,6 +11965,42 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 119.893,
+        "away": 107.1945,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "SAS",
+            "line": -12.5,
+            "p": 0.51095,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "CHI",
+            "line": 12.5,
+            "p": 0.48905,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 223.5,
+            "p": 0.5748,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 223.5,
+            "p": 0.4252,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -11764,6 +12074,28 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 112.8431,
+        "away": 118.2357,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 226.5,
+            "p": 0.59675,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 226.5,
+            "p": 0.40325,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -11824,28 +12156,6 @@
     "games": [
       {
         "model": "Challenger v0.1",
-        "asof": "2026-12-18T02:45:33.230436+00:00",
-        "away": 111.453,
-        "home": 116.972,
-        "lines": [
-          {
-            "market": "totals",
-            "side": "over",
-            "line": 232.5,
-            "p": 0.40545,
-            "push": 0
-          },
-          {
-            "market": "totals",
-            "side": "under",
-            "line": 232.5,
-            "p": 0.59455,
-            "push": 0
-          }
-        ]
-      },
-      {
-        "model": "Challenger v0.1",
         "asof": "2026-12-18T09:31:58.487353+00:00",
         "home": 116.9432,
         "away": 111.4268,
@@ -11890,6 +12200,50 @@
             "side": "under",
             "line": 233.5,
             "p": 0.6181,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T15:58:01.090272+00:00",
+        "home": 116.9432,
+        "away": 111.4268,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 232.5,
+            "p": 0.4048,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 232.5,
+            "p": 0.5952,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-18T20:30:59.918928+00:00",
+        "home": 116.9432,
+        "away": 111.4268,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 231.5,
+            "p": 0.4247,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 231.5,
+            "p": 0.5753,
             "push": 0
           }
         ]
