@@ -4780,5 +4780,65 @@
     "cancelled": false,
     "neutral_site": false,
     "final": false
+  },
+  "2026-12-25:SAS@NYK": {
+    "id": "401909097",
+    "start": "2026-12-25T17:00Z",
+    "state": "pre",
+    "home": "NYK",
+    "away": "SAS",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-25:MIA@BOS": {
+    "id": "401909098",
+    "start": "2026-12-25T19:30Z",
+    "state": "pre",
+    "home": "BOS",
+    "away": "MIA",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-25:PHI@LAL": {
+    "id": "401909099",
+    "start": "2026-12-25T22:00Z",
+    "state": "pre",
+    "home": "LAL",
+    "away": "PHI",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-25:OKC@MIN": {
+    "id": "401909100",
+    "start": "2026-12-26T01:00Z",
+    "state": "pre",
+    "home": "MIN",
+    "away": "OKC",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
+  },
+  "2026-12-25:DEN@GSW": {
+    "id": "401909101",
+    "start": "2026-12-26T03:30Z",
+    "state": "pre",
+    "home": "GSW",
+    "away": "DEN",
+    "hp": 0.0,
+    "ap": 0.0,
+    "cancelled": false,
+    "neutral_site": false,
+    "final": false
   }
 }
