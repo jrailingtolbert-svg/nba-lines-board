@@ -4103,8 +4103,8 @@
     "state": "in",
     "home": "IND",
     "away": "POR",
-    "hp": 70.0,
-    "ap": 80.0,
+    "hp": 92.0,
+    "ap": 98.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4115,8 +4115,8 @@
     "state": "in",
     "home": "PHI",
     "away": "DAL",
-    "hp": 88.0,
-    "ap": 84.0,
+    "hp": 108.0,
+    "ap": 104.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4124,11 +4124,11 @@
   "2026-12-17:ATL@DEN": {
     "id": "401910132",
     "start": "2026-12-18T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DEN",
     "away": "ATL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 14.0,
+    "ap": 11.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
