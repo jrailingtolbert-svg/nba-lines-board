@@ -449,7 +449,7 @@
           "team": "SF",
           "known_at_utc": "2026-12-18T00:20:02.482Z",
           "observed_at_utc": "2026-12-18T00:20:02.482Z",
-          "source": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk",
+          "source": "https://www.chargers.com/media/2026-season/week-15",
           "statuses": [
             {
               "player": "Deommodore Lenoir",
@@ -475,13 +475,14 @@
               "player": "Brandin Cooks",
               "status": "Inactive"
             }
-          ]
+          ],
+          "source_document": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk"
         },
         {
           "team": "LAC",
           "known_at_utc": "2026-12-18T00:20:02.482Z",
           "observed_at_utc": "2026-12-18T00:20:02.482Z",
-          "source": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk",
+          "source": "https://www.chargers.com/media/2026-season/week-15",
           "statuses": [
             {
               "player": "Daiyan Henley",
@@ -511,7 +512,8 @@
               "player": "Alex Harkey",
               "status": "Inactive"
             }
-          ]
+          ],
+          "source_document": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk"
         }
       ]
     }
