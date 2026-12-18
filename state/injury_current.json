@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_45PM.pdf",
-  "published_at": "2026-12-18T18:45:00+00:00",
-  "checked_at": "2026-12-18T18:49:06.480097+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_02_15PM.pdf",
+  "published_at": "2026-12-18T19:15:00+00:00",
+  "checked_at": "2026-12-18T19:15:34.015531+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -701,7 +701,7 @@
         "players": [
           {
             "player": "Nate Ament",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Lumbar Spine Spasm"
           },
           {
@@ -721,8 +721,13 @@
           },
           {
             "player": "Kyle Kuzma",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Adductor Injury Management"
+          },
+          {
+            "player": "Caris LeVert",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Soreness"
           },
           {
             "player": "Bogoljub Markovic",
