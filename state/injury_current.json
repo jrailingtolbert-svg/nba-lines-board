@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_15PM.pdf",
-  "published_at": "2026-12-18T17:15:00+00:00",
-  "checked_at": "2026-12-18T17:16:43.524771+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_45PM.pdf",
+  "published_at": "2026-12-18T17:45:00+00:00",
+  "checked_at": "2026-12-18T17:47:23.756934+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -21,7 +21,7 @@
           },
           {
             "player": "Draymond Green",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Abdominal Injury Management"
           },
           {
@@ -115,6 +115,11 @@
             "player": "Felix Okpara",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Alex Sarr",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           },
           {
             "player": "John Ukomadu",
@@ -242,13 +247,18 @@
           },
           {
             "player": "Javonte Green",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Adductor Strain"
           },
           {
             "player": "Isaiah Joe",
             "status": "Questionable",
             "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Isaac Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Ugonna Onyenso",
@@ -262,7 +272,7 @@
           },
           {
             "player": "Paul Reed",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Ankle Sprain"
           }
         ]
@@ -281,6 +291,11 @@
             "player": "Goga Bitadze",
             "status": "Available",
             "reason": "Injury/Illness - Face mask"
+          },
+          {
+            "player": "Wendell Carter Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
             "player": "Jonathan Isaac",
@@ -619,17 +634,17 @@
           },
           {
             "player": "Bones Hyland",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Ankle Sprain"
           },
           {
             "player": "Jonathan Kuminga",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Foot Inflammation / Soreness"
           },
           {
             "player": "Terrence Shannon Jr",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Wrist Contusion"
           }
         ]
