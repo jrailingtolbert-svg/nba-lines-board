@@ -442,6 +442,78 @@
           ]
         }
       ]
+    },
+    "2026_15_SF_LAC": {
+      "reports": [
+        {
+          "team": "SF",
+          "known_at_utc": "2026-12-18T00:20:02.482Z",
+          "observed_at_utc": "2026-12-18T00:20:02.482Z",
+          "source": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk",
+          "statuses": [
+            {
+              "player": "Deommodore Lenoir",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jacob Cowing",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kurtis Rourke",
+              "status": "Inactive"
+            },
+            {
+              "player": "Khalid Kareem",
+              "status": "Inactive"
+            },
+            {
+              "player": "Enrique Cruz Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brandin Cooks",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "LAC",
+          "known_at_utc": "2026-12-18T00:20:02.482Z",
+          "observed_at_utc": "2026-12-18T00:20:02.482Z",
+          "source": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk",
+          "statuses": [
+            {
+              "player": "Daiyan Henley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tre' Harris",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jake Browning",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kimani Vidal",
+              "status": "Inactive"
+            },
+            {
+              "player": "Isas Waxter",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyu Blu Kelly",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alex Harkey",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
