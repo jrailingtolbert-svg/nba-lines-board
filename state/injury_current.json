@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_06_15PM.pdf",
-  "published_at": "2026-12-18T23:15:00+00:00",
-  "checked_at": "2026-12-18T23:17:11.403493+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_06_45PM.pdf",
+  "published_at": "2026-12-18T23:45:00+00:00",
+  "checked_at": "2026-12-18T23:49:23.517504+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -16,7 +16,7 @@
           },
           {
             "player": "Stephen Curry",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Elbow Inflammation / Soreness"
           },
           {
@@ -421,12 +421,12 @@
           },
           {
             "player": "Payton Pritchard",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Personal Reasons"
           },
           {
             "player": "Baylor Scheierman",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Rest"
           },
           {
@@ -448,7 +448,7 @@
           },
           {
             "player": "Noa Essengue",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Neck Stiffness / Soreness"
           },
           {
@@ -505,7 +505,7 @@
         "players": [
           {
             "player": "Steven Adams",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Low Back Spasms"
           },
           {
@@ -607,7 +607,7 @@
           },
           {
             "player": "Davion Mitchell",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Bilateral Hamstring Soreness"
           },
           {
@@ -691,13 +691,18 @@
           },
           {
             "player": "Luke Kennard",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Cervical Thoracic Sprain"
           },
           {
             "player": "Koa Peat",
             "status": "Out",
             "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Drew Timme",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Mark Williams",
