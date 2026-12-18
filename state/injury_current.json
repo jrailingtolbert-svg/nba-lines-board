@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_10_00AM.pdf",
-  "published_at": "2026-12-18T15:00:00+00:00",
-  "checked_at": "2026-12-18T15:12:19.431928+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_10_45AM.pdf",
+  "published_at": "2026-12-18T15:45:00+00:00",
+  "checked_at": "2026-12-18T15:46:14.809672+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -308,6 +308,11 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Egor Demin",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
             "player": "Joshua Jefferson",
             "status": "Out",
             "reason": "G League - On Assignment"
@@ -334,7 +339,7 @@
           },
           {
             "player": "Moritz Wagner",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Knee Injury Management"
           }
         ]
