@@ -4124,14 +4124,14 @@
   "2026-12-17:ATL@DEN": {
     "id": "401910132",
     "start": "2026-12-18T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DEN",
     "away": "ATL",
-    "hp": 107.0,
-    "ap": 116.0,
+    "hp": 115.0,
+    "ap": 122.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:OKC@CHA": {
     "id": "401910133",
