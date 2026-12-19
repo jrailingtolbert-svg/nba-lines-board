@@ -4136,14 +4136,14 @@
   "2026-12-18:OKC@CHA": {
     "id": "401910133",
     "start": "2026-12-19T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CHA",
     "away": "OKC",
-    "hp": 99.0,
-    "ap": 91.0,
+    "hp": 121.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:LAC@MIA": {
     "id": "401910134",
@@ -4151,8 +4151,8 @@
     "state": "in",
     "home": "MIA",
     "away": "LAC",
-    "hp": 41.0,
-    "ap": 39.0,
+    "hp": 91.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4160,14 +4160,14 @@
   "2026-12-18:NYK@WAS": {
     "id": "401910135",
     "start": "2026-12-19T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "WAS",
     "away": "NYK",
-    "hp": 85.0,
-    "ap": 75.0,
+    "hp": 108.0,
+    "ap": 105.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:UTA@BOS": {
     "id": "401910136",
@@ -4175,8 +4175,8 @@
     "state": "in",
     "home": "BOS",
     "away": "UTA",
-    "hp": 71.0,
-    "ap": 51.0,
+    "hp": 144.0,
+    "ap": 123.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4187,8 +4187,8 @@
     "state": "in",
     "home": "BKN",
     "away": "ORL",
-    "hp": 56.0,
-    "ap": 53.0,
+    "hp": 85.0,
+    "ap": 87.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4199,8 +4199,8 @@
     "state": "in",
     "home": "DET",
     "away": "CLE",
-    "hp": 60.0,
-    "ap": 53.0,
+    "hp": 104.0,
+    "ap": 91.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4211,8 +4211,8 @@
     "state": "in",
     "home": "TOR",
     "away": "GSW",
-    "hp": 77.0,
-    "ap": 74.0,
+    "hp": 115.0,
+    "ap": 112.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4223,8 +4223,8 @@
     "state": "in",
     "home": "MEM",
     "away": "HOU",
-    "hp": 25.0,
-    "ap": 41.0,
+    "hp": 72.0,
+    "ap": 96.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4235,8 +4235,8 @@
     "state": "in",
     "home": "MIL",
     "away": "PHX",
-    "hp": 40.0,
-    "ap": 48.0,
+    "hp": 77.0,
+    "ap": 89.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4247,8 +4247,8 @@
     "state": "in",
     "home": "MIN",
     "away": "LAL",
-    "hp": 45.0,
-    "ap": 42.0,
+    "hp": 92.0,
+    "ap": 88.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4259,8 +4259,8 @@
     "state": "in",
     "home": "NOP",
     "away": "SAC",
-    "hp": 36.0,
-    "ap": 46.0,
+    "hp": 83.0,
+    "ap": 89.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4271,8 +4271,8 @@
     "state": "in",
     "home": "SAS",
     "away": "CHI",
-    "hp": 30.0,
-    "ap": 30.0,
+    "hp": 74.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
