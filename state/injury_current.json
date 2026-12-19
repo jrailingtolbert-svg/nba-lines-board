@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_45PM.pdf",
-  "published_at": "2026-12-19T19:45:00+00:00",
-  "checked_at": "2026-12-19T19:51:41.949481+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_03_00PM.pdf",
+  "published_at": "2026-12-19T20:00:00+00:00",
+  "checked_at": "2026-12-19T20:11:47.297509+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -268,8 +268,34 @@
     },
     "2026-12-19:LAL@DEN": {
       "LAL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Luka Doncic",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Calf Contusion"
+          },
+          {
+            "player": "Quentin Grimes",
+            "status": "Available",
+            "reason": "Injury/Illness - Right Finger Splint"
+          },
+          {
+            "player": "Bronny James",
+            "status": "Out",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Adou Thiero",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Orbital Contusion"
+          },
+          {
+            "player": "Matisse Thybulle",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Knee Contusion / Bone Bruise"
+          }
+        ]
       },
       "DEN": {
         "status": "submitted",
