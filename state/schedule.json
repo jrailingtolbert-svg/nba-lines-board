@@ -4151,8 +4151,8 @@
     "state": "in",
     "home": "MIA",
     "away": "LAC",
-    "hp": 91.0,
-    "ap": 69.0,
+    "hp": 109.0,
+    "ap": 94.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4172,50 +4172,50 @@
   "2026-12-18:UTA@BOS": {
     "id": "401910136",
     "start": "2026-12-19T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "BOS",
     "away": "UTA",
     "hp": 144.0,
-    "ap": 123.0,
+    "ap": 129.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:ORL@BKN": {
     "id": "401910137",
     "start": "2026-12-19T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "BKN",
     "away": "ORL",
-    "hp": 85.0,
-    "ap": 87.0,
+    "hp": 97.0,
+    "ap": 101.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:CLE@DET": {
     "id": "401910138",
     "start": "2026-12-19T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "DET",
     "away": "CLE",
-    "hp": 104.0,
-    "ap": 91.0,
+    "hp": 118.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:GSW@TOR": {
     "id": "401910139",
     "start": "2026-12-19T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "TOR",
     "away": "GSW",
     "hp": 115.0,
     "ap": 112.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:HOU@MEM": {
     "id": "401910140",
@@ -4223,8 +4223,8 @@
     "state": "in",
     "home": "MEM",
     "away": "HOU",
-    "hp": 72.0,
-    "ap": 96.0,
+    "hp": 101.0,
+    "ap": 125.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4235,8 +4235,8 @@
     "state": "in",
     "home": "MIL",
     "away": "PHX",
-    "hp": 77.0,
-    "ap": 89.0,
+    "hp": 110.0,
+    "ap": 115.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4247,8 +4247,8 @@
     "state": "in",
     "home": "MIN",
     "away": "LAL",
-    "hp": 92.0,
-    "ap": 88.0,
+    "hp": 105.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4259,8 +4259,8 @@
     "state": "in",
     "home": "NOP",
     "away": "SAC",
-    "hp": 83.0,
-    "ap": 89.0,
+    "hp": 103.0,
+    "ap": 113.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4271,8 +4271,8 @@
     "state": "in",
     "home": "SAS",
     "away": "CHI",
-    "hp": 74.0,
-    "ap": 69.0,
+    "hp": 98.0,
+    "ap": 105.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
