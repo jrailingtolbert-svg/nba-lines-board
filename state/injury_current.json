@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_04_15PM.pdf",
-  "published_at": "2026-12-19T21:15:00+00:00",
-  "checked_at": "2026-12-19T21:17:27.740449+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_04_45PM.pdf",
+  "published_at": "2026-12-19T21:45:00+00:00",
+  "checked_at": "2026-12-19T21:52:18.692031+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -340,8 +340,44 @@
     },
     "2026-12-20:WAS@BKN": {
       "WAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Justin Champagnie",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Anthony Davis",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Mid / Upper Back Spasm"
+          },
+          {
+            "player": "Tre Johnson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Knee Contusion / Bone Bruise"
+          },
+          {
+            "player": "Felix Okpara",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "John Ukomadu",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Tristan Vukcevic",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hip Impingement"
+          },
+          {
+            "player": "Jamir Watkins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ACL Repair / Surgery"
+          }
+        ]
       },
       "BKN": {
         "status": "submitted",
