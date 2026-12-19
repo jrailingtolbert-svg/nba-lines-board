@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_00PM.pdf",
-  "published_at": "2026-12-19T19:00:00+00:00",
-  "checked_at": "2026-12-19T19:13:07.015345+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_45PM.pdf",
+  "published_at": "2026-12-19T19:45:00+00:00",
+  "checked_at": "2026-12-19T19:51:41.949481+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -244,6 +244,11 @@
             "reason": "Injury/Illness - Left Knee Injury Management"
           },
           {
+            "player": "Tobi Lawal",
+            "status": "Doubtful",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Dereck Lively II",
             "status": "Out",
             "reason": "Injury/Illness - Right Foot Surgery"
@@ -276,17 +281,27 @@
           },
           {
             "player": "Kris Dunn",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Trade Pending"
           },
           {
             "player": "Rui Hachimura",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Trade Pending"
           },
           {
+            "player": "DaRon Holmes II",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Bryce Hopkins",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Derrick Jones Jr.",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Trade Pending"
           },
           {
