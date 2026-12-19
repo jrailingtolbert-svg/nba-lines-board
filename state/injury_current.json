@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_05_30PM.pdf",
-  "published_at": "2026-12-19T22:30:00+00:00",
-  "checked_at": "2026-12-19T22:44:53.473900+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_06_00PM.pdf",
+  "published_at": "2026-12-19T23:00:00+00:00",
+  "checked_at": "2026-12-19T23:11:15.962365+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -98,7 +98,7 @@
           },
           {
             "player": "Wendell Carter Jr.",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
@@ -442,7 +442,7 @@
           {
             "player": "Scottie Barnes",
             "status": "Out",
-            "reason": "Injury/Illness - Right Knee Hyperextension"
+            "reason": "Injury/Illness - Right Knee Strain"
           },
           {
             "player": "Jamison Battle",
@@ -772,8 +772,44 @@
     },
     "2026-12-20:GSW@MIL": {
       "GSW": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jimmy Butler III",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Stephen Curry",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Elbow Injury Management"
+          },
+          {
+            "player": "Draymond Green",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Abdominal Injury Management"
+          },
+          {
+            "player": "De'Anthony Melton",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Moses Moody",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "Out",
+            "reason": "Not With Team"
+          },
+          {
+            "player": "Gui Santos",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Pelvic Contusion"
+          }
+        ]
       },
       "MIL": {
         "status": "submitted",
