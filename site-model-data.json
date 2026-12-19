@@ -12440,6 +12440,28 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-19T10:45:32.550627+00:00",
+        "home": 105.7766,
+        "away": 107.7859,
+        "lines": [
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 212.5,
+            "p": 0.5251,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 212.5,
+            "p": 0.475,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -12727,6 +12749,42 @@
             "push": 0
           }
         ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-19T10:45:32.550627+00:00",
+        "home": 116.6757,
+        "away": 116.1698,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "DEN",
+            "line": -5.5,
+            "p": 0.353,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "LAL",
+            "line": 5.5,
+            "p": 0.647,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 232.5,
+            "p": 0.5077,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 232.5,
+            "p": 0.4923,
+            "push": 0
+          }
+        ]
       }
     ],
     "paper": [
@@ -12773,6 +12831,23 @@
         "model": "Challenger v0.1 / open paper v2",
         "asof": "2026-12-19T05:07:22.228947+00:00",
         "p": 0.53025,
+        "result": "PENDING",
+        "units": null,
+        "stake": 1,
+        "closing_line": null,
+        "closing_price": null,
+        "clv_points": null,
+        "real_wager": false
+      },
+      {
+        "book": "draftkings",
+        "market": "spreads",
+        "side": "LAL",
+        "line": 5.5,
+        "price": -117,
+        "model": "Challenger v0.1 / paper spread rules v1",
+        "asof": "2026-12-19T10:45:56.056324+00:00",
+        "p": 0.5481252922866687,
         "result": "PENDING",
         "units": null,
         "stake": 1,
