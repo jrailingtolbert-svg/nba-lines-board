@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_03_45PM.pdf",
-  "published_at": "2026-12-19T20:45:00+00:00",
-  "checked_at": "2026-12-19T20:59:53.448573+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_04_00PM.pdf",
+  "published_at": "2026-12-19T21:00:00+00:00",
+  "checked_at": "2026-12-19T21:02:01.536015+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -128,7 +128,7 @@
         "players": [
           {
             "player": "Rafael Castro",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -344,8 +344,34 @@
         "players": []
       },
       "BKN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Joshua Jefferson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Chaney Johnson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Drake Powell",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Ben Saraf",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Nolan Traore",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          }
+        ]
       }
     },
     "2026-12-20:HOU@TOR": {
