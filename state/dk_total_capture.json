@@ -5958,5 +5958,38 @@
       "is_closer": true
     },
     "near_close_status": "captured"
+  },
+  "2026-12-19:CHI@DAL": {
+    "last_pregame": {
+      "book": "draftkings",
+      "market": "totals",
+      "phase": "prematch",
+      "is_main_line": true,
+      "line": 227.5,
+      "sides": [
+        {
+          "side": "over",
+          "line": 227.5,
+          "american": -114.0
+        },
+        {
+          "side": "under",
+          "line": 227.5,
+          "american": -106.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "quote_time_utc": "2026-12-19T01:50:33Z",
+      "observed_at_utc": "2026-12-19T01:52:38.063247Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null,
+      "start_utc": "2026-12-20T01:00:00Z",
+      "cutoff_utc": "2026-12-20T00:58:00Z",
+      "minutes_before_tip": 1387.3656,
+      "quote_age_seconds": 125.063,
+      "role": "last_observed_pregame",
+      "is_opener": false,
+      "is_closer": false
+    }
   }
 }
