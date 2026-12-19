@@ -516,6 +516,90 @@
           "source_document": "https://static.clubs.nfl.com/image/upload/chargers/idpk5dyklczxqv4kfymk"
         }
       ]
+    },
+    "2026_15_SEA_PHI": {
+      "reports": [
+        {
+          "team": "SEA",
+          "known_at_utc": "2026-12-19T20:41:24.884Z",
+          "observed_at_utc": "2026-12-19T20:57:33.564Z",
+          "source": "https://www.philadelphiaeagles.com/news/seahawks-vs-eagles-inactives-injuries-week-15-2026-jeremiah-trotter-jr-dallas-goedert-drew-kendall-jonathan-jones",
+          "statuses": [
+            {
+              "player": "DeMarcus Lawrence",
+              "status": "Inactive"
+            },
+            {
+              "player": "Nick Mullens",
+              "status": "Inactive"
+            },
+            {
+              "player": "Nehemiah Pritchett",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ty Okada",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bobby Hart",
+              "status": "Inactive"
+            },
+            {
+              "player": "Chase Lundt",
+              "status": "Inactive"
+            },
+            {
+              "player": "Deven Eastern",
+              "status": "Inactive"
+            },
+            {
+              "player": "Zach Charbonnet",
+              "status": "Active"
+            },
+            {
+              "player": "Jarran Reed",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "PHI",
+          "known_at_utc": "2026-12-19T20:41:24.884Z",
+          "observed_at_utc": "2026-12-19T20:57:33.564Z",
+          "source": "https://www.philadelphiaeagles.com/news/seahawks-vs-eagles-inactives-injuries-week-15-2026-jeremiah-trotter-jr-dallas-goedert-drew-kendall-jonathan-jones",
+          "statuses": [
+            {
+              "player": "Tariq Woolen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kelee Ringo",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cole Payton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ajani Cornelius",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darius Cooper",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dallas Goedert",
+              "status": "Inactive"
+            },
+            {
+              "player": "Joe Milton",
+              "status": "Confirmed starter"
+            }
+          ]
+        }
+      ]
     }
   }
 }
