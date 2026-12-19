@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_01_45PM.pdf",
-  "published_at": "2026-12-19T18:45:00+00:00",
-  "checked_at": "2026-12-19T18:49:12.194723+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_00PM.pdf",
+  "published_at": "2026-12-19T19:00:00+00:00",
+  "checked_at": "2026-12-19T19:13:07.015345+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -166,20 +166,71 @@
     },
     "2026-12-19:CHI@DAL": {
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Noa Essengue",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Pelvic Contusion"
+          },
+          {
+            "player": "Josh Giddey",
+            "status": "Probable",
+            "reason": "Injury/Illness - Left Shoulder Inflammation / Soreness"
+          },
+          {
+            "player": "Tre Jones",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Drew Peterson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Norman Powell",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Jalen Smith",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Left Calf Tightness / Soreness"
+          },
+          {
+            "player": "Patrick Williams",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Caleb Wilson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Metacarpal Fracture"
+          }
+        ]
       },
       "DAL": {
         "status": "submitted",
         "players": [
           {
             "player": "Tarik Biberovic",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Heel Bursitis"
           },
           {
             "player": "Sergio de Larrea",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "Injury/Illness - Right Knee Sprain"
           },
           {
