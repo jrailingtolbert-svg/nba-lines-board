@@ -4148,14 +4148,14 @@
   "2026-12-18:LAC@MIA": {
     "id": "401910134",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIA",
     "away": "LAC",
-    "hp": 109.0,
-    "ap": 94.0,
+    "hp": 117.0,
+    "ap": 106.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:NYK@WAS": {
     "id": "401910135",
@@ -4220,62 +4220,62 @@
   "2026-12-18:HOU@MEM": {
     "id": "401910140",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MEM",
     "away": "HOU",
-    "hp": 101.0,
-    "ap": 125.0,
+    "hp": 104.0,
+    "ap": 131.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:PHX@MIL": {
     "id": "401910141",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIL",
     "away": "PHX",
-    "hp": 110.0,
-    "ap": 115.0,
+    "hp": 113.0,
+    "ap": 119.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:LAL@MIN": {
     "id": "401910142",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIN",
     "away": "LAL",
-    "hp": 105.0,
-    "ap": 109.0,
+    "hp": 116.0,
+    "ap": 131.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:SAC@NOP": {
     "id": "401910143",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "NOP",
     "away": "SAC",
-    "hp": 103.0,
-    "ap": 113.0,
+    "hp": 112.0,
+    "ap": 123.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-18:CHI@SAS": {
     "id": "401910144",
     "start": "2026-12-19T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "SAS",
     "away": "CHI",
-    "hp": 98.0,
-    "ap": 105.0,
+    "hp": 107.0,
+    "ap": 111.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-19:POR@CHA": {
     "id": "401910145",
