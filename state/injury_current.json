@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_06_00PM.pdf",
-  "published_at": "2026-12-19T23:00:00+00:00",
-  "checked_at": "2026-12-19T23:11:15.962365+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_06_30PM.pdf",
+  "published_at": "2026-12-19T23:30:00+00:00",
+  "checked_at": "2026-12-19T23:42:49.194409+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -175,7 +175,7 @@
           },
           {
             "player": "Noa Essengue",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Pelvic Contusion"
           },
           {
@@ -185,7 +185,7 @@
           },
           {
             "player": "Tre Jones",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -195,7 +195,7 @@
           },
           {
             "player": "Norman Powell",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -205,7 +205,7 @@
           },
           {
             "player": "Jalen Smith",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Calf Tightness / Soreness"
           },
           {
@@ -479,12 +479,69 @@
     },
     "2026-12-20:PHX@MEM": {
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dillon Brooks",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Left Knee Soreness"
+          },
+          {
+            "player": "Collin Gillespie",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Luke Kennard",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Cervical Thoracic Sprain"
+          },
+          {
+            "player": "Koa Peat",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       },
       "MEM": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Cameron Boozer",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Right Medial Ankle Sprain"
+          },
+          {
+            "player": "GG Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture"
+          },
+          {
+            "player": "Ty Jerome",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Karim Lopez",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Quinten Post",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Richie Saunders",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          }
+        ]
       }
     },
     "2026-12-20:SAC@MIA": {
