@@ -4139,8 +4139,8 @@
     "state": "in",
     "home": "CHA",
     "away": "OKC",
-    "hp": 27.0,
-    "ap": 35.0,
+    "hp": 58.0,
+    "ap": 57.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4148,7 +4148,7 @@
   "2026-12-18:LAC@MIA": {
     "id": "401910134",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIA",
     "away": "LAC",
     "hp": 0.0,
@@ -4163,8 +4163,8 @@
     "state": "in",
     "home": "WAS",
     "away": "NYK",
-    "hp": 35.0,
-    "ap": 26.0,
+    "hp": 56.0,
+    "ap": 52.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4175,8 +4175,8 @@
     "state": "in",
     "home": "BOS",
     "away": "UTA",
-    "hp": 0.0,
-    "ap": 3.0,
+    "hp": 32.0,
+    "ap": 23.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4187,8 +4187,8 @@
     "state": "in",
     "home": "BKN",
     "away": "ORL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 27.0,
+    "ap": 23.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4199,8 +4199,8 @@
     "state": "in",
     "home": "DET",
     "away": "CLE",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 36.0,
+    "ap": 29.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4211,8 +4211,8 @@
     "state": "in",
     "home": "TOR",
     "away": "GSW",
-    "hp": 33.0,
-    "ap": 20.0,
+    "hp": 51.0,
+    "ap": 46.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4220,11 +4220,11 @@
   "2026-12-18:HOU@MEM": {
     "id": "401910140",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MEM",
     "away": "HOU",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 5.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4232,11 +4232,11 @@
   "2026-12-18:PHX@MIL": {
     "id": "401910141",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIL",
     "away": "PHX",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 8.0,
+    "ap": 9.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4244,11 +4244,11 @@
   "2026-12-18:LAL@MIN": {
     "id": "401910142",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIN",
     "away": "LAL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 5.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4256,11 +4256,11 @@
   "2026-12-18:SAC@NOP": {
     "id": "401910143",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "NOP",
     "away": "SAC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 7.0,
+    "ap": 3.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4268,11 +4268,11 @@
   "2026-12-18:CHI@SAS": {
     "id": "401910144",
     "start": "2026-12-19T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "SAS",
     "away": "CHI",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
