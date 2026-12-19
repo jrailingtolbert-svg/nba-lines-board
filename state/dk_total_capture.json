@@ -5965,28 +5965,28 @@
       "market": "totals",
       "phase": "prematch",
       "is_main_line": true,
-      "line": 228.5,
+      "line": 227.5,
       "sides": [
         {
           "side": "over",
-          "line": 228.5,
+          "line": 227.5,
           "american": -105.0
         },
         {
           "side": "under",
-          "line": 228.5,
+          "line": 227.5,
           "american": -115.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-19T23:40:04Z",
-      "observed_at_utc": "2026-12-19T23:42:50.781597Z",
+      "quote_time_utc": "2026-12-19T23:55:27Z",
+      "observed_at_utc": "2026-12-19T23:59:32.132127Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-20T01:00:00Z",
       "cutoff_utc": "2026-12-20T00:58:00Z",
-      "minutes_before_tip": 77.1536,
-      "quote_age_seconds": 166.782,
+      "minutes_before_tip": 60.4645,
+      "quote_age_seconds": 245.132,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -6085,7 +6085,8 @@
       "role": "first_observed_morning",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-19:POR@CHA": {
     "last_pregame": {
@@ -6158,28 +6159,28 @@
       "market": "totals",
       "phase": "prematch",
       "is_main_line": true,
-      "line": 231.5,
+      "line": 232.5,
       "sides": [
         {
           "side": "over",
-          "line": 231.5,
-          "american": -110.0
+          "line": 232.5,
+          "american": -108.0
         },
         {
           "side": "under",
-          "line": 231.5,
-          "american": -110.0
+          "line": 232.5,
+          "american": -112.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-19T23:40:04Z",
-      "observed_at_utc": "2026-12-19T23:42:50.781597Z",
+      "quote_time_utc": "2026-12-19T23:55:27Z",
+      "observed_at_utc": "2026-12-19T23:59:32.132127Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-20T02:00:00Z",
       "cutoff_utc": "2026-12-20T01:58:00Z",
-      "minutes_before_tip": 137.1536,
-      "quote_age_seconds": 166.782,
+      "minutes_before_tip": 120.4645,
+      "quote_age_seconds": 245.132,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
