@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_03_00PM.pdf",
-  "published_at": "2026-12-19T20:00:00+00:00",
-  "checked_at": "2026-12-19T20:11:47.297509+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_03_45PM.pdf",
+  "published_at": "2026-12-19T20:45:00+00:00",
+  "checked_at": "2026-12-19T20:46:28.254304+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -384,8 +384,29 @@
         "players": []
       },
       "CLE": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Zack Austin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Khalifa Diop",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Nae'Qwan Tomlin",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back Stress Reaction"
+          },
+          {
+            "player": "Ernest Udeh Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     },
     "2026-12-20:OKC@ATL": {
