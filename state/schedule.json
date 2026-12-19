@@ -4136,11 +4136,11 @@
   "2026-12-18:OKC@CHA": {
     "id": "401910133",
     "start": "2026-12-19T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHA",
     "away": "OKC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 27.0,
+    "ap": 35.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4160,11 +4160,11 @@
   "2026-12-18:NYK@WAS": {
     "id": "401910135",
     "start": "2026-12-19T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "WAS",
     "away": "NYK",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 35.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4172,11 +4172,11 @@
   "2026-12-18:UTA@BOS": {
     "id": "401910136",
     "start": "2026-12-19T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "BOS",
     "away": "UTA",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 3.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4184,7 +4184,7 @@
   "2026-12-18:ORL@BKN": {
     "id": "401910137",
     "start": "2026-12-19T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "BKN",
     "away": "ORL",
     "hp": 0.0,
@@ -4196,7 +4196,7 @@
   "2026-12-18:CLE@DET": {
     "id": "401910138",
     "start": "2026-12-19T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "DET",
     "away": "CLE",
     "hp": 0.0,
@@ -4208,11 +4208,11 @@
   "2026-12-18:GSW@TOR": {
     "id": "401910139",
     "start": "2026-12-19T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "TOR",
     "away": "GSW",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 33.0,
+    "ap": 20.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

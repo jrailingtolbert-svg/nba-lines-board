@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_06_45PM.pdf",
-  "published_at": "2026-12-18T23:45:00+00:00",
-  "checked_at": "2026-12-18T23:49:23.517504+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_07_30PM.pdf",
+  "published_at": "2026-12-19T00:30:00+00:00",
+  "checked_at": "2026-12-19T00:41:23.373082+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -262,7 +262,7 @@
           },
           {
             "player": "Isaiah Joe",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -550,7 +550,7 @@
           },
           {
             "player": "Quinten Post",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
@@ -624,7 +624,7 @@
         "players": [
           {
             "player": "Luka Doncic",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Calf Contusion"
           },
           {
@@ -721,7 +721,7 @@
           },
           {
             "player": "Tyler Herro",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Foot Soreness"
           },
           {
@@ -741,7 +741,7 @@
           },
           {
             "player": "Caris LeVert",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Knee Soreness"
           },
           {
@@ -978,8 +978,34 @@
         "players": []
       },
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Trevon Brazile",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Thumb Sprain"
+          },
+          {
+            "player": "Kris Dunn",
+            "status": "Questionable",
+            "reason": "Trade Pending"
+          },
+          {
+            "player": "Rui Hachimura",
+            "status": "Questionable",
+            "reason": "Trade Pending"
+          },
+          {
+            "player": "Derrick Jones Jr.",
+            "status": "Questionable",
+            "reason": "Trade Pending"
+          },
+          {
+            "player": "Cam Whitmore",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     }
   }
