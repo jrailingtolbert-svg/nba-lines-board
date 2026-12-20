@@ -676,6 +676,602 @@
           ]
         }
       ]
+    },
+    "2026_15_ATL_WAS": {
+      "reports": [
+        {
+          "team": "ATL",
+          "source": "https://www.atlantafalcons.com/news/atlanta-falcons-week-15-inactives-vs-washington-commanders",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Jack Strand",
+              "status": "Inactive"
+            },
+            {
+              "player": "Olamide Zaccheaus",
+              "status": "Inactive"
+            },
+            {
+              "player": "Billy Bowman Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Robert Longerbeam",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jam Miller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cameron Williams",
+              "status": "Inactive"
+            },
+            {
+              "player": "DeMarcco Hellams",
+              "status": "Active"
+            },
+            {
+              "player": "LaCale London",
+              "status": "Active"
+            },
+            {
+              "player": "Josh Woods",
+              "status": "Active"
+            },
+            {
+              "player": "Brian Robinson Jr.",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "WAS",
+          "source": "https://www.commanders.com/news/inactives-commanders-vs-falcons-week-15",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Athan Kaliakmanis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Fabian Moreau",
+              "status": "Inactive"
+            },
+            {
+              "player": "Robert Henry Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tanoa Togiai",
+              "status": "Inactive"
+            },
+            {
+              "player": "Esa Pole",
+              "status": "Inactive"
+            },
+            {
+              "player": "Charles Omenihu",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_BAL_PIT": {
+      "reports": [
+        {
+          "team": "BAL",
+          "source": "https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Nate Wiggins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Adam Randall",
+              "status": "Inactive"
+            },
+            {
+              "player": "Rayshawn Jenkins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Keyon Martin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aeneas Peebles",
+              "status": "Inactive"
+            },
+            {
+              "player": "John Jenkins",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "PIT",
+          "source": "https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Chris Boswell",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kaden Wetjen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Drew Allar",
+              "status": "Inactive"
+            },
+            {
+              "player": "Sean Murphy-Bunting",
+              "status": "Inactive"
+            },
+            {
+              "player": "Eli Heidenreich",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jack Sawyer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Esezi Otomewo",
+              "status": "Inactive"
+            },
+            {
+              "player": "Michael Badgley",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_CIN_CAR": {
+      "reports": [
+        {
+          "team": "CIN",
+          "source": "https://www.bengals.com/news/bengals-panthers-inactives-week-15-2026",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Jalen Davis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brian Parker II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jacob Bayer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Mitch Tinsley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Landon Robinson",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "CAR",
+          "source": "https://www.panthers.com/news/week-15-inactives-vs-cincinnati-darren-waller-out-again-this-week",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Haynes King",
+              "status": "Inactive"
+            },
+            {
+              "player": "Devin Lloyd",
+              "status": "Inactive"
+            },
+            {
+              "player": "Sam Hecht",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darren Waller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Patrick Jones II",
+              "status": "Inactive"
+            },
+            {
+              "player": "TeRah Edwards",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_CLE_NYG": {
+      "reports": [
+        {
+          "team": "CLE",
+          "source": "https://www.clevelandbrowns.com/news/browns-announce-inactives-for-week-15-vs-the-giants",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Isaiah Bond",
+              "status": "Inactive"
+            },
+            {
+              "player": "Quinshon Judkins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Taylen Green",
+              "status": "Inactive"
+            },
+            {
+              "player": "Justin Jefferson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Toriano Pride Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Mike Hall Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Parker Brailsford",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "NYG",
+          "source": "https://www.giants.com/news/inactives-who-s-in-who-s-out-for-giants-vs-browns",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "J.C. Davis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Francis Mauigoa",
+              "status": "Inactive"
+            },
+            {
+              "player": "Von Miller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darnell Mooney",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tavierre Thomas",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dominic Zvada",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_IND_TEN": {
+      "reports": [
+        {
+          "team": "IND",
+          "source": "https://www.colts.com/news/colts-announce-7-inactive-players-for-week-15-game-vs-tennessee-titans",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Arden Key",
+              "status": "Inactive"
+            },
+            {
+              "player": "Drew Ogletree",
+              "status": "Inactive"
+            },
+            {
+              "player": "Shane Buechele",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kenneth Harris",
+              "status": "Inactive"
+            },
+            {
+              "player": "Easton Kilty",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wanya Morris",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tim Smith",
+              "status": "Inactive"
+            },
+            {
+              "player": "Micheal Clemons",
+              "status": "Active"
+            },
+            {
+              "player": "Seth McGowan",
+              "status": "Active"
+            },
+            {
+              "player": "Johnathan Edwards",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "TEN",
+          "source": "https://www.tennesseetitans.com/news/game-inactives-week-15-titans-vs-colts",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Corey Thornton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tatum Bethune",
+              "status": "Inactive"
+            },
+            {
+              "player": "Truman Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Chandler Zavala",
+              "status": "Inactive"
+            },
+            {
+              "player": "DeMonte Capehart",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_JAX_HOU": {
+      "reports": [
+        {
+          "team": "JAX",
+          "source": "https://www.jaguars.com/news/in-and-out-2026-week-15-lawrence-out",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Trevor Lawrence",
+              "status": "Inactive"
+            },
+            {
+              "player": "CJ Williams",
+              "status": "Inactive"
+            },
+            {
+              "player": "Albert Regis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryan Thomas Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen McLeod",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Huskey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kaevon Merriweather",
+              "status": "Inactive"
+            },
+            {
+              "player": "Quinn Ewers",
+              "status": "Confirmed starter"
+            }
+          ]
+        },
+        {
+          "team": "HOU",
+          "source": "https://www.houstontexans.com/news/inactives-week-15-vs-jacksonville-jaguars",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Kayshon Boutte",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jake Hansen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ed Ingram",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wyatt Teller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marlin Klein",
+              "status": "Inactive"
+            },
+            {
+              "player": "Logan Hall",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_MIA_GB": {
+      "reports": [
+        {
+          "team": "MIA",
+          "source": "https://www.packers.com/news/packers-dolphins-week-15-inactives-dec-20-2026",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Ollie Gordon",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dante Trader Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brady Cook",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marcellas Dial Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Christian Haynes",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "GB",
+          "source": "https://www.packers.com/news/packers-dolphins-week-15-inactives-dec-20-2026",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Brandon Cisse",
+              "status": "Inactive"
+            },
+            {
+              "player": "MarShawn Lloyd",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jager Burton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aaron Banks",
+              "status": "Inactive"
+            },
+            {
+              "player": "Donovan Jennings",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tanner Arkin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Skyy Moore",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
+    },
+    "2026_15_NO_TB": {
+      "reports": [
+        {
+          "team": "NO",
+          "source": "https://www.buccaneers.com/news/saints-bucs-inactives-alex-anzalone-cleared-to-play",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Tyler Shough",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryce Lance",
+              "status": "Inactive"
+            },
+            {
+              "player": "Barion Brown",
+              "status": "Inactive"
+            },
+            {
+              "player": "Pete Werner",
+              "status": "Inactive"
+            },
+            {
+              "player": "Martin Emerson Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Asim Richards",
+              "status": "Inactive"
+            },
+            {
+              "player": "Nathan Shepherd",
+              "status": "Inactive"
+            },
+            {
+              "player": "Spencer Rattler",
+              "status": "Confirmed starter"
+            }
+          ]
+        },
+        {
+          "team": "TB",
+          "source": "https://www.buccaneers.com/news/saints-bucs-inactives-alex-anzalone-cleared-to-play",
+          "known_at_utc": "2026-12-20T17:01:22Z",
+          "observed_at_utc": "2026-12-20T17:01:22Z",
+          "statuses": [
+            {
+              "player": "Bucky Irving",
+              "status": "Inactive"
+            },
+            {
+              "player": "Elijah Roberts",
+              "status": "Inactive"
+            },
+            {
+              "player": "Justin Skule",
+              "status": "Inactive"
+            },
+            {
+              "player": "Easton Stick",
+              "status": "Inactive"
+            },
+            {
+              "player": "Antoine Winfield Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alex Anzalone",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
     }
   }
 }
