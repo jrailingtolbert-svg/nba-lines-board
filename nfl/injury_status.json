@@ -600,6 +600,82 @@
           ]
         }
       ]
+    },
+    "2026_15_CHI_BUF": {
+      "reports": [
+        {
+          "team": "CHI",
+          "known_at_utc": "2026-12-19T23:54:53.083Z",
+          "observed_at_utc": "2026-12-20T00:16:38.531Z",
+          "source": "https://www.nfl.com/news/week-15-saturday-inactives-seahawks-eagles-bears-bills",
+          "statuses": [
+            {
+              "player": "Case Keenum",
+              "status": "Inactive"
+            },
+            {
+              "player": "Clark Phillips III",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cam Lewis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Salvon Ahmed",
+              "status": "Inactive"
+            },
+            {
+              "player": "Colston Loveland",
+              "status": "Inactive"
+            },
+            {
+              "player": "Austin Booker",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jordan van den Berg",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "BUF",
+          "known_at_utc": "2026-12-19T23:48:36.174Z",
+          "observed_at_utc": "2026-12-20T00:16:38.531Z",
+          "source": "https://www.buffalobills.com/news/buffalo-bills-inactives-vs-bears-week-15",
+          "statuses": [
+            {
+              "player": "Skyler Bell",
+              "status": "Inactive"
+            },
+            {
+              "player": "Greg Rousseau",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalon Kilgore",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jude Bowry",
+              "status": "Inactive"
+            },
+            {
+              "player": "Keleki Latu",
+              "status": "Inactive"
+            },
+            {
+              "player": "T.J. Sanders",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tre'Davious White",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
     }
   }
 }
