@@ -4316,14 +4316,14 @@
   "2026-12-19:LAL@DEN": {
     "id": "401910148",
     "start": "2026-12-20T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DEN",
     "away": "LAL",
-    "hp": 98.0,
-    "ap": 96.0,
+    "hp": 106.0,
+    "ap": 114.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-20:WAS@BKN": {
     "id": "401910149",
