@@ -1352,6 +1352,74 @@
           ]
         }
       ]
+    },
+    "2026_15_DEN_LV": {
+      "reports": [
+        {
+          "team": "DEN",
+          "source": "https://www.denverbroncos.com/news/broncos-announce-inactive-players-for-week-15-game-vs-raiders",
+          "known_at_utc": "2026-12-20T20:30:18.973Z",
+          "observed_at_utc": "2026-12-20T20:30:18.973Z",
+          "statuses": [
+            {
+              "player": "Jonathon Cooper",
+              "status": "Inactive"
+            },
+            {
+              "player": "Sam Ehlinger",
+              "status": "Inactive"
+            },
+            {
+              "player": "Lil'Jordan Humphrey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Taylor Rapp",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kage Casey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dallen Bentley",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "LV",
+          "source": "https://www.raiders.com/news/las-vegas-raiders-week-15-inactives-vs-denver-broncos",
+          "known_at_utc": "2026-12-20T20:30:18.973Z",
+          "observed_at_utc": "2026-12-20T20:30:18.973Z",
+          "statuses": [
+            {
+              "player": "Dont'e Thornton Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jack Bech",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darrell Luter",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dalton Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Carter Runyon",
+              "status": "Inactive"
+            },
+            {
+              "player": "JJ Pegues",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
