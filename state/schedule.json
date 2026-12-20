@@ -4304,14 +4304,14 @@
   "2026-12-19:CHI@DAL": {
     "id": "401910147",
     "start": "2026-12-20T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DAL",
     "away": "CHI",
-    "hp": 126.0,
-    "ap": 104.0,
+    "hp": 128.0,
+    "ap": 107.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-19:LAL@DEN": {
     "id": "401910148",
@@ -4319,8 +4319,8 @@
     "state": "in",
     "home": "DEN",
     "away": "LAL",
-    "hp": 60.0,
-    "ap": 61.0,
+    "hp": 98.0,
+    "ap": 96.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
