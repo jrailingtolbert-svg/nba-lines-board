@@ -12536,7 +12536,7 @@
         "units": null,
         "stake": 1,
         "closing_line": null,
-        "closing_price": null,
+        "closing_price": 142,
         "clv_points": null,
         "real_wager": false
       },
@@ -12552,9 +12552,9 @@
         "result": "PENDING",
         "units": null,
         "stake": 1,
-        "closing_line": null,
-        "closing_price": null,
-        "clv_points": null,
+        "closing_line": 4.5,
+        "closing_price": -117,
+        "clv_points": 0,
         "real_wager": false
       },
       {
@@ -12569,9 +12569,9 @@
         "result": "PENDING",
         "units": null,
         "stake": 1,
-        "closing_line": null,
-        "closing_price": null,
-        "clv_points": null,
+        "closing_line": 213.5,
+        "closing_price": -109,
+        "clv_points": 3,
         "real_wager": false
       }
     ]
@@ -12646,6 +12646,42 @@
             "side": "under",
             "line": 216.5,
             "p": 0.433,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-19T23:00:41.245632+00:00",
+        "home": 112.347,
+        "away": 107.2841,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "ATL",
+            "line": -3.5,
+            "p": 0.55025,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "ORL",
+            "line": 3.5,
+            "p": 0.44975,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "over",
+            "line": 217.5,
+            "p": 0.54685,
+            "push": 0
+          },
+          {
+            "market": "totals",
+            "side": "under",
+            "line": 217.5,
+            "p": 0.45315,
             "push": 0
           }
         ]
@@ -12928,6 +12964,28 @@
             "side": "under",
             "line": 233.5,
             "p": 0.5176,
+            "push": 0
+          }
+        ]
+      },
+      {
+        "model": "Challenger v0.1",
+        "asof": "2026-12-19T23:00:41.245632+00:00",
+        "home": 116.6757,
+        "away": 116.1698,
+        "lines": [
+          {
+            "market": "spreads",
+            "side": "DEN",
+            "line": -7.5,
+            "p": 0.29705,
+            "push": 0
+          },
+          {
+            "market": "spreads",
+            "side": "LAL",
+            "line": 7.5,
+            "p": 0.70295,
             "push": 0
           }
         ]
