@@ -1272,6 +1272,86 @@
           ]
         }
       ]
+    },
+    "2026_15_NYJ_ARI": {
+      "reports": [
+        {
+          "team": "NYJ",
+          "source": "https://www.newyorkjets.com/news/jets-vs-cardinals-nfl-game-inactives-12-20-2026",
+          "known_at_utc": "2026-12-20T20:04:42Z",
+          "observed_at_utc": "2026-12-20T20:04:42Z",
+          "statuses": [
+            {
+              "player": "Jack Heflin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaden Keller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tim Patrick",
+              "status": "Inactive"
+            },
+            {
+              "player": "Trevin Wallace",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jelani Woods",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "ARI",
+          "source": "https://www.azcardinals.com/news/carson-beck-active-for-cardinals-as-backup-qb-against-jets",
+          "known_at_utc": "2026-12-20T20:04:42Z",
+          "observed_at_utc": "2026-12-20T20:04:42Z",
+          "statuses": [
+            {
+              "player": "Josh Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Joey Aguilar",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wydett Williams Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Teagan Quitoriano",
+              "status": "Inactive"
+            },
+            {
+              "player": "Riley Wilson III",
+              "status": "Inactive"
+            },
+            {
+              "player": "Hayden Conner",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jared Harrison-Hunte",
+              "status": "Inactive"
+            },
+            {
+              "player": "Carson Beck",
+              "status": "Active"
+            },
+            {
+              "player": "Zach Carter",
+              "status": "Active"
+            },
+            {
+              "player": "Kedon Slovis",
+              "status": "Confirmed starter"
+            }
+          ]
+        }
+      ]
     }
   }
 }
