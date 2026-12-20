@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_06_45PM.pdf",
-  "published_at": "2026-12-19T23:45:00+00:00",
-  "checked_at": "2026-12-19T23:59:30.537712+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_07_15PM.pdf",
+  "published_at": "2026-12-20T00:15:00+00:00",
+  "checked_at": "2026-12-20T00:20:59.060526+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -180,13 +180,13 @@
           },
           {
             "player": "Josh Giddey",
-            "status": "Probable",
-            "reason": "Injury/Illness - Left Shoulder Inflammation / Soreness"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Tre Jones",
-            "status": "Probable",
-            "reason": "Injury/Illness - Illness"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Drew Peterson",
@@ -195,8 +195,8 @@
           },
           {
             "player": "Norman Powell",
-            "status": "Probable",
-            "reason": "Injury/Illness - Illness"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Jaylin Sellers",
@@ -210,8 +210,8 @@
           },
           {
             "player": "Patrick Williams",
-            "status": "Probable",
-            "reason": "Injury/Illness - Right Hamstring Strain"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Caleb Wilson",
@@ -706,8 +706,34 @@
     },
     "2026-12-20:SAS@NOP": {
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Maliq Brown",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "De'Aaron Fox",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Tobias Harris",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Injury Management"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          }
+        ]
       },
       "NOP": {
         "status": "submitted",
