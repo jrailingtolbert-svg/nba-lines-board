@@ -4292,14 +4292,14 @@
   "2026-12-19:ORL@ATL": {
     "id": "401910146",
     "start": "2026-12-20T00:00Z",
-    "state": "in",
+    "state": "post",
     "home": "ATL",
     "away": "ORL",
-    "hp": 88.0,
-    "ap": 84.0,
+    "hp": 99.0,
+    "ap": 91.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-19:CHI@DAL": {
     "id": "401910147",
@@ -4307,8 +4307,8 @@
     "state": "in",
     "home": "DAL",
     "away": "CHI",
-    "hp": 60.0,
-    "ap": 45.0,
+    "hp": 88.0,
+    "ap": 74.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -4319,8 +4319,8 @@
     "state": "in",
     "home": "DEN",
     "away": "LAL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 38.0,
+    "ap": 37.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
