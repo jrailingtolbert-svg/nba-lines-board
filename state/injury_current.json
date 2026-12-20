@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_12_45AM.pdf",
-  "published_at": "2026-12-20T05:45:00+00:00",
-  "checked_at": "2026-12-20T05:49:55.191935+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_30PM.pdf",
+  "published_at": "2026-12-20T20:30:00+00:00",
+  "checked_at": "2026-12-20T20:31:55.120937+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -16,12 +16,12 @@
           },
           {
             "player": "Anthony Davis",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Mid / Upper Back Spasm"
           },
           {
             "player": "Tre Johnson",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Knee Contusion / Bone Bruise"
           },
           {
@@ -113,7 +113,7 @@
           },
           {
             "player": "Jamison Battle",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Low Back Tightness"
           },
           {
@@ -133,12 +133,12 @@
           },
           {
             "player": "Jakob Poeltl",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Oblique Strain"
           },
           {
             "player": "Jamal Shead",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           }
         ]
@@ -150,7 +150,7 @@
         "players": [
           {
             "player": "Dillon Brooks",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Knee Soreness"
           },
           {
@@ -160,13 +160,18 @@
           },
           {
             "player": "Luke Kennard",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Cervical Thoracic Sprain"
           },
           {
             "player": "Koa Peat",
             "status": "Out",
             "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Drew Timme",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Mark Williams",
@@ -180,7 +185,7 @@
         "players": [
           {
             "player": "Cameron Boozer",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Medial Ankle Sprain"
           },
           {
@@ -202,6 +207,11 @@
             "player": "Quinten Post",
             "status": "Out",
             "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Olivier-Maxence Prosper",
+            "status": "Available",
+            "reason": "Injury/Illness - Head Injury"
           },
           {
             "player": "Richie Saunders",
@@ -257,12 +267,12 @@
           },
           {
             "player": "Davion Mitchell",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Bilateral Hamstring Soreness"
           },
           {
             "player": "Andrew Wiggins",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Personal Reasons"
           }
         ]
@@ -367,8 +377,44 @@
         ]
       },
       "ATL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Rafael Castro",
+            "status": "Doubtful",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Foot Fracture"
+          },
+          {
+            "player": "Jalen Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "CJ McCollum",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Asa Newell",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Great Toe Surgery"
+          },
+          {
+            "player": "Henri Veesaar",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Aaron Wiggins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Achilles Tendinitis / Tendinopathy"
+          }
+        ]
       }
     },
     "2026-12-20:SAS@NOP": {
@@ -459,7 +505,7 @@
           },
           {
             "player": "Jalen Duren",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
           },
           {
@@ -469,7 +515,7 @@
           },
           {
             "player": "Isaac Jones",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "G League - Two-Way"
           },
           {
@@ -536,7 +582,7 @@
           },
           {
             "player": "Draymond Green",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Abdominal Injury Management"
           },
           {
@@ -556,7 +602,7 @@
           },
           {
             "player": "Gui Santos",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Right Pelvic Contusion"
           }
         ]
@@ -566,7 +612,7 @@
         "players": [
           {
             "player": "Nate Ament",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Lumbar Spine Spasm"
           },
           {
@@ -581,7 +627,7 @@
           },
           {
             "player": "Caris LeVert",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Patellar Tendinopathy"
           },
           {
@@ -643,12 +689,12 @@
           },
           {
             "player": "Brandon Ingram",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Head Contusion"
           },
           {
             "player": "Isaiah Jackson",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Head Contusion"
           },
           {
@@ -658,7 +704,7 @@
           },
           {
             "player": "Yanic Konan Niederhauser",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Toe Injury Management"
           }
         ]
