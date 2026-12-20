@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_08_00PM.pdf",
-  "published_at": "2026-12-20T01:00:00+00:00",
-  "checked_at": "2026-12-20T01:16:17.112425+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_08_45PM.pdf",
+  "published_at": "2026-12-20T01:45:00+00:00",
+  "checked_at": "2026-12-20T01:47:04.673674+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -962,8 +962,39 @@
         ]
       },
       "LAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Bradley Beal",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management Return to Competition"
+          },
+          {
+            "player": "Aaron Gordon",
+            "status": "Out",
+            "reason": ""
+          },
+          {
+            "player": "Brandon Ingram",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Head Contusion"
+          },
+          {
+            "player": "Isaiah Jackson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Head Contusion"
+          },
+          {
+            "player": "Jordan Miller",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+          },
+          {
+            "player": "Yanic Konan Niederhauser",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Toe Injury Management"
+          }
+        ]
       }
     }
   }
