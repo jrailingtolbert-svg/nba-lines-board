@@ -6051,8 +6051,9 @@
       "quote_age_seconds": 111.695,
       "role": "near_close_proxy",
       "is_opener": false,
-      "is_closer": false
-    }
+      "is_closer": true
+    },
+    "near_close_status": "captured"
   },
   "2026-12-19:ORL@ATL": {
     "last_pregame": {
