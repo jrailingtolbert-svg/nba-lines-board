@@ -1420,6 +1420,98 @@
           ]
         }
       ]
+    },
+    "2026_15_DET_MIN": {
+      "reports": [
+        {
+          "team": "DET",
+          "source": "https://www.detroitlions.com/news/inactives-lions-at-vikings-vaki-pacheco-miller",
+          "known_at_utc": "2026-12-21T00:15:45.415Z",
+          "observed_at_utc": "2026-12-21T00:15:45.415Z",
+          "statuses": [
+            {
+              "player": "Isiah Pacheco",
+              "status": "Inactive"
+            },
+            {
+              "player": "Sione Vaki",
+              "status": "Inactive"
+            },
+            {
+              "player": "Blake Miller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Devin Cochran",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tyler Lacy",
+              "status": "Inactive"
+            },
+            {
+              "player": "DeAndre Carter",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ennis Rakestraw Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jimmy Morrissey",
+              "status": "Active"
+            },
+            {
+              "player": "Jabari Small",
+              "status": "Active"
+            },
+            {
+              "player": "Cedrick Wilson Jr.",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "MIN",
+          "source": "https://www.vikings.com/news/inactives-detroit-lions-2026-week-15",
+          "known_at_utc": "2026-12-21T00:15:45.415Z",
+          "observed_at_utc": "2026-12-21T00:15:45.415Z",
+          "statuses": [
+            {
+              "player": "Jakobe Thomas",
+              "status": "Inactive"
+            },
+            {
+              "player": "Carson Wentz",
+              "status": "Inactive"
+            },
+            {
+              "player": "Max Brosmer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Josh Ross",
+              "status": "Inactive"
+            },
+            {
+              "player": "Keshawn Banks",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jeshaun Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyler Murray",
+              "status": "Active"
+            },
+            {
+              "player": "Kirk Cousins",
+              "status": "Confirmed starter"
+            }
+          ]
+        }
+      ]
     }
   }
 }
