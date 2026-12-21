@@ -6349,7 +6349,8 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-20:UTA@CLE": {
     "last_pregame": {
@@ -6382,7 +6383,8 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-20:WAS@BKN": {
     "last_pregame": {
@@ -6449,7 +6451,8 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-20:DET@BOS": {
     "last_pregame": {
@@ -6482,7 +6485,8 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-20:IND@LAC": {
     "last_pregame": {
@@ -6548,7 +6552,8 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   },
   "2026-12-20:GSW@MIL": {
     "last_pregame": {
@@ -6581,6 +6586,7 @@
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
-    }
+    },
+    "near_close_status": "missed"
   }
 }
