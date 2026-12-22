@@ -1512,6 +1512,78 @@
           ]
         }
       ]
+    },
+    "2026_15_NE_KC": {
+      "reports": [
+        {
+          "team": "NE",
+          "source": "https://www.patriots.com/news/week-15-inactives-patriots-at-chiefs",
+          "known_at_utc": "2026-12-21T23:45:10.102Z",
+          "observed_at_utc": "2026-12-22T00:11:28Z",
+          "statuses": [
+            {
+              "player": "Drake Maye",
+              "status": "Inactive"
+            },
+            {
+              "player": "Karon Prunty",
+              "status": "Inactive"
+            },
+            {
+              "player": "Channing Canada",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dametrious Crownover",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "NE",
+          "source": "https://www.patriots.com/news/inactives-analysis-patriots-qb-tommy-devito-officially-active-for-monday-night-football-vs-the-chiefs",
+          "known_at_utc": "2026-12-21T23:45:37.102Z",
+          "observed_at_utc": "2026-12-22T00:11:28Z",
+          "statuses": [
+            {
+              "player": "Tommy DeVito",
+              "status": "Confirmed starter"
+            }
+          ]
+        },
+        {
+          "team": "KC",
+          "source": "https://www.chiefs.com/news/week-15-inactive-players-patriots-vs-chiefs",
+          "known_at_utc": "2026-12-22T00:11:28Z",
+          "observed_at_utc": "2026-12-22T00:11:28Z",
+          "statuses": [
+            {
+              "player": "Harrison Butker",
+              "status": "Inactive"
+            },
+            {
+              "player": "Garrett Nussmeier",
+              "status": "Inactive"
+            },
+            {
+              "player": "Omarr Norman-Lott",
+              "status": "Inactive"
+            },
+            {
+              "player": "Diego Pounds",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaylon Moore",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryson Eason",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
