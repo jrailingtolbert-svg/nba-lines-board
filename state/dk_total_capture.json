@@ -6588,5 +6588,69 @@
       "is_closer": false
     },
     "near_close_status": "missed"
+  },
+  "2026-12-22:DET@OKC": {
+    "last_pregame": {
+      "book": "draftkings",
+      "market": "totals",
+      "phase": "prematch",
+      "is_main_line": true,
+      "line": 217.5,
+      "sides": [
+        {
+          "side": "over",
+          "line": 217.5,
+          "american": -113.0
+        },
+        {
+          "side": "under",
+          "line": 217.5,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "quote_time_utc": "2026-12-23T00:45:10Z",
+      "observed_at_utc": "2026-12-23T00:49:52.760830Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null,
+      "start_utc": "2026-12-23T01:00:00Z",
+      "cutoff_utc": "2026-12-23T00:58:00Z",
+      "minutes_before_tip": 10.1207,
+      "quote_age_seconds": 282.761,
+      "role": "last_observed_pregame",
+      "is_opener": false,
+      "is_closer": false
+    },
+    "near_close": {
+      "book": "draftkings",
+      "market": "totals",
+      "phase": "prematch",
+      "is_main_line": true,
+      "line": 217.5,
+      "sides": [
+        {
+          "side": "over",
+          "line": 217.5,
+          "american": -113.0
+        },
+        {
+          "side": "under",
+          "line": 217.5,
+          "american": -107.0
+        }
+      ],
+      "source": "PUBLIC_DK_RELAY",
+      "quote_time_utc": "2026-12-23T00:45:10Z",
+      "observed_at_utc": "2026-12-23T00:49:52.760830Z",
+      "quote_time_kind": "provider_market_last_update",
+      "source_snapshot_at_utc": null,
+      "start_utc": "2026-12-23T01:00:00Z",
+      "cutoff_utc": "2026-12-23T00:58:00Z",
+      "minutes_before_tip": 10.1207,
+      "quote_age_seconds": 282.761,
+      "role": "near_close_proxy",
+      "is_opener": false,
+      "is_closer": false
+    }
   }
 }
