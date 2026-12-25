@@ -1692,6 +1692,86 @@
           ]
         }
       ]
+    },
+    "2026_16_GB_CHI": {
+      "reports": [
+        {
+          "team": "GB",
+          "source": "https://www.packers.com/news/packers-rule-out-three-list-one-questionable-vs-bears-week-16-injury-report",
+          "known_at_utc": "2026-12-25T17:00:55Z",
+          "observed_at_utc": "2026-12-25T17:00:55Z",
+          "statuses": [
+            {
+              "player": "Brandon Cisse",
+              "status": "Out"
+            },
+            {
+              "player": "Kamal Hadden",
+              "status": "Out"
+            },
+            {
+              "player": "Collin Oliver",
+              "status": "Out"
+            }
+          ]
+        },
+        {
+          "team": "CHI",
+          "source": "https://www.chicagobears.com/news/injury-update-colston-loveland-among-three-key-bears-players-expected-to-return-against-packers",
+          "known_at_utc": "2026-12-25T17:00:55Z",
+          "observed_at_utc": "2026-12-25T17:00:55Z",
+          "statuses": [
+            {
+              "player": "Kyler Gordon",
+              "status": "Out"
+            },
+            {
+              "player": "Clark Phillips III",
+              "status": "Out"
+            },
+            {
+              "player": "Buddy Johnson",
+              "status": "Out"
+            },
+            {
+              "player": "Elijah Hicks",
+              "status": "IR"
+            },
+            {
+              "player": "Coby Bryant",
+              "status": "IR"
+            },
+            {
+              "player": "Zavier Scott",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "GB",
+          "source": "https://www.packers.com/news/packers-announce-roster-moves-dec-16-2026",
+          "known_at_utc": "2026-12-25T17:00:55Z",
+          "observed_at_utc": "2026-12-25T17:00:55Z",
+          "statuses": [
+            {
+              "player": "Tucker Kraft",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "GB",
+          "source": "https://www.packers.com/news/packers-announce-roster-moves-dec-19-2026",
+          "known_at_utc": "2026-12-25T17:00:55Z",
+          "observed_at_utc": "2026-12-25T17:00:55Z",
+          "statuses": [
+            {
+              "player": "Karl Brooks",
+              "status": "IR"
+            }
+          ]
+        }
+      ]
     }
   }
 }
