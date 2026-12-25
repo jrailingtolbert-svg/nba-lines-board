@@ -1584,6 +1584,114 @@
           ]
         }
       ]
+    },
+    "2026_16_HOU_PHI": {
+      "reports": [
+        {
+          "team": "PHI",
+          "source": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-inactives-nfl-week-16-thursday-night-football-christmas-eve-saquon-barkley-nolan-smith-joe-milton",
+          "known_at_utc": "2026-12-25T00:20:06Z",
+          "observed_at_utc": "2026-12-25T00:20:06Z",
+          "statuses": [
+            {
+              "player": "Riq Woolen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Will Shipley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jonathan Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ajani Cornelius",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darius Cooper",
+              "status": "Inactive"
+            },
+            {
+              "player": "Grant Calcaterra",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Carter",
+              "status": "Active"
+            },
+            {
+              "player": "Kelee Ringo",
+              "status": "Active"
+            },
+            {
+              "player": "Dallas Goedert",
+              "status": "Active"
+            },
+            {
+              "player": "Cole Payton",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "HOU",
+          "source": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-inactives-nfl-week-16-thursday-night-football-christmas-eve-saquon-barkley-nolan-smith-joe-milton",
+          "known_at_utc": "2026-12-25T00:20:06Z",
+          "observed_at_utc": "2026-12-25T00:20:06Z",
+          "statuses": [
+            {
+              "player": "Henry To'oTo'o",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ed Ingram",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marlin Klein",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tommy Togiai",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "PHI",
+          "source": "https://www.philadelphiaeagles.com/news/eagles-place-saquon-barkley-joe-milton-and-byron-young-on-injured-reserve-aj-dillon-keyshawn-james-newby-zion-wilson",
+          "known_at_utc": "2026-12-25T00:20:06Z",
+          "observed_at_utc": "2026-12-25T00:20:06Z",
+          "statuses": [
+            {
+              "player": "Saquon Barkley",
+              "status": "IR"
+            },
+            {
+              "player": "Joe Milton",
+              "status": "IR"
+            },
+            {
+              "player": "Byron Young",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "PHI",
+          "source": "https://www.philadelphiaeagles.com/news/tanner-mckee-will-start-thursday-vs-texans-eagles-qb-jalen-hurts-joe-milton-cole-payton",
+          "known_at_utc": "2026-12-25T00:20:06Z",
+          "observed_at_utc": "2026-12-25T00:20:06Z",
+          "statuses": [
+            {
+              "player": "Tanner McKee",
+              "status": "Confirmed starter"
+            }
+          ]
+        }
+      ]
     }
   }
 }
