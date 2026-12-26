@@ -1980,6 +1980,130 @@
           ]
         }
       ]
+    },
+    "2026_16_CIN_IND": {
+      "reports": [
+        {
+          "team": "CIN",
+          "source": "https://www.bengals.com/news/bengals-colts-inactives-week-16-2026",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "Chase Brown",
+              "status": "Inactive"
+            },
+            {
+              "player": "Swayze Bozeman",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cedric Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brian Parker II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jacob Bayer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Colbie Young",
+              "status": "Inactive"
+            },
+            {
+              "player": "Landon Robinson",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "IND",
+          "source": "https://www.colts.com/news/colts-announce-5-inactive-players-for-week-16-v-bengals",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "Shane Buechele",
+              "status": "Inactive"
+            },
+            {
+              "player": "Easton Kilty",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wanya Morris",
+              "status": "Inactive"
+            },
+            {
+              "player": "C.J. Ravenell",
+              "status": "Inactive"
+            },
+            {
+              "player": "Justin Walley",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "IND",
+          "source": "https://www.colts.com/news/colts-release-unofficial-depth-chart-for-week-16-v-bengals",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "CJ Allen",
+              "status": "IR"
+            },
+            {
+              "player": "Grover Stewart",
+              "status": "IR"
+            },
+            {
+              "player": "Will Mallory",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "source": "https://www.bengals.com/news/week-16-2026-injury-report-colts-bengals",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "Kyle Dugger",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "IND",
+          "source": "https://www.colts.com/news/colts-vs-bengals-preview-how-anthony-richardson-sr-s-steady-demeanor-can-help-qb-bounce-back-in-week-16",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "Anthony Richardson Sr.",
+              "status": "Confirmed starter"
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "source": "https://www.bengals.com/news/quick-hits-bengals-starters-joe-burrow-chase-brown-orlando-brown-jr-get-clean-bill-of-health-for-colts-santa-orlando-s-list-of-his-own-gifts",
+          "known_at_utc": "2026-12-26T20:32:34.131Z",
+          "observed_at_utc": "2026-12-26T20:32:34.131Z",
+          "statuses": [
+            {
+              "player": "Joe Burrow",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
     }
   }
 }
