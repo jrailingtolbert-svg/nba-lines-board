@@ -1860,6 +1860,126 @@
           ]
         }
       ]
+    },
+    "2026_16_LA_SEA": {
+      "reports": [
+        {
+          "team": "LA",
+          "source": "https://www.therams.com/news/omar-speights-and-larrell-murchison-among-rams-inactives-for-week-16-2026-at-seahawks",
+          "known_at_utc": "2026-12-26T00:12:57Z",
+          "observed_at_utc": "2026-12-26T00:12:57Z",
+          "statuses": [
+            {
+              "player": "Ty Simpson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Maximus Pulley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Omar Speights",
+              "status": "Inactive"
+            },
+            {
+              "player": "Larrell Murchison",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brennan Presley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Desjuan Johnson",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "LA",
+          "source": "https://www.seahawks.com/news/seahawks-vs-rams-week-16-inactives-x2127",
+          "known_at_utc": "2026-12-26T00:12:57Z",
+          "observed_at_utc": "2026-12-26T00:12:57Z",
+          "statuses": [
+            {
+              "player": "Davante Adams",
+              "status": "IR"
+            },
+            {
+              "player": "Myles Garrett",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "SEA",
+          "source": "https://www.seahawks.com/news/seahawks-vs-rams-week-16-inactives-x2127",
+          "known_at_utc": "2026-12-26T00:12:57Z",
+          "observed_at_utc": "2026-12-26T00:12:57Z",
+          "statuses": [
+            {
+              "player": "Nick Mullens",
+              "status": "Inactive"
+            },
+            {
+              "player": "Zach Charbonnet",
+              "status": "Inactive"
+            },
+            {
+              "player": "Josh Jobe",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bobby Hart",
+              "status": "Inactive"
+            },
+            {
+              "player": "Chase Lundt",
+              "status": "Inactive"
+            },
+            {
+              "player": "Irvin Charles",
+              "status": "Inactive"
+            },
+            {
+              "player": "Deven Eastern",
+              "status": "Inactive"
+            },
+            {
+              "player": "DeMarcus Lawrence",
+              "status": "Active"
+            },
+            {
+              "player": "Ty Okada",
+              "status": "Active"
+            },
+            {
+              "player": "Nehemiah Pritchett",
+              "status": "Active"
+            },
+            {
+              "player": "Joe Mixon",
+              "status": "Active"
+            },
+            {
+              "player": "Michael Dansby",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "SEA",
+          "source": "https://www.seahawks.com/news/week-16-injury-report-rams-at-seahawks",
+          "known_at_utc": "2026-12-26T00:12:57Z",
+          "observed_at_utc": "2026-12-26T00:12:57Z",
+          "statuses": [
+            {
+              "player": "Julian Neal",
+              "status": "IR"
+            }
+          ]
+        }
+      ]
     }
   }
 }
