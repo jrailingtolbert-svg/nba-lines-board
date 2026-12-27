@@ -2192,6 +2192,554 @@
           "observed_at_utc": "2026-12-27T00:00:38Z"
         }
       ]
+    },
+    "2026_16_ARI_NO": {
+      "reports": [
+        {
+          "team": "ARI",
+          "source": "https://www.neworleanssaints.com/news/new-orleans-saints-inactives-arizona-cardinals-2026-nfl-week-16",
+          "statuses": [
+            {
+              "player": "Kedon Slovis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Joey Aguilar",
+              "status": "Inactive"
+            },
+            {
+              "player": "Evan Hull",
+              "status": "Inactive"
+            },
+            {
+              "player": "Wydett Williams Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Karson Sharar",
+              "status": "Inactive"
+            },
+            {
+              "player": "Lake McRee",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "NO",
+          "source": "https://www.neworleanssaints.com/news/new-orleans-saints-inactives-arizona-cardinals-2026-nfl-week-16",
+          "statuses": [
+            {
+              "player": "Tyler Shough",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryce Lance",
+              "status": "Inactive"
+            },
+            {
+              "player": "Barion Brown",
+              "status": "Inactive"
+            },
+            {
+              "player": "Anfernee Jennings",
+              "status": "Inactive"
+            },
+            {
+              "player": "Asim Richards",
+              "status": "Inactive"
+            },
+            {
+              "player": "Nathan Shepherd",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "ARI",
+          "source": "https://www.azcardinals.com/news/carson-beck-s-turn-again-cardinals-to-start-rookie-qb-against-saints-kedon-slovis",
+          "statuses": [
+            {
+              "player": "Carson Beck",
+              "status": "Confirmed starter"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
+    },
+    "2026_16_CAR_PIT": {
+      "reports": [
+        {
+          "team": "CAR",
+          "source": "https://www.panthers.com/news/week-16-inactives-at-pittsburgh-jalen-coker-active-but-darren-waller-s-out-again",
+          "statuses": [
+            {
+              "player": "Haynes King",
+              "status": "Inactive"
+            },
+            {
+              "player": "Sam Hecht",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ikem Ekwonu",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darren Waller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Patrick Jones II",
+              "status": "Inactive"
+            },
+            {
+              "player": "TeRah Edwards",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Coker",
+              "status": "Active"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "PIT",
+          "source": "https://www.steelers.com/news/steelers-inactives-for-week-16-vs-carolina",
+          "statuses": [
+            {
+              "player": "Cooper Rush",
+              "status": "Inactive"
+            },
+            {
+              "player": "Mason Rudolph",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kaden Wetjen",
+              "status": "Inactive"
+            },
+            {
+              "player": "Eli Heidenreich",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dean Lowry",
+              "status": "Inactive"
+            },
+            {
+              "player": "Pat Freiermuth",
+              "status": "Inactive"
+            },
+            {
+              "player": "Will Howard",
+              "status": "Confirmed starter"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
+    },
+    "2026_16_CLE_BAL": {
+      "reports": [
+        {
+          "team": "CLE",
+          "source": "https://www.clevelandbrowns.com/news/browns-announce-inactives-for-week-16-vs-the-ravens",
+          "statuses": [
+            {
+              "player": "Isaiah Bond",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tyson Campbell",
+              "status": "Inactive"
+            },
+            {
+              "player": "Taylen Green",
+              "status": "Inactive"
+            },
+            {
+              "player": "Justin Jefferson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Mike Hall Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Parker Brailsford",
+              "status": "Inactive"
+            },
+            {
+              "player": "Derek Barnett",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "BAL",
+          "source": "https://www.baltimoreravens.com/news/ravens-browns-inactives-kyle-hamilton-marlon-humphrey-week-16-2026",
+          "statuses": [
+            {
+              "player": "Nate Wiggins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Keyon Martin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaylinn Hawkins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Adam Randall",
+              "status": "Inactive"
+            },
+            {
+              "player": "Emery Jones Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aeneas Peebles",
+              "status": "Inactive"
+            },
+            {
+              "player": "John Jenkins",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyle Hamilton",
+              "status": "Active"
+            },
+            {
+              "player": "Marlon Humphrey",
+              "status": "Active"
+            },
+            {
+              "player": "Keondre Jackson",
+              "status": "Active"
+            },
+            {
+              "player": "Mike Green",
+              "status": "IR"
+            },
+            {
+              "player": "Trey Hendrickson",
+              "status": "IR"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "CLE",
+          "source": "https://www.clevelandbrowns.com/news/shedeur-sanders-focused-on-improving-small-details-on-the-road-in-week-16",
+          "statuses": [
+            {
+              "player": "Shedeur Sanders",
+              "status": "Confirmed starter"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "BAL",
+          "source": "https://www.baltimoreravens.com/news/transcript-press-conferences-12-22-26",
+          "statuses": [
+            {
+              "player": "Jacoby Brissett",
+              "status": "Confirmed starter"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
+    },
+    "2026_16_LAC_MIA": {
+      "reports": [
+        {
+          "team": "LAC",
+          "source": "https://www.chargers.com/news/dolphins-week-16-inactives",
+          "statuses": [
+            {
+              "player": "Daiyan Henley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tre' Harris",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jake Browning",
+              "status": "Inactive"
+            },
+            {
+              "player": "RJ Mickens",
+              "status": "Inactive"
+            },
+            {
+              "player": "Gregory Desrosiers",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyu Blu Kelly",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alex Harkey",
+              "status": "Inactive"
+            },
+            {
+              "player": "David Njoku",
+              "status": "Active"
+            },
+            {
+              "player": "Kimani Vidal",
+              "status": "Active"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "MIA",
+          "source": "https://www.chargers.com/news/dolphins-week-16-inactives",
+          "statuses": [
+            {
+              "player": "JuJu Brents",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brady Cook",
+              "status": "Inactive"
+            },
+            {
+              "player": "Zayne Anderson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Carlos Washington Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alan Herron",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jonah Savaiinaea",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Reagor",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
+    },
+    "2026_16_NE_NYJ": {
+      "reports": [
+        {
+          "team": "NE",
+          "source": "https://www.patriots.com/news/week-16-inactives-patriots-at-jets",
+          "statuses": [
+            {
+              "player": "Drake Maye",
+              "status": "Inactive"
+            },
+            {
+              "player": "Karon Prunty",
+              "status": "Inactive"
+            },
+            {
+              "player": "Channing Canada",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dametrious Crownover",
+              "status": "Inactive"
+            },
+            {
+              "player": "Eric Gregory",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "NYJ",
+          "source": "https://www.newyorkjets.com/news/jets-vs-patriots-nfl-game-inactives-12-27-2026",
+          "statuses": [
+            {
+              "player": "Tim Patrick",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jaden Keller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Trevin Wallace",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dylan Parham",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jelani Woods",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jack Heflin",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "NE",
+          "source": "https://www.patriots.com/news/inactives-analysis-christian-gonzalez-rhamondre-stevenson-tommy-devito-active-for-patriots-vs-jets",
+          "statuses": [
+            {
+              "player": "Tommy DeVito",
+              "status": "Confirmed starter"
+            },
+            {
+              "player": "Rhamondre Stevenson",
+              "status": "Active"
+            },
+            {
+              "player": "Christian Gonzalez",
+              "status": "Active"
+            },
+            {
+              "player": "TreVeyon Henderson",
+              "status": "IR"
+            },
+            {
+              "player": "Reggie Gilliam",
+              "status": "IR"
+            },
+            {
+              "player": "A.J. Brown",
+              "status": "IR"
+            },
+            {
+              "player": "Caleb Lomu",
+              "status": "IR"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
+    },
+    "2026_16_TB_ATL": {
+      "reports": [
+        {
+          "team": "TB",
+          "source": "https://www.buccaneers.com/news/bucs-falcons-inactives-alex-anzalone-overcomes-ankle-injury-again",
+          "statuses": [
+            {
+              "player": "Bucky Irving",
+              "status": "Inactive"
+            },
+            {
+              "player": "Trevor Keegan",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jack Pyburn",
+              "status": "Inactive"
+            },
+            {
+              "player": "Easton Stick",
+              "status": "Inactive"
+            },
+            {
+              "player": "Antoine Winfield Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Alex Anzalone",
+              "status": "Active"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "ATL",
+          "source": "https://www.atlantafalcons.com/news/atlanta-falcons-week-16-inactives-vs-tampa-bay-buccaneers",
+          "statuses": [
+            {
+              "player": "Jack Strand",
+              "status": "Inactive"
+            },
+            {
+              "player": "Drake London",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bijan Robinson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Billy Bowman Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "C.J. Henderson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cameron Williams",
+              "status": "Inactive"
+            },
+            {
+              "player": "Austin Hooper",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        },
+        {
+          "team": "ATL",
+          "source": "https://www.atlantafalcons.com/news/falcons-standard-practice-squad-elevation-qb-daniel-jones-wr-antwane-wells",
+          "statuses": [
+            {
+              "player": "Daniel Jones",
+              "status": "Confirmed starter"
+            },
+            {
+              "player": "Michael Penix Jr.",
+              "status": "IR"
+            }
+          ],
+          "known_at_utc": "2026-12-27T17:05:55.276Z",
+          "observed_at_utc": "2026-12-27T17:05:55.276Z"
+        }
+      ]
     }
   }
 }
