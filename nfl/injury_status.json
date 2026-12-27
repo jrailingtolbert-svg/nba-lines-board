@@ -2816,6 +2816,102 @@
           "observed_at_utc": "2026-12-27T20:04:03.380Z"
         }
       ]
+    },
+    "2026_16_SF_KC": {
+      "reports": [
+        {
+          "team": "SF",
+          "source": "https://www.49ers.com/news/warner-and-greenlaw-active-vs-chiefs-week-16-inactives-sfvskc",
+          "known_at_utc": "2026-12-27T20:31:09.903Z",
+          "observed_at_utc": "2026-12-27T20:31:09.903Z",
+          "statuses": [
+            {
+              "player": "Kurtis Rourke",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dominick Puni",
+              "status": "Inactive"
+            },
+            {
+              "player": "Khalid Kareem",
+              "status": "Inactive"
+            },
+            {
+              "player": "Deommodore Lenoir",
+              "status": "Inactive"
+            },
+            {
+              "player": "Mike Evans",
+              "status": "Inactive"
+            },
+            {
+              "player": "Deebo Samuel Sr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Isaac Guerendo",
+              "status": "Out"
+            },
+            {
+              "player": "Dre Greenlaw",
+              "status": "Active"
+            },
+            {
+              "player": "Fred Warner",
+              "status": "Active"
+            },
+            {
+              "player": "Siran Neal",
+              "status": "Active"
+            },
+            {
+              "player": "Upton Stout",
+              "status": "Active"
+            },
+            {
+              "player": "Mac Jones",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "KC",
+          "source": "https://www.chiefs.com/news/week-16-inactive-players-49ers-vs-chiefs",
+          "known_at_utc": "2026-12-27T20:31:09.903Z",
+          "observed_at_utc": "2026-12-27T20:31:09.903Z",
+          "statuses": [
+            {
+              "player": "Harrison Butker",
+              "status": "Inactive"
+            },
+            {
+              "player": "Garrett Nussmeier",
+              "status": "Inactive"
+            },
+            {
+              "player": "Omarr Norman-Lott",
+              "status": "Inactive"
+            },
+            {
+              "player": "Diego Pounds",
+              "status": "Inactive"
+            },
+            {
+              "player": "Fred Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Felix Anudike-Uzomah",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marcus Harris",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
