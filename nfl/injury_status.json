@@ -2104,6 +2104,94 @@
           ]
         }
       ]
+    },
+    "2026_16_WAS_MIN": {
+      "reports": [
+        {
+          "team": "WAS",
+          "source": "https://www.commanders.com/news/inactives-commanders-vs-vikings-week-16",
+          "statuses": [
+            {
+              "player": "Treylon Burks",
+              "status": "Inactive"
+            },
+            {
+              "player": "Athan Kaliakmanis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Quan Martin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Robert Henry Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tanoa Togiai",
+              "status": "Inactive"
+            },
+            {
+              "player": "Esa Pole",
+              "status": "Inactive"
+            },
+            {
+              "player": "Charles Omenihu",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T00:00:38Z",
+          "observed_at_utc": "2026-12-27T00:00:38Z"
+        },
+        {
+          "team": "MIN",
+          "source": "https://www.vikings.com/news/inactives-commanders-week-16-2026",
+          "statuses": [
+            {
+              "player": "Carson Wentz",
+              "status": "Inactive"
+            },
+            {
+              "player": "Max Brosmer",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyle Van Noy",
+              "status": "Inactive"
+            },
+            {
+              "player": "James Pierre",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kenny Dyson Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Josh Ross",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jeshaun Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kirk Cousins",
+              "status": "Confirmed starter"
+            },
+            {
+              "player": "Kyler Murray",
+              "status": "Active"
+            },
+            {
+              "player": "Jihad Ward",
+              "status": "Active"
+            }
+          ],
+          "known_at_utc": "2026-12-27T00:00:38Z",
+          "observed_at_utc": "2026-12-27T00:00:38Z"
+        }
+      ]
     }
   }
 }
