@@ -2740,6 +2740,82 @@
           "observed_at_utc": "2026-12-27T17:05:55.276Z"
         }
       ]
+    },
+    "2026_16_TEN_LV": {
+      "reports": [
+        {
+          "team": "TEN",
+          "source": "https://www.tennesseetitans.com/news/game-inactives-week-16-titans-at-raiders",
+          "statuses": [
+            {
+              "player": "Carnell Tate",
+              "status": "Inactive"
+            },
+            {
+              "player": "Corey Thornton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Truman Jones",
+              "status": "Inactive"
+            },
+            {
+              "player": "Chandler Zavala",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brandon Crenshaw-Dickson",
+              "status": "Inactive"
+            },
+            {
+              "player": "John Franklin-Myers",
+              "status": "Inactive"
+            },
+            {
+              "player": "DeMonte Capehart",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T20:04:03.380Z",
+          "observed_at_utc": "2026-12-27T20:04:03.380Z"
+        },
+        {
+          "team": "LV",
+          "source": "https://www.raiders.com/news/las-vegas-raiders-week-16-inactives-vs-tennessee-titans",
+          "statuses": [
+            {
+              "player": "Dont'e Thornton Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jeremy Chinn",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darrell Luter",
+              "status": "Inactive"
+            },
+            {
+              "player": "Michael Mayer",
+              "status": "Inactive"
+            },
+            {
+              "player": "JJ Pegues",
+              "status": "Inactive"
+            },
+            {
+              "player": "Maxx Crosby",
+              "status": "Inactive"
+            },
+            {
+              "player": "Thomas Booker IV",
+              "status": "Inactive"
+            }
+          ],
+          "known_at_utc": "2026-12-27T20:04:03.380Z",
+          "observed_at_utc": "2026-12-27T20:04:03.380Z"
+        }
+      ]
     }
   }
 }
