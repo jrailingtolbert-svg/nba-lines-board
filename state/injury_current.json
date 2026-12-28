@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_45PM.pdf",
-  "published_at": "2026-12-28T17:45:00+00:00",
-  "checked_at": "2026-12-28T17:46:05.724344+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_00PM.pdf",
+  "published_at": "2026-12-28T18:00:00+00:00",
+  "checked_at": "2026-12-28T18:11:14.529897+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -69,8 +69,34 @@
     },
     "2026-12-28:CLE@BOS": {
       "CLE": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Zack Austin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Norchad Omier",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Nae'Qwan Tomlin",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back Stress Reaction"
+          },
+          {
+            "player": "Jaylon Tyson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Injury Management"
+          },
+          {
+            "player": "Ernest Udeh Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "BOS": {
         "status": "submitted",
