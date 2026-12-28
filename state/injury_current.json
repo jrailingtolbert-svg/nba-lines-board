@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_15PM.pdf",
-  "published_at": "2026-12-28T20:15:00+00:00",
-  "checked_at": "2026-12-28T20:18:06.453915+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_45PM.pdf",
+  "published_at": "2026-12-28T20:45:00+00:00",
+  "checked_at": "2026-12-28T20:46:30.553575+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -332,8 +332,19 @@
     },
     "2026-12-29:MIA@DAL": {
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tre Donaldson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Vladislav Goldin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "DAL": {
         "status": "not_submitted",
@@ -342,8 +353,29 @@
     },
     "2026-12-29:MIL@OKC": {
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Synovitis"
+          },
+          {
+            "player": "Kam Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kyle Kuzma",
+            "status": "Out",
+            "reason": "Injury/Illness - Right External Oblique Muscle Strain"
+          },
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       },
       "OKC": {
         "status": "not_submitted",
