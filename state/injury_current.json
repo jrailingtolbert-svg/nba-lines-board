@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_02_15PM.pdf",
-  "published_at": "2026-12-28T19:15:00+00:00",
-  "checked_at": "2026-12-28T19:22:54.165620+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_03_15PM.pdf",
+  "published_at": "2026-12-28T20:15:00+00:00",
+  "checked_at": "2026-12-28T20:18:06.453915+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -121,8 +121,44 @@
     },
     "2026-12-28:GSW@PHX": {
       "GSW": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jimmy Butler III",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Stephen Curry",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Soreness"
+          },
+          {
+            "player": "Draymond Green",
+            "status": "Out",
+            "reason": "Injury/Illness - Bilateral Low Back"
+          },
+          {
+            "player": "Al Horford",
+            "status": "Out",
+            "reason": "Injury/Illness - Bilateral Low Back"
+          },
+          {
+            "player": "De'Anthony Melton",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Moses Moody",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "Out",
+            "reason": "Not With Team"
+          }
+        ]
       },
       "PHX": {
         "status": "submitted",
@@ -147,18 +183,91 @@
     },
     "2026-12-28:MIN@DEN": {
       "MIN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Joan Beringer",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Sprain"
+          },
+          {
+            "player": "Jaylen Clark",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Anthony Edwards",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Arthroscopy"
+          },
+          {
+            "player": "Bones Hyland",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Shoulder Sprain"
+          },
+          {
+            "player": "Terrence Shannon Jr",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Wrist Contusion"
+          }
+        ]
       },
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Trevon Brazile",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Thumb Sprain"
+          },
+          {
+            "player": "DeMar DeRozan",
+            "status": "Out",
+            "reason": "Personal Reasons"
+          },
+          {
+            "player": "Rui Hachimura",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Spencer Jones",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Thumb Sprain"
+          }
+        ]
       }
     },
     "2026-12-29:CHI@ATL": {
       "CHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tobe Awaka",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Nic Claxton",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Midfoot Sprain"
+          },
+          {
+            "player": "Jaylin Sellers",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jalen Smith",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          }
+        ]
       },
       "ATL": {
         "status": "not_submitted",
