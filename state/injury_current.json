@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_11_45AM.pdf",
-  "published_at": "2026-12-28T16:45:00+00:00",
-  "checked_at": "2026-12-28T16:51:42.048867+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_00PM.pdf",
+  "published_at": "2026-12-28T17:00:00+00:00",
+  "checked_at": "2026-12-28T17:14:40.908825+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -43,6 +43,11 @@
             "player": "Jamison Battle",
             "status": "Questionable",
             "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Nate Bittle",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Shin / Tibia Inflammation"
           },
           {
             "player": "Trayce Jackson-Davis",
