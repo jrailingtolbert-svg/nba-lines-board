@@ -161,11 +161,12 @@ def github_json(repository,path):
 
 from pregame_guard import guarded, phase_ok
 from dk_capture import timestamps, record_total, finalized
+from market_history import read_history, write_history
 
 def add_public_lines(state,schedule,now,totals_capture=None,clock=None):
     source=github_json("kevbowl/odds-fetcher","odds/nba.json")
     now=clock() if clock else now
-    history=read(state/"market_history.json",{})
+    history=read_history(state)
     for e in source:
         if e.get("sport_key")!="basketball_nba":continue
         h,a=team(e["home_team"]),team(e["away_team"])
@@ -197,7 +198,7 @@ def add_public_lines(state,schedule,now,totals_capture=None,clock=None):
                         rows.append(row)
                         known.add(group)
         history[key]=sorted(rows,key=lambda x:stamp(x["quote"]),reverse=True)
-    write(state/"market_history.json",history)
+    write_history(state,history)
 
 def archive_dk_props(state,webout,props,schedule,now,resight):
     """Keep the exact relayed pregame snapshots; don't pass off a late import as a quote capture."""
@@ -338,11 +339,11 @@ def run(out,db,webout,state,now,fixture=None,public=False,source_fixture=None):
         try:
             add_public_lines(state,schedule,now,totals_capture,clock)
         except Exception as err:stamp_stats["game_feed"]=str(err)
-    public_history=read(state/"market_history.json",{})
+    public_history=read_history(state)
     if public and not fixture:
         extended=fetch_extended(schedule,now,props,public_history,totals_capture=totals_capture,clock=clock)
         stamp_stats["extended_draftkings"]=extended
-        if extended.get("games"):write(state/"market_history.json",public_history)
+        if extended.get("games") or not (state/"market_history_manifest.json").exists():write_history(state,public_history)
     if public:
         histories=public_history
         snapshots=finalized(totals_capture,schedule,clock() if not fixture else now)

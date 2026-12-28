@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 from collections import defaultdict,Counter
 from math import isfinite
-import argparse,json,re,unicodedata
+import argparse,json,re,unicodedata,hashlib
 from pregame_guard import guarded,phase_ok,dt
 from prop_quote import prop_quote
 ROOT="https://raw.githubusercontent.com/jrailingtolbert-svg/nba-lines-board/main/state/"
@@ -15,12 +15,31 @@ MARKETS={"Points","Rebounds","Assists","Threes","3-Pointers Made","Steals","Bloc
          "Points + Rebounds","Points + Assists","Rebounds + Assists","Blocks + Steals"}
 OK={x.casefold() for x in MARKETS}
 def norm(x):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',x).encode('ascii','ignore').decode().casefold())
-def get(p):
+def get_raw(p,limit=16*1024*1024):
  try:
-  with urlopen(ROOT+p,timeout=20) as r:return json.loads(r.read(16*1024*1024))
+  with urlopen(ROOT+p,timeout=40) as r:raw=r.read(limit+1)
+  if len(raw)>limit:raise ValueError(f"Archive exceeds read limit: {p}")
+  return raw
  except HTTPError as e:
-  if e.code==404:return {}
+  if e.code==404:return b"{}"
   raise
+def get(p):return json.loads(get_raw(p))
+def market_history(ds):
+ manifest=get("market_history_manifest.json")
+ if not manifest:return json.loads(get_raw("market_history.json",100*1024*1024))
+ if manifest.get("format")!="pulse-market-history-v1":raise ValueError("Unknown market history format")
+ out={}
+ for day in ds:
+  info=manifest["shards"].get(day)
+  if info is None:continue
+  raw=get_raw(f"market_history/{day}.json",90*1024*1024)
+  if len(raw)!=info["bytes"] or hashlib.sha256(raw).hexdigest()!=info["sha256"]:
+   raise ValueError(f"Market history shard integrity error: {day}")
+  shard=json.loads(raw)
+  if len(shard)!=info["events"] or sum(map(len,shard.values()))!=info["rows"] or any(not k.startswith(day+":") for k in shard):
+   raise ValueError(f"Market history shard count/date error: {day}")
+  out.update(shard)
+ return out
 def am(x):return type(x) in (int,float) and isfinite(x) and abs(x)>=100
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--first',default='2026-12-05');ap.add_argument('--last',default=datetime.now(ZoneInfo('America/New_York')).date().isoformat());a=ap.parse_args()
@@ -28,7 +47,7 @@ def main():
  if (last-first).days not in range(0,101):raise ValueError("Date range must be 1 to 101 days")
  ds=[str(first+timedelta(days=i)) for i in range((last-first).days+1)]
  with ThreadPoolExecutor(max_workers=5) as ex:
-  s=ex.submit(get,"schedule.json"); m=ex.submit(get,"market_history.json"); live=ex.submit(get,"dk_total_capture.json"); fs={d:ex.submit(get,f"dk_prop_history/{d}.json") for d in ds}
+  s=ex.submit(get,"schedule.json"); m=ex.submit(market_history,ds); live=ex.submit(get,"dk_total_capture.json"); fs={d:ex.submit(get,f"dk_prop_history/{d}.json") for d in ds}
   schedule,markets=s.result(),m.result(); live_totals=live.result();snapshots={d:x.result() for d,x in fs.items()}
  diagnostics=Counter();total_events=set();timed_first=set();official_open=set()
  for e,rows in markets.items():
