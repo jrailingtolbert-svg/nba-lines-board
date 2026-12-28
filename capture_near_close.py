@@ -25,7 +25,7 @@ def now_utc():
 
 def scoreboard(now):
     dates = now.astimezone(ET).strftime("%Y%m%d")
-    later = (now + timedelta(hours=1)).astimezone(ET).strftime("%Y%m%d")
+    later = (now + timedelta(hours=2)).astimezone(ET).strftime("%Y%m%d")
     if dates != later:
         dates += "-" + later
     return game_state(json.loads(http(ESPN + "?dates=" + dates))["events"])

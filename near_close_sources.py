@@ -9,6 +9,7 @@ from sources import ET, row_id, team
 
 T3 = timedelta(minutes=3)
 POLL_WINDOW = timedelta(minutes=15)
+T60 = timedelta(minutes=60)
 MAX_QUOTE_AGE = timedelta(minutes=15)
 BOOKS = {"draftkings": "draftkings", "circasports": "circasports",
          "lowvig": "lowvig", "lowvigag": "lowvig"}
@@ -87,8 +88,8 @@ def trusted_tip(event, game, relay_event=None, prop=None):
     return min(t for t in (official, book, _prop_tip(event, prop)) if t is not None)
 
 
-def _in_window(seen, tip, window_start=T3):
-    return seen is not None and tip - window_start <= seen < tip - BUFFER
+def _in_window(seen, tip, window_start=T3, window_end=BUFFER):
+    return seen is not None and tip - window_start <= seen < tip - window_end
 
 
 def _sides(game, kind, market):
@@ -202,9 +203,10 @@ def _props(event, game, prop, seen):
     }
 
 
-def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=None, scheduled_tip=None, window_start=T3):
+def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=None, scheduled_tip=None, window_start=T3, window_end=BUFFER):
     """Archive an observed pregame snapshot, never an official sportsbook close."""
-    if window_start not in (T3, POLL_WINDOW):
+    if (window_start, window_end) not in ((T3, BUFFER), (POLL_WINDOW, BUFFER),
+            (POLL_WINDOW, timedelta(minutes=10)), (T60, timedelta(minutes=55))):
         raise ValueError("Unsupported archive observation window")
     tip = trusted_tip(event, game, relay_event, prop)
     if tip is None:
@@ -213,7 +215,7 @@ def capture_event(event, game, relay_event, game_seen, *, prop=None, prop_seen=N
     if original is not None and original.astimezone(ET).date() == tip.astimezone(ET).date():
         tip = min(tip, original)
     game_at, prop_at = _aware(game_seen), _aware(prop_seen)
-    game_ok, prop_ok = _in_window(game_at, tip, window_start), _in_window(prop_at, tip, window_start)
+    game_ok, prop_ok = _in_window(game_at, tip, window_start, window_end), _in_window(prop_at, tip, window_start, window_end)
     if not game_ok and not prop_ok:
         return None
     markets = _game_markets(event, game, relay_event, game_at) if game_ok else {}

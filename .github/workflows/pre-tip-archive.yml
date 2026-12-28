@@ -5,11 +5,14 @@ on:
     paths:
       - '.github/workflows/pre-tip-archive.yml'
       - 'capture_near_close.py'
+      - 'capture_timed.py'
+      - 'publish_near_close.sh'
+      - 'test_capture_timed.py'
       - 'near_close_sources.py'
       - 'test_capture_near_close.py'
       - 'test_near_close_sources.py'
   schedule:
-    - cron: '2,12,22,32,42,52 20-23,0-5 * * *'
+    - cron: '2,12,22,32,42,52 14-23,0-7 * * *'
   workflow_run:
     workflows: ['Refresh NBA Lines website']
     branches: [main]
@@ -37,47 +40,24 @@ jobs:
           ref: main
       - name: Test archive timing and source validation
         if: github.event_name == 'push'
-        run: python3 -m unittest -q test_capture_near_close test_near_close_sources
+        run: python3 -m unittest -q test_capture_near_close test_near_close_sources test_capture_timed
       - name: Watch scheduled tips and collect safely
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           TRIGGER: ${{ github.event_name }}
         run: |
           if [ "$DRY_RUN" = "true" ] || [ "$TRIGGER" = "push" ]; then
-            python3 capture_near_close.py --poll-window --dry-run
+            python3 capture_timed.py --dry-run
             exit
           fi
           WATCH=22
           if [ "$TRIGGER" = "workflow_run" ]; then
             WATCH=36
             case "$(date -u +%H)" in
-              20|21|22|23|00|01|02|03|04|05) ;;
-              *) echo "Outside the evening capture window"; exit 0 ;;
+              14|15|16|17|18|19|20|21|22|23|00|01|02|03|04|05|06|07) ;;
+              *) echo "Outside the planned NBA capture hours"; exit 0 ;;
             esac
           fi
           git fetch --depth=1 origin pre-tip-archive
           git ls-tree -r --name-only FETCH_HEAD -- state/near_close | sed 's|^state/||' > "$RUNNER_TEMP/pre-tip-existing.txt"
-          python3 capture_near_close.py --poll-window --watch-minutes "$WATCH" --archive-manifest "$RUNNER_TEMP/pre-tip-existing.txt"
-      - name: Append new event snapshots without blocking PULSE refreshes
-        shell: bash
-        run: |
-          if [ ! -d state/near_close ]; then exit 0; fi
-          mapfile -t captures < <(git ls-files --others --exclude-standard -- state/near_close)
-          if [ "${#captures[@]}" = 0 ]; then exit 0; fi
-          backup=$(mktemp -d)
-          for p in "${captures[@]}"; do cp --parents "$p" "$backup"; rm "$p"; done
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3 4; do
-            git fetch --depth=1 origin pre-tip-archive
-            git reset --hard FETCH_HEAD
-            for p in "${captures[@]}"; do
-              if [ ! -e "$p" ]; then mkdir -p "$(dirname "$p")"; cp "$backup/$p" "$p"; fi
-            done
-            git add state/near_close
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m 'Archive timed NBA pre-tip market observations'
-            if git push origin HEAD:pre-tip-archive; then exit 0; fi
-            sleep "$((attempt * 2))"
-          done
-          exit 1
+          python3 capture_timed.py --watch-minutes "$WATCH" --archive-manifest "$RUNNER_TEMP/pre-tip-existing.txt" --publish
