@@ -85,9 +85,13 @@ class TimedCaptureTests(TestCase):
 
     def test_late_snapshot_never_admitted(self):
         files,_,_=self.run_capture(timedelta(minutes=16),late=True)
-        self.assertIn("BKN@CHI-T3.json",files)
-        self.assertEqual(files["BKN@CHI-T3.json"]["props_status"],"LATE_SNAPSHOT")
-        self.assertIsNone(files["BKN@CHI-T3.json"]["draftkings_props"])
+        # The concurrent game relay may finish before or after the deliberately
+        # late prop request. Both safe dispositions must reject late prop rows.
+        if "BKN@CHI-T3.json" in files:
+            self.assertEqual(files["BKN@CHI-T3.json"]["props_status"],"LATE_SNAPSHOT")
+            self.assertIsNone(files["BKN@CHI-T3.json"]["draftkings_props"])
+        else:
+            self.assertEqual(files["BKN@CHI-T3.missed.json"]["reason"],"LATE_SNAPSHOT")
         self.assertEqual(files["BKN@CHI.json"]["capture_window"],"T15_T2_poll")
 
     def test_existing_legacy_does_not_block_named_slots(self):
