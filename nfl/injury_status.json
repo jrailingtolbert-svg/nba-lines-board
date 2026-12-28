@@ -2912,6 +2912,106 @@
           ]
         }
       ]
+    },
+    "2026_16_JAX_DAL": {
+      "reports": [
+        {
+          "team": "JAX",
+          "source": "https://www.jaguars.com/news/in-and-out-2026-week-16-lawrence-active-hunter-and-faalele-inactive-for-jaguars-vs-cowboys",
+          "known_at_utc": "2026-12-28T00:26:18.562Z",
+          "observed_at_utc": "2026-12-28T00:26:18.562Z",
+          "statuses": [
+            {
+              "player": "LeQuint Allen Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Travis Hunter",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jalen Huskey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kaevon Merriweather",
+              "status": "Inactive"
+            },
+            {
+              "player": "Bryan Thomas Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Daniel Faalele",
+              "status": "Inactive"
+            },
+            {
+              "player": "Albert Regis",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "JAX",
+          "source": "https://www.jaguars.com/news/ten-things-the-jaguars-must-do-vs-the-cowboys-on-sunday-night-football",
+          "known_at_utc": "2026-12-28T00:26:18.562Z",
+          "observed_at_utc": "2026-12-28T00:26:18.562Z",
+          "statuses": [
+            {
+              "player": "Trevor Lawrence",
+              "status": "Confirmed starter"
+            }
+          ]
+        },
+        {
+          "team": "JAX",
+          "source": "https://www.jaguars.com/news/wednesday-insider-milum-a-workhorse",
+          "known_at_utc": "2026-12-28T00:26:18.562Z",
+          "observed_at_utc": "2026-12-28T00:26:18.562Z",
+          "statuses": [
+            {
+              "player": "Anton Harrison",
+              "status": "Out"
+            },
+            {
+              "player": "Walker Little",
+              "status": "Out"
+            },
+            {
+              "player": "Cole Van Lanen",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "DAL",
+          "source": "https://amp.nfl.com/news/nfl-week-16-inactives-players-ruled-out-sunday-2026-season",
+          "known_at_utc": "2026-12-28T00:26:18.562Z",
+          "observed_at_utc": "2026-12-28T00:26:18.562Z",
+          "statuses": [
+            {
+              "player": "Malik Hooker",
+              "status": "Inactive"
+            },
+            {
+              "player": "Justin Barron",
+              "status": "Inactive"
+            },
+            {
+              "player": "Elijah Klein",
+              "status": "Inactive"
+            },
+            {
+              "player": "Otito Ogbonnia",
+              "status": "Inactive"
+            },
+            {
+              "player": "Zacch Pickens",
+              "status": "Inactive"
+            }
+          ]
+        }
+      ]
     }
   }
 }
