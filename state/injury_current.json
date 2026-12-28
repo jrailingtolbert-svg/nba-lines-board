@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_15PM.pdf",
-  "published_at": "2026-12-28T21:15:00+00:00",
-  "checked_at": "2026-12-28T21:18:58.744230+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_05_00PM.pdf",
+  "published_at": "2026-12-28T22:00:00+00:00",
+  "checked_at": "2026-12-28T22:13:33.776085+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -270,14 +270,86 @@
         ]
       },
       "ATL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Rafael Castro",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Foot Fracture"
+          },
+          {
+            "player": "Jalen Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Corey Kispert",
+            "status": "Questionable",
+            "reason": "Personal Reasons"
+          },
+          {
+            "player": "CJ McCollum",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Asa Newell",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Great Toe Surgery"
+          },
+          {
+            "player": "Henri Veesaar",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Aaron Wiggins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Achilles Tendinitis / Tendinopathy"
+          }
+        ]
       }
     },
     "2026-12-29:LAC@IND": {
       "LAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Bradley Beal",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management"
+          },
+          {
+            "player": "Darius Garland",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Isaiah Jackson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Nick Martinelli",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Baba Miller",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Foot Inflammation / Soreness"
+          },
+          {
+            "player": "Jordan Miller",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+          }
+        ]
       },
       "IND": {
         "status": "not_submitted",
