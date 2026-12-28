@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_30PM.pdf",
-  "published_at": "2026-12-28T18:30:00+00:00",
-  "checked_at": "2026-12-28T18:40:13.523794+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_02_15PM.pdf",
+  "published_at": "2026-12-28T19:15:00+00:00",
+  "checked_at": "2026-12-28T19:22:54.165620+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -177,8 +177,44 @@
     },
     "2026-12-29:ORL@CHA": {
       "ORL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Paolo Banchero",
+            "status": "Out",
+            "reason": "Injury/Illness - Right High Ankle Sprain"
+          },
+          {
+            "player": "Goga Bitadze",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ruptured pectoral tendon"
+          },
+          {
+            "player": "Jonathan Isaac",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Izaiyah Nelson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle injury recovery"
+          },
+          {
+            "player": "Noah Penda",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Partially torn hamstring"
+          },
+          {
+            "player": "Jase Richardson",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Concussion Protocol"
+          },
+          {
+            "player": "Franz Wagner",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       },
       "CHA": {
         "status": "not_submitted",
