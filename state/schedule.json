@@ -5120,14 +5120,14 @@
   "2026-12-28:MIN@DEN": {
     "id": "401910210",
     "start": "2026-12-29T03:30Z",
-    "state": "in",
+    "state": "post",
     "home": "DEN",
     "away": "MIN",
-    "hp": 88.0,
-    "ap": 95.0,
+    "hp": 101.0,
+    "ap": 113.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-29:CHI@ATL": {
     "id": "401910211",
