@@ -5084,14 +5084,14 @@
   "2026-12-28:NOP@TOR": {
     "id": "401910207",
     "start": "2026-12-29T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "TOR",
     "away": "NOP",
-    "hp": 94.0,
-    "ap": 75.0,
+    "hp": 108.0,
+    "ap": 95.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-28:CLE@BOS": {
     "id": "401910208",
@@ -5099,8 +5099,8 @@
     "state": "in",
     "home": "BOS",
     "away": "CLE",
-    "hp": 73.0,
-    "ap": 69.0,
+    "hp": 118.0,
+    "ap": 100.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5111,8 +5111,8 @@
     "state": "in",
     "home": "PHX",
     "away": "GSW",
-    "hp": 21.0,
-    "ap": 26.0,
+    "hp": 60.0,
+    "ap": 47.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
