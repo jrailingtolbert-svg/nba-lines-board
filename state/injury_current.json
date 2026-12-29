@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_12_45PM.pdf",
-  "published_at": "2026-12-29T17:45:00+00:00",
-  "checked_at": "2026-12-29T17:47:26.301818+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_01_00PM.pdf",
+  "published_at": "2026-12-29T18:00:00+00:00",
+  "checked_at": "2026-12-29T18:11:12.215374+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -293,6 +293,11 @@
             "reason": "Injury/Illness - Right External Oblique Muscle Strain"
           },
           {
+            "player": "Ryan Rollins",
+            "status": "Out",
+            "reason": "Injury/Illness - Lumbar Spine Spasm"
+          },
+          {
             "player": "Myles Turner",
             "status": "Out",
             "reason": "Injury/Illness - Right MCL Sprain"
@@ -473,6 +478,11 @@
       "PHI": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Jaylen Brown",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
           {
             "player": "Joel Embiid",
             "status": "Questionable",
