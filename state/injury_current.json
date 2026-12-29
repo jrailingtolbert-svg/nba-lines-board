@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_15PM.pdf",
-  "published_at": "2026-12-29T20:15:00+00:00",
-  "checked_at": "2026-12-29T20:27:15.557712+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf",
+  "published_at": "2026-12-29T20:30:00+00:00",
+  "checked_at": "2026-12-29T20:40:24.040871+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -539,6 +539,11 @@
             "player": "Quadir Copeland",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Tari Eason",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left IT Band Tightness"
           },
           {
             "player": "Julian Phillips",
