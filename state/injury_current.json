@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_11_00AM.pdf",
-  "published_at": "2026-12-29T16:00:00+00:00",
-  "checked_at": "2026-12-29T16:14:29.431878+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_11_45AM.pdf",
+  "published_at": "2026-12-29T16:45:00+00:00",
+  "checked_at": "2026-12-29T16:51:38.658093+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -16,8 +16,13 @@
           },
           {
             "player": "Nic Claxton",
-            "status": "Questionable",
+            "status": "Probable",
             "reason": "Injury/Illness - Left Midfoot Sprain"
+          },
+          {
+            "player": "Zach Collins",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           },
           {
             "player": "Jaylin Sellers",
@@ -28,6 +33,11 @@
             "player": "Jalen Smith",
             "status": "Out",
             "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Dailyn Swain",
+            "status": "Out",
+            "reason": "G League - On Assignment"
           }
         ]
       },
