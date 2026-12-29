@@ -5096,14 +5096,14 @@
   "2026-12-28:CLE@BOS": {
     "id": "401910208",
     "start": "2026-12-29T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "BOS",
     "away": "CLE",
-    "hp": 118.0,
-    "ap": 100.0,
+    "hp": 134.0,
+    "ap": 120.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-28:GSW@PHX": {
     "id": "401910209",
@@ -5111,8 +5111,8 @@
     "state": "in",
     "home": "PHX",
     "away": "GSW",
-    "hp": 60.0,
-    "ap": 47.0,
+    "hp": 86.0,
+    "ap": 63.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
