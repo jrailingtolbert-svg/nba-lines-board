@@ -5087,8 +5087,8 @@
     "state": "in",
     "home": "TOR",
     "away": "NOP",
-    "hp": 31.0,
-    "ap": 32.0,
+    "hp": 76.0,
+    "ap": 56.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5099,8 +5099,8 @@
     "state": "in",
     "home": "BOS",
     "away": "CLE",
-    "hp": 8.0,
-    "ap": 3.0,
+    "hp": 56.0,
+    "ap": 51.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5108,7 +5108,7 @@
   "2026-12-28:GSW@PHX": {
     "id": "401910209",
     "start": "2026-12-29T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "PHX",
     "away": "GSW",
     "hp": 0.0,
