@@ -5108,14 +5108,14 @@
   "2026-12-28:GSW@PHX": {
     "id": "401910209",
     "start": "2026-12-29T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "PHX",
     "away": "GSW",
-    "hp": 103.0,
-    "ap": 93.0,
+    "hp": 110.0,
+    "ap": 107.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-28:MIN@DEN": {
     "id": "401910210",
@@ -5123,8 +5123,8 @@
     "state": "in",
     "home": "DEN",
     "away": "MIN",
-    "hp": 22.0,
-    "ap": 31.0,
+    "hp": 49.0,
+    "ap": 68.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
