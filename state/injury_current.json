@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf",
-  "published_at": "2026-12-29T20:30:00+00:00",
-  "checked_at": "2026-12-29T20:40:24.040871+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_00PM.pdf",
+  "published_at": "2026-12-29T21:00:00+00:00",
+  "checked_at": "2026-12-29T21:11:12.995513+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -437,9 +437,19 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Branden Carlson",
+            "status": "Questionable",
+            "reason": "G League - On Assignment"
+          },
+          {
             "player": "Donovan Clingan",
             "status": "Questionable",
             "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Jayson Kent",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Vit Krejci",
@@ -448,7 +458,7 @@
           },
           {
             "player": "Damian Lillard",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Calf Injury Management"
           },
           {
@@ -480,7 +490,7 @@
         "players": [
           {
             "player": "Jaylen Brown",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Hamstring Injury Management"
           },
           {
@@ -589,8 +599,39 @@
         "players": []
       },
       "DET": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "John Collins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Cade Cunningham",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Tendinopathy"
+          },
+          {
+            "player": "Jalen Duren",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Hamstring Injury Management"
+          },
+          {
+            "player": "Ugonna Onyenso",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Taurean Prince",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Arthroscopy"
+          },
+          {
+            "player": "Tolu Smith",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Knee Sprain"
+          }
+        ]
       }
     },
     "2026-12-30:WAS@TOR": {
