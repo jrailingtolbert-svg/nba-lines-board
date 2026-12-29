@@ -5084,11 +5084,11 @@
   "2026-12-28:NOP@TOR": {
     "id": "401910207",
     "start": "2026-12-29T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "TOR",
     "away": "NOP",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 29.0,
+    "ap": 32.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5096,11 +5096,11 @@
   "2026-12-28:CLE@BOS": {
     "id": "401910208",
     "start": "2026-12-29T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "BOS",
     "away": "CLE",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 6.0,
+    "ap": 1.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
