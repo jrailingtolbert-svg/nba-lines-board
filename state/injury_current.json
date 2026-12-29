@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_15PM.pdf",
-  "published_at": "2026-12-29T21:15:00+00:00",
-  "checked_at": "2026-12-29T21:19:03.113852+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_30PM.pdf",
+  "published_at": "2026-12-29T21:30:00+00:00",
+  "checked_at": "2026-12-29T21:49:02.202234+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -595,8 +595,34 @@
     },
     "2026-12-30:NOP@DET": {
       "NOP": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Saddiq Bey",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Malik Dia",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "AJ Johnson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Jaron Pierre Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Julian Reese",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "DET": {
         "status": "submitted",
@@ -640,8 +666,34 @@
         "players": []
       },
       "TOR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Scottie Barnes",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Strain"
+          },
+          {
+            "player": "Nate Bittle",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Shin / Tibia Inflammation"
+          },
+          {
+            "player": "Trayce Jackson-Davis",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Kawhi Leonard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Surgery"
+          },
+          {
+            "player": "Immanuel Quickley",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Finger Sprain"
+          }
+        ]
       }
     },
     "2026-12-30:BOS@CHI": {
