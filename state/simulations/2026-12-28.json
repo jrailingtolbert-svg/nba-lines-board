@@ -3041,35 +3041,13 @@
           "U": -167
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.600125,
         "p_under": 0.399875,
         "p_push": 0.0,
         "projected": 3.194,
-        "conditional_on_play": true,
-        "history_n": 10
-      },
-      {
-        "book": "betright",
-        "quote": null,
-        "player": "Jalen Green",
-        "team": "NOP",
-        "market": "Points",
-        "line": 14.5,
-        "prices": {
-          "O": -114,
-          "U": -114
-        },
-        "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.70575,
-        "p_under": 0.29425,
-        "p_push": 0.0,
-        "projected": 15.905,
         "conditional_on_play": true,
         "history_n": 10
       },
@@ -3085,7 +3063,7 @@
           "U": -147
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.487875,
@@ -3107,7 +3085,7 @@
           "U": -133
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.64575,
@@ -3129,7 +3107,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.607375,
@@ -3151,7 +3129,7 @@
           "U": 125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.578375,
@@ -3173,13 +3151,35 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.35325,
         "p_under": 0.64675,
         "p_push": 0.0,
         "projected": 6.389,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "betright",
+        "quote": null,
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Points",
+        "line": 20.5,
+        "prices": {
+          "O": -114,
+          "U": -114
+        },
+        "source": "https://thedropcoverage.com/api",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.241875,
+        "p_under": 0.758125,
+        "p_push": 0.0,
+        "projected": 18.45,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -3195,7 +3195,7 @@
           "U": -109
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.364125,
@@ -3217,7 +3217,7 @@
           "U": -128
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.37975,
@@ -3239,13 +3239,35 @@
           "U": -116
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.614625,
         "p_under": 0.385375,
         "p_push": 0.0,
         "projected": 7.65,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "betright",
+        "quote": null,
+        "player": "Jamal Shead",
+        "team": "TOR",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": 105,
+          "U": -143
+        },
+        "source": "https://thedropcoverage.com/api",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.407625,
+        "p_under": 0.592375,
+        "p_push": 0.0,
+        "projected": 5.139,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -3261,7 +3283,7 @@
           "U": -118
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.448375,
@@ -3279,11 +3301,11 @@
         "market": "Points",
         "line": 22.5,
         "prices": {
-          "O": -116,
-          "U": -111
+          "O": -118,
+          "U": -109
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.2355,
@@ -3305,7 +3327,7 @@
           "U": -125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.43025,
@@ -3327,7 +3349,7 @@
           "U": -122
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.42975,
@@ -3349,7 +3371,7 @@
           "U": -125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.446,
@@ -3371,7 +3393,7 @@
           "U": -125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.438125,
@@ -3393,7 +3415,7 @@
           "U": -105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.7865,
@@ -3415,7 +3437,7 @@
           "U": -125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.51725,
@@ -3437,7 +3459,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.596625,
@@ -3459,7 +3481,7 @@
           "U": 130
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.804875,
@@ -3481,7 +3503,7 @@
           "U": -417
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.191875,
@@ -3496,14 +3518,36 @@
         "quote": null,
         "player": "Jalen Green",
         "team": "NOP",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -114,
+          "U": -114
+        },
+        "source": "https://thedropcoverage.com/api",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.70575,
+        "p_under": 0.29425,
+        "p_push": 0.0,
+        "projected": 15.905,
+        "conditional_on_play": true,
+        "history_n": 10
+      },
+      {
+        "book": "dabble_au",
+        "quote": null,
+        "player": "Jalen Green",
+        "team": "NOP",
         "market": "Pts + Ast",
         "line": 17.5,
         "prices": {
-          "O": -118,
+          "O": -114,
           "U": -118
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.707,
@@ -3525,7 +3569,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.6995,
@@ -3547,7 +3591,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.6025,
@@ -3566,10 +3610,10 @@
         "line": 6.5,
         "prices": {
           "O": -111,
-          "U": -118
+          "U": -122
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.58575,
@@ -3587,11 +3631,11 @@
         "market": "Threes",
         "line": 1.5,
         "prices": {
-          "O": 100,
-          "U": -133
+          "O": 105,
+          "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.707625,
@@ -3613,7 +3657,7 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.239625,
@@ -3635,7 +3679,7 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.404375,
@@ -3657,7 +3701,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.303125,
@@ -3675,11 +3719,11 @@
         "market": "Pts + Reb",
         "line": 18.5,
         "prices": {
-          "O": -111,
+          "O": -114,
           "U": -118
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.39175,
@@ -3701,7 +3745,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.447,
@@ -3723,7 +3767,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.566625,
@@ -3741,11 +3785,11 @@
         "market": "Rebounds",
         "line": 3.5,
         "prices": {
-          "O": -105,
-          "U": -128
+          "O": -139,
+          "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.577375,
@@ -3767,7 +3811,7 @@
           "U": 150
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.50375,
@@ -3789,7 +3833,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.375875,
@@ -3811,7 +3855,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.368375,
@@ -3833,7 +3877,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.373875,
@@ -3855,7 +3899,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.364875,
@@ -3877,7 +3921,7 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.646375,
@@ -3899,7 +3943,7 @@
           "U": -105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.462,
@@ -3921,7 +3965,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.534375,
@@ -3943,7 +3987,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.59775,
@@ -3965,7 +4009,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.602375,
@@ -3987,7 +4031,7 @@
           "U": -149
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.596375,
@@ -4009,7 +4053,7 @@
           "U": -161
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.623375,
@@ -4031,7 +4075,7 @@
           "U": -143
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.659125,
@@ -4053,7 +4097,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.819875,
@@ -4075,35 +4119,13 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.604625,
         "p_under": 0.395375,
         "p_push": 0.0,
         "projected": 8.065,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "dabble_au",
-        "quote": null,
-        "player": "Yves Missi",
-        "team": "NOP",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -217,
-          "U": 155
-        },
-        "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.8635,
-        "p_under": 0.1365,
-        "p_push": 0.0,
-        "projected": 6.971,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -4119,7 +4141,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.670125,
@@ -4141,7 +4163,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.66975,
@@ -4163,7 +4185,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.595375,
@@ -4185,7 +4207,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.565625,
@@ -4207,7 +4229,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.65275,
@@ -4229,7 +4251,7 @@
           "U": 100
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.64675,
@@ -4251,13 +4273,35 @@
           "U": -270
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.409875,
         "p_under": 0.590125,
         "p_push": 0.0,
         "projected": 0.595,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "dabble_au",
+        "quote": null,
+        "player": "Allen Graves",
+        "team": "TOR",
+        "market": "Points",
+        "line": 7.5,
+        "prices": {
+          "O": -114,
+          "U": -114
+        },
+        "source": "https://thedropcoverage.com/api",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.358,
+        "p_under": 0.642,
+        "p_push": 0.0,
+        "projected": 7.265,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -4273,7 +4317,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.3615,
@@ -4291,11 +4335,11 @@
         "market": "Pts + Reb + Ast",
         "line": 12.5,
         "prices": {
-          "O": -128,
-          "U": -105
+          "O": -122,
+          "U": -111
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.354875,
@@ -4313,11 +4357,11 @@
         "market": "Reb + Ast",
         "line": 5.5,
         "prices": {
-          "O": -122,
-          "U": -109
+          "O": -111,
+          "U": -118
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.569875,
@@ -4336,10 +4380,10 @@
         "line": 0.5,
         "prices": {
           "O": -189,
-          "U": 130
+          "U": 135
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.516875,
@@ -4361,7 +4405,7 @@
           "U": -105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.44625,
@@ -4383,7 +4427,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.4105,
@@ -4405,7 +4449,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.461125,
@@ -4427,7 +4471,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.34925,
@@ -4449,7 +4493,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.284,
@@ -4471,7 +4515,7 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.416875,
@@ -4489,11 +4533,11 @@
         "market": "Threes",
         "line": 0.5,
         "prices": {
-          "O": -125,
-          "U": -105
+          "O": -105,
+          "U": -125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.588625,
@@ -4515,35 +4559,13 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.392625,
         "p_under": 0.607375,
         "p_push": 0.0,
         "projected": 7.682,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "dabble_au",
-        "quote": null,
-        "player": "Immanuel Quickley",
-        "team": "TOR",
-        "market": "Points",
-        "line": 20.5,
-        "prices": {
-          "O": -114,
-          "U": -114
-        },
-        "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.241875,
-        "p_under": 0.758125,
-        "p_push": 0.0,
-        "projected": 18.45,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -4559,7 +4581,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.348625,
@@ -4581,7 +4603,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.2415,
@@ -4603,7 +4625,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.361,
@@ -4625,7 +4647,7 @@
           "U": -139
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.38025,
@@ -4647,7 +4669,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.52325,
@@ -4669,7 +4691,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.527625,
@@ -4688,16 +4710,38 @@
         "line": 11.5,
         "prices": {
           "O": -128,
-          "U": -105
+          "U": -102
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.424125,
         "p_under": 0.575875,
         "p_push": 0.0,
         "projected": 9.444,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "dabble_au",
+        "quote": null,
+        "player": "Ja'Kobe Walter",
+        "team": "TOR",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -114,
+          "U": -114
+        },
+        "source": "https://thedropcoverage.com/api",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.38475,
+        "p_under": 0.61525,
+        "p_push": 0.0,
+        "projected": 11.619,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -4713,7 +4757,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.308,
@@ -4735,7 +4779,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.3745,
@@ -4757,7 +4801,7 @@
           "U": -147
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.330875,
@@ -4779,7 +4823,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.538375,
@@ -4801,7 +4845,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.572,
@@ -4823,7 +4867,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.54875,
@@ -4845,35 +4889,13 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.686625,
         "p_under": 0.313375,
         "p_push": 0.0,
         "projected": 9.387,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "dabble_au",
-        "quote": null,
-        "player": "Jamal Shead",
-        "team": "TOR",
-        "market": "Assists",
-        "line": 4.5,
-        "prices": {
-          "O": -139,
-          "U": 105
-        },
-        "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.479625,
-        "p_under": 0.520375,
-        "p_push": 0.0,
-        "projected": 5.139,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -4889,7 +4911,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.511375,
@@ -4911,7 +4933,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.37225,
@@ -4933,7 +4955,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.396125,
@@ -4955,7 +4977,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.473125,
@@ -4977,7 +4999,7 @@
           "U": 125
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.500125,
@@ -4999,7 +5021,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.283375,
@@ -5021,7 +5043,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.232,
@@ -5043,7 +5065,7 @@
           "U": -114
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.315125,
@@ -5065,7 +5087,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.50575,
@@ -5087,7 +5109,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.425375,
@@ -5109,7 +5131,7 @@
           "U": 105
         },
         "source": "https://thedropcoverage.com/api",
-        "seen": "2026-12-29T00:19:55.093335+00:00",
+        "seen": "2026-12-29T00:25:22.530429+00:00",
         "injury_status": null,
         "status": "recent_game_history",
         "p_over": 0.474125,
@@ -6027,7 +6049,7 @@
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
     ],
-    "calculated_at": "2026-12-29T00:21:08.747527+00:00",
+    "calculated_at": "2026-12-29T00:25:22.530429+00:00",
     "player_history": {
       "source": "https://github.com/llimllib/nba_data",
       "through": "2026-12-27",
@@ -8832,20 +8854,20 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Pts + Reb",
-        "line": 13.5,
+        "market": "Threes",
+        "line": 1.5,
         "prices": {
-          "O": -115,
-          "U": -114
+          "O": 173,
+          "U": -231
         },
         "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.554125,
-        "p_under": 0.445875,
+        "p_over": 0.330875,
+        "p_under": 0.669125,
         "p_push": 0.0,
-        "projected": 15.225,
+        "projected": 1.224,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -8854,64 +8876,20 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Reb + Ast",
-        "line": 5.5,
+        "market": "Assists",
+        "line": 1.5,
         "prices": {
-          "O": 105,
-          "U": -139
+          "O": 118,
+          "U": -156
         },
         "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.35,
-        "p_under": 0.65,
+        "p_over": 0.40825,
+        "p_under": 0.59175,
         "p_push": 0.0,
-        "projected": 5.217,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 15.5,
-        "prices": {
-          "O": -103,
-          "U": -128
-        },
-        "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.536625,
-        "p_under": 0.463375,
-        "p_push": 0.0,
-        "projected": 16.462,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": -134,
-          "U": 101
-        },
-        "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.58775,
-        "p_under": 0.41225,
-        "p_push": 0.0,
-        "projected": 3.847,
+        "projected": 1.342,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -8964,20 +8942,20 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Reb + Ast",
+        "line": 15.5,
         "prices": {
-          "O": 173,
-          "U": -231
+          "O": -103,
+          "U": -128
         },
         "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.330875,
-        "p_under": 0.669125,
+        "p_over": 0.536625,
+        "p_under": 0.463375,
         "p_push": 0.0,
-        "projected": 1.224,
+        "projected": 16.462,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -8986,20 +8964,64 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Assists",
-        "line": 1.5,
+        "market": "Pts + Reb",
+        "line": 13.5,
         "prices": {
-          "O": 118,
-          "U": -156
+          "O": -115,
+          "U": -114
         },
         "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.40825,
-        "p_under": 0.59175,
+        "p_over": 0.554125,
+        "p_under": 0.445875,
         "p_push": 0.0,
-        "projected": 1.342,
+        "projected": 15.225,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": 105,
+          "U": -139
+        },
+        "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.35,
+        "p_under": 0.65,
+        "p_push": 0.0,
+        "projected": 5.217,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -134,
+          "U": 101
+        },
+        "source": "https://moonshotparlays.com/props/nba/cavaliers-vs-celtics/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.58775,
+        "p_under": 0.41225,
+        "p_push": 0.0,
+        "projected": 3.847,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -12369,7 +12391,7 @@
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
     ],
-    "calculated_at": "2026-12-29T00:21:08.747527+00:00",
+    "calculated_at": "2026-12-29T00:25:22.530429+00:00",
     "player_history": {
       "source": "https://github.com/llimllib/nba_data",
       "through": "2026-12-27",
@@ -13353,6 +13375,50 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Brandin Podziemski",
         "team": "GSW",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": -110,
+          "U": -116
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.48825,
+        "p_under": 0.51175,
+        "p_push": 0.0,
+        "projected": 18.266,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandin Podziemski",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -151,
+          "U": 114
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.580625,
+        "p_under": 0.419375,
+        "p_push": 0.0,
+        "projected": 4.868,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandin Podziemski",
+        "team": "GSW",
         "market": "Threes",
         "line": 2.5,
         "prices": {
@@ -13463,50 +13529,6 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Brandin Podziemski",
         "team": "GSW",
-        "market": "Points",
-        "line": 17.5,
-        "prices": {
-          "O": -110,
-          "U": -116
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.48825,
-        "p_under": 0.51175,
-        "p_push": 0.0,
-        "projected": 18.266,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandin Podziemski",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -151,
-          "U": 114
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.580625,
-        "p_under": 0.419375,
-        "p_push": 0.0,
-        "projected": 4.868,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandin Podziemski",
-        "team": "GSW",
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
@@ -13520,6 +13542,28 @@
         "p_under": 0.622375,
         "p_push": 0.0,
         "projected": 9.125,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -137,
+          "U": 104
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.420625,
+        "p_under": 0.579375,
+        "p_push": 0.0,
+        "projected": 0.636,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -13550,6 +13594,50 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Brandon Williams",
         "team": "GSW",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -151,
+          "U": 115
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.33375,
+        "p_under": 0.66625,
+        "p_push": 0.0,
+        "projected": 1.988,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": 123,
+          "U": -163
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.4705,
+        "p_under": 0.5295,
+        "p_push": 0.0,
+        "projected": 1.989,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandon Williams",
+        "team": "GSW",
         "market": "Pts + Reb",
         "line": 14.5,
         "prices": {
@@ -13564,6 +13652,28 @@
         "p_under": 0.704875,
         "p_push": 0.0,
         "projected": 12.41,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": 109,
+          "U": -143
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.26825,
+        "p_under": 0.73175,
+        "p_push": 0.0,
+        "projected": 3.963,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -13608,94 +13718,6 @@
         "p_under": 0.7625,
         "p_push": 0.0,
         "projected": 14.527,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 5.5,
-        "prices": {
-          "O": 109,
-          "U": -143
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.26825,
-        "p_under": 0.73175,
-        "p_push": 0.0,
-        "projected": 3.963,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": 123,
-          "U": -163
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.4705,
-        "p_under": 0.5295,
-        "p_push": 0.0,
-        "projected": 1.989,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": -151,
-          "U": 115
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.33375,
-        "p_under": 0.66625,
-        "p_push": 0.0,
-        "projected": 1.988,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -137,
-          "U": 104
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.420625,
-        "p_under": 0.579375,
-        "p_push": 0.0,
-        "projected": 0.636,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -13857,20 +13879,20 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Gui Santos",
         "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 7.5,
+        "market": "Assists",
+        "line": 2.5,
         "prices": {
-          "O": -118,
-          "U": -111
+          "O": -162,
+          "U": 122
         },
         "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.390375,
-        "p_under": 0.609625,
+        "p_over": 0.510875,
+        "p_under": 0.489125,
         "p_push": 0.0,
-        "projected": 6.34,
+        "projected": 2.563,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -13901,42 +13923,20 @@
         "quote": "2026-12-28T14:31:00-08:00",
         "player": "Gui Santos",
         "team": "GSW",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Reb + Ast",
+        "line": 7.5,
         "prices": {
-          "O": -162,
-          "U": 122
+          "O": -118,
+          "U": -111
         },
         "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
         "seen": null,
         "injury_status": null,
         "status": "recent_game_history",
-        "p_over": 0.510875,
-        "p_under": 0.489125,
+        "p_over": 0.390375,
+        "p_under": 0.609625,
         "p_push": 0.0,
-        "projected": 2.563,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Will Richard",
-        "team": "GSW",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -186,
-          "U": 140
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.46025,
-        "p_under": 0.53975,
-        "p_push": 0.0,
-        "projected": 0.654,
+        "projected": 6.34,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -13987,6 +13987,28 @@
       {
         "book": "draftkings",
         "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Will Richard",
+        "team": "GSW",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -186,
+          "U": 140
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.46025,
+        "p_under": 0.53975,
+        "p_push": 0.0,
+        "projected": 0.654,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
         "player": "Yaxel Lendeborg",
         "team": "GSW",
         "market": "Assists",
@@ -14003,6 +14025,116 @@
         "p_under": 0.538,
         "p_push": 0.0,
         "projected": 5.177,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.7235,
+        "p_under": 0.2765,
+        "p_push": 0.0,
+        "projected": 7.277,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Pts + Reb + Ast",
+        "line": 31.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.37425,
+        "p_under": 0.62575,
+        "p_push": 0.0,
+        "projected": 29.764,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -123,
+          "U": -104
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.371875,
+        "p_under": 0.628125,
+        "p_push": 0.0,
+        "projected": 17.209,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Pts + Reb",
+        "line": 25.5,
+        "prices": {
+          "O": -122,
+          "U": -108
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.38425,
+        "p_under": 0.61575,
+        "p_push": 0.0,
+        "projected": 24.712,
+        "conditional_on_play": true,
+        "history_n": 16
+      },
+      {
+        "book": "draftkings",
+        "quote": "2026-12-28T14:31:00-08:00",
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Reb + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -132,
+          "U": 100
+        },
+        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
+        "seen": null,
+        "injury_status": null,
+        "status": "recent_game_history",
+        "p_over": 0.46975,
+        "p_under": 0.53025,
+        "p_push": 0.0,
+        "projected": 12.51,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -14047,116 +14179,6 @@
         "p_under": 0.624125,
         "p_push": 0.0,
         "projected": 22.532,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Points",
-        "line": 18.5,
-        "prices": {
-          "O": -123,
-          "U": -104
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.371875,
-        "p_under": 0.628125,
-        "p_push": 0.0,
-        "projected": 17.209,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 11.5,
-        "prices": {
-          "O": -132,
-          "U": 100
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.46975,
-        "p_under": 0.53025,
-        "p_push": 0.0,
-        "projected": 12.51,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Pts + Reb + Ast",
-        "line": 31.5,
-        "prices": {
-          "O": -107,
-          "U": -123
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.37425,
-        "p_under": 0.62575,
-        "p_push": 0.0,
-        "projected": 29.764,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Pts + Reb",
-        "line": 25.5,
-        "prices": {
-          "O": -122,
-          "U": -108
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.38425,
-        "p_under": 0.61575,
-        "p_push": 0.0,
-        "projected": 24.712,
-        "conditional_on_play": true,
-        "history_n": 16
-      },
-      {
-        "book": "draftkings",
-        "quote": "2026-12-28T14:31:00-08:00",
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 6.5,
-        "prices": {
-          "O": -119,
-          "U": -110
-        },
-        "source": "https://moonshotparlays.com/props/nba/warriors-vs-suns/",
-        "seen": null,
-        "injury_status": null,
-        "status": "recent_game_history",
-        "p_over": 0.7235,
-        "p_under": 0.2765,
-        "p_push": 0.0,
-        "projected": 7.277,
         "conditional_on_play": true,
         "history_n": 16
       },
@@ -18466,7 +18488,7 @@
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
     ],
-    "calculated_at": "2026-12-29T00:21:08.747527+00:00",
+    "calculated_at": "2026-12-29T00:25:22.530429+00:00",
     "player_history": {
       "source": "https://github.com/llimllib/nba_data",
       "through": "2026-12-27",
@@ -24022,7 +24044,7 @@
       "Props use recent box scores where available; otherwise two-sided DraftKings quotes may provide a market-only reference.",
       "Prop estimates are conditional on playing; reported Out players are not priced."
     ],
-    "calculated_at": "2026-12-29T00:21:08.747527+00:00",
+    "calculated_at": "2026-12-29T00:25:22.530429+00:00",
     "player_history": {
       "source": "https://github.com/llimllib/nba_data",
       "through": "2026-12-27",

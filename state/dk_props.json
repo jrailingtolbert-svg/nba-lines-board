@@ -136997,77 +136997,39 @@
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Pts + Reb",
-        "line": 13.5,
+        "market": "Threes",
+        "line": 1.5,
         "prices": {
-          "O": -115,
-          "U": -114
+          "O": 173,
+          "U": -231
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5348837209302325,
-          "U": 0.5327102803738317
+          "O": 0.3663003663003663,
+          "U": 0.6978851963746223
         },
         "no_vig": {
-          "O": 0.5010179153094463,
-          "U": 0.4989820846905538
+          "O": 0.3442072314715639,
+          "U": 0.6557927685284362
         }
       },
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Reb + Ast",
-        "line": 5.5,
+        "market": "Assists",
+        "line": 1.5,
         "prices": {
-          "O": 105,
-          "U": -139
+          "O": 118,
+          "U": -156
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.4878048780487805,
-          "U": 0.5815899581589958
+          "O": 0.45871559633027525,
+          "U": 0.609375
         },
         "no_vig": {
-          "O": 0.45615039603015556,
-          "U": 0.5438496039698445
-        }
-      },
-      {
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Pts + Reb + Ast",
-        "line": 15.5,
-        "prices": {
-          "O": -103,
-          "U": -128
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5073891625615764,
-          "U": 0.5614035087719298
-        },
-        "no_vig": {
-          "O": 0.4747311393223902,
-          "U": 0.5252688606776097
-        }
-      },
-      {
-        "player": "Peyton Watson",
-        "team": "CLE",
-        "market": "Rebounds",
-        "line": 3.5,
-        "prices": {
-          "O": -134,
-          "U": 101
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5726495726495726,
-          "U": 0.4975124378109453
-        },
-        "no_vig": {
-          "O": 0.5351054952914531,
-          "U": 0.46489450470854693
+          "O": 0.4294725540195947,
+          "U": 0.5705274459804054
         }
       },
       {
@@ -137111,39 +137073,77 @@
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Threes",
-        "line": 1.5,
+        "market": "Pts + Reb + Ast",
+        "line": 15.5,
         "prices": {
-          "O": 173,
-          "U": -231
+          "O": -103,
+          "U": -128
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.3663003663003663,
-          "U": 0.6978851963746223
+          "O": 0.5073891625615764,
+          "U": 0.5614035087719298
         },
         "no_vig": {
-          "O": 0.3442072314715639,
-          "U": 0.6557927685284362
+          "O": 0.4747311393223902,
+          "U": 0.5252688606776097
         }
       },
       {
         "player": "Peyton Watson",
         "team": "CLE",
-        "market": "Assists",
-        "line": 1.5,
+        "market": "Pts + Reb",
+        "line": 13.5,
         "prices": {
-          "O": 118,
-          "U": -156
+          "O": -115,
+          "U": -114
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.45871559633027525,
-          "U": 0.609375
+          "O": 0.5348837209302325,
+          "U": 0.5327102803738317
         },
         "no_vig": {
-          "O": 0.4294725540195947,
-          "U": 0.5705274459804054
+          "O": 0.5010179153094463,
+          "U": 0.4989820846905538
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": 105,
+          "U": -139
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4878048780487805,
+          "U": 0.5815899581589958
+        },
+        "no_vig": {
+          "O": 0.45615039603015556,
+          "U": 0.5438496039698445
+        }
+      },
+      {
+        "player": "Peyton Watson",
+        "team": "CLE",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -134,
+          "U": 101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5726495726495726,
+          "U": 0.4975124378109453
+        },
+        "no_vig": {
+          "O": 0.5351054952914531,
+          "U": 0.46489450470854693
         }
       },
       {
@@ -137289,7 +137289,7 @@
         }
       }
     ],
-    "seen": "2026-12-28T22:47:04.186214+00:00"
+    "seen": "2026-12-29T00:25:22.913882+00:00"
   },
   "2026-12-28:NOP@TOR": {
     "source": "https://moonshotparlays.com/props/nba/pelicans-vs-raptors/",
@@ -140527,6 +140527,44 @@
       {
         "player": "Brandin Podziemski",
         "team": "GSW",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": -110,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5238095238095238,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.4937655860349127,
+          "U": 0.5062344139650873
+        }
+      },
+      {
+        "player": "Brandin Podziemski",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -151,
+          "U": 114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.601593625498008,
+          "U": 0.4672897196261682
+        },
+        "no_vig": {
+          "O": 0.5628243982303968,
+          "U": 0.43717560176960324
+        }
+      },
+      {
+        "player": "Brandin Podziemski",
+        "team": "GSW",
         "market": "Threes",
         "line": 2.5,
         "prices": {
@@ -140622,44 +140660,6 @@
       {
         "player": "Brandin Podziemski",
         "team": "GSW",
-        "market": "Points",
-        "line": 17.5,
-        "prices": {
-          "O": -110,
-          "U": -116
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5238095238095238,
-          "U": 0.5370370370370371
-        },
-        "no_vig": {
-          "O": 0.4937655860349127,
-          "U": 0.5062344139650873
-        }
-      },
-      {
-        "player": "Brandin Podziemski",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 4.5,
-        "prices": {
-          "O": -151,
-          "U": 114
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.601593625498008,
-          "U": 0.4672897196261682
-        },
-        "no_vig": {
-          "O": 0.5628243982303968,
-          "U": 0.43717560176960324
-        }
-      },
-      {
-        "player": "Brandin Podziemski",
-        "team": "GSW",
         "market": "Reb + Ast",
         "line": 9.5,
         "prices": {
@@ -140670,6 +140670,25 @@
           "O": 0.6
         },
         "no_vig": null
+      },
+      {
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -137,
+          "U": 104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5780590717299579,
+          "U": 0.49019607843137253
+        },
+        "no_vig": {
+          "O": 0.5411245353159851,
+          "U": 0.4588754646840148
+        }
       },
       {
         "player": "Brandon Williams",
@@ -140693,6 +140712,44 @@
       {
         "player": "Brandon Williams",
         "team": "GSW",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -151,
+          "U": 115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.601593625498008,
+          "U": 0.46511627906976744
+        },
+        "no_vig": {
+          "O": 0.563971163033093,
+          "U": 0.4360288369669069
+        }
+      },
+      {
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": 123,
+          "U": -163
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4484304932735426,
+          "U": 0.6197718631178707
+        },
+        "no_vig": {
+          "O": 0.4197991987102747,
+          "U": 0.5802008012897253
+        }
+      },
+      {
+        "player": "Brandon Williams",
+        "team": "GSW",
         "market": "Pts + Reb",
         "line": 14.5,
         "prices": {
@@ -140707,6 +140764,25 @@
         "no_vig": {
           "O": 0.4796954314720812,
           "U": 0.5203045685279188
+        }
+      },
+      {
+        "player": "Brandon Williams",
+        "team": "GSW",
+        "market": "Reb + Ast",
+        "line": 5.5,
+        "prices": {
+          "O": 109,
+          "U": -143
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4784688995215311,
+          "U": 0.588477366255144
+        },
+        "no_vig": {
+          "O": 0.44844704449406686,
+          "U": 0.5515529555059332
         }
       },
       {
@@ -140745,82 +140821,6 @@
         "no_vig": {
           "O": 0.48173997727641615,
           "U": 0.5182600227235838
-        }
-      },
-      {
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 5.5,
-        "prices": {
-          "O": 109,
-          "U": -143
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4784688995215311,
-          "U": 0.588477366255144
-        },
-        "no_vig": {
-          "O": 0.44844704449406686,
-          "U": 0.5515529555059332
-        }
-      },
-      {
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 2.5,
-        "prices": {
-          "O": 123,
-          "U": -163
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.4484304932735426,
-          "U": 0.6197718631178707
-        },
-        "no_vig": {
-          "O": 0.4197991987102747,
-          "U": 0.5802008012897253
-        }
-      },
-      {
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Assists",
-        "line": 2.5,
-        "prices": {
-          "O": -151,
-          "U": 115
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.601593625498008,
-          "U": 0.46511627906976744
-        },
-        "no_vig": {
-          "O": 0.563971163033093,
-          "U": 0.4360288369669069
-        }
-      },
-      {
-        "player": "Brandon Williams",
-        "team": "GSW",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -137,
-          "U": 104
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5780590717299579,
-          "U": 0.49019607843137253
-        },
-        "no_vig": {
-          "O": 0.5411245353159851,
-          "U": 0.4588754646840148
         }
       },
       {
@@ -140954,20 +140954,20 @@
       {
         "player": "Gui Santos",
         "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 7.5,
+        "market": "Assists",
+        "line": 2.5,
         "prices": {
-          "O": -118,
-          "U": -111
+          "O": -162,
+          "U": 122
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.5412844036697247,
-          "U": 0.5260663507109005
+          "O": 0.6183206106870229,
+          "U": 0.45045045045045046
         },
         "no_vig": {
-          "O": 0.5071288903372982,
-          "U": 0.4928711096627016
+          "O": 0.5785341998584389,
+          "U": 0.421465800141561
         }
       },
       {
@@ -140992,39 +140992,20 @@
       {
         "player": "Gui Santos",
         "team": "GSW",
-        "market": "Assists",
-        "line": 2.5,
+        "market": "Reb + Ast",
+        "line": 7.5,
         "prices": {
-          "O": -162,
-          "U": 122
+          "O": -118,
+          "U": -111
         },
         "is_two_way": true,
         "raw_implied": {
-          "O": 0.6183206106870229,
-          "U": 0.45045045045045046
+          "O": 0.5412844036697247,
+          "U": 0.5260663507109005
         },
         "no_vig": {
-          "O": 0.5785341998584389,
-          "U": 0.421465800141561
-        }
-      },
-      {
-        "player": "Will Richard",
-        "team": "GSW",
-        "market": "Threes",
-        "line": 0.5,
-        "prices": {
-          "O": -186,
-          "U": 140
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.6503496503496503,
-          "U": 0.4166666666666667
-        },
-        "no_vig": {
-          "O": 0.6095030038230476,
-          "U": 0.39049699617695255
+          "O": 0.5071288903372982,
+          "U": 0.4928711096627016
         }
       },
       {
@@ -141066,6 +141047,25 @@
         }
       },
       {
+        "player": "Will Richard",
+        "team": "GSW",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -186,
+          "U": 140
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6503496503496503,
+          "U": 0.4166666666666667
+        },
+        "no_vig": {
+          "O": 0.6095030038230476,
+          "U": 0.39049699617695255
+        }
+      },
+      {
         "player": "Yaxel Lendeborg",
         "team": "GSW",
         "market": "Assists",
@@ -141082,6 +141082,101 @@
         "no_vig": {
           "O": 0.4433117360949082,
           "U": 0.5566882639050917
+        }
+      },
+      {
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.54337899543379,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5091687041564792,
+          "U": 0.49083129584352075
+        }
+      },
+      {
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Pts + Reb + Ast",
+        "line": 31.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -123,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.519675254742772,
+          "U": 0.480324745257228
+        }
+      },
+      {
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Pts + Reb",
+        "line": 25.5,
+        "prices": {
+          "O": -122,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.5141838223374939,
+          "U": 0.48581617766250607
+        }
+      },
+      {
+        "player": "Yaxel Lendeborg",
+        "team": "GSW",
+        "market": "Reb + Ast",
+        "line": 11.5,
+        "prices": {
+          "O": -132,
+          "U": 100
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5689655172413793,
+          "U": 0.5
+        },
+        "no_vig": {
+          "O": 0.532258064516129,
+          "U": 0.4677419354838709
         }
       },
       {
@@ -141120,101 +141215,6 @@
         "no_vig": {
           "O": 0.48784883956417835,
           "U": 0.5121511604358217
-        }
-      },
-      {
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Points",
-        "line": 18.5,
-        "prices": {
-          "O": -123,
-          "U": -104
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5515695067264574,
-          "U": 0.5098039215686274
-        },
-        "no_vig": {
-          "O": 0.519675254742772,
-          "U": 0.480324745257228
-        }
-      },
-      {
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Reb + Ast",
-        "line": 11.5,
-        "prices": {
-          "O": -132,
-          "U": 100
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5689655172413793,
-          "U": 0.5
-        },
-        "no_vig": {
-          "O": 0.532258064516129,
-          "U": 0.4677419354838709
-        }
-      },
-      {
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Pts + Reb + Ast",
-        "line": 31.5,
-        "prices": {
-          "O": -107,
-          "U": -123
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5169082125603864,
-          "U": 0.5515695067264574
-        },
-        "no_vig": {
-          "O": 0.4837800575807955,
-          "U": 0.5162199424192044
-        }
-      },
-      {
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Pts + Reb",
-        "line": 25.5,
-        "prices": {
-          "O": -122,
-          "U": -108
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.5495495495495496,
-          "U": 0.5192307692307693
-        },
-        "no_vig": {
-          "O": 0.5141838223374939,
-          "U": 0.48581617766250607
-        }
-      },
-      {
-        "player": "Yaxel Lendeborg",
-        "team": "GSW",
-        "market": "Rebounds",
-        "line": 6.5,
-        "prices": {
-          "O": -119,
-          "U": -110
-        },
-        "is_two_way": true,
-        "raw_implied": {
-          "O": 0.54337899543379,
-          "U": 0.5238095238095238
-        },
-        "no_vig": {
-          "O": 0.5091687041564792,
-          "U": 0.49083129584352075
         }
       },
       {
@@ -142168,6 +142168,6 @@
         }
       }
     ],
-    "seen": "2026-12-28T22:47:04.681344+00:00"
+    "seen": "2026-12-29T00:25:23.524498+00:00"
   }
 }
