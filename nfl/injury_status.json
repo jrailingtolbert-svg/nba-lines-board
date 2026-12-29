@@ -3012,6 +3012,114 @@
           ]
         }
       ]
+    },
+    "2026_16_NYG_DET": {
+      "reports": [
+        {
+          "team": "NYG",
+          "known_at_utc": "2026-12-28T23:45:00Z",
+          "observed_at_utc": "2026-12-29T00:18:34.386Z",
+          "source": "https://www.giants.com/news/monday-night-football-injury-report-detroit-lions-amon-ra-st-brown-status-deonte-banks-paulson-adebo",
+          "statuses": [
+            {
+              "player": "Paulson Adebo",
+              "status": "Inactive"
+            },
+            {
+              "player": "Deonte Banks",
+              "status": "Inactive"
+            },
+            {
+              "player": "J.C. Davis",
+              "status": "Inactive"
+            },
+            {
+              "player": "Thomas Fidone II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Darnell Mooney",
+              "status": "Inactive"
+            },
+            {
+              "player": "Jon Runyan Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dominic Zvada",
+              "status": "Inactive"
+            },
+            {
+              "player": "Greg Newsome II",
+              "status": "IR"
+            },
+            {
+              "player": "Francis Mauigoa",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "DET",
+          "known_at_utc": "2026-12-28T23:45:00Z",
+          "observed_at_utc": "2026-12-29T00:18:34.386Z",
+          "source": "https://www.detroitlions.com/news/inactives-lions-vs-giants-stbrown-teslaa-vaki",
+          "statuses": [
+            {
+              "player": "Keith Abney II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Devin Cochran",
+              "status": "Inactive"
+            },
+            {
+              "player": "Blake Miller",
+              "status": "Inactive"
+            },
+            {
+              "player": "Isiah Pacheco",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ennis Rakestraw Jr.",
+              "status": "Inactive"
+            },
+            {
+              "player": "Isaac TeSlaa",
+              "status": "Inactive"
+            },
+            {
+              "player": "Tyrus Wheat",
+              "status": "Inactive"
+            },
+            {
+              "player": "Amon-Ra St. Brown",
+              "status": "Active"
+            },
+            {
+              "player": "Sione Vaki",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "DET",
+          "known_at_utc": "2026-12-28T23:45:00Z",
+          "observed_at_utc": "2026-12-29T00:18:34.386Z",
+          "source": "https://www.giants.com/news/monday-night-football-injury-report-detroit-lions-amon-ra-st-brown-status-deonte-banks-paulson-adebo",
+          "statuses": [
+            {
+              "player": "Thomas Harper",
+              "status": "Out"
+            },
+            {
+              "player": "Giovanni Manu",
+              "status": "Out"
+            }
+          ]
+        }
+      ]
     }
   }
 }
