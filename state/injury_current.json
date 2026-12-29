@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_05_00PM.pdf",
-  "published_at": "2026-12-29T22:00:00+00:00",
-  "checked_at": "2026-12-29T22:11:12.396932+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_05_45PM.pdf",
+  "published_at": "2026-12-29T22:45:00+00:00",
+  "checked_at": "2026-12-29T22:52:02.712228+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -16,13 +16,13 @@
           },
           {
             "player": "Nic Claxton",
-            "status": "Probable",
-            "reason": "Injury/Illness - Left Midfoot Sprain"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Zach Collins",
-            "status": "Questionable",
-            "reason": "Injury/Illness - Illness"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Jaylin Sellers",
@@ -61,12 +61,12 @@
           },
           {
             "player": "Corey Kispert",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Personal Reasons"
           },
           {
             "player": "CJ McCollum",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Left Calf Strain"
           },
           {
@@ -98,12 +98,12 @@
           },
           {
             "player": "Darius Garland",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
             "player": "Isaiah Jackson",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -113,7 +113,7 @@
           },
           {
             "player": "Baba Miller",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Foot Inflammation / Soreness"
           },
           {
@@ -143,12 +143,12 @@
           },
           {
             "player": "Pascal Siakam",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Personal Reasons"
           },
           {
             "player": "Jarace Walker",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Illness"
           }
         ]
@@ -200,7 +200,7 @@
         "players": [
           {
             "player": "Moussa Diabate",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Concussion-like symptoms"
           },
           {
@@ -210,7 +210,7 @@
           },
           {
             "player": "Naz Reid",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Patellar Tendinopathy"
           },
           {
@@ -745,8 +745,24 @@
     },
     "2026-12-30:NYK@UTA": {
       "NYK": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Mohamed Diawara",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Miles McBride",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Athletic Pubalgia"
+          },
+          {
+            "player": "Landry Shamet",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Calf Strain"
+          }
+        ]
       },
       "UTA": {
         "status": "not_submitted",
