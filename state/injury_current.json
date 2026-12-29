@@ -1,258 +1,10 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_11_45PM.pdf",
-  "published_at": "2026-12-29T04:45:00+00:00",
-  "checked_at": "2026-12-29T04:46:59.594673+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_12_15AM.pdf",
+  "published_at": "2026-12-29T05:15:00+00:00",
+  "checked_at": "2026-12-29T05:17:31.057893+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2026-12-28:NOP@TOR": {
-      "NOP": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Malik Dia",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "AJ Johnson",
-            "status": "Out",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Jaron Pierre Jr.",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Julian Reese",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          }
-        ]
-      },
-      "TOR": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Scottie Barnes",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Strain"
-          },
-          {
-            "player": "Jamison Battle",
-            "status": "Available",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          },
-          {
-            "player": "Nate Bittle",
-            "status": "Available",
-            "reason": "Injury/Illness - Right Shin / Tibia Inflammation"
-          },
-          {
-            "player": "Trayce Jackson-Davis",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          },
-          {
-            "player": "Tyreke Key",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Kawhi Leonard",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Surgery"
-          }
-        ]
-      }
-    },
-    "2026-12-28:CLE@BOS": {
-      "CLE": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Zack Austin",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Norchad Omier",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Nae'Qwan Tomlin",
-            "status": "Out",
-            "reason": "Injury/Illness - Low Back Stress Reaction"
-          },
-          {
-            "player": "Jaylon Tyson",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Injury Management"
-          },
-          {
-            "player": "Ernest Udeh Jr.",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          }
-        ]
-      },
-      "BOS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Christopher Cenac Jr.",
-            "status": "Available",
-            "reason": "G League - On Assignment"
-          },
-          {
-            "player": "Dillon Mitchell",
-            "status": "Available",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Amari Williams",
-            "status": "Available",
-            "reason": "G League - Two-Way"
-          }
-        ]
-      }
-    },
-    "2026-12-28:GSW@PHX": {
-      "GSW": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Jimmy Butler III",
-            "status": "Out",
-            "reason": "Injury/Illness - Right ACL Repair / Surgery"
-          },
-          {
-            "player": "Stephen Curry",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Soreness"
-          },
-          {
-            "player": "Draymond Green",
-            "status": "Out",
-            "reason": "Injury/Illness - Bilateral Low Back"
-          },
-          {
-            "player": "Al Horford",
-            "status": "Out",
-            "reason": "Injury/Illness - Bilateral Low Back"
-          },
-          {
-            "player": "De'Anthony Melton",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Injury Management"
-          },
-          {
-            "player": "Moses Moody",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
-          },
-          {
-            "player": "Kristaps Porzingis",
-            "status": "Out",
-            "reason": "Not With Team"
-          }
-        ]
-      },
-      "PHX": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Dillon Brooks",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Tendon Strain"
-          },
-          {
-            "player": "Koa Peat",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Boney Edema"
-          },
-          {
-            "player": "Duop Reath",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Drew Timme",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Mark Williams",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Shoulder Surgery"
-          }
-        ]
-      }
-    },
-    "2026-12-28:MIN@DEN": {
-      "MIN": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Joan Beringer",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Sprain"
-          },
-          {
-            "player": "Jaylen Clark",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Anthony Edwards",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Arthroscopy"
-          },
-          {
-            "player": "Bones Hyland",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Sprain"
-          },
-          {
-            "player": "Jonathan Kuminga",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Shoulder Sprain"
-          },
-          {
-            "player": "Terrence Shannon Jr",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Wrist Contusion"
-          }
-        ]
-      },
-      "DEN": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Trevon Brazile",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Thumb Sprain"
-          },
-          {
-            "player": "DeMar DeRozan",
-            "status": "Out",
-            "reason": "Personal Reasons"
-          },
-          {
-            "player": "Rui Hachimura",
-            "status": "Out",
-            "reason": "Injury/Illness - Illness"
-          },
-          {
-            "player": "Spencer Jones",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Thumb Sprain"
-          }
-        ]
-      }
-    },
     "2026-12-29:CHI@ATL": {
       "CHI": {
         "status": "submitted",
@@ -804,6 +556,66 @@
             "reason": "Injury/Illness - Face Mask"
           }
         ]
+      }
+    },
+    "2026-12-30:NOP@DET": {
+      "NOP": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "DET": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-30:WAS@TOR": {
+      "WAS": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "TOR": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-30:BOS@CHI": {
+      "BOS": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "CHI": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-30:NYK@UTA": {
+      "NYK": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "UTA": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-30:PHI@PHX": {
+      "PHI": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "PHX": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2026-12-30:HOU@GSW": {
+      "HOU": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "GSW": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }
