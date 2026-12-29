@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_45PM.pdf",
-  "published_at": "2026-12-29T21:45:00+00:00",
-  "checked_at": "2026-12-29T21:54:29.741461+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_05_00PM.pdf",
+  "published_at": "2026-12-29T22:00:00+00:00",
+  "checked_at": "2026-12-29T22:11:12.396932+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -662,8 +662,39 @@
     },
     "2026-12-30:WAS@TOR": {
       "WAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Justin Champagnie",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Surgery"
+          },
+          {
+            "player": "Anthony Davis",
+            "status": "Out",
+            "reason": "Not With Team"
+          },
+          {
+            "player": "Kyshawn George",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Groin Soreness"
+          },
+          {
+            "player": "Will Riley",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Migraine"
+          },
+          {
+            "player": "Tristan Vukcevic",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hip Impingement"
+          },
+          {
+            "player": "Jamir Watkins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ACL Repair / Surgery"
+          }
+        ]
       },
       "TOR": {
         "status": "submitted",
@@ -698,8 +729,14 @@
     },
     "2026-12-30:BOS@CHI": {
       "BOS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Devin Carter",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Wrist Sprain"
+          }
+        ]
       },
       "CHI": {
         "status": "not_submitted",
