@@ -5204,26 +5204,26 @@
   "2026-12-29:BKN@POR": {
     "id": "401910217",
     "start": "2026-12-30T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "POR",
     "away": "BKN",
-    "hp": 123.0,
-    "ap": 116.0,
+    "hp": 132.0,
+    "ap": 118.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-29:PHI@SAC": {
     "id": "401910218",
     "start": "2026-12-30T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "SAC",
     "away": "PHI",
-    "hp": 71.0,
-    "ap": 122.0,
+    "hp": 85.0,
+    "ap": 128.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-29:HOU@LAL": {
     "id": "401910219",
@@ -5231,8 +5231,8 @@
     "state": "in",
     "home": "LAL",
     "away": "HOU",
-    "hp": 77.0,
-    "ap": 64.0,
+    "hp": 108.0,
+    "ap": 93.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
