@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_15PM.pdf",
-  "published_at": "2026-12-30T20:15:00+00:00",
-  "checked_at": "2026-12-30T20:20:51.359640+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_30PM.pdf",
+  "published_at": "2026-12-30T20:30:00+00:00",
+  "checked_at": "2026-12-30T20:40:25.865620+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -337,6 +337,11 @@
             "player": "Moses Moody",
             "status": "Out",
             "reason": "Not With Team"
+          },
+          {
+            "player": "Gary Payton II",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Effusion / Swelling"
           },
           {
             "player": "Kristaps Porzingis",
