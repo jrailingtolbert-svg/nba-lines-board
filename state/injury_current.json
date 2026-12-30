@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_00PM.pdf",
-  "published_at": "2026-12-30T17:00:00+00:00",
-  "checked_at": "2026-12-30T17:11:25.805080+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_30PM.pdf",
+  "published_at": "2026-12-30T17:30:00+00:00",
+  "checked_at": "2026-12-30T17:41:53.344626+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -132,6 +132,11 @@
             "reason": "Injury/Illness - Left Ankle Sprain"
           },
           {
+            "player": "Tyreke Key",
+            "status": "Available",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Kawhi Leonard",
             "status": "Out",
             "reason": "Injury/Illness - Left Knee Surgery"
@@ -140,6 +145,11 @@
             "player": "Immanuel Quickley",
             "status": "Questionable",
             "reason": "Injury/Illness - Right Finger Sprain"
+          },
+          {
+            "player": "Malachi Smith",
+            "status": "Available",
+            "reason": "G League - Two-Way"
           }
         ]
       }
@@ -176,7 +186,7 @@
           },
           {
             "player": "Landry Shamet",
-            "status": "Probable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Calf Strain"
           }
         ]
