@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_30PM.pdf",
-  "published_at": "2026-12-30T20:30:00+00:00",
-  "checked_at": "2026-12-30T20:40:25.865620+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_15PM.pdf",
+  "published_at": "2026-12-30T21:15:00+00:00",
+  "checked_at": "2026-12-30T21:16:02.389072+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -307,8 +307,34 @@
     },
     "2026-12-30:HOU@GSW": {
       "HOU": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Kevin Durant",
+            "status": "Out",
+            "reason": "Rest"
+          },
+          {
+            "player": "Tari Eason",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left IT Band Tightness"
+          },
+          {
+            "player": "Julian Phillips",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Alperen Sengun",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Hand Sprain"
+          },
+          {
+            "player": "Fred VanVleet",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management"
+          }
+        ]
       },
       "GSW": {
         "status": "submitted",
