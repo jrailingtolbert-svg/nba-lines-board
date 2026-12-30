@@ -5135,8 +5135,8 @@
     "state": "in",
     "home": "ATL",
     "away": "CHI",
-    "hp": 25.0,
-    "ap": 28.0,
+    "hp": 44.0,
+    "ap": 50.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5147,8 +5147,8 @@
     "state": "in",
     "home": "CHA",
     "away": "ORL",
-    "hp": 33.0,
-    "ap": 24.0,
+    "hp": 50.0,
+    "ap": 46.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5159,8 +5159,8 @@
     "state": "in",
     "home": "IND",
     "away": "LAC",
-    "hp": 30.0,
-    "ap": 30.0,
+    "hp": 48.0,
+    "ap": 67.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5180,7 +5180,7 @@
   "2026-12-29:SAS@MEM": {
     "id": "401910215",
     "start": "2026-12-30T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MEM",
     "away": "SAS",
     "hp": 0.0,
@@ -5192,11 +5192,11 @@
   "2026-12-29:MIL@OKC": {
     "id": "401910216",
     "start": "2026-12-30T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "OKC",
     "away": "MIL",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
