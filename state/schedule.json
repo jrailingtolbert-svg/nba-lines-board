@@ -5228,14 +5228,14 @@
   "2026-12-29:HOU@LAL": {
     "id": "401910219",
     "start": "2026-12-30T03:30Z",
-    "state": "in",
+    "state": "post",
     "home": "LAL",
     "away": "HOU",
-    "hp": 108.0,
-    "ap": 93.0,
+    "hp": 131.0,
+    "ap": 113.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-30:NOP@DET": {
     "id": "401910220",
