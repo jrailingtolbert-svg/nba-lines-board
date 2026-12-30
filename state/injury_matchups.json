@@ -8285,9 +8285,9 @@
     }
   },
   "2026-12-30:NOP@DET": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8317,7 +8317,7 @@
           },
           {
             "player": "Michael Porter Jr.",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -8365,9 +8365,9 @@
     }
   },
   "2026-12-30:WAS@TOR": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8450,9 +8450,9 @@
     }
   },
   "2026-12-30:BOS@CHI": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8505,9 +8505,9 @@
     }
   },
   "2026-12-30:PHI@PHX": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8555,9 +8555,9 @@
     }
   },
   "2026-12-30:NYK@UTA": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8625,9 +8625,9 @@
     }
   },
   "2026-12-30:HOU@GSW": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8710,81 +8710,294 @@
     }
   },
   "2026-12-31:SAS@CHA": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "De'Aaron Fox",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          }
+        ]
       },
       "CHA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Michael Ajayi",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "PJ Hall",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kon Knueppel",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Strain"
+          },
+          {
+            "player": "Coby White",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Groin Strain"
+          }
+        ]
       }
     }
   },
   "2026-12-31:MIL@ATL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Synovitis"
+          },
+          {
+            "player": "Kam Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kyle Kuzma",
+            "status": "Out",
+            "reason": "Injury/Illness - Right External oblique muscle strain"
+          },
+          {
+            "player": "Ryan Rollins",
+            "status": "Out",
+            "reason": "Injury/Illness - Lumbar spine spasm"
+          },
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       },
       "ATL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Rafael Castro",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "RayJ Dennis",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Mouhamed Gueye",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Foot Fracture"
+          },
+          {
+            "player": "Jalen Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Asa Newell",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Great Toe Surgery"
+          },
+          {
+            "player": "Henri Veesaar",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Aaron Wiggins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Achilles Tendinitis / Tendinopathy"
+          },
+          {
+            "player": "Jalen Wilson",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     }
   },
   "2026-12-31:LAC@CLE": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "LAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Bradley Beal",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Injury Management"
+          },
+          {
+            "player": "Darius Garland",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Nick Martinelli",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Baba Miller",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Foot Injury Management"
+          },
+          {
+            "player": "Jordan Miller",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+          },
+          {
+            "player": "Keaton Wagler",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Shoulder Soreness"
+          }
+        ]
       },
       "CLE": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Zack Austin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Norchad Omier",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Nae'Qwan Tomlin",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back Stress Reaction"
+          },
+          {
+            "player": "Jaylon Tyson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Injury Management"
+          },
+          {
+            "player": "Ernest Udeh Jr.",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     }
   },
   "2026-12-31:ORL@IND": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "ORL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Paolo Banchero",
+            "status": "Out",
+            "reason": "Injury/Illness - Right High Ankle Sprain"
+          },
+          {
+            "player": "Goga Bitadze",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ruptured pectoral tendon"
+          },
+          {
+            "player": "Jonathan Isaac",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Izaiyah Nelson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left ankle injury recovery"
+          },
+          {
+            "player": "Noah Penda",
+            "status": "Out",
+            "reason": "Injury/Illness - Right partially torn hamstring"
+          },
+          {
+            "player": "Franz Wagner",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          }
+        ]
       },
       "IND": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tyrese Haliburton",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Hamstring Strain"
+          },
+          {
+            "player": "Quenton Jackson",
+            "status": "Out",
+            "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+          },
+          {
+            "player": "T.J. McConnell",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Hamstring Injury Management"
+          },
+          {
+            "player": "Ben Sheppard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Meniscus Surgery"
+          }
+        ]
       }
     }
   },
   "2026-12-31:DEN@MIN": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8794,15 +9007,46 @@
         "players": []
       },
       "MIN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Joan Beringer",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Sprain"
+          },
+          {
+            "player": "Jaylen Clark",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Anthony Edwards",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Arthroscopy"
+          },
+          {
+            "player": "Bones Hyland",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Jonathan Kuminga",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Shoulder Sprain"
+          },
+          {
+            "player": "Terrence Shannon Jr",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Wrist Contusion"
+          }
+        ]
       }
     }
   },
   "2026-12-31:BKN@SAC": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8818,9 +9062,9 @@
     }
   },
   "2026-12-31:LAL@NOP": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -8836,16 +9080,27 @@
     }
   },
   "2026-12-31:MIA@OKC": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tre Donaldson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Vladislav Goldin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       },
       "OKC": {
         "status": "not_submitted",
@@ -8854,9 +9109,9 @@
     }
   },
   "2026-12-31:NYK@PHX": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_30PM.pdf",
-    "published_at": "2026-12-30T21:30:00+00:00",
-    "checked_at": "2026-12-30T21:41:45.739963+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_15PM.pdf",
+    "published_at": "2026-12-30T22:15:00+00:00",
+    "checked_at": "2026-12-30T22:17:11.057623+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
