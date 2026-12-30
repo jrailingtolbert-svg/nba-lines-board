@@ -5168,11 +5168,11 @@
   "2026-12-29:MIA@DAL": {
     "id": "401910214",
     "start": "2026-12-30T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DAL",
     "away": "MIA",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 2.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5183,8 +5183,8 @@
     "state": "in",
     "home": "MEM",
     "away": "SAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 7.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5195,8 +5195,8 @@
     "state": "in",
     "home": "OKC",
     "away": "MIL",
-    "hp": 0.0,
-    "ap": 2.0,
+    "hp": 10.0,
+    "ap": 12.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
