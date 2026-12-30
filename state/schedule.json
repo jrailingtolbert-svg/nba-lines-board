@@ -5168,14 +5168,14 @@
   "2026-12-29:MIA@DAL": {
     "id": "401910214",
     "start": "2026-12-30T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "DAL",
     "away": "MIA",
-    "hp": 112.0,
+    "hp": 115.0,
     "ap": 99.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-29:SAS@MEM": {
     "id": "401910215",
@@ -5207,8 +5207,8 @@
     "state": "in",
     "home": "POR",
     "away": "BKN",
-    "hp": 29.0,
-    "ap": 28.0,
+    "hp": 71.0,
+    "ap": 58.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5219,8 +5219,8 @@
     "state": "in",
     "home": "SAC",
     "away": "PHI",
-    "hp": 11.0,
-    "ap": 33.0,
+    "hp": 32.0,
+    "ap": 62.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5228,11 +5228,11 @@
   "2026-12-29:HOU@LAL": {
     "id": "401910219",
     "start": "2026-12-30T03:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "LAL",
     "away": "HOU",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 36.0,
+    "ap": 27.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
