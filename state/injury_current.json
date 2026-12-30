@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_06_45PM.pdf",
-  "published_at": "2026-12-29T23:45:00+00:00",
-  "checked_at": "2026-12-29T23:46:13.133773+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_07_00PM.pdf",
+  "published_at": "2026-12-30T00:00:00+00:00",
+  "checked_at": "2026-12-30T00:13:27.099975+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -390,6 +390,11 @@
             "reason": "Injury/Illness - Right Hamstring Strain"
           },
           {
+            "player": "Jahmai Mashack",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Kris Murray",
             "status": "Questionable",
             "reason": "Injury/Illness - Low Back Soreness"
@@ -496,7 +501,7 @@
           {
             "player": "Joel Embiid",
             "status": "Questionable",
-            "reason": "Sprain/Bone Bruise Injury Management"
+            "reason": "Injury/Illness - Left Ankle Sprain/Bone Bruise Injury Management"
           },
           {
             "player": "Ariel Hukporti",
@@ -765,8 +770,39 @@
         ]
       },
       "UTA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jonas Aidoo",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Josh Green",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Chucky Hepburn",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Harrison Ingram",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jusuf Nurkic",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot / Heel"
+          },
+          {
+            "player": "Darryn Peterson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Adductor Strain"
+          }
+        ]
       }
     },
     "2026-12-30:PHI@PHX": {
@@ -775,8 +811,24 @@
         "players": []
       },
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dillon Brooks",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Tendon Strain"
+          },
+          {
+            "player": "Koa Peat",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       }
     },
     "2026-12-30:HOU@GSW": {

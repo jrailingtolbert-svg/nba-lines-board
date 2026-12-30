@@ -5132,11 +5132,11 @@
   "2026-12-29:CHI@ATL": {
     "id": "401910211",
     "start": "2026-12-30T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "ATL",
     "away": "CHI",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 4.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5144,11 +5144,11 @@
   "2026-12-29:ORL@CHA": {
     "id": "401910212",
     "start": "2026-12-30T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHA",
     "away": "ORL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 4.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5156,11 +5156,11 @@
   "2026-12-29:LAC@IND": {
     "id": "401910213",
     "start": "2026-12-30T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "IND",
     "away": "LAC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 3.0,
+    "ap": 4.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
