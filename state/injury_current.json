@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_02_30PM.pdf",
-  "published_at": "2026-12-30T19:30:00+00:00",
-  "checked_at": "2026-12-30T19:40:10.392859+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_03_15PM.pdf",
+  "published_at": "2026-12-30T20:15:00+00:00",
+  "checked_at": "2026-12-30T20:20:51.359640+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -265,8 +265,24 @@
     },
     "2026-12-30:PHI@PHX": {
       "PHI": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Joel Embiid",
+            "status": "Out",
+            "reason": "Sprain/Bone Bruise Injury Management"
+          },
+          {
+            "player": "Ariel Hukporti",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+          },
+          {
+            "player": "LeBron James",
+            "status": "Out",
+            "reason": "Injury/Illness - Low Back/Sciatica Management"
+          }
+        ]
       },
       "PHX": {
         "status": "submitted",
