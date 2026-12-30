@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_11_15AM.pdf",
-  "published_at": "2026-12-30T16:15:00+00:00",
-  "checked_at": "2026-12-30T16:33:39.779321+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_00PM.pdf",
+  "published_at": "2026-12-30T17:00:00+00:00",
+  "checked_at": "2026-12-30T17:11:25.805080+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -11,7 +11,7 @@
         "players": [
           {
             "player": "Saddiq Bey",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -28,6 +28,11 @@
             "player": "Jaron Pierre Jr.",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Michael Porter Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           },
           {
             "player": "Julian Reese",
