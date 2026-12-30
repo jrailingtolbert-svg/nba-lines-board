@@ -155833,5 +155833,3330 @@
       }
     ],
     "seen": "2026-12-29T23:46:14.344429+00:00"
+  },
+  "2026-12-30:PHI@PHX": {
+    "source": "https://moonshotparlays.com/props/nba/76ers-vs-suns/",
+    "quote": "2026-12-30T00:38:00-08:00",
+    "tip": "2026-12-30T18:00:00-08:00",
+    "rows": [
+      {
+        "player": "Tyrese Maxey",
+        "team": "PHI",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -133,
+          "U": 101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5708154506437768,
+          "U": 0.4975124378109453
+        },
+        "no_vig": {
+          "O": 0.5343073571442848,
+          "U": 0.46569264285571527
+        }
+      },
+      {
+        "player": "Tyrese Maxey",
+        "team": "PHI",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -127,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5594713656387665,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5244090964566128,
+          "U": 0.4755909035433872
+        }
+      },
+      {
+        "player": "Tyrese Maxey",
+        "team": "PHI",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": -122,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.5141838223374939,
+          "U": 0.48581617766250607
+        }
+      },
+      {
+        "player": "Collin Gillespie",
+        "team": "PHX",
+        "market": "Points",
+        "line": 10.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Collin Gillespie",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -101,
+          "U": -130
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5024875621890548,
+          "U": 0.5652173913043478
+        },
+        "no_vig": {
+          "O": 0.47062398703403574,
+          "U": 0.5293760129659644
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": -106,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.48542880932556204,
+          "U": 0.5145711906744379
+        }
+      },
+      {
+        "player": "Dejounte Murray",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -234,
+          "U": 174
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.7005988023952096,
+          "U": 0.36496350364963503
+        },
+        "no_vig": {
+          "O": 0.6574921038598794,
+          "U": 0.3425078961401206
+        }
+      },
+      {
+        "player": "Devin Booker",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 101,
+          "U": -133
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4975124378109453,
+          "U": 0.5708154506437768
+        },
+        "no_vig": {
+          "O": 0.46569264285571527,
+          "U": 0.5343073571442848
+        }
+      },
+      {
+        "player": "Devin Booker",
+        "team": "PHX",
+        "market": "Points",
+        "line": 29.5,
+        "prices": {
+          "O": -106,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.48542880932556204,
+          "U": 0.5145711906744379
+        }
+      },
+      {
+        "player": "Jordan Goodwin",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -114,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49797767351561234,
+          "U": 0.5020223264843877
+        }
+      },
+      {
+        "player": "Jordan Goodwin",
+        "team": "PHX",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": -101,
+          "U": -126
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5024875621890548,
+          "U": 0.5575221238938053
+        },
+        "no_vig": {
+          "O": 0.47404053829539794,
+          "U": 0.5259594617046021
+        }
+      },
+      {
+        "player": "Khaman Maluach",
+        "team": "PHX",
+        "market": "Points",
+        "line": 9.5,
+        "prices": {
+          "O": -106,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.48542880932556204,
+          "U": 0.5145711906744379
+        }
+      },
+      {
+        "player": "Miles Bridges",
+        "team": "PHX",
+        "market": "Points",
+        "line": 16.5,
+        "prices": {
+          "O": -104,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.480324745257228,
+          "U": 0.519675254742772
+        }
+      },
+      {
+        "player": "Miles Bridges",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -151,
+          "U": 115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.601593625498008,
+          "U": 0.46511627906976744
+        },
+        "no_vig": {
+          "O": 0.563971163033093,
+          "U": 0.4360288369669069
+        }
+      },
+      {
+        "player": "Oso Ighodaro",
+        "team": "PHX",
+        "market": "Points",
+        "line": 5.5,
+        "prices": {
+          "O": -122,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.517591059602649,
+          "U": 0.48240894039735094
+        }
+      },
+      {
+        "player": "Ryan Dunn",
+        "team": "PHX",
+        "market": "Points",
+        "line": 5.5,
+        "prices": {
+          "O": -124,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5217643644805572,
+          "U": 0.47823563551944287
+        }
+      },
+      {
+        "player": "Ryan Dunn",
+        "team": "PHX",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -156,
+          "U": 118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.609375,
+          "U": 0.45871559633027525
+        },
+        "no_vig": {
+          "O": 0.5705274459804054,
+          "U": 0.4294725540195947
+        }
+      }
+    ],
+    "seen": "2026-12-30T09:19:21.166002+00:00"
+  },
+  "2026-12-30:BOS@CHI": {
+    "source": "https://moonshotparlays.com/props/nba/celtics-vs-bulls/",
+    "quote": "2026-12-30T00:38:00-08:00",
+    "tip": "2026-12-30T17:00:00-08:00",
+    "rows": [
+      {
+        "player": "Baylor Scheierman",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 140,
+          "U": -185
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4166666666666667,
+          "U": 0.6491228070175439
+        },
+        "no_vig": {
+          "O": 0.39094650205761317,
+          "U": 0.6090534979423868
+        }
+      },
+      {
+        "player": "Baylor Scheierman",
+        "team": "BOS",
+        "market": "Points",
+        "line": 6.5,
+        "prices": {
+          "O": -103,
+          "U": -124
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5073891625615764,
+          "U": 0.5535714285714286
+        },
+        "no_vig": {
+          "O": 0.47823563551944287,
+          "U": 0.5217643644805572
+        }
+      },
+      {
+        "player": "Derrick White",
+        "team": "BOS",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -105,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5121951219512195,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48240894039735094,
+          "U": 0.517591059602649
+        }
+      },
+      {
+        "player": "Derrick White",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 133,
+          "U": -176
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4291845493562232,
+          "U": 0.6376811594202898
+        },
+        "no_vig": {
+          "O": 0.40228544776119407,
+          "U": 0.597714552238806
+        }
+      },
+      {
+        "player": "Jayson Tatum",
+        "team": "BOS",
+        "market": "Points",
+        "line": 27.5,
+        "prices": {
+          "O": -114,
+          "U": -112
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5283018867924528
+        },
+        "no_vig": {
+          "O": 0.5020774472328402,
+          "U": 0.4979225527671597
+        }
+      },
+      {
+        "player": "Jayson Tatum",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -169,
+          "U": 128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6282527881040892,
+          "U": 0.43859649122807015
+        },
+        "no_vig": {
+          "O": 0.5888861719036558,
+          "U": 0.4111138280963443
+        }
+      },
+      {
+        "player": "Jordan Walsh",
+        "team": "BOS",
+        "market": "Points",
+        "line": 5.5,
+        "prices": {
+          "O": -111,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.4968624497991968,
+          "U": 0.5031375502008032
+        }
+      },
+      {
+        "player": "Jordan Walsh",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -190
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.6551724137931034
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Mitchell Robinson",
+        "team": "BOS",
+        "market": "Points",
+        "line": 5.5,
+        "prices": {
+          "O": -114,
+          "U": -111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5260663507109005
+        },
+        "no_vig": {
+          "O": 0.5031375502008032,
+          "U": 0.4968624497991968
+        }
+      },
+      {
+        "player": "Neemias Queta",
+        "team": "BOS",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -107,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.48656469615543607,
+          "U": 0.5134353038445638
+        }
+      },
+      {
+        "player": "Paul George",
+        "team": "BOS",
+        "market": "Points",
+        "line": 18.5,
+        "prices": {
+          "O": -104,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.480324745257228,
+          "U": 0.519675254742772
+        }
+      },
+      {
+        "player": "Paul George",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -165,
+          "U": 125
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6226415094339622,
+          "U": 0.4444444444444444
+        },
+        "no_vig": {
+          "O": 0.5834970530451867,
+          "U": 0.4165029469548134
+        }
+      },
+      {
+        "player": "Payton Pritchard",
+        "team": "BOS",
+        "market": "Points",
+        "line": 15.5,
+        "prices": {
+          "O": -101,
+          "U": -126
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5024875621890548,
+          "U": 0.5575221238938053
+        },
+        "no_vig": {
+          "O": 0.47404053829539794,
+          "U": 0.5259594617046021
+        }
+      },
+      {
+        "player": "Payton Pritchard",
+        "team": "BOS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 100,
+          "U": -132
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5,
+          "U": 0.5689655172413793
+        },
+        "no_vig": {
+          "O": 0.4677419354838709,
+          "U": 0.532258064516129
+        }
+      },
+      {
+        "player": "Isaac Okoro",
+        "team": "CHI",
+        "market": "Points",
+        "line": 6.5,
+        "prices": {
+          "O": -115,
+          "U": -111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5348837209302325,
+          "U": 0.5260663507109005
+        },
+        "no_vig": {
+          "O": 0.5041554124246831,
+          "U": 0.4958445875753168
+        }
+      },
+      {
+        "player": "Isaac Okoro",
+        "team": "CHI",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -234,
+          "U": 174
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.7005988023952096,
+          "U": 0.36496350364963503
+        },
+        "no_vig": {
+          "O": 0.6574921038598794,
+          "U": 0.3425078961401206
+        }
+      },
+      {
+        "player": "Josh Giddey",
+        "team": "CHI",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 131,
+          "U": -173
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4329004329004329,
+          "U": 0.6336996336996337
+        },
+        "no_vig": {
+          "O": 0.4058694973462379,
+          "U": 0.5941305026537621
+        }
+      },
+      {
+        "player": "Josh Giddey",
+        "team": "CHI",
+        "market": "Points",
+        "line": 10.5,
+        "prices": {
+          "O": -121,
+          "U": -105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5121951219512195
+        },
+        "no_vig": {
+          "O": 0.5166631951676735,
+          "U": 0.4833368048323266
+        }
+      },
+      {
+        "player": "Matas Buzelis",
+        "team": "CHI",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": -126,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5259594617046021,
+          "U": 0.47404053829539794
+        }
+      },
+      {
+        "player": "Matas Buzelis",
+        "team": "CHI",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -165,
+          "U": 125
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6226415094339622,
+          "U": 0.4444444444444444
+        },
+        "no_vig": {
+          "O": 0.5834970530451867,
+          "U": 0.4165029469548134
+        }
+      },
+      {
+        "player": "Nic Claxton",
+        "team": "CHI",
+        "market": "Points",
+        "line": 9.5,
+        "prices": {
+          "O": -107,
+          "U": -119
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.54337899543379
+        },
+        "no_vig": {
+          "O": 0.487517163899638,
+          "U": 0.512482836100362
+        }
+      },
+      {
+        "player": "Norman Powell",
+        "team": "CHI",
+        "market": "Points",
+        "line": 19.5,
+        "prices": {
+          "O": -116,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5062344139650873,
+          "U": 0.4937655860349127
+        }
+      },
+      {
+        "player": "Norman Powell",
+        "team": "CHI",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 133,
+          "U": -177
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4291845493562232,
+          "U": 0.6389891696750902
+        },
+        "no_vig": {
+          "O": 0.40179283735367927,
+          "U": 0.5982071626463208
+        }
+      }
+    ],
+    "seen": "2026-12-30T09:19:21.210431+00:00"
+  },
+  "2026-12-30:NYK@UTA": {
+    "source": "https://moonshotparlays.com/props/nba/knicks-vs-jazz/",
+    "quote": "2026-12-30T00:38:00-08:00",
+    "tip": "2026-12-30T18:00:00-08:00",
+    "rows": [
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": 104
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.49019607843137253
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 122,
+          "U": -161
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45045045045045046,
+          "U": 0.6168582375478927
+        },
+        "no_vig": {
+          "O": 0.42204327156301547,
+          "U": 0.5779567284369846
+        }
+      },
+      {
+        "player": "Mikal Bridges",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -122,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.5141838223374939,
+          "U": 0.48581617766250607
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 104,
+          "U": -137
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.49019607843137253,
+          "U": 0.5780590717299579
+        },
+        "no_vig": {
+          "O": 0.4588754646840148,
+          "U": 0.5411245353159851
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Assists",
+        "line": 6.5,
+        "prices": {
+          "O": -130,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5652173913043478,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5293760129659644,
+          "U": 0.47062398703403574
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Points",
+        "line": 28.5,
+        "prices": {
+          "O": -106,
+          "U": -121
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5475113122171946
+        },
+        "no_vig": {
+          "O": 0.48448874917273327,
+          "U": 0.5155112508272668
+        }
+      },
+      {
+        "player": "Jalen Brunson",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -169,
+          "U": 128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6282527881040892,
+          "U": 0.43859649122807015
+        },
+        "no_vig": {
+          "O": 0.5888861719036558,
+          "U": 0.4111138280963443
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 7.5,
+        "prices": {
+          "O": 108,
+          "U": -142
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4807692307692308,
+          "U": 0.5867768595041323
+        },
+        "no_vig": {
+          "O": 0.45034985856781296,
+          "U": 0.5496501414321869
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 108,
+          "U": -143
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4807692307692308,
+          "U": 0.588477366255144
+        },
+        "no_vig": {
+          "O": 0.4496336318555252,
+          "U": 0.5503663681444749
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -156,
+          "U": 118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.609375,
+          "U": 0.45871559633027525
+        },
+        "no_vig": {
+          "O": 0.5705274459804054,
+          "U": 0.4294725540195947
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": -105,
+          "U": -121
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5121951219512195,
+          "U": 0.5475113122171946
+        },
+        "no_vig": {
+          "O": 0.4833368048323266,
+          "U": 0.5166631951676735
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -116,
+          "U": -113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5305164319248826
+        },
+        "no_vig": {
+          "O": 0.5030539946249695,
+          "U": 0.49694600537503053
+        }
+      },
+      {
+        "player": "Josh Hart",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 15.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": -142,
+          "U": 108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5867768595041323,
+          "U": 0.4807692307692308
+        },
+        "no_vig": {
+          "O": 0.5496501414321869,
+          "U": 0.45034985856781296
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -133,
+          "U": 101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5708154506437768,
+          "U": 0.4975124378109453
+        },
+        "no_vig": {
+          "O": 0.5343073571442848,
+          "U": 0.46569264285571527
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 12.5,
+        "prices": {
+          "O": -131,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5670995670995671,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5302041802585478,
+          "U": 0.46979581974145224
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Points",
+        "line": 21.5,
+        "prices": {
+          "O": -112,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.4979225527671597,
+          "U": 0.5020774472328402
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Pts + Reb + Ast",
+        "line": 38.5,
+        "prices": {
+          "O": -121,
+          "U": -109
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5215311004784688
+        },
+        "no_vig": {
+          "O": 0.5121511604358217,
+          "U": 0.48784883956417835
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 34.5,
+        "prices": {
+          "O": -118,
+          "U": -111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5260663507109005
+        },
+        "no_vig": {
+          "O": 0.5071288903372982,
+          "U": 0.4928711096627016
+        }
+      },
+      {
+        "player": "Karl-Anthony Towns",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 25.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": 125,
+          "U": -165
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4444444444444444,
+          "U": 0.6226415094339622
+        },
+        "no_vig": {
+          "O": 0.4165029469548134,
+          "U": 0.5834970530451867
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Reb + Ast",
+        "line": 3.5,
+        "prices": {
+          "O": -154,
+          "U": 117
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6062992125984252,
+          "U": 0.4608294930875576
+        },
+        "no_vig": {
+          "O": 0.5681594069842565,
+          "U": 0.43184059301574346
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -129,
+          "U": -102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5633187772925764,
+          "U": 0.504950495049505
+        },
+        "no_vig": {
+          "O": 0.5273190869354056,
+          "U": 0.47268091306459453
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -190,
+          "U": 143
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6551724137931034,
+          "U": 0.411522633744856
+        },
+        "no_vig": {
+          "O": 0.6142077956631634,
+          "U": 0.3857922043368365
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Pts + Reb + Ast",
+        "line": 13.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Points",
+        "line": 9.5,
+        "prices": {
+          "O": 103,
+          "U": -131
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.49261083743842365,
+          "U": 0.5670995670995671
+        },
+        "no_vig": {
+          "O": 0.46485420481757994,
+          "U": 0.53514579518242
+        }
+      },
+      {
+        "player": "Landry Shamet",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 11.5,
+        "prices": {
+          "O": -112,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4939310568053083,
+          "U": 0.5060689431946916
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 114,
+          "U": -151
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4672897196261682,
+          "U": 0.601593625498008
+        },
+        "no_vig": {
+          "O": 0.43717560176960324,
+          "U": 0.5628243982303968
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -192,
+          "U": 145
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6575342465753424,
+          "U": 0.40816326530612246
+        },
+        "no_vig": {
+          "O": 0.6169989506820567,
+          "U": 0.3830010493179434
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": 109,
+          "U": -144
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4784688995215311,
+          "U": 0.5901639344262295
+        },
+        "no_vig": {
+          "O": 0.4477392836171462,
+          "U": 0.5522607163828538
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Pts + Ast",
+        "line": 18.5,
+        "prices": {
+          "O": -102,
+          "U": -129
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.504950495049505,
+          "U": 0.5633187772925764
+        },
+        "no_vig": {
+          "O": 0.47268091306459453,
+          "U": 0.5273190869354056
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Pts + Reb",
+        "line": 21.5,
+        "prices": {
+          "O": -107,
+          "U": -123
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5169082125603864,
+          "U": 0.5515695067264574
+        },
+        "no_vig": {
+          "O": 0.4837800575807955,
+          "U": 0.5162199424192044
+        }
+      },
+      {
+        "player": "OG Anunoby",
+        "team": "NYK",
+        "market": "Pts + Reb + Ast",
+        "line": 23.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5391705069124424
+        },
+        "no_vig": {
+          "O": 0.494909179767044,
+          "U": 0.5050908202329559
+        }
+      },
+      {
+        "player": "Ace Bailey",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -176,
+          "U": 133
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6376811594202898,
+          "U": 0.4291845493562232
+        },
+        "no_vig": {
+          "O": 0.597714552238806,
+          "U": 0.40228544776119407
+        }
+      },
+      {
+        "player": "Ace Bailey",
+        "team": "UTA",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": -108,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5192307692307693,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4896023956080519,
+          "U": 0.510397604391948
+        }
+      },
+      {
+        "player": "Brice Sensabaugh",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -113,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5305164319248826,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49694600537503053,
+          "U": 0.5030539946249695
+        }
+      },
+      {
+        "player": "Brice Sensabaugh",
+        "team": "UTA",
+        "market": "Points",
+        "line": 6.5,
+        "prices": {
+          "O": -123,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.519675254742772,
+          "U": 0.480324745257228
+        }
+      },
+      {
+        "player": "Cam Thomas",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 121,
+          "U": -160
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45248868778280543,
+          "U": 0.6153846153846154
+        },
+        "no_vig": {
+          "O": 0.42372881355932207,
+          "U": 0.576271186440678
+        }
+      },
+      {
+        "player": "Cam Thomas",
+        "team": "UTA",
+        "market": "Points",
+        "line": 11.5,
+        "prices": {
+          "O": -122,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.5187593796898449,
+          "U": 0.48124062031015497
+        }
+      },
+      {
+        "player": "Jaren Jackson Jr.",
+        "team": "UTA",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -119,
+          "U": -107
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.54337899543379,
+          "U": 0.5169082125603864
+        },
+        "no_vig": {
+          "O": 0.512482836100362,
+          "U": 0.487517163899638
+        }
+      },
+      {
+        "player": "Jaren Jackson Jr.",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": -256
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.7191011235955056
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Jaxson Hayes",
+        "team": "UTA",
+        "market": "Points",
+        "line": 9.5,
+        "prices": {
+          "O": -104,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48124062031015497,
+          "U": 0.5187593796898449
+        }
+      },
+      {
+        "player": "Keyonte George",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 133,
+          "U": -177
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4291845493562232,
+          "U": 0.6389891696750902
+        },
+        "no_vig": {
+          "O": 0.40179283735367927,
+          "U": 0.5982071626463208
+        }
+      },
+      {
+        "player": "Keyonte George",
+        "team": "UTA",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": -125,
+          "U": -102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5555555555555556,
+          "U": 0.504950495049505
+        },
+        "no_vig": {
+          "O": 0.5238589211618258,
+          "U": 0.47614107883817425
+        }
+      },
+      {
+        "player": "Lauri Markkanen",
+        "team": "UTA",
+        "market": "Points",
+        "line": 19.5,
+        "prices": {
+          "O": -123,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5515695067264574,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.519675254742772,
+          "U": 0.480324745257228
+        }
+      },
+      {
+        "player": "Lauri Markkanen",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 3.5,
+        "prices": {
+          "O": 110,
+          "U": -146
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.47619047619047616,
+          "U": 0.5934959349593496
+        },
+        "no_vig": {
+          "O": 0.4451682953311618,
+          "U": 0.5548317046688382
+        }
+      },
+      {
+        "player": "Svi Mykhailiuk",
+        "team": "UTA",
+        "market": "Points",
+        "line": 7.5,
+        "prices": {
+          "O": -120,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5145711906744379,
+          "U": 0.48542880932556204
+        }
+      },
+      {
+        "player": "Svi Mykhailiuk",
+        "team": "UTA",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -122,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.5141838223374939,
+          "U": 0.48581617766250607
+        }
+      }
+    ],
+    "seen": "2026-12-30T09:19:21.476682+00:00"
+  },
+  "2026-12-30:NOP@DET": {
+    "source": "https://moonshotparlays.com/props/nba/pelicans-vs-pistons/",
+    "quote": "2026-12-30T00:38:00-08:00",
+    "tip": "2026-12-30T16:00:00-08:00",
+    "rows": [
+      {
+        "player": "Ausar Thompson",
+        "team": "DET",
+        "market": "Assists",
+        "line": 5.5,
+        "prices": {
+          "O": 102,
+          "U": -135
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.49504950495049505,
+          "U": 0.574468085106383
+        },
+        "no_vig": {
+          "O": 0.4628717746700807,
+          "U": 0.5371282253299192
+        }
+      },
+      {
+        "player": "Ausar Thompson",
+        "team": "DET",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -116,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5062344139650873,
+          "U": 0.4937655860349127
+        }
+      },
+      {
+        "player": "Ausar Thompson",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 8.5,
+        "prices": {
+          "O": 108,
+          "U": -142
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4807692307692308,
+          "U": 0.5867768595041323
+        },
+        "no_vig": {
+          "O": 0.45034985856781296,
+          "U": 0.5496501414321869
+        }
+      },
+      {
+        "player": "Ausar Thompson",
+        "team": "DET",
+        "market": "Pts + Reb + Ast",
+        "line": 26.5,
+        "prices": {
+          "O": -114,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5327102803738317,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4989820846905538,
+          "U": 0.5010179153094463
+        }
+      },
+      {
+        "player": "Daniss Jenkins",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -111,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4928711096627016,
+          "U": 0.5071288903372982
+        }
+      },
+      {
+        "player": "Daniss Jenkins",
+        "team": "DET",
+        "market": "Points",
+        "line": 15.5,
+        "prices": {
+          "O": -104,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48124062031015497,
+          "U": 0.5187593796898449
+        }
+      },
+      {
+        "player": "Daniss Jenkins",
+        "team": "DET",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -135,
+          "U": 102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.574468085106383,
+          "U": 0.49504950495049505
+        },
+        "no_vig": {
+          "O": 0.5371282253299192,
+          "U": 0.4628717746700807
+        }
+      },
+      {
+        "player": "Daniss Jenkins",
+        "team": "DET",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 134,
+          "U": -178
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.42735042735042733,
+          "U": 0.6402877697841727
+        },
+        "no_vig": {
+          "O": 0.4002764499222484,
+          "U": 0.5997235500777516
+        }
+      },
+      {
+        "player": "Duncan Robinson",
+        "team": "DET",
+        "market": "Threes",
+        "line": 3.5,
+        "prices": {
+          "O": 132,
+          "U": -175
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.43103448275862066,
+          "U": 0.6363636363636364
+        },
+        "no_vig": {
+          "O": 0.40381791483113066,
+          "U": 0.5961820851688693
+        }
+      },
+      {
+        "player": "Duncan Robinson",
+        "team": "DET",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": -116,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5062344139650873,
+          "U": 0.4937655860349127
+        }
+      },
+      {
+        "player": "Duncan Robinson",
+        "team": "DET",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 104,
+          "U": -137
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.49019607843137253,
+          "U": 0.5780590717299579
+        },
+        "no_vig": {
+          "O": 0.4588754646840148,
+          "U": 0.5411245353159851
+        }
+      },
+      {
+        "player": "Duncan Robinson",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -108,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5192307692307693,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48581617766250607,
+          "U": 0.5141838223374939
+        }
+      },
+      {
+        "player": "Isaiah Joe",
+        "team": "DET",
+        "market": "Points",
+        "line": 15.5,
+        "prices": {
+          "O": -117,
+          "U": -109
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5391705069124424,
+          "U": 0.5215311004784688
+        },
+        "no_vig": {
+          "O": 0.5083149711054754,
+          "U": 0.4916850288945246
+        }
+      },
+      {
+        "player": "Isaiah Joe",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -148,
+          "U": 113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5967741935483871,
+          "U": 0.4694835680751174
+        },
+        "no_vig": {
+          "O": 0.5596903629003622,
+          "U": 0.4403096370996378
+        }
+      },
+      {
+        "player": "Isaiah Joe",
+        "team": "DET",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -152,
+          "U": 115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6031746031746031,
+          "U": 0.46511627906976744
+        },
+        "no_vig": {
+          "O": 0.5646164478230822,
+          "U": 0.43538355217691777
+        }
+      },
+      {
+        "player": "Isaiah Joe",
+        "team": "DET",
+        "market": "Pts + Reb + Ast",
+        "line": 21.5,
+        "prices": {
+          "O": -120,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5454545454545454,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5101214574898786,
+          "U": 0.48987854251012153
+        }
+      },
+      {
+        "player": "Isaiah Joe",
+        "team": "DET",
+        "market": "Threes",
+        "line": 3.5,
+        "prices": {
+          "O": 140
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.4166666666666667
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Jalen Duren",
+        "team": "DET",
+        "market": "Pts + Reb + Ast",
+        "line": 19.5,
+        "prices": {
+          "O": -117,
+          "U": -112
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5391705069124424,
+          "U": 0.5283018867924528
+        },
+        "no_vig": {
+          "O": 0.5050908202329559,
+          "U": 0.494909179767044
+        }
+      },
+      {
+        "player": "Jalen Duren",
+        "team": "DET",
+        "market": "Points",
+        "line": 10.5,
+        "prices": {
+          "O": -127,
+          "U": 100
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5594713656387665,
+          "U": 0.5
+        },
+        "no_vig": {
+          "O": 0.528066528066528,
+          "U": 0.47193347193347185
+        }
+      },
+      {
+        "player": "Jalen Duren",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -127,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5594713656387665,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5244090964566128,
+          "U": 0.4755909035433872
+        }
+      },
+      {
+        "player": "Jalen Duren",
+        "team": "DET",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -110,
+          "U": -119
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5238095238095238,
+          "U": 0.54337899543379
+        },
+        "no_vig": {
+          "O": 0.49083129584352075,
+          "U": 0.5091687041564792
+        }
+      },
+      {
+        "player": "Kevin Huerter",
+        "team": "DET",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": 105
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.4878048780487805
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Kevin Huerter",
+        "team": "DET",
+        "market": "Points",
+        "line": 10.5,
+        "prices": {
+          "O": -108,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5192307692307693,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4896023956080519,
+          "U": 0.510397604391948
+        }
+      },
+      {
+        "player": "Kevin Huerter",
+        "team": "DET",
+        "market": "Pts + Reb + Ast",
+        "line": 17.5,
+        "prices": {
+          "O": -109,
+          "U": -120
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5215311004784688,
+          "U": 0.5454545454545454
+        },
+        "no_vig": {
+          "O": 0.4887892376681614,
+          "U": 0.5112107623318386
+        }
+      },
+      {
+        "player": "Kevin Huerter",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": 115,
+          "U": -151
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.46511627906976744,
+          "U": 0.601593625498008
+        },
+        "no_vig": {
+          "O": 0.4360288369669069,
+          "U": 0.563971163033093
+        }
+      },
+      {
+        "player": "Kevin Huerter",
+        "team": "DET",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -102,
+          "U": -129
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.504950495049505,
+          "U": 0.5633187772925764
+        },
+        "no_vig": {
+          "O": 0.47268091306459453,
+          "U": 0.5273190869354056
+        }
+      },
+      {
+        "player": "Paul Reed",
+        "team": "DET",
+        "market": "Rebounds",
+        "line": 8.5,
+        "prices": {
+          "O": 108,
+          "U": -142
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4807692307692308,
+          "U": 0.5867768595041323
+        },
+        "no_vig": {
+          "O": 0.45034985856781296,
+          "U": 0.5496501414321869
+        }
+      },
+      {
+        "player": "Paul Reed",
+        "team": "DET",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 120,
+          "U": -159
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45454545454545453,
+          "U": 0.6138996138996139
+        },
+        "no_vig": {
+          "O": 0.4254270696452037,
+          "U": 0.5745729303547964
+        }
+      },
+      {
+        "player": "Paul Reed",
+        "team": "DET",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -124,
+          "U": -103
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5073891625615764
+        },
+        "no_vig": {
+          "O": 0.5217643644805572,
+          "U": 0.47823563551944287
+        }
+      },
+      {
+        "player": "Derik Queen",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": 145,
+          "U": -192
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.40816326530612246,
+          "U": 0.6575342465753424
+        },
+        "no_vig": {
+          "O": 0.3830010493179434,
+          "U": 0.6169989506820567
+        }
+      },
+      {
+        "player": "Derik Queen",
+        "team": "NOP",
+        "market": "Points",
+        "line": 8.5,
+        "prices": {
+          "O": -122,
+          "U": -104
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5495495495495496,
+          "U": 0.5098039215686274
+        },
+        "no_vig": {
+          "O": 0.5187593796898449,
+          "U": 0.48124062031015497
+        }
+      },
+      {
+        "player": "Derik Queen",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": -106,
+          "U": -125
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5145631067961165,
+          "U": 0.5555555555555556
+        },
+        "no_vig": {
+          "O": 0.4808467741935484,
+          "U": 0.5191532258064516
+        }
+      },
+      {
+        "player": "Derik Queen",
+        "team": "NOP",
+        "market": "Pts + Reb + Ast",
+        "line": 16.5,
+        "prices": {
+          "O": -117,
+          "U": -112
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5391705069124424,
+          "U": 0.5283018867924528
+        },
+        "no_vig": {
+          "O": 0.5050908202329559,
+          "U": 0.494909179767044
+        }
+      },
+      {
+        "player": "Jalen Green",
+        "team": "NOP",
+        "market": "Points",
+        "line": 14.5,
+        "prices": {
+          "O": 103
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.49261083743842365
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Jalen Green",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -153,
+          "U": 116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6047430830039525,
+          "U": 0.46296296296296297
+        },
+        "no_vig": {
+          "O": 0.5663947350380476,
+          "U": 0.43360526496195245
+        }
+      },
+      {
+        "player": "Jalen Green",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -130,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5652173913043478,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5293760129659644,
+          "U": 0.47062398703403574
+        }
+      },
+      {
+        "player": "Jalen Green",
+        "team": "NOP",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 117,
+          "U": -154
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4608294930875576,
+          "U": 0.6062992125984252
+        },
+        "no_vig": {
+          "O": 0.43184059301574346,
+          "U": 0.5681594069842565
+        }
+      },
+      {
+        "player": "Jeremiah Fears",
+        "team": "NOP",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 179,
+          "U": -239
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.35842293906810035,
+          "U": 0.7050147492625368
+        },
+        "no_vig": {
+          "O": 0.3370417872162735,
+          "U": 0.6629582127837266
+        }
+      },
+      {
+        "player": "Jeremiah Fears",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -140,
+          "U": 106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5833333333333334,
+          "U": 0.4854368932038835
+        },
+        "no_vig": {
+          "O": 0.5457986373959123,
+          "U": 0.45420136260408783
+        }
+      },
+      {
+        "player": "Jeremiah Fears",
+        "team": "NOP",
+        "market": "Points",
+        "line": 13.5,
+        "prices": {
+          "O": -121,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5475113122171946,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5155112508272668,
+          "U": 0.48448874917273327
+        }
+      },
+      {
+        "player": "Jeremiah Fears",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -103,
+          "U": -128
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5073891625615764,
+          "U": 0.5614035087719298
+        },
+        "no_vig": {
+          "O": 0.4747311393223902,
+          "U": 0.5252688606776097
+        }
+      },
+      {
+        "player": "Jeremiah Fears",
+        "team": "NOP",
+        "market": "Pts + Reb + Ast",
+        "line": 22.5,
+        "prices": {
+          "O": -116,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.5020223264843877,
+          "U": 0.49797767351561234
+        }
+      },
+      {
+        "player": "Michael Porter Jr.",
+        "team": "NOP",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": 105
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.4878048780487805
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Michael Porter Jr.",
+        "team": "NOP",
+        "market": "Pts + Reb + Ast",
+        "line": 25.5,
+        "prices": {
+          "O": -108,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5192307692307693,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48581617766250607,
+          "U": 0.5141838223374939
+        }
+      },
+      {
+        "player": "Michael Porter Jr.",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -178,
+          "U": 134
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6402877697841727,
+          "U": 0.42735042735042733
+        },
+        "no_vig": {
+          "O": 0.5997235500777516,
+          "U": 0.4002764499222484
+        }
+      },
+      {
+        "player": "Michael Porter Jr.",
+        "team": "NOP",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": -112,
+          "U": -117
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5391705069124424
+        },
+        "no_vig": {
+          "O": 0.494909179767044,
+          "U": 0.5050908202329559
+        }
+      },
+      {
+        "player": "Michael Porter Jr.",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": 113,
+          "U": -150
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4694835680751174,
+          "U": 0.6
+        },
+        "no_vig": {
+          "O": 0.4389815627743635,
+          "U": 0.5610184372256365
+        }
+      },
+      {
+        "player": "Saddiq Bey",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 1.5,
+        "prices": {
+          "O": -118,
+          "U": -111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5260663507109005
+        },
+        "no_vig": {
+          "O": 0.5071288903372982,
+          "U": 0.4928711096627016
+        }
+      },
+      {
+        "player": "Saddiq Bey",
+        "team": "NOP",
+        "market": "Points",
+        "line": 10.5,
+        "prices": {
+          "O": -103,
+          "U": -124
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5073891625615764,
+          "U": 0.5535714285714286
+        },
+        "no_vig": {
+          "O": 0.47823563551944287,
+          "U": 0.5217643644805572
+        }
+      },
+      {
+        "player": "Saddiq Bey",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": 106,
+          "U": -139
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4854368932038835,
+          "U": 0.5815899581589958
+        },
+        "no_vig": {
+          "O": 0.45494346518445195,
+          "U": 0.545056534815548
+        }
+      },
+      {
+        "player": "Saddiq Bey",
+        "team": "NOP",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -112,
+          "U": -118
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5412844036697247
+        },
+        "no_vig": {
+          "O": 0.4939310568053083,
+          "U": 0.5060689431946916
+        }
+      },
+      {
+        "player": "Zion Williamson",
+        "team": "NOP",
+        "market": "Points",
+        "line": 21.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Zion Williamson",
+        "team": "NOP",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": 116,
+          "U": -153
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.46296296296296297,
+          "U": 0.6047430830039525
+        },
+        "no_vig": {
+          "O": 0.43360526496195245,
+          "U": 0.5663947350380476
+        }
+      },
+      {
+        "player": "Zion Williamson",
+        "team": "NOP",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -133,
+          "U": 101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5708154506437768,
+          "U": 0.4975124378109453
+        },
+        "no_vig": {
+          "O": 0.5343073571442848,
+          "U": 0.46569264285571527
+        }
+      }
+    ],
+    "seen": "2026-12-30T09:19:21.947580+00:00"
+  },
+  "2026-12-30:WAS@TOR": {
+    "source": "https://moonshotparlays.com/props/nba/wizards-vs-raptors/",
+    "quote": "2026-12-30T00:38:00-08:00",
+    "tip": "2026-12-30T16:30:00-08:00",
+    "rows": [
+      {
+        "player": "Collin Murray-Boyles",
+        "team": "TOR",
+        "market": "Assists",
+        "line": 2.5,
+        "prices": {
+          "O": -170,
+          "U": 129
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6296296296296297,
+          "U": 0.4366812227074236
+        },
+        "no_vig": {
+          "O": 0.5904747459426665,
+          "U": 0.40952525405733353
+        }
+      },
+      {
+        "player": "Collin Murray-Boyles",
+        "team": "TOR",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -131,
+          "U": 100
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5670995670995671,
+          "U": 0.5
+        },
+        "no_vig": {
+          "O": 0.5314401622718052,
+          "U": 0.4685598377281947
+        }
+      },
+      {
+        "player": "Collin Murray-Boyles",
+        "team": "TOR",
+        "market": "Threes",
+        "line": 0.5,
+        "prices": {
+          "O": 111,
+          "U": -147
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.47393364928909953,
+          "U": 0.5951417004048583
+        },
+        "no_vig": {
+          "O": 0.4433117360949082,
+          "U": 0.5566882639050917
+        }
+      },
+      {
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 101,
+          "U": -133
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4975124378109453,
+          "U": 0.5708154506437768
+        },
+        "no_vig": {
+          "O": 0.46569264285571527,
+          "U": 0.5343073571442848
+        }
+      },
+      {
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -138,
+          "U": 105
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5798319327731093,
+          "U": 0.4878048780487805
+        },
+        "no_vig": {
+          "O": 0.5430984833941255,
+          "U": 0.45690151660587436
+        }
+      },
+      {
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Points",
+        "line": 20.5,
+        "prices": {
+          "O": -104,
+          "U": -122
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5098039215686274,
+          "U": 0.5495495495495496
+        },
+        "no_vig": {
+          "O": 0.48124062031015497,
+          "U": 0.5187593796898449
+        }
+      },
+      {
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Pts + Reb + Ast",
+        "line": 31.5,
+        "prices": {
+          "O": -115,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5348837209302325,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.5,
+          "U": 0.5
+        }
+      },
+      {
+        "player": "Immanuel Quickley",
+        "team": "TOR",
+        "market": "Assists",
+        "line": 7.5,
+        "prices": {
+          "O": 107,
+          "U": -141
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4830917874396135,
+          "U": 0.5850622406639004
+        },
+        "no_vig": {
+          "O": 0.4522679077448533,
+          "U": 0.5477320922551466
+        }
+      },
+      {
+        "player": "Ja'Kobe Walter",
+        "team": "TOR",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -158,
+          "U": 119
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.6124031007751938,
+          "U": 0.45662100456621
+        },
+        "no_vig": {
+          "O": 0.5728618257673587,
+          "U": 0.4271381742326413
+        }
+      },
+      {
+        "player": "Ja'Kobe Walter",
+        "team": "TOR",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -119,
+          "U": -110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.54337899543379,
+          "U": 0.5238095238095238
+        },
+        "no_vig": {
+          "O": 0.5091687041564792,
+          "U": 0.49083129584352075
+        }
+      },
+      {
+        "player": "Jakob Poeltl",
+        "team": "TOR",
+        "market": "Points",
+        "line": 12.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Jakob Poeltl",
+        "team": "TOR",
+        "market": "Rebounds",
+        "line": 7.5,
+        "prices": {
+          "O": -135,
+          "U": 102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.574468085106383,
+          "U": 0.49504950495049505
+        },
+        "no_vig": {
+          "O": 0.5371282253299192,
+          "U": 0.4628717746700807
+        }
+      },
+      {
+        "player": "RJ Barrett",
+        "team": "TOR",
+        "market": "Points",
+        "line": 23.5,
+        "prices": {
+          "O": -111,
+          "U": -115
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5260663507109005,
+          "U": 0.5348837209302325
+        },
+        "no_vig": {
+          "O": 0.4958445875753168,
+          "U": 0.5041554124246831
+        }
+      },
+      {
+        "player": "RJ Barrett",
+        "team": "TOR",
+        "market": "Pts + Reb + Ast",
+        "line": 34.5,
+        "prices": {
+          "O": -118,
+          "U": -111
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5260663507109005
+        },
+        "no_vig": {
+          "O": 0.5071288903372982,
+          "U": 0.4928711096627016
+        }
+      },
+      {
+        "player": "RJ Barrett",
+        "team": "TOR",
+        "market": "Rebounds",
+        "line": 5.5,
+        "prices": {
+          "O": -139,
+          "U": 106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5815899581589958,
+          "U": 0.4854368932038835
+        },
+        "no_vig": {
+          "O": 0.545056534815548,
+          "U": 0.45494346518445195
+        }
+      },
+      {
+        "player": "RJ Barrett",
+        "team": "TOR",
+        "market": "Assists",
+        "line": 4.5,
+        "prices": {
+          "O": -149,
+          "U": 113
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5983935742971888,
+          "U": 0.4694835680751174
+        },
+        "no_vig": {
+          "O": 0.5603580698130197,
+          "U": 0.4396419301869802
+        }
+      },
+      {
+        "player": "RJ Barrett",
+        "team": "TOR",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -113,
+          "U": -116
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5305164319248826,
+          "U": 0.5370370370370371
+        },
+        "no_vig": {
+          "O": 0.49694600537503053,
+          "U": 0.5030539946249695
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 131,
+          "U": -174
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4329004329004329,
+          "U": 0.635036496350365
+        },
+        "no_vig": {
+          "O": 0.4053614226114744,
+          "U": 0.5946385773885257
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 6.5,
+        "prices": {
+          "O": -124,
+          "U": -106
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5535714285714286,
+          "U": 0.5145631067961165
+        },
+        "no_vig": {
+          "O": 0.5182600227235838,
+          "U": 0.48173997727641615
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": 109,
+          "U": -143
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4784688995215311,
+          "U": 0.588477366255144
+        },
+        "no_vig": {
+          "O": 0.44844704449406686,
+          "U": 0.5515529555059332
+        }
+      },
+      {
+        "player": "AJ Dybantsa",
+        "team": "WAS",
+        "market": "Points",
+        "line": 19.5,
+        "prices": {
+          "O": -118,
+          "U": -108
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5412844036697247,
+          "U": 0.5192307692307693
+        },
+        "no_vig": {
+          "O": 0.510397604391948,
+          "U": 0.4896023956080519
+        }
+      },
+      {
+        "player": "Alex Sarr",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": 119,
+          "U": -157
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45662100456621,
+          "U": 0.6108949416342413
+        },
+        "no_vig": {
+          "O": 0.42774162408668004,
+          "U": 0.57225837591332
+        }
+      },
+      {
+        "player": "Alex Sarr",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 7.5,
+        "prices": {
+          "O": 113,
+          "U": -149
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4694835680751174,
+          "U": 0.5983935742971888
+        },
+        "no_vig": {
+          "O": 0.4396419301869802,
+          "U": 0.5603580698130197
+        }
+      },
+      {
+        "player": "Bilal Coulibaly",
+        "team": "WAS",
+        "market": "Points",
+        "line": 7.5,
+        "prices": {
+          "O": -126,
+          "U": -101
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5575221238938053,
+          "U": 0.5024875621890548
+        },
+        "no_vig": {
+          "O": 0.5259594617046021,
+          "U": 0.47404053829539794
+        }
+      },
+      {
+        "player": "Bilal Coulibaly",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 3.5,
+        "prices": {
+          "O": -116,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5370370370370371,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.5020223264843877,
+          "U": 0.49797767351561234
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Pts + Reb + Ast",
+        "line": 26.5,
+        "prices": {
+          "O": -109,
+          "U": -121
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5215311004784688,
+          "U": 0.5475113122171946
+        },
+        "no_vig": {
+          "O": 0.48784883956417835,
+          "U": 0.5121511604358217
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Points",
+        "line": 17.5,
+        "prices": {
+          "O": -112,
+          "U": -114
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5283018867924528,
+          "U": 0.5327102803738317
+        },
+        "no_vig": {
+          "O": 0.4979225527671597,
+          "U": 0.5020774472328402
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 4.5,
+        "prices": {
+          "O": -103,
+          "U": -127
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5073891625615764,
+          "U": 0.5594713656387665
+        },
+        "no_vig": {
+          "O": 0.4755909035433872,
+          "U": 0.5244090964566128
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Assists",
+        "line": 3.5,
+        "prices": {
+          "O": -145,
+          "U": 110
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5918367346938775,
+          "U": 0.47619047619047616
+        },
+        "no_vig": {
+          "O": 0.554140127388535,
+          "U": 0.4458598726114649
+        }
+      },
+      {
+        "player": "Kyshawn George",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 1.5,
+        "prices": {
+          "O": -203
+        },
+        "is_two_way": false,
+        "raw_implied": {
+          "O": 0.66996699669967
+        },
+        "no_vig": null
+      },
+      {
+        "player": "Trae Young",
+        "team": "WAS",
+        "market": "Threes",
+        "line": 2.5,
+        "prices": {
+          "O": 118,
+          "U": -156
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.45871559633027525,
+          "U": 0.609375
+        },
+        "no_vig": {
+          "O": 0.4294725540195947,
+          "U": 0.5705274459804054
+        }
+      },
+      {
+        "player": "Trae Young",
+        "team": "WAS",
+        "market": "Rebounds",
+        "line": 2.5,
+        "prices": {
+          "O": -134,
+          "U": 102
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.5726495726495726,
+          "U": 0.49504950495049505
+        },
+        "no_vig": {
+          "O": 0.5363398589205041,
+          "U": 0.46366014107949594
+        }
+      },
+      {
+        "player": "Trae Young",
+        "team": "WAS",
+        "market": "Assists",
+        "line": 8.5,
+        "prices": {
+          "O": 113,
+          "U": -149
+        },
+        "is_two_way": true,
+        "raw_implied": {
+          "O": 0.4694835680751174,
+          "U": 0.5983935742971888
+        },
+        "no_vig": {
+          "O": 0.4396419301869802,
+          "U": 0.5603580698130197
+        }
+      }
+    ],
+    "seen": "2026-12-30T09:19:22.140168+00:00"
   }
 }
