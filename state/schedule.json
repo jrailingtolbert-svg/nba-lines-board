@@ -5252,14 +5252,14 @@
   "2026-12-30:WAS@TOR": {
     "id": "401910221",
     "start": "2026-12-31T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "TOR",
     "away": "WAS",
-    "hp": 107.0,
-    "ap": 95.0,
+    "hp": 113.0,
+    "ap": 100.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-30:BOS@CHI": {
     "id": "401910222",
@@ -5268,7 +5268,7 @@
     "home": "CHI",
     "away": "BOS",
     "hp": 90.0,
-    "ap": 97.0,
+    "ap": 105.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5279,8 +5279,8 @@
     "state": "in",
     "home": "PHX",
     "away": "PHI",
-    "hp": 50.0,
-    "ap": 51.0,
+    "hp": 55.0,
+    "ap": 58.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5291,8 +5291,8 @@
     "state": "in",
     "home": "UTA",
     "away": "NYK",
-    "hp": 38.0,
-    "ap": 55.0,
+    "hp": 51.0,
+    "ap": 61.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5300,7 +5300,7 @@
   "2026-12-30:HOU@GSW": {
     "id": "401910225",
     "start": "2026-12-31T03:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "GSW",
     "away": "HOU",
     "hp": 0.0,
