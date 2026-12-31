@@ -5276,14 +5276,14 @@
   "2026-12-30:PHI@PHX": {
     "id": "401910223",
     "start": "2026-12-31T02:00Z",
-    "state": "in",
+    "state": "post",
     "home": "PHX",
     "away": "PHI",
-    "hp": 110.0,
-    "ap": 101.0,
+    "hp": 123.0,
+    "ap": 117.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-30:NYK@UTA": {
     "id": "401910224",
@@ -5291,8 +5291,8 @@
     "state": "in",
     "home": "UTA",
     "away": "NYK",
-    "hp": 89.0,
-    "ap": 90.0,
+    "hp": 108.0,
+    "ap": 111.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5303,8 +5303,8 @@
     "state": "in",
     "home": "GSW",
     "away": "HOU",
-    "hp": 57.0,
-    "ap": 54.0,
+    "hp": 75.0,
+    "ap": 79.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
