@@ -5315,8 +5315,8 @@
     "state": "in",
     "home": "CHA",
     "away": "SAS",
-    "hp": 70.0,
-    "ap": 68.0,
+    "hp": 80.0,
+    "ap": 92.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5324,7 +5324,7 @@
   "2026-12-31:MIL@ATL": {
     "id": "401910227",
     "start": "2026-12-31T20:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "ATL",
     "away": "MIL",
     "hp": 0.0,
@@ -5336,10 +5336,10 @@
   "2026-12-31:LAC@CLE": {
     "id": "401910228",
     "start": "2026-12-31T20:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CLE",
     "away": "LAC",
-    "hp": 0.0,
+    "hp": 2.0,
     "ap": 0.0,
     "cancelled": false,
     "neutral_site": false,
@@ -5348,11 +5348,11 @@
   "2026-12-31:ORL@IND": {
     "id": "401910229",
     "start": "2026-12-31T20:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "IND",
     "away": "ORL",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
