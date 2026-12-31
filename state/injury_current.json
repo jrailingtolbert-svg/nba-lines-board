@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_11_30AM.pdf",
-  "published_at": "2026-12-31T16:30:00+00:00",
-  "checked_at": "2026-12-31T16:44:54.127023+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_12_15PM.pdf",
+  "published_at": "2026-12-31T17:15:00+00:00",
+  "checked_at": "2026-12-31T17:18:52.124729+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -9,6 +9,11 @@
       "SAS": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Maliq Brown",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
           {
             "player": "De'Aaron Fox",
             "status": "Out",
@@ -18,6 +23,11 @@
             "player": "Keldon Johnson",
             "status": "Out",
             "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "David Jones Garcia",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Jayden Quaintance",
