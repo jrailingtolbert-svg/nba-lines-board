@@ -5312,11 +5312,11 @@
   "2026-12-31:SAS@CHA": {
     "id": "401910226",
     "start": "2026-12-31T18:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHA",
     "away": "SAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 8.0,
+    "ap": 9.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
