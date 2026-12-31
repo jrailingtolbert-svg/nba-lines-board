@@ -5324,38 +5324,38 @@
   "2026-12-31:MIL@ATL": {
     "id": "401910227",
     "start": "2026-12-31T20:00Z",
-    "state": "in",
+    "state": "post",
     "home": "ATL",
     "away": "MIL",
-    "hp": 123.0,
-    "ap": 108.0,
+    "hp": 128.0,
+    "ap": 111.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:LAC@CLE": {
     "id": "401910228",
     "start": "2026-12-31T20:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CLE",
     "away": "LAC",
-    "hp": 124.0,
-    "ap": 107.0,
+    "hp": 135.0,
+    "ap": 123.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:ORL@IND": {
     "id": "401910229",
     "start": "2026-12-31T20:00Z",
-    "state": "in",
+    "state": "post",
     "home": "IND",
     "away": "ORL",
-    "hp": 89.0,
-    "ap": 118.0,
+    "hp": 110.0,
+    "ap": 135.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:DEN@MIN": {
     "id": "401910230",
@@ -5363,8 +5363,8 @@
     "state": "in",
     "home": "MIN",
     "away": "DEN",
-    "hp": 53.0,
-    "ap": 53.0,
+    "hp": 79.0,
+    "ap": 89.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
