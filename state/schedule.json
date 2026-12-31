@@ -5264,14 +5264,14 @@
   "2026-12-30:BOS@CHI": {
     "id": "401910222",
     "start": "2026-12-31T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "CHI",
     "away": "BOS",
-    "hp": 90.0,
-    "ap": 105.0,
+    "hp": 100.0,
+    "ap": 115.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-30:PHI@PHX": {
     "id": "401910223",
@@ -5279,8 +5279,8 @@
     "state": "in",
     "home": "PHX",
     "away": "PHI",
-    "hp": 55.0,
-    "ap": 58.0,
+    "hp": 73.0,
+    "ap": 77.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5291,8 +5291,8 @@
     "state": "in",
     "home": "UTA",
     "away": "NYK",
-    "hp": 51.0,
-    "ap": 61.0,
+    "hp": 71.0,
+    "ap": 72.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5303,8 +5303,8 @@
     "state": "in",
     "home": "GSW",
     "away": "HOU",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 33.0,
+    "ap": 35.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
