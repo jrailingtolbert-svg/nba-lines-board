@@ -5300,14 +5300,14 @@
   "2026-12-30:HOU@GSW": {
     "id": "401910225",
     "start": "2026-12-31T03:00Z",
-    "state": "in",
+    "state": "post",
     "home": "GSW",
     "away": "HOU",
-    "hp": 101.0,
-    "ap": 96.0,
+    "hp": 106.0,
+    "ap": 105.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:SAS@CHA": {
     "id": "401910226",
