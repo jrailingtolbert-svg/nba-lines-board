@@ -5360,23 +5360,23 @@
   "2026-12-31:DEN@MIN": {
     "id": "401910230",
     "start": "2026-12-31T21:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIN",
     "away": "DEN",
-    "hp": 96.0,
-    "ap": 105.0,
+    "hp": 114.0,
+    "ap": 123.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:BKN@SAC": {
     "id": "401910231",
     "start": "2026-12-31T23:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "SAC",
     "away": "BKN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 32.0,
+    "ap": 32.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
