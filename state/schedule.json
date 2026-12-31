@@ -5243,8 +5243,8 @@
     "state": "in",
     "home": "DET",
     "away": "NOP",
-    "hp": 36.0,
-    "ap": 36.0,
+    "hp": 52.0,
+    "ap": 55.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5255,8 +5255,8 @@
     "state": "in",
     "home": "TOR",
     "away": "WAS",
-    "hp": 16.0,
-    "ap": 10.0,
+    "hp": 36.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5264,11 +5264,11 @@
   "2026-12-30:BOS@CHI": {
     "id": "401910222",
     "start": "2026-12-31T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "CHI",
     "away": "BOS",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

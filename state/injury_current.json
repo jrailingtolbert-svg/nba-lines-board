@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_45PM.pdf",
-  "published_at": "2026-12-31T00:45:00+00:00",
-  "checked_at": "2026-12-31T00:52:23.278184+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_00PM.pdf",
+  "published_at": "2026-12-31T01:00:00+00:00",
+  "checked_at": "2026-12-31T01:11:06.738962+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -237,7 +237,7 @@
           },
           {
             "player": "Jaxson Hayes",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Left Knee Tendinitis"
           },
           {
@@ -296,6 +296,11 @@
             "player": "Koa Peat",
             "status": "Out",
             "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Duop Reath",
+            "status": "Out",
+            "reason": "G League - Two-Way"
           },
           {
             "player": "Mark Williams",
