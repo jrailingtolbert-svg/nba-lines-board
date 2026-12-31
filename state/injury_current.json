@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_00PM.pdf",
-  "published_at": "2026-12-31T20:00:00+00:00",
-  "checked_at": "2026-12-31T20:11:52.585378+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_03_30PM.pdf",
+  "published_at": "2026-12-31T20:30:00+00:00",
+  "checked_at": "2026-12-31T20:40:09.616817+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -563,8 +563,24 @@
         ]
       },
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dillon Brooks",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Tendon Strain"
+          },
+          {
+            "player": "Koa Peat",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       }
     },
     "2027-01-01:SAS@WAS": {

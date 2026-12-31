@@ -8489,14 +8489,14 @@
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-31T20:11:10Z",
-      "observed_at_utc": "2026-12-31T20:11:54.223920Z",
+      "quote_time_utc": "2026-12-31T20:39:03Z",
+      "observed_at_utc": "2026-12-31T20:40:11.692445Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-31T21:00:00Z",
       "cutoff_utc": "2026-12-31T20:58:00Z",
-      "minutes_before_tip": 48.0963,
-      "quote_age_seconds": 44.224,
+      "minutes_before_tip": 19.8051,
+      "quote_age_seconds": 68.692,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -8553,14 +8553,14 @@
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-31T20:11:10Z",
-      "observed_at_utc": "2026-12-31T20:11:54.223920Z",
+      "quote_time_utc": "2026-12-31T20:39:03Z",
+      "observed_at_utc": "2026-12-31T20:40:11.692445Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2027-01-01T01:00:00Z",
       "cutoff_utc": "2027-01-01T00:58:00Z",
-      "minutes_before_tip": 288.0963,
-      "quote_age_seconds": 44.224,
+      "minutes_before_tip": 259.8051,
+      "quote_age_seconds": 68.692,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -8617,14 +8617,14 @@
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-31T20:11:10Z",
-      "observed_at_utc": "2026-12-31T20:11:54.223920Z",
+      "quote_time_utc": "2026-12-31T20:39:03Z",
+      "observed_at_utc": "2026-12-31T20:40:11.692445Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2027-01-01T01:00:00Z",
       "cutoff_utc": "2027-01-01T00:58:00Z",
-      "minutes_before_tip": 288.0963,
-      "quote_age_seconds": 44.224,
+      "minutes_before_tip": 259.8051,
+      "quote_age_seconds": 68.692,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -8672,23 +8672,23 @@
         {
           "side": "over",
           "line": 224.5,
-          "american": -115.0
+          "american": -108.0
         },
         {
           "side": "under",
           "line": 224.5,
-          "american": -105.0
+          "american": -112.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-31T20:11:10Z",
-      "observed_at_utc": "2026-12-31T20:11:54.223920Z",
+      "quote_time_utc": "2026-12-31T20:39:03Z",
+      "observed_at_utc": "2026-12-31T20:40:11.692445Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2026-12-31T23:00:00Z",
       "cutoff_utc": "2026-12-31T22:58:00Z",
-      "minutes_before_tip": 168.0963,
-      "quote_age_seconds": 44.224,
+      "minutes_before_tip": 139.8051,
+      "quote_age_seconds": 68.692,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
@@ -8736,23 +8736,23 @@
         {
           "side": "over",
           "line": 212.5,
-          "american": -109.0
+          "american": -108.0
         },
         {
           "side": "under",
           "line": 212.5,
-          "american": -111.0
+          "american": -112.0
         }
       ],
       "source": "PUBLIC_DK_RELAY",
-      "quote_time_utc": "2026-12-31T20:11:10Z",
-      "observed_at_utc": "2026-12-31T20:11:54.223920Z",
+      "quote_time_utc": "2026-12-31T20:39:03Z",
+      "observed_at_utc": "2026-12-31T20:40:11.692445Z",
       "quote_time_kind": "provider_market_last_update",
       "source_snapshot_at_utc": null,
       "start_utc": "2027-01-01T02:00:00Z",
       "cutoff_utc": "2027-01-01T01:58:00Z",
-      "minutes_before_tip": 348.0963,
-      "quote_age_seconds": 44.224,
+      "minutes_before_tip": 319.8051,
+      "quote_age_seconds": 68.692,
       "role": "last_observed_pregame",
       "is_opener": false,
       "is_closer": false
