@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_04_00PM.pdf",
-  "published_at": "2026-12-31T21:00:00+00:00",
-  "checked_at": "2026-12-31T21:12:38.526510+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_04_30PM.pdf",
+  "published_at": "2026-12-31T21:30:00+00:00",
+  "checked_at": "2026-12-31T21:30:11.573658+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -599,8 +599,34 @@
         "players": []
       },
       "TOR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Scottie Barnes",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Strain"
+          },
+          {
+            "player": "Trayce Jackson-Davis",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Kawhi Leonard",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Surgery"
+          },
+          {
+            "player": "Jakob Poeltl",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Rib Contusion"
+          },
+          {
+            "player": "Immanuel Quickley",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Finger Sprain"
+          }
+        ]
       }
     },
     "2027-01-01:ORL@DET": {
@@ -609,8 +635,34 @@
         "players": []
       },
       "DET": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "John Collins",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Sprain"
+          },
+          {
+            "player": "Cade Cunningham",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Tendinopathy"
+          },
+          {
+            "player": "Elijah Harkless",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Ugonna Onyenso",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Taurean Prince",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Arthroscopy"
+          }
+        ]
       }
     },
     "2027-01-01:PHI@MIL": {
