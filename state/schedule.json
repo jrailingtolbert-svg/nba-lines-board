@@ -5240,11 +5240,11 @@
   "2026-12-30:NOP@DET": {
     "id": "401910220",
     "start": "2026-12-31T00:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "DET",
     "away": "NOP",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 5.0,
+    "ap": 1.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
