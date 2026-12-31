@@ -5243,8 +5243,8 @@
     "state": "in",
     "home": "DET",
     "away": "NOP",
-    "hp": 5.0,
-    "ap": 1.0,
+    "hp": 36.0,
+    "ap": 36.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5252,11 +5252,11 @@
   "2026-12-30:WAS@TOR": {
     "id": "401910221",
     "start": "2026-12-31T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "TOR",
     "away": "WAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 16.0,
+    "ap": 10.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
