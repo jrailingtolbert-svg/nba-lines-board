@@ -5327,8 +5327,8 @@
     "state": "in",
     "home": "ATL",
     "away": "MIL",
-    "hp": 31.0,
-    "ap": 29.0,
+    "hp": 56.0,
+    "ap": 46.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5339,8 +5339,8 @@
     "state": "in",
     "home": "CLE",
     "away": "LAC",
-    "hp": 39.0,
-    "ap": 31.0,
+    "hp": 65.0,
+    "ap": 63.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5351,8 +5351,8 @@
     "state": "in",
     "home": "IND",
     "away": "ORL",
-    "hp": 24.0,
-    "ap": 37.0,
+    "hp": 46.0,
+    "ap": 61.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5360,11 +5360,11 @@
   "2026-12-31:DEN@MIN": {
     "id": "401910230",
     "start": "2026-12-31T21:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIN",
     "away": "DEN",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 4.0,
+    "ap": 3.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
