@@ -5372,14 +5372,14 @@
   "2026-12-31:BKN@SAC": {
     "id": "401910231",
     "start": "2026-12-31T23:00Z",
-    "state": "in",
+    "state": "post",
     "home": "SAC",
     "away": "BKN",
-    "hp": 97.0,
-    "ap": 116.0,
+    "hp": 105.0,
+    "ap": 129.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:LAL@NOP": {
     "id": "401910232",
@@ -5387,8 +5387,8 @@
     "state": "in",
     "home": "NOP",
     "away": "LAL",
-    "hp": 2.0,
-    "ap": 0.0,
+    "hp": 33.0,
+    "ap": 36.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5399,8 +5399,8 @@
     "state": "in",
     "home": "OKC",
     "away": "MIA",
-    "hp": 0.0,
-    "ap": 5.0,
+    "hp": 25.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
