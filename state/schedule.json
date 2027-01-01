@@ -5387,8 +5387,8 @@
     "state": "in",
     "home": "NOP",
     "away": "LAL",
-    "hp": 33.0,
-    "ap": 36.0,
+    "hp": 59.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5399,8 +5399,8 @@
     "state": "in",
     "home": "OKC",
     "away": "MIA",
-    "hp": 25.0,
-    "ap": 26.0,
+    "hp": 56.0,
+    "ap": 54.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5408,11 +5408,11 @@
   "2026-12-31:NYK@PHX": {
     "id": "401910234",
     "start": "2027-01-01T02:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "PHX",
     "away": "NYK",
     "hp": 0.0,
-    "ap": 0.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
