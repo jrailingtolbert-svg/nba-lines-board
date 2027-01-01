@@ -5384,26 +5384,26 @@
   "2026-12-31:LAL@NOP": {
     "id": "401910232",
     "start": "2027-01-01T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "NOP",
     "away": "LAL",
-    "hp": 85.0,
-    "ap": 99.0,
+    "hp": 111.0,
+    "ap": 116.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:MIA@OKC": {
     "id": "401910233",
     "start": "2027-01-01T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "OKC",
     "away": "MIA",
-    "hp": 93.0,
-    "ap": 94.0,
+    "hp": 114.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2026-12-31:NYK@PHX": {
     "id": "401910234",
@@ -5411,8 +5411,8 @@
     "state": "in",
     "home": "PHX",
     "away": "NYK",
-    "hp": 62.0,
-    "ap": 47.0,
+    "hp": 86.0,
+    "ap": 69.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
