@@ -1,14 +1,40 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_00PM.pdf",
-  "published_at": "2027-01-01T17:00:00+00:00",
-  "checked_at": "2027-01-01T17:15:07.885445+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_30PM.pdf",
+  "published_at": "2027-01-01T17:30:00+00:00",
+  "checked_at": "2027-01-01T17:40:48.082643+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
     "2027-01-01:SAS@WAS": {
       "SAS": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Stephon Castle",
+            "status": "Out",
+            "reason": "Rest"
+          },
+          {
+            "player": "Julian Champagnie",
+            "status": "Out",
+            "reason": "Rest"
+          },
+          {
+            "player": "De'Aaron Fox",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          }
+        ]
       },
       "WAS": {
         "status": "submitted",
@@ -214,6 +240,11 @@
         "status": "submitted",
         "players": [
           {
+            "player": "Quadir Copeland",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
             "player": "Tari Eason",
             "status": "Questionable",
             "reason": "Injury/Illness - Left IT Band Strain"
@@ -222,6 +253,11 @@
             "player": "Julian Phillips",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Marcus Smart",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           }
         ]
       }
