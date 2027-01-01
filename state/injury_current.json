@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_01_30PM.pdf",
-  "published_at": "2027-01-01T18:30:00+00:00",
-  "checked_at": "2027-01-01T18:40:21.853286+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_15PM.pdf",
+  "published_at": "2027-01-01T19:15:00+00:00",
+  "checked_at": "2027-01-01T19:20:00.638200+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -248,8 +248,34 @@
         ]
       },
       "MIL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Synovitis"
+          },
+          {
+            "player": "Kam Jones",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Kyle Kuzma",
+            "status": "Out",
+            "reason": "Injury/Illness - Right External Oblique Muscle Strain"
+          },
+          {
+            "player": "Ryan Rollins",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Lumbar Spine Spasm"
+          },
+          {
+            "player": "Myles Turner",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       }
     },
     "2027-01-01:DAL@HOU": {
@@ -330,17 +356,17 @@
         "players": [
           {
             "player": "Devin Carter",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Wrist Sprain"
           },
           {
             "player": "Mitchell Robinson",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Rest"
           },
           {
             "player": "Jayson Tatum",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Rest"
           }
         ]
