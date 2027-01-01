@@ -3120,6 +3120,242 @@
           ]
         }
       ]
+    },
+    "2026_17_BAL_CIN": {
+      "reports": [
+        {
+          "team": "BAL",
+          "known_at_utc": "2026-12-31T23:45:00Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+          "statuses": [
+            {
+              "player": "Chidobe Awuzie",
+              "status": "Inactive"
+            },
+            {
+              "player": "Kyle Hamilton",
+              "status": "Inactive"
+            },
+            {
+              "player": "Keyon Martin",
+              "status": "Inactive"
+            },
+            {
+              "player": "Marlon Humphrey",
+              "status": "Inactive"
+            },
+            {
+              "player": "Ronnie Stanley",
+              "status": "Inactive"
+            },
+            {
+              "player": "Aeneas Peebles",
+              "status": "Inactive"
+            },
+            {
+              "player": "Rayshaun Benny",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "known_at_utc": "2026-12-31T23:45:00Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+          "statuses": [
+            {
+              "player": "Dax Hill",
+              "status": "Inactive"
+            },
+            {
+              "player": "Swayze Bozeman",
+              "status": "Inactive"
+            },
+            {
+              "player": "Cedric Johnson",
+              "status": "Inactive"
+            },
+            {
+              "player": "Brian Parker II",
+              "status": "Inactive"
+            },
+            {
+              "player": "Dalton Risner",
+              "status": "Inactive"
+            },
+            {
+              "player": "Shemar Stewart",
+              "status": "Inactive"
+            },
+            {
+              "player": "Landon Robinson",
+              "status": "Inactive"
+            }
+          ]
+        },
+        {
+          "team": "BAL",
+          "known_at_utc": "2027-01-01T00:02:00Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.baltimoreravens.com/news/ravens-bengals-inactives-adam-randall-bilhal-kone-debut-secondary-kyle-hamilton-marlon-humphrey-chidobe-awuzie-2026",
+          "statuses": [
+            {
+              "player": "Nate Wiggins",
+              "status": "Active"
+            },
+            {
+              "player": "Adam Randall",
+              "status": "Active"
+            },
+            {
+              "player": "Bilhal Kone",
+              "status": "Active"
+            },
+            {
+              "player": "Derrick Henry",
+              "status": "Active"
+            },
+            {
+              "player": "Justice Hill",
+              "status": "Active"
+            },
+            {
+              "player": "Rasheen Ali",
+              "status": "Active"
+            },
+            {
+              "player": "T.J. Tampa Jr.",
+              "status": "Active"
+            },
+            {
+              "player": "Carson Vinson",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "BAL",
+          "known_at_utc": "2027-01-01T00:16:42.159Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.baltimoreravens.com/team/players-roster/",
+          "statuses": [
+            {
+              "player": "Lamar Jackson",
+              "status": "IR"
+            },
+            {
+              "player": "Tyler Huntley",
+              "status": "IR"
+            },
+            {
+              "player": "Mike Green",
+              "status": "IR"
+            },
+            {
+              "player": "Jovaughn Gwyn",
+              "status": "IR"
+            },
+            {
+              "player": "Jaylinn Hawkins",
+              "status": "IR"
+            },
+            {
+              "player": "Trey Hendrickson",
+              "status": "IR"
+            },
+            {
+              "player": "John Jenkins",
+              "status": "IR"
+            },
+            {
+              "player": "Danny Pinter",
+              "status": "IR"
+            },
+            {
+              "player": "Ethan Pocic",
+              "status": "IR"
+            },
+            {
+              "player": "Jahquez Robinson",
+              "status": "IR"
+            },
+            {
+              "player": "Tavius Robinson",
+              "status": "IR"
+            },
+            {
+              "player": "Durham Smythe",
+              "status": "IR"
+            },
+            {
+              "player": "Skylar Thompson",
+              "status": "IR"
+            },
+            {
+              "player": "Devontez Walker",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "known_at_utc": "2027-01-01T00:16:42.159Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.bengals.com/team/players-roster/",
+          "statuses": [
+            {
+              "player": "Erick All Jr.",
+              "status": "IR"
+            },
+            {
+              "player": "Kyle Dugger",
+              "status": "IR"
+            },
+            {
+              "player": "Cashius Howell",
+              "status": "IR"
+            },
+            {
+              "player": "Tanner Hudson",
+              "status": "IR"
+            },
+            {
+              "player": "Ja'Sir Taylor",
+              "status": "IR"
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "known_at_utc": "2027-01-01T00:16:42.159Z",
+          "observed_at_utc": "2027-01-01T00:16:42.159Z",
+          "source": "https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals",
+          "statuses": [
+            {
+              "player": "Chase Brown",
+              "status": "Active"
+            },
+            {
+              "player": "Joe Burrow",
+              "status": "Active"
+            }
+          ]
+        },
+        {
+          "team": "BAL",
+          "known_at_utc": "2027-01-01T00:16:49.355Z",
+          "observed_at_utc": "2027-01-01T00:16:49.355Z",
+          "source": "https://www.baltimoreravens.com/team/players-roster/",
+          "statuses": [
+            {
+              "player": "Jacoby Brissett",
+              "status": "Active"
+            }
+          ]
+        }
+      ]
     }
   }
 }
