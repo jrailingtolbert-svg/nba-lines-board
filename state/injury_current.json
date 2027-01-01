@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_05_30PM.pdf",
-  "published_at": "2027-01-01T22:30:00+00:00",
-  "checked_at": "2027-01-01T22:40:11.746271+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_06_15PM.pdf",
+  "published_at": "2027-01-01T23:15:00+00:00",
+  "checked_at": "2027-01-01T23:20:54.007199+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -148,12 +148,12 @@
           },
           {
             "player": "Jakob Poeltl",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Rib Contusion"
           },
           {
             "player": "Immanuel Quickley",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Finger Sprain"
           }
         ]
@@ -267,7 +267,7 @@
           },
           {
             "player": "Ryan Rollins",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Lumbar Spine Spasm"
           },
           {
@@ -401,7 +401,7 @@
           },
           {
             "player": "Harrison Ingram",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "G League - Two-Way"
           },
           {
@@ -485,18 +485,96 @@
         "players": []
       },
       "DEN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Rui Hachimura",
+            "status": "Out",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Derrick Jones Jr.",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Adductor Strain"
+          },
+          {
+            "player": "Spencer Jones",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Thumb Sprain"
+          }
+        ]
       }
     },
     "2027-01-02:MIA@NOP": {
       "MIA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Tre Donaldson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Vladislav Goldin",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Tim Hardaway Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Head Illness"
+          },
+          {
+            "player": "Pelle Larsson",
+            "status": "Probable",
+            "reason": "Injury/Illness - Left Ankle Soreness"
+          }
+        ]
       },
       "NOP": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Saddiq Bey",
+            "status": "Probable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Malik Dia",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "AJ Johnson",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Herbert Jones",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Jaron Pierre Jr.",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Michael Porter Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Julian Reese",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Zion Williamson",
+            "status": "Probable",
+            "reason": "Injury/Illness - Lower Back Pain"
+          }
+        ]
       }
     },
     "2027-01-02:MIN@IND": {
@@ -614,8 +692,24 @@
     },
     "2027-01-02:LAL@CHI": {
       "LAL": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Quentin Grimes",
+            "status": "Available",
+            "reason": "Injury/Illness - Right Finger Splint"
+          },
+          {
+            "player": "Walker Kessler",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Adou Thiero",
+            "status": "Available",
+            "reason": "Injury/Illness - Face Mask"
+          }
+        ]
       },
       "CHI": {
         "status": "submitted",
@@ -654,8 +748,34 @@
         "players": []
       },
       "OKC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Chet Holmgren",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee/ Injury Recovery"
+          },
+          {
+            "player": "Ajay Mitchell",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee/ Torn ACL- MCL"
+          },
+          {
+            "player": "Thomas Sorber",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Knee Surgery"
+          },
+          {
+            "player": "Cason Wallace",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          },
+          {
+            "player": "Jalen Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Surgery"
+          }
+        ]
       }
     },
     "2027-01-02:BKN@GSW": {
