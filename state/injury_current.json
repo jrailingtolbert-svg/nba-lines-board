@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_09_30AM.pdf",
-  "published_at": "2027-01-01T14:30:00+00:00",
-  "checked_at": "2027-01-01T14:40:22.456685+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_10_00AM.pdf",
+  "published_at": "2027-01-01T15:00:00+00:00",
+  "checked_at": "2027-01-01T15:13:14.125400+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -19,14 +19,29 @@
             "reason": "Injury/Illness - Right Foot Surgery"
           },
           {
-            "player": "Anthony Davis",
+            "player": "Kyshawn George",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Groin Strain"
+          },
+          {
+            "player": "Anthony Gill",
             "status": "Out",
             "reason": "Not With Team"
           },
           {
-            "player": "Kyshawn George",
+            "player": "Draymond Green",
             "status": "Out",
-            "reason": "Injury/Illness - Right Groin Strain"
+            "reason": "Trade Pending"
+          },
+          {
+            "player": "Moses Moody",
+            "status": "Out",
+            "reason": "Trade Pending"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "Out",
+            "reason": "Trade Pending"
           },
           {
             "player": "Will Riley",
