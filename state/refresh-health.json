@@ -1,14 +1,14 @@
 {
-  "built_at": "2027-01-01T07:37:16.321020+00:00",
-  "trigger": "schedule",
-  "run_id": "53107856646",
+  "built_at": "2027-01-01T08:18:19.476742+00:00",
+  "trigger": "fallback",
+  "run_id": "53111997389",
   "latest_source_times": {
-    "draftkings_game": "2027-01-01T07:34:47Z",
+    "draftkings_game": "2027-01-01T08:15:24Z",
     "draftkings_props": null
   },
   "feed_status": {
     "draftkings_game": "checked",
     "draftkings_props": "checked",
-    "supplemental_props": "wrong_slate"
+    "supplemental_props": "available"
   }
 }
