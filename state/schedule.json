@@ -5420,11 +5420,11 @@
   "2027-01-01:SAS@WAS": {
     "id": "401910235",
     "start": "2027-01-01T22:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "WAS",
     "away": "SAS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 2.0,
+    "ap": 1.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
