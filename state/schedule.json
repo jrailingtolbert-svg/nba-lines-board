@@ -5435,8 +5435,8 @@
     "state": "in",
     "home": "DET",
     "away": "ORL",
-    "hp": 102.0,
-    "ap": 93.0,
+    "hp": 112.0,
+    "ap": 98.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5447,8 +5447,8 @@
     "state": "in",
     "home": "TOR",
     "away": "LAC",
-    "hp": 100.0,
-    "ap": 79.0,
+    "hp": 123.0,
+    "ap": 87.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5459,8 +5459,8 @@
     "state": "in",
     "home": "MIL",
     "away": "PHI",
-    "hp": 72.0,
-    "ap": 76.0,
+    "hp": 83.0,
+    "ap": 85.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5480,11 +5480,11 @@
   "2027-01-01:BOS@UTA": {
     "id": "401910240",
     "start": "2027-01-02T02:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "UTA",
     "away": "BOS",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 15.0,
+    "ap": 19.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false

@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_09_30PM.pdf",
-  "published_at": "2027-01-02T02:30:00+00:00",
-  "checked_at": "2027-01-02T02:40:16.078217+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_09_45PM.pdf",
+  "published_at": "2027-01-02T02:45:00+00:00",
+  "checked_at": "2027-01-02T02:55:00.357042+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -513,6 +513,11 @@
       "DEN": {
         "status": "submitted",
         "players": [
+          {
+            "player": "Kris Dunn",
+            "status": "Out",
+            "reason": "League Suspension"
+          },
           {
             "player": "Rui Hachimura",
             "status": "Out",
