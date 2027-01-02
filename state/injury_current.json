@@ -1,422 +1,10 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_11_45PM.pdf",
-  "published_at": "2027-01-02T04:45:00+00:00",
-  "checked_at": "2027-01-02T04:48:12.418868+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_12_00AM.pdf",
+  "published_at": "2027-01-02T05:00:00+00:00",
+  "checked_at": "2027-01-02T05:14:41.573214+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
-    "2027-01-01:SAS@WAS": {
-      "SAS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Stephon Castle",
-            "status": "Out",
-            "reason": "Rest"
-          },
-          {
-            "player": "Julian Champagnie",
-            "status": "Out",
-            "reason": "Rest"
-          },
-          {
-            "player": "De'Aaron Fox",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Keldon Johnson",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hamstring Strain"
-          },
-          {
-            "player": "Jayden Quaintance",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Surgery"
-          }
-        ]
-      },
-      "WAS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Justin Champagnie",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Foot Surgery"
-          },
-          {
-            "player": "Kyshawn George",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Groin Strain"
-          },
-          {
-            "player": "Anthony Gill",
-            "status": "Out",
-            "reason": "Not With Team"
-          },
-          {
-            "player": "Draymond Green",
-            "status": "Out",
-            "reason": "Trade Pending"
-          },
-          {
-            "player": "Moses Moody",
-            "status": "Out",
-            "reason": "Trade Pending"
-          },
-          {
-            "player": "Kristaps Porzingis",
-            "status": "Out",
-            "reason": "Trade Pending"
-          },
-          {
-            "player": "Will Riley",
-            "status": "Out",
-            "reason": "Injury/Illness - Migraine"
-          },
-          {
-            "player": "Alex Sarr",
-            "status": "Available",
-            "reason": "Injury/Illness - Right Thumb Sprain"
-          },
-          {
-            "player": "Tristan Vukcevic",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Hip Impingement"
-          },
-          {
-            "player": "Jamir Watkins",
-            "status": "Out",
-            "reason": "Injury/Illness - Left ACL Repair / Surgery"
-          }
-        ]
-      }
-    },
-    "2027-01-01:LAC@TOR": {
-      "LAC": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Bradley Beal",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Injury Management"
-          },
-          {
-            "player": "Darius Garland",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Injury Management"
-          },
-          {
-            "player": "Nick Martinelli",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Baba Miller",
-            "status": "Out",
-            "reason": "Injury/Illness - Illness"
-          },
-          {
-            "player": "Jordan Miller",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Rotator Cuff Surgery"
-          }
-        ]
-      },
-      "TOR": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Scottie Barnes",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Strain"
-          },
-          {
-            "player": "Trayce Jackson-Davis",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          },
-          {
-            "player": "Tyreke Key",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Kawhi Leonard",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Surgery"
-          },
-          {
-            "player": "Jakob Poeltl",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Rib Contusion"
-          },
-          {
-            "player": "Immanuel Quickley",
-            "status": "Available",
-            "reason": "Injury/Illness - Right Finger Sprain"
-          }
-        ]
-      }
-    },
-    "2027-01-01:ORL@DET": {
-      "ORL": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Paolo Banchero",
-            "status": "Out",
-            "reason": "Injury/Illness - Right High Ankle Sprain"
-          },
-          {
-            "player": "Goga Bitadze",
-            "status": "Out",
-            "reason": "Injury/Illness - Left ruptured pectoral tendon"
-          },
-          {
-            "player": "Jonathan Isaac",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Injury Management"
-          },
-          {
-            "player": "Izaiyah Nelson",
-            "status": "Out",
-            "reason": "Injury/Illness - Left ankle injury recovery"
-          },
-          {
-            "player": "Noah Penda",
-            "status": "Out",
-            "reason": "Injury/Illness - Right partially torn hamstring"
-          },
-          {
-            "player": "Franz Wagner",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          }
-        ]
-      },
-      "DET": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "John Collins",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Sprain"
-          },
-          {
-            "player": "Cade Cunningham",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Tendinopathy"
-          },
-          {
-            "player": "Elijah Harkless",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Ugonna Onyenso",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Taurean Prince",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Arthroscopy"
-          }
-        ]
-      }
-    },
-    "2027-01-01:PHI@MIL": {
-      "PHI": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Kentavious Caldwell-Pope",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Toe Sprain"
-          },
-          {
-            "player": "VJ Edgecombe",
-            "status": "Out",
-            "reason": "Injury/Illness - Lumbar Spine Contusion"
-          },
-          {
-            "player": "Ariel Hukporti",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
-          }
-        ]
-      },
-      "MIL": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Jaime Jaquez Jr.",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Synovitis"
-          },
-          {
-            "player": "Kam Jones",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Kyle Kuzma",
-            "status": "Out",
-            "reason": "Injury/Illness - Right External Oblique Muscle Strain"
-          },
-          {
-            "player": "Ryan Rollins",
-            "status": "Out",
-            "reason": "Injury/Illness - Lumbar Spine Spasm"
-          },
-          {
-            "player": "Myles Turner",
-            "status": "Out",
-            "reason": "Injury/Illness - Right MCL Sprain"
-          }
-        ]
-      }
-    },
-    "2027-01-01:DAL@HOU": {
-      "DAL": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Cooper Flagg",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Arm Contusion"
-          },
-          {
-            "player": "Daniel Gafford",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Sprain"
-          },
-          {
-            "player": "Jett Howard",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Knee Sprain"
-          },
-          {
-            "player": "Kyrie Irving",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Injury Management"
-          },
-          {
-            "player": "Tobi Lawal",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Impingement"
-          },
-          {
-            "player": "Dereck Lively II",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Foot Surgery"
-          },
-          {
-            "player": "Caleb Martin",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Ankle Contusion"
-          },
-          {
-            "player": "P.J. Washington",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Fourth Finger Sprain"
-          }
-        ]
-      },
-      "HOU": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Quadir Copeland",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Tari Eason",
-            "status": "Available",
-            "reason": "Injury/Illness - Left IT Band Strain"
-          },
-          {
-            "player": "Julian Phillips",
-            "status": "Out",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Marcus Smart",
-            "status": "Out",
-            "reason": "Injury/Illness - Illness"
-          }
-        ]
-      }
-    },
-    "2027-01-01:BOS@UTA": {
-      "BOS": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Devin Carter",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Wrist Sprain"
-          },
-          {
-            "player": "Mitchell Robinson",
-            "status": "Out",
-            "reason": "Rest"
-          },
-          {
-            "player": "Jayson Tatum",
-            "status": "Out",
-            "reason": "Rest"
-          }
-        ]
-      },
-      "UTA": {
-        "status": "submitted",
-        "players": [
-          {
-            "player": "Jonas Aidoo",
-            "status": "Available",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Ace Bailey",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Hip Soreness / Tightness"
-          },
-          {
-            "player": "Josh Green",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Ankle Sprain"
-          },
-          {
-            "player": "Jaxson Hayes",
-            "status": "Out",
-            "reason": "Injury/Illness - Left Knee Tendinitis"
-          },
-          {
-            "player": "Chucky Hepburn",
-            "status": "Available",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Harrison Ingram",
-            "status": "Available",
-            "reason": "G League - Two-Way"
-          },
-          {
-            "player": "Jusuf Nurkic",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Foot / Heel"
-          },
-          {
-            "player": "Darryn Peterson",
-            "status": "Out",
-            "reason": "Injury/Illness - Right Adductor Strain"
-          }
-        ]
-      }
-    },
     "2027-01-02:CLE@CHA": {
       "CLE": {
         "status": "submitted",
@@ -962,6 +550,86 @@
             "reason": "G League - Two-Way"
           }
         ]
+      }
+    },
+    "2027-01-03:DET@DEN": {
+      "DET": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "DEN": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:CHA@MIL": {
+      "CHA": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MIL": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:MEM@ORL": {
+      "MEM": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "ORL": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:CLE@HOU": {
+      "CLE": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "HOU": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:LAC@WAS": {
+      "LAC": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "WAS": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:LAL@TOR": {
+      "LAL": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "TOR": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:SAS@MIN": {
+      "SAS": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "MIN": {
+        "status": "not_submitted",
+        "players": []
+      }
+    },
+    "2027-01-03:SAC@OKC": {
+      "SAC": {
+        "status": "not_submitted",
+        "players": []
+      },
+      "OKC": {
+        "status": "not_submitted",
+        "players": []
       }
     }
   }
