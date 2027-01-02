@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_06_30PM.pdf",
-  "published_at": "2027-01-01T23:30:00+00:00",
-  "checked_at": "2027-01-01T23:40:14.858248+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_00PM.pdf",
+  "published_at": "2027-01-02T00:00:00+00:00",
+  "checked_at": "2027-01-02T00:11:35.168960+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -481,8 +481,34 @@
     },
     "2027-01-02:NYK@DEN": {
       "NYK": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "OG Anunoby",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Toe Sprain"
+          },
+          {
+            "player": "Jordan Clarkson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot Soreness"
+          },
+          {
+            "player": "Mohamed Diawara",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Calf Strain"
+          },
+          {
+            "player": "Miles McBride",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Athletic Pubalgia"
+          },
+          {
+            "player": "Landry Shamet",
+            "status": "Doubtful",
+            "reason": "Injury/Illness - Right Shoulder Soreness"
+          }
+        ]
       },
       "DEN": {
         "status": "submitted",
