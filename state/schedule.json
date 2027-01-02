@@ -5435,8 +5435,8 @@
     "state": "in",
     "home": "DET",
     "away": "ORL",
-    "hp": 60.0,
-    "ap": 49.0,
+    "hp": 89.0,
+    "ap": 80.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5447,8 +5447,8 @@
     "state": "in",
     "home": "TOR",
     "away": "LAC",
-    "hp": 60.0,
-    "ap": 47.0,
+    "hp": 86.0,
+    "ap": 72.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5459,8 +5459,8 @@
     "state": "in",
     "home": "MIL",
     "away": "PHI",
-    "hp": 19.0,
-    "ap": 29.0,
+    "hp": 51.0,
+    "ap": 53.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5468,11 +5468,11 @@
   "2027-01-01:DAL@HOU": {
     "id": "401910239",
     "start": "2027-01-02T01:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "HOU",
     "away": "DAL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 28.0,
+    "ap": 33.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
