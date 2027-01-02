@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_12_00PM.pdf",
-  "published_at": "2027-01-02T17:00:00+00:00",
-  "checked_at": "2027-01-02T17:11:06.405276+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_12_45PM.pdf",
+  "published_at": "2027-01-02T17:45:00+00:00",
+  "checked_at": "2027-01-02T17:50:45.817444+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -11,7 +11,7 @@
         "players": [
           {
             "player": "Jarrett Allen",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Right Knee Injury Management"
           },
           {
@@ -26,7 +26,7 @@
           },
           {
             "player": "Craig Porter Jr.",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           },
           {
@@ -36,7 +36,7 @@
           },
           {
             "player": "Jaylon Tyson",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Right Ankle Injury Management"
           },
           {
@@ -355,13 +355,13 @@
           },
           {
             "player": "Josh Giddey",
-            "status": "Questionable",
+            "status": "Doubtful",
             "reason": "Injury/Illness - Right Low Back Spasms"
           },
           {
             "player": "Jaylin Sellers",
-            "status": "Out",
-            "reason": "G League - Two-Way"
+            "status": "Available",
+            "reason": "-"
           },
           {
             "player": "Jalen Smith",
@@ -371,7 +371,7 @@
           {
             "player": "Dailyn Swain",
             "status": "Out",
-            "reason": "G League - On Assignment"
+            "reason": "Injury/Illness - Left Ankle Sprain"
           }
         ]
       }
