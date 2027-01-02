@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_00PM.pdf",
-  "published_at": "2027-01-02T00:00:00+00:00",
-  "checked_at": "2027-01-02T00:11:35.168960+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_30PM.pdf",
+  "published_at": "2027-01-02T00:30:00+00:00",
+  "checked_at": "2027-01-02T00:40:20.144651+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -284,12 +284,12 @@
         "players": [
           {
             "player": "Cooper Flagg",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Right Arm Contusion"
           },
           {
             "player": "Daniel Gafford",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Knee Sprain"
           },
           {
@@ -314,7 +314,7 @@
           },
           {
             "player": "Caleb Martin",
-            "status": "Doubtful",
+            "status": "Out",
             "reason": "Injury/Illness - Left Ankle Contusion"
           },
           {
@@ -334,7 +334,7 @@
           },
           {
             "player": "Tari Eason",
-            "status": "Questionable",
+            "status": "Available",
             "reason": "Injury/Illness - Left IT Band Strain"
           },
           {
@@ -344,7 +344,7 @@
           },
           {
             "player": "Marcus Smart",
-            "status": "Questionable",
+            "status": "Out",
             "reason": "Injury/Illness - Illness"
           }
         ]
@@ -816,12 +816,49 @@
     },
     "2027-01-02:SAC@PHX": {
       "SAC": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Leaky Black",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Plantar Fasciitis"
+          },
+          {
+            "player": "De'Andre Hunter",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Hip Soreness / Tightness"
+          },
+          {
+            "player": "Ben Simmons",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Achilles Tendon Repair / Surgery"
+          },
+          {
+            "player": "Gabe Vincent",
+            "status": "Out",
+            "reason": "Injury/Illness - Right MCL Sprain"
+          }
+        ]
       },
       "PHX": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Dillon Brooks",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Tendon Strain"
+          },
+          {
+            "player": "Koa Peat",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Boney Edema"
+          },
+          {
+            "player": "Mark Williams",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Shoulder Surgery"
+          }
+        ]
       }
     },
     "2027-01-02:BOS@POR": {

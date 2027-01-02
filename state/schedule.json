@@ -5420,14 +5420,14 @@
   "2027-01-01:SAS@WAS": {
     "id": "401910235",
     "start": "2027-01-01T22:00Z",
-    "state": "in",
+    "state": "post",
     "home": "WAS",
     "away": "SAS",
-    "hp": 86.0,
-    "ap": 113.0,
+    "hp": 101.0,
+    "ap": 120.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2027-01-01:ORL@DET": {
     "id": "401910236",
