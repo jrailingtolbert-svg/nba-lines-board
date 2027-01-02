@@ -5432,38 +5432,38 @@
   "2027-01-01:ORL@DET": {
     "id": "401910236",
     "start": "2027-01-02T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "DET",
     "away": "ORL",
-    "hp": 112.0,
-    "ap": 98.0,
+    "hp": 119.0,
+    "ap": 104.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2027-01-01:LAC@TOR": {
     "id": "401910237",
     "start": "2027-01-02T00:30Z",
-    "state": "in",
+    "state": "post",
     "home": "TOR",
     "away": "LAC",
-    "hp": 123.0,
-    "ap": 87.0,
+    "hp": 130.0,
+    "ap": 95.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2027-01-01:PHI@MIL": {
     "id": "401910238",
     "start": "2027-01-02T01:00Z",
-    "state": "in",
+    "state": "post",
     "home": "MIL",
     "away": "PHI",
-    "hp": 83.0,
-    "ap": 85.0,
+    "hp": 101.0,
+    "ap": 113.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2027-01-01:DAL@HOU": {
     "id": "401910239",
@@ -5471,8 +5471,8 @@
     "state": "in",
     "home": "HOU",
     "away": "DAL",
-    "hp": 47.0,
-    "ap": 64.0,
+    "hp": 94.0,
+    "ap": 109.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5483,8 +5483,8 @@
     "state": "in",
     "home": "UTA",
     "away": "BOS",
-    "hp": 15.0,
-    "ap": 19.0,
+    "hp": 64.0,
+    "ap": 72.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
