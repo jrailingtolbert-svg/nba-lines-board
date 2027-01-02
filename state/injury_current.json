@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_09_45AM.pdf",
-  "published_at": "2027-01-02T14:45:00+00:00",
-  "checked_at": "2027-01-02T14:45:04.251538+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_10_15AM.pdf",
+  "published_at": "2027-01-02T15:15:00+00:00",
+  "checked_at": "2027-01-02T15:20:34.702059+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -23,6 +23,11 @@
             "player": "Norchad Omier",
             "status": "Out",
             "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Craig Porter Jr.",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
           },
           {
             "player": "Nae'Qwan Tomlin",
