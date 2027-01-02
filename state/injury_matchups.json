@@ -9910,9 +9910,9 @@
     }
   },
   "2027-01-02:NYK@DEN": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -9975,9 +9975,9 @@
     }
   },
   "2027-01-02:MIN@IND": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10040,9 +10040,9 @@
     }
   },
   "2027-01-02:MIA@NOP": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10125,9 +10125,9 @@
     }
   },
   "2027-01-02:DAL@ATL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10235,9 +10235,9 @@
     }
   },
   "2027-01-02:LAL@CHI": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10295,16 +10295,47 @@
     }
   },
   "2027-01-02:UTA@OKC": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
     "teams": {
       "UTA": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Ace Bailey",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hip Soreness / Tightness"
+          },
+          {
+            "player": "Josh Green",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Right Ankle Sprain"
+          },
+          {
+            "player": "Jaxson Hayes",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Left Knee Tendinitis"
+          },
+          {
+            "player": "Chucky Hepburn",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Jusuf Nurkic",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Foot / Heel"
+          },
+          {
+            "player": "Darryn Peterson",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Adductor Strain"
+          }
+        ]
       },
       "OKC": {
         "status": "submitted",
@@ -10339,9 +10370,9 @@
     }
   },
   "2027-01-02:BKN@GSW": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10404,9 +10435,9 @@
     }
   },
   "2027-01-02:SAC@PHX": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10459,9 +10490,9 @@
     }
   },
   "2027-01-02:BOS@POR": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10518,9 +10549,9 @@
     }
   },
   "2027-01-03:DET@DEN": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10536,9 +10567,9 @@
     }
   },
   "2027-01-03:CHA@MIL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10554,9 +10585,9 @@
     }
   },
   "2027-01-03:MEM@ORL": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10572,9 +10603,9 @@
     }
   },
   "2027-01-03:LAL@TOR": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10590,9 +10621,9 @@
     }
   },
   "2027-01-03:LAC@WAS": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10608,9 +10639,9 @@
     }
   },
   "2027-01-03:CLE@HOU": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10626,9 +10657,9 @@
     }
   },
   "2027-01-03:SAS@MIN": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
@@ -10644,9 +10675,9 @@
     }
   },
   "2027-01-03:SAC@OKC": {
-    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_01_45PM.pdf",
-    "published_at": "2027-01-02T18:45:00+00:00",
-    "checked_at": "2027-01-02T18:52:31.916973+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_02_00PM.pdf",
+    "published_at": "2027-01-02T19:00:00+00:00",
+    "checked_at": "2027-01-02T19:11:13.710533+00:00",
     "status": "available",
     "freshness": "fresh",
     "unavailable_reason": null,
