@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_07_30PM.pdf",
-  "published_at": "2027-01-02T00:30:00+00:00",
-  "checked_at": "2027-01-02T00:40:20.144651+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00PM.pdf",
+  "published_at": "2027-01-02T01:00:00+00:00",
+  "checked_at": "2027-01-02T01:12:14.254629+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -806,8 +806,29 @@
     },
     "2027-01-02:BKN@GSW": {
       "BKN": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Chaney Johnson",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Drake Powell",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Ben Saraf",
+            "status": "Out",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Nolan Traore",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Hamstring Strain"
+          }
+        ]
       },
       "GSW": {
         "status": "not_submitted",

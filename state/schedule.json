@@ -5432,11 +5432,11 @@
   "2027-01-01:ORL@DET": {
     "id": "401910236",
     "start": "2027-01-02T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "DET",
     "away": "ORL",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 42.0,
+    "ap": 26.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5444,11 +5444,11 @@
   "2027-01-01:LAC@TOR": {
     "id": "401910237",
     "start": "2027-01-02T00:30Z",
-    "state": "pre",
+    "state": "in",
     "home": "TOR",
     "away": "LAC",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 33.0,
+    "ap": 29.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
@@ -5456,11 +5456,11 @@
   "2027-01-01:PHI@MIL": {
     "id": "401910238",
     "start": "2027-01-02T01:00Z",
-    "state": "pre",
+    "state": "in",
     "home": "MIL",
     "away": "PHI",
-    "hp": 0.0,
-    "ap": 0.0,
+    "hp": 4.0,
+    "ap": 2.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
