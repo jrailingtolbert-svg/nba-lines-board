@@ -5468,14 +5468,14 @@
   "2027-01-01:DAL@HOU": {
     "id": "401910239",
     "start": "2027-01-02T01:30Z",
-    "state": "in",
+    "state": "post",
     "home": "HOU",
     "away": "DAL",
-    "hp": 94.0,
-    "ap": 109.0,
+    "hp": 104.0,
+    "ap": 114.0,
     "cancelled": false,
     "neutral_site": false,
-    "final": false
+    "final": true
   },
   "2027-01-01:BOS@UTA": {
     "id": "401910240",
@@ -5483,8 +5483,8 @@
     "state": "in",
     "home": "UTA",
     "away": "BOS",
-    "hp": 64.0,
-    "ap": 72.0,
+    "hp": 81.0,
+    "ap": 88.0,
     "cancelled": false,
     "neutral_site": false,
     "final": false
