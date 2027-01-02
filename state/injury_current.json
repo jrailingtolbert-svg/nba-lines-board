@@ -1,7 +1,7 @@
 {
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00PM.pdf",
-  "published_at": "2027-01-02T01:00:00+00:00",
-  "checked_at": "2027-01-02T01:12:14.254629+00:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_30PM.pdf",
+  "published_at": "2027-01-02T01:30:00+00:00",
+  "checked_at": "2027-01-02T01:40:50.439542+00:00",
   "status": "available",
   "freshness": "fresh",
   "games": {
@@ -831,8 +831,34 @@
         ]
       },
       "GSW": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Jimmy Butler III",
+            "status": "Out",
+            "reason": "Injury/Illness - Right ACL Repair / Surgery"
+          },
+          {
+            "player": "Stephen Curry",
+            "status": "Probable",
+            "reason": "Injury/Illness - Right Knee Contusion / Bone Bruise"
+          },
+          {
+            "player": "De'Anthony Melton",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Gary Payton II",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Knee Injury Management"
+          },
+          {
+            "player": "Brandin Podziemski",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Oblique Tear"
+          }
+        ]
       }
     },
     "2027-01-02:SAC@PHX": {
@@ -888,8 +914,49 @@
         "players": []
       },
       "POR": {
-        "status": "not_submitted",
-        "players": []
+        "status": "submitted",
+        "players": [
+          {
+            "player": "Branden Carlson",
+            "status": "Questionable",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Jayson Kent",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Vit Krejci",
+            "status": "Out",
+            "reason": "Injury/Illness - Left Ankle Fracture"
+          },
+          {
+            "player": "Ja Morant",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Shaedon Sharpe",
+            "status": "Out",
+            "reason": "Injury/Illness - Right Meniscus Surgery"
+          },
+          {
+            "player": "John Tonje",
+            "status": "Questionable",
+            "reason": "G League - Two-Way"
+          },
+          {
+            "player": "Hansen Yang",
+            "status": "Questionable",
+            "reason": "G League - On Assignment"
+          },
+          {
+            "player": "Chris Youngblood",
+            "status": "Out",
+            "reason": "G League - Two-Way"
+          }
+        ]
       }
     }
   }
